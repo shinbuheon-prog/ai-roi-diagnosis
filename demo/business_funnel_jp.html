@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AIデジタル支援 — リードナーチャリング事業構造</title>
+<style>
+  :root{
+    --mint-700:#0c7b6e; --mint-600:#138a7c; --mint-500:#16a394; --mint-300:#7fd3c7; --mint-100:#d6efea; --mint-50:#e8f7f4;
+    --gold:#E8C547; --goldL:#fbf6e3; --ink:#1d2b2a; --sub:#5a6b69; --line:#d8e6e3; --warn:#c0563a; --bg:#f4faf9;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Meiryo",sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px; margin:0 auto; padding:30px 20px 56px}
+  header.top{border-bottom:3px solid var(--mint-500); padding-bottom:15px; margin-bottom:18px}
+  .eyebrow{font-size:12px; letter-spacing:.1em; color:var(--mint-700); font-weight:700}
+  h1{font-size:22px; margin:6px 0 8px}
+  .lead{font-size:14px; color:var(--sub)}
+  .dual{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+  .dual span{font-size:12px; font-weight:700; border-radius:20px; padding:5px 14px}
+  .dual .create{background:var(--mint-600); color:#fff}
+  .dual .contrib{background:var(--goldL); color:#9a7d12; border:1px solid #e8d99a}
+  h2{font-size:17px; margin:26px 0 13px; display:flex; align-items:center; gap:8px}
+  h2 .n{display:inline-grid; place-items:center; width:23px; height:23px; border-radius:7px; background:var(--mint-500); color:#fff; font-size:13px; font-weight:700}
+  .funnel-wrap{display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap; background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px}
+  svg.funnel{width:330px; height:auto; flex:0 0 auto}
+  .stage-cards{flex:1; min-width:250px; display:flex; flex-direction:column; gap:9px}
+  .sc{border-left:4px solid var(--mint-500); background:var(--mint-50); border-radius:9px; padding:10px 13px}
+  .sc.gold{border-left-color:var(--gold); background:var(--goldL)}
+  .sc .t{font-size:13.5px; font-weight:700; color:var(--mint-700)}
+  .sc.gold .t{color:#9a7d12}
+  .sc .d{font-size:12px; color:var(--sub); margin-top:2px}
+  .sc .ai{font-size:10.5px; color:var(--mint-600); font-weight:700; margin-top:3px}
+  .loop{margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:15px 16px}
+  .loop h3{font-size:14px; margin-bottom:8px}
+  .loop .chain{font-size:13px; color:var(--mint-700); font-weight:600; text-align:center; line-height:2}
+  .loop .note{font-size:11.5px; color:var(--sub); margin-top:6px; text-align:center}
+  .pricing{display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin-top:14px}
+  .pc{background:#fff; border:1px solid var(--line); border-radius:11px; padding:12px; text-align:center}
+  .pc .stage{font-size:11px; color:var(--sub)}
+  .pc .price{font-size:13px; font-weight:800; color:var(--mint-700); margin:3px 0}
+  .pc .who{font-size:10.5px; color:var(--sub)}
+  .pc.hl{border-color:var(--gold); background:var(--goldL)}
+  .pc.hl .price{color:#9a7d12}
+  .neutral{margin-top:24px; background:var(--mint-700); color:#fff; border-radius:12px; padding:15px 18px; font-size:13px}
+  .neutral b{color:var(--gold)}
+  footer{margin-top:22px; font-size:11px; color:var(--sub); border-top:1px solid var(--line); padding-top:13px}
+  @media(max-width:620px){ .pricing{grid-template-columns:1fr 1fr} svg.funnel{width:280px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Classmethod · CAC2 創出部門 &nbsp;·&nbsp; <a href="business_funnel_kr.html" style="color:var(--mint-700);text-decoration:underline">한국어판 →</a></div>
+    <h1>AIデジタル支援 — リードナーチャリング事業構造</h1>
+    <p class="lead">AIで企業のデジタル・AI活用状況を診断する無料の入口でリードを集め、アジャイルな運用・改善で育て、クラスメソッドの本業(クラウド・AI・コンサルティング)へつなぐ。</p>
+    <div class="dual"><span class="create">🚀 新規事業の創出</span><span class="contrib">🤝 本業ビジネスへの貢献(リードナーチャリング)</span></div>
+    <p class="lead" style="font-size:11.5px;margin-top:8px;color:var(--sub)">※ 社内・noindex。転換率・課金・営業連携は📐仮説(大森さん・社内確認)。</p>
+  </header>
+
+  <section>
+    <h2><span class="n">★</span> 5段ナーチャリングファネル</h2>
+    <div class="funnel-wrap">
+      <svg class="funnel" viewBox="0 0 330 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3段ナーチャリングファネル + データ複利">
+        <polygon points="20,20 310,20 270,100 60,100" fill="#16a394"/>
+        <text x="165" y="55" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">① 認知 · 診断</text>
+        <text x="165" y="78" text-anchor="middle" fill="#d6efea" font-size="11">無料AI診断でリード獲得</text>
+        <polygon points="62,108 268,108 232,188 98,188" fill="#138a7c"/>
+        <text x="165" y="143" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">② 育成 · ナーチャリング</text>
+        <text x="165" y="166" text-anchor="middle" fill="#d6efea" font-size="11">改善提案・アジャイル運用</text>
+        <polygon points="100,196 230,196 196,272 134,272" fill="#0c7b6e"/>
+        <text x="165" y="228" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">③ 転換</text>
+        <text x="165" y="248" text-anchor="middle" fill="#E8C547" font-size="11" font-weight="700">本業へ連携</text>
+        <text x="165" y="292" text-anchor="middle" fill="#5a6b69" font-size="10">↓ ファネルを下るほど本業へ</text>
+      </svg>
+      <div class="stage-cards">
+        <div class="sc"><div class="t">① 認知 · 診断</div><div class="d">企業が自社のAI・デジタル状況を30秒診断 → 動向を可視化。低い障壁・即時の価値。</div><div class="ai">AI: 8原則診断 + 可視化(昨日のデモがこの入口)</div></div>
+        <div class="sc"><div class="t">② 育成 · ナーチャリング</div><div class="d">診断の弱点 → コスト対策〜技術の改善提案 → アジャイルに運用・改善を繰り返す。「クラスメソッドなら」の信頼を形成。</div><div class="ai">AI: 改善提案の生成・優先順位</div></div>
+        <div class="sc gold"><div class="t">③ 転換(本業への貢献)</div><div class="d">AWSインフラ構築・生成AI導入・クラウドのデジタル支援・コンサルティング — クラスメソッドの経験が活きる場。</div><div class="ai">人 + クラスメソッドの実績</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span> データエンジン — 複利</h2>
+    <div class="loop">
+      <div class="chain">診断データ↑ → 動向可視化・提案精度↑ → 転換率↑ → 本業リード↑ → (再投入) 診断↑ ↻</div>
+      <div class="note">「集めたデータをビジネスに」 — 業種・規模別のAI導入成熟度・共通の弱点・転換経路を可視化 → ナーチャリング提案・本業の営業ターゲティング・インサイトレポート(2次収益)。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span> 段階的課金 — 新規単独P&amp;L vs 本業売上の分離</h2>
+    <div class="pricing">
+      <div class="pc"><div class="stage">① 診断</div><div class="price">無料/軽量</div><div class="who">リード入口・収益0</div></div>
+      <div class="pc hl"><div class="stage">② 運用支援</div><div class="price">サブスク(新規単独)</div><div class="who">月N万円 ARPA 📐</div></div>
+      <div class="pc hl"><div class="stage">④ データ</div><div class="price">ライセンス(新規単独)</div><div class="who">年N万円・2次収益 📐</div></div>
+      <div class="pc"><div class="stage">③ 本業転換</div><div class="price">本業売上</div><div class="who">ソーシングクレジットのみ・新規P&amp;L未計上</div></div>
+    </div>
+    <div class="loop" style="margin-top:11px"><div class="note" style="font-size:11.5px">📐 <b>BEPルール</b>: 新規事業の単独収益(有料の深堀り診断 + ②サブスク + ④データ)が診断の開発・運用費を上回るか = <b>本業売上0を仮定しても成立するか</b>。本業転換(③)は加点であり<b>送客売上は新規実績に未計上</b> — 本業のマーケ部門ではなく独立した収益事業。単価はすべてPoC実測対象。</div></div>
+  </section>
+
+  <section>
+    <h2><span class="n">0</span> リードハンドオフ = 0番ゲート (事業成立の前提)</h2>
+    <div class="stage-cards" style="flex-direction:column">
+      <div class="sc"><div class="t">クレジット配分 — 送る動機</div><div class="d">③ 転換売上に<b>新規事業のソーシングクレジット</b>(合算KPIへ帰属)。リードを本業へ渡すインセンティブ。</div></div>
+      <div class="sc"><div class="t">SLA — 受ける責任</div><div class="d">本業N日以内のコンタクト義務・未コンタクト時は<b>リード回収</b>。ハンドオフのSPOFを除去。</div></div>
+      <div class="sc"><div class="t">真性ゲート — 品質</div><div class="d">診断フォームの軽量BANT(規模・予算権・導入時期) → <b>SQLのみハンドオフ</b>。</div></div>
+    </div>
+    <div class="neutral" style="margin-top:10px;background:var(--warn)">⚠ <b>3条件未合意 = 事業否決(STOP)</b>。「可能か確認」ではなく<b>「インセンティブをどう設計するか」</b>が大森さん・社内営業組織の調整アジェンダ。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">★</span> エッジ再定義 — 独自資産は「検証ガバナンスOS」</h2>
+    <p class="lead" style="font-size:12px;margin-bottom:10px">検証の結果 ②(直接実行)は本業帰属、③はコールドスタート、①は未検証だった。誇張を取り除き<b>新規事業の独自エッジ = AI運用ガバナンスOS</b>(診断+8原則+クロスベンダー検証+正直性ループ)の<b>製品化</b>と再定義 — 本業AWS構築とは別の新規資産。</p>
+    <div class="stage-cards" style="flex-direction:column">
+      <div class="sc"><div class="t">① 検証された診断 → 📐 A/B測定の仮説</div><div class="d">AI 5段階 + IAA + <b>クロスベンダー(Codex)検証</b>。「検証された診断が非検証より転換・満足を有意に高める」を<b>A/Bで測定</b>(高められなければ①も修辞)。製品化したガバナンスがそのままデモ。</div></div>
+      <div class="sc"><div class="t">② 診断→構築→運用の一貫 → 本業連携チャネル(格下げ)</div><div class="d">「エッジ」ではなく<b>本業連携チャネル・前提条件</b>へ格下げ(直接実行の売上は本業帰属)。クラスメソッド直接実行が転換を自然にする。</div></div>
+      <div class="sc"><div class="t">③ データ複利 → 📐 条件付きの未来資産</div><div class="d">診断N件・業種カバー% の<b>閾値トリガー</b>までは修辞。閾値後に業種・規模別ベンチマークが模倣困難な堀。</div></div>
+    </div>
+    <div class="loop" style="margin-top:10px"><div class="chain" style="font-size:12.5px">ガバナンスOS製品化 × 📐A/B検証(①) × 📐条件付きデータ複利(③) = 本業連携チャネル(②)で回収</div></div>
+  </section>
+
+  <div class="neutral">💡 <b>一言</b>: 新規事業は①無料診断でリードを集め<b>②サブスク・④データで単独収益</b>(本業0仮定のBEPが検証の関門)、③本業転換は加点(売上未計上)。独自エッジ = <b>検証ガバナンスOSの製品化</b>。ただしハンドオフのインセンティブ(0番ゲート)合意が事業成立の前提。創出 ∩ 貢献。</div>
+
+  <footer>
+    昨日の動作デモ(ai_roi_diagnosis_jp/kr)が①診断入口として既に稼働。AI最小活用(診断・提案)・本業=クラスメソッドの経験。単独P&amp;LのBEP・転換率・課金はPoC実測対象。 — 2026-06-29 v2(検証訂正反映・社内用・noindex)
+  </footer>
+</div>
+</body>
+</html>

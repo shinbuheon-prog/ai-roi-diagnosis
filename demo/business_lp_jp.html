@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>需要先検証LP — AI導入ROI診断 (Fake-door)</title>
+<style>
+  :root{
+    --mint-700:#0c7b6e; --mint-600:#138a7c; --mint-500:#16a394; --mint-300:#7fd3c7; --mint-100:#d6efea; --mint-50:#e8f7f4;
+    --gold:#E8C547; --goldL:#fbf6e3; --ink:#1d2b2a; --sub:#5a6b69; --line:#d8e6e3; --warn:#c0563a; --bg:#f4faf9;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Meiryo",sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px; margin:0 auto; padding:30px 20px 56px}
+  header.top{border-bottom:3px solid var(--mint-500); padding-bottom:14px; margin-bottom:18px}
+  .eyebrow{font-size:12px; letter-spacing:.1em; color:var(--mint-700); font-weight:700}
+  h1{font-size:21px; margin:6px 0 6px}
+  .lead{font-size:13.5px; color:var(--sub)}
+  .sample-warn{font-size:11px; color:var(--warn); font-weight:700; margin-top:8px; background:#fdeee9; border:1px solid #f0c4b6; border-radius:8px; padding:6px 11px; display:inline-block}
+  h2{font-size:16px; margin:24px 0 11px; display:flex; align-items:center; gap:8px}
+  h2 .n{display:inline-grid; place-items:center; width:22px; height:22px; border-radius:7px; background:var(--mint-500); color:#fff; font-size:12px; font-weight:700}
+  .tabs{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:12px}
+  .tab{font-size:12px; font-weight:700; border:1px solid var(--mint-300); background:#fff; color:var(--mint-700); border-radius:20px; padding:6px 13px; cursor:pointer; transition:.15s}
+  .tab.on{background:var(--mint-600); color:#fff; border-color:var(--mint-600)}
+  .hero{background:var(--mint-700); color:#fff; border-radius:16px; padding:26px 24px}
+  .hero .vlabel{font-size:11px; font-weight:700; color:var(--gold); letter-spacing:.05em}
+  .hero h3{font-size:22px; line-height:1.35; margin:7px 0 9px}
+  .hero p{font-size:13.5px; color:var(--mint-100); margin-bottom:17px}
+  .cta{display:inline-block; background:var(--gold); color:#5a4a00; font-weight:800; font-size:15px; border:none; border-radius:10px; padding:13px 26px; cursor:pointer; text-decoration:none}
+  .cta:hover{filter:brightness(1.05)}
+  .hero .micro{font-size:11px; color:var(--mint-300); margin-top:10px}
+  .metrics{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+  .mc{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; border-top:3px solid var(--mint-500)}
+  .mc .t{font-size:12.5px; font-weight:700; color:var(--mint-700)}
+  .mc .v{font-size:24px; font-weight:800; color:var(--ink); margin:5px 0 1px}
+  .mc .d{font-size:11px; color:var(--sub)}
+  .mc .s{font-size:9.5px; color:var(--warn); font-weight:700; margin-top:4px}
+  .fakedoor{background:var(--goldL); border:1px solid #e8d99a; border-radius:13px; padding:17px 19px}
+  .fakedoor .t{font-size:14px; font-weight:700; color:#9a7d12}
+  .fakedoor .d{font-size:12.5px; color:#7a6410; margin:5px 0 12px}
+  .fakedoor button{background:#9a7d12; color:#fff; font-weight:700; font-size:13px; border:none; border-radius:9px; padding:11px 20px; cursor:pointer}
+  .fakedoor .ack{font-size:12px; color:var(--mint-700); font-weight:700; margin-top:10px; display:none}
+  table.exp{width:100%; border-collapse:collapse; font-size:12px; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden}
+  table.exp th, table.exp td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line)}
+  table.exp th{background:var(--mint-50); color:var(--mint-700); font-weight:700; width:118px}
+  table.exp tr:last-child td, table.exp tr:last-child th{border-bottom:none}
+  .tally{display:flex; gap:8px; flex-wrap:wrap; margin-top:11px; align-items:center}
+  .tally .chip{font-size:11px; background:var(--mint-50); border:1px solid var(--mint-300); color:var(--mint-700); border-radius:20px; padding:4px 11px; font-weight:700}
+  .tally button{font-size:11px; background:#fff; border:1px solid var(--line); color:var(--sub); border-radius:20px; padding:4px 11px; cursor:pointer; font-weight:700}
+  footer{margin-top:24px; font-size:11px; color:var(--sub); border-top:1px solid var(--line); padding-top:13px}
+  @media(max-width:560px){ .metrics{grid-template-columns:1fr} .hero h3{font-size:19px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Classmethod · 需要先検証 (Fake-door) &nbsp;·&nbsp; <a href="business_lp_kr.html" style="color:var(--mint-700);text-decoration:underline">한국어판 →</a></div>
+    <h1>「AI導入ROI診断」需要先検証LP</h1>
+    <p class="lead">エンジンをさらに作る前に<b>需要から測る</b> — ヘッドラインA/Bでどの価値メッセージに反応するか、診断完了・有料意向が実際に出るか。</p>
+    <div class="sample-warn">⚠ 本LPは<b>需要先検証ツール</b>(実トラフィック配信前は数値0)。下のカウンターは<b>このデモセッションのクリック</b>であり実測ではない。個人情報は収集しない(意向ボタンは記録のみ)。</div>
+  </header>
+
+  <section>
+    <h2><span class="n">A</span> ヘッドラインA/B (訪問者は1つ表示 — ここでは切替えて比較)</h2>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-v="0" onclick="setVar(0)">A. ガバナンスOS</button>
+      <button class="tab" data-v="1" onclick="setVar(1)">B. 実行の一貫</button>
+      <button class="tab" data-v="2" onclick="setVar(2)">C. 結果ROI</button>
+    </div>
+    <div class="hero">
+      <div class="vlabel" id="vlabel">変形A · ガバナンスOS</div>
+      <h3 id="hHead">AIで検証したAI診断 — 私たちが8チーム・クロスベンダーで検証した方法そのまま</h3>
+      <p id="hSub">アンケートではなく検証された診断。私たちが新規事業BMを数日で多角検証した「AI運用OS」を、あなたのAI導入に。</p>
+      <a class="cta" id="ctaBtn" href="ai_roi_diagnosis_jp.html" onclick="trackCTA()">30秒 無料診断を始める →</a>
+      <div class="micro">実テストでは訪問者ごとにA/B/Cのいずれか1つをランダム表示し、クリック・完了率を比較します。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">B</span> このLPが測る3指標</h2>
+    <div class="metrics">
+      <div class="mc"><div class="t">① ヘッドラインCTR</div><div class="v" id="mCTR">–</div><div class="d">A/B/C別クリック率 → 顧客が反応する差別軸を確定</div><div class="s">デモセッション</div></div>
+      <div class="mc"><div class="t">② 診断完了率</div><div class="d" style="margin-top:5px">診断開始 → 8問完了(入口の需要シグナル)。同種無料診断ベンチ比で有意?</div><div class="s">実トラフィック後に測定(📐)</div></div>
+      <div class="mc"><div class="t">③ 有料意向率</div><div class="v" id="mIntent">–</div><div class="d">完了者のうち「有料の深堀り診断」意向クリック → ①→②移行仮説を検証</div><div class="s">デモセッション</div></div>
+    </div>
+    <div class="tally" id="tally"></div>
+  </section>
+
+  <section>
+    <h2><span class="n">C</span> 有料の深堀り診断 — 公開通知 (Fake-door)</h2>
+    <div class="fakedoor">
+      <div class="t">🔒 弱点1個、無料では解けない深さまで — 有料の深堀り診断 + 改善ロードマップ</div>
+      <div class="d">無料診断はどこが漏れているかまで。<b>なぜ・どれだけ・どう直すか</b>は有料の深堀り診断で。(公開予定 · 単価📐) — 関心があれば通知を申し込んでください。</div>
+      <button onclick="trackIntent()">公開されたら通知を受け取る</button>
+      <div class="ack" id="intentAck">✅ 関心を記録しました(デモ — 実際の連絡先は収集しません)。このクリックが『有料意向率』のシグナルです。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">D</span> 実験設計 (実配信時)</h2>
+    <table class="exp">
+      <tr><th>チャネル</th><td>DevelopersIOバナー · LinkedIn(日本のIT意思決定者) · 検索広告(少額) — 本社資産ではない新規チャネル</td></tr>
+      <tr><th>サンプル・期間</th><td>変形ごとに十分な露出まで(📐) · 2週間。ランダムに1/3配分</td></tr>
+      <tr><th>合格ライン</th><td>① 変形間のCTRに有意差 → メッセージ軸を確定 / ② 完了率が同種無料診断ベンチ(自社想定📐)以上 / ③ 有料意向率 ≥ 採算の単価仮説を支える最低線(📐)</td></tr>
+      <tr><th>判定</th><td>合格 = §9-6 <b>0順位の需要トリガー充足</b> → PoCゲート進入 / 不合格 = 「本業マーケ道具」として正直に再命名</td></tr>
+    </table>
+  </section>
+
+  <footer>
+    Fake-door = エンジン完成前に需要から測る(marketing 実験1)。需要N=0を埋める最初のツール — すべての数値は実トラフィック配信後に確定(📐)、本画面のカウンターはデモセッション限定。個人情報は収集しない。診断入口=ai_roi_diagnosis_jp。 — 2026-06-29 v1(社内用・noindex)
+  </footer>
+</div>
+
+<script>
+const VARS=[
+  {label:"変形A · ガバナンスOS",
+   head:"AIで検証したAI診断 — 私たちが8チーム・クロスベンダーで検証した方法そのまま",
+   sub:"アンケートではなく検証された診断。私たちが新規事業BMを数日で多角検証した「AI運用OS」を、あなたのAI導入に。"},
+  {label:"変形B · 実行の一貫",
+   head:"診断から構築・運用まで — クラスメソッドが最後まで",
+   sub:"推薦だけして去るコンサルとは違います。AWS構築・生成AI導入・運用まで一つのチームで。"},
+  {label:"変形C · 結果ROI",
+   head:"AI導入、ROIを数字に — 30秒診断でコスト漏れを見つける",
+   sub:"「AIを使っているがROIは出ているか?」8原則でコスト漏れ・改善点・ROI余地を即診断。"}
+];
+let curVar=0;
+const K='lp_demo_v1_jp';
+function load(){ try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}} }
+function save(s){ localStorage.setItem(K,JSON.stringify(s)); }
+function setVar(i){
+  curVar=i;
+  document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('on',j===i));
+  document.getElementById('vlabel').textContent=VARS[i].label;
+  document.getElementById('hHead').textContent=VARS[i].head;
+  document.getElementById('hSub').textContent=VARS[i].sub;
+  const s=load(); s['exp'+i]=(s['exp'+i]||0)+1; save(s); render();
+}
+function trackCTA(){ const s=load(); s['cta'+curVar]=(s['cta'+curVar]||0)+1; save(s); render(); }
+function trackIntent(){ const s=load(); s.intent=(s.intent||0)+1; save(s); document.getElementById('intentAck').style.display='block'; render(); }
+function pct(n,d){ return d>0?Math.round(n/d*1000)/10+'%':'–'; }
+function render(){
+  const s=load();
+  let exp=0,cta=0; for(let i=0;i<3;i++){exp+=(s['exp'+i]||0); cta+=(s['cta'+i]||0);}
+  document.getElementById('mCTR').textContent=pct(cta,exp);
+  document.getElementById('mIntent').textContent=pct(s.intent||0, cta||0);
+  const t=document.getElementById('tally');
+  t.innerHTML=
+    `<span class="chip">露出 A:${s.exp0||0} B:${s.exp1||0} C:${s.exp2||0}</span>`+
+    `<span class="chip">CTA A:${s.cta0||0} B:${s.cta1||0} C:${s.cta2||0}</span>`+
+    `<span class="chip">意向:${s.intent||0}</span>`+
+    `<button onclick="resetTally()">デモカウンター初期化</button>`;
+}
+function resetTally(){ localStorage.removeItem(K); document.getElementById('intentAck').style.display='none'; render(); }
+(function(){ const s=load(); s['exp0']=(s['exp0']||0)+1; save(s); render(); })();
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 디지털 지원 — 리드 너처링 사업 구조</title>
+<style>
+  :root{
+    --mint-700:#0c7b6e; --mint-600:#138a7c; --mint-500:#16a394; --mint-300:#7fd3c7; --mint-100:#d6efea; --mint-50:#e8f7f4;
+    --gold:#E8C547; --goldL:#fbf6e3; --ink:#1d2b2a; --sub:#5a6b69; --line:#d8e6e3; --warn:#c0563a; --bg:#f4faf9;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:"Noto Sans KR","Malgun Gothic",sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px; margin:0 auto; padding:30px 20px 56px}
+  header.top{border-bottom:3px solid var(--mint-500); padding-bottom:15px; margin-bottom:18px}
+  .eyebrow{font-size:12px; letter-spacing:.1em; color:var(--mint-700); font-weight:700}
+  h1{font-size:23px; margin:6px 0 8px}
+  .lead{font-size:14px; color:var(--sub)}
+  .dual{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+  .dual span{font-size:12px; font-weight:700; border-radius:20px; padding:5px 14px}
+  .dual .create{background:var(--mint-600); color:#fff}
+  .dual .contrib{background:var(--goldL); color:#9a7d12; border:1px solid #e8d99a}
+  h2{font-size:17px; margin:26px 0 13px; display:flex; align-items:center; gap:8px}
+  h2 .n{display:inline-grid; place-items:center; width:23px; height:23px; border-radius:7px; background:var(--mint-500); color:#fff; font-size:13px; font-weight:700}
+  /* funnel */
+  .funnel-wrap{display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap; background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px}
+  svg.funnel{width:330px; height:auto; flex:0 0 auto}
+  .stage-cards{flex:1; min-width:250px; display:flex; flex-direction:column; gap:9px}
+  .sc{border-left:4px solid var(--mint-500); background:var(--mint-50); border-radius:9px; padding:10px 13px}
+  .sc.gold{border-left-color:var(--gold); background:var(--goldL)}
+  .sc .t{font-size:13.5px; font-weight:700; color:var(--mint-700)}
+  .sc.gold .t{color:#9a7d12}
+  .sc .d{font-size:12px; color:var(--sub); margin-top:2px}
+  .sc .ai{font-size:10.5px; color:var(--mint-600); font-weight:700; margin-top:3px}
+  /* loop */
+  .loop{margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:15px 16px}
+  .loop h3{font-size:14px; margin-bottom:8px}
+  .loop .chain{font-size:13px; color:var(--mint-700); font-weight:600; text-align:center; line-height:2}
+  .loop .note{font-size:11.5px; color:var(--sub); margin-top:6px; text-align:center}
+  /* pricing */
+  .pricing{display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin-top:14px}
+  .pc{background:#fff; border:1px solid var(--line); border-radius:11px; padding:12px; text-align:center}
+  .pc .stage{font-size:11px; color:var(--sub)}
+  .pc .price{font-size:13px; font-weight:800; color:var(--mint-700); margin:3px 0}
+  .pc .who{font-size:10.5px; color:var(--sub)}
+  .pc.hl{border-color:var(--gold); background:var(--goldL)}
+  .pc.hl .price{color:#9a7d12}
+  .neutral{margin-top:24px; background:var(--mint-700); color:#fff; border-radius:12px; padding:15px 18px; font-size:13px}
+  .neutral b{color:var(--gold)}
+  footer{margin-top:22px; font-size:11px; color:var(--sub); border-top:1px solid var(--line); padding-top:13px}
+  @media(max-width:620px){ .pricing{grid-template-columns:1fr 1fr} svg.funnel{width:280px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Classmethod · CAC2 C부문(창출) &nbsp;·&nbsp; <a href="business_funnel_jp.html" style="color:var(--mint-700);text-decoration:underline">日本語版 →</a></div>
+    <h1>AI 디지털 지원 — 리드 너처링 사업 구조</h1>
+    <p class="lead">AI로 기업의 디지털·AI 현황을 진단하는 무료 입구로 리드를 모아, 애자일 운영·개선으로 키워, 클래스메소드 본업(클라우드·AI·컨설팅)으로 잇는다.</p>
+    <div class="dual"><span class="create">🚀 신규사업 창출</span><span class="contrib">🤝 본업 비즈니스 기여(리드 너처링)</span></div>
+    <p class="lead" style="font-size:11.5px;margin-top:8px;color:var(--sub)">※ 내부·noindex. 전환율·과금·세일즈 연계는 📐가설(大森さん·사내 확인).</p>
+  </header>
+
+  <section>
+    <h2><span class="n">★</span> 5단 너처링 깔때기</h2>
+    <div class="funnel-wrap">
+      <svg class="funnel" viewBox="0 0 330 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3단 너처링 깔때기 + 데이터 복리">
+        <!-- funnel 3 layers -->
+        <polygon points="20,20 310,20 270,100 60,100" fill="#16a394"/>
+        <text x="165" y="55" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">① 인지 · 진단</text>
+        <text x="165" y="78" text-anchor="middle" fill="#d6efea" font-size="11">무료 AI 진단으로 리드 획득</text>
+        <polygon points="62,108 268,108 232,188 98,188" fill="#138a7c"/>
+        <text x="165" y="143" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">② 육성 · 너처링</text>
+        <text x="165" y="166" text-anchor="middle" fill="#d6efea" font-size="11">개선 제안·애자일 운영</text>
+        <polygon points="100,196 230,196 196,272 134,272" fill="#0c7b6e"/>
+        <text x="165" y="228" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">③ 전환</text>
+        <text x="165" y="248" text-anchor="middle" fill="#E8C547" font-size="11" font-weight="700">본업 연결</text>
+        <text x="165" y="292" text-anchor="middle" fill="#5a6b69" font-size="10">↓ 깔때기를 내려갈수록 본업으로</text>
+      </svg>
+      <div class="stage-cards">
+        <div class="sc"><div class="t">① 인지 · 진단</div><div class="d">기업이 자기 AI·디지털 현황을 30초 진단 → 동향 가시화. 낮은 장벽·즉시 가치.</div><div class="ai">AI: 8원칙 진단 + 가시화 (어제 데모가 이 입구)</div></div>
+        <div class="sc"><div class="t">② 육성 · 너처링</div><div class="d">진단 약점 → 비용대책~기술 개선 제안 → 애자일 운영·개선 반복. 「클래스메소드라면」 신뢰 형성.</div><div class="ai">AI: 개선 제안 생성·우선순위</div></div>
+        <div class="sc gold"><div class="t">③ 전환 (본업 기여)</div><div class="d">AWS 인프라 구축·생성AI 도입·클라우드 디지털 지원·컨설팅 — 클래스메소드 경험이 살아나는 곳.</div><div class="ai">사람 + 클래스메소드 실적</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span> 데이터 엔진 — 복리</h2>
+    <div class="loop">
+      <div class="chain">진단 데이터↑ → 동향 가시화·제안 정밀↑ → 전환율↑ → 본업 리드↑ → (재투입) 진단↑ ↻</div>
+      <div class="note">「수집 데이터를 비즈니스에」 — 업종·규모별 AI 도입 성숙도·공통 약점·전환 경로를 가시화 → 너처링 제안·본업 영업 타기팅·인사이트 리포트(2차 수익).</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span> 단계 과금 — 신규 단독 P&amp;L vs 본업 매출 분리</h2>
+    <div class="pricing">
+      <div class="pc"><div class="stage">① 진단</div><div class="price">무료/경량</div><div class="who">리드 입구·수익 0</div></div>
+      <div class="pc hl"><div class="stage">② 운영 지원</div><div class="price">구독 (신규 단독)</div><div class="who">월 N만엔 ARPA 📐</div></div>
+      <div class="pc hl"><div class="stage">④ 데이터</div><div class="price">라이선스 (신규 단독)</div><div class="who">연 N만엔·2차수익 📐</div></div>
+      <div class="pc"><div class="stage">③ 본업 전환</div><div class="price">본업 매출</div><div class="who">소싱 크레딧만·신규 P&amp;L 미계상</div></div>
+    </div>
+    <div class="loop" style="margin-top:11px"><div class="note" style="font-size:11.5px">📐 <b>BEP 규칙</b>: 신규사업 단독 수익(유료 심층진단 + ②구독 + ④데이터)이 진단 개발·운영비를 넘는가 = <b>본업 매출 0을 가정해도 서는가</b>. 본업 전환(③)은 가산점이며 <b>송객 매출은 신규 실적에 미계상</b> — 본업 마케팅 부서가 아니라 독립 수익 사업. 단가는 전부 PoC 실측 대상.</div></div>
+  </section>
+
+  <section>
+    <h2><span class="n">0</span> 리드 핸드오프 = 0번 게이트 (사업 성립 전제)</h2>
+    <div class="stage-cards" style="flex-direction:column">
+      <div class="sc"><div class="t">크레딧 배분 — 보내는 동기</div><div class="d">③ 전환 매출에 <b>신규사업 소싱 크레딧</b>(합산 KPI 귀속). 리드를 본업에 넘길 인센티브.</div></div>
+      <div class="sc"><div class="t">SLA — 받는 책임</div><div class="d">본업 N일 내 컨택 의무·미컨택 시 <b>리드 회수</b>. 핸드오프 SPOF 제거.</div></div>
+      <div class="sc"><div class="t">진성 게이트 — 품질</div><div class="d">진단 폼 경량 BANT(규모·예산권·도입시기) → <b>SQL만 핸드오프</b>.</div></div>
+    </div>
+    <div class="neutral" style="margin-top:10px;background:var(--warn)">⚠ <b>3조건 미합의 = 사업 부결(STOP)</b>. 「가능한가 확인」이 아니라 <b>「인센티브를 어떻게 설계」</b>가 大森さん·사내 영업조직 조율 어젠다.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">★</span> 엣지 재정의 — 독자 자산은 「검증 거버넌스 OS」</h2>
+    <p class="lead" style="font-size:12px;margin-bottom:10px">검증 결과 ②(직접 실행)는 본업 귀속, ③은 콜드스타트, ①은 미검증이었다. 과장을 걷어내고 <b>신규사업 독자 엣지 = AI 운영 거버넌스 OS</b>(진단+8원칙+교차벤더 검증+정직성 루프)의 <b>제품화</b>로 재정의 — 본업 AWS 구축과 별개의 신규 자산.</p>
+    <div class="stage-cards" style="flex-direction:column">
+      <div class="sc"><div class="t">① 검증된 진단 → 📐 A/B 측정 가설</div><div class="d">AI 5단계 + IAA + <b>교차벤더(Codex) 검증</b>. 「검증된 진단이 비검증 대비 전환·만족을 유의하게 높인다」를 <b>A/B로 측정</b>(못 높이면 ①도 수사). 제품화된 거버넌스가 곧 데모.</div></div>
+      <div class="sc"><div class="t">② 진단→구축→운영 일관 → 본업 연계 채널(강등)</div><div class="d">「엣지」 아닌 <b>본업 연계 채널·전제조건</b>으로 강등(직접 실행 매출은 본업 귀속). 클래스메소드 직접 실행이 전환을 자연스럽게 함.</div></div>
+      <div class="sc"><div class="t">③ 데이터 복리 → 📐 조건부 미래 자산</div><div class="d">진단 N건·업종 커버 % <b>임계 트리거</b> 전까지는 수사. 임계 후 업종·규모별 벤치마크가 모방난 해자.</div></div>
+    </div>
+    <div class="loop" style="margin-top:10px"><div class="chain" style="font-size:12.5px">거버넌스 OS 제품화 × 📐A/B 검증(①) × 📐조건부 데이터 복리(③) = 본업 연계 채널(②)로 회수</div></div>
+  </section>
+
+  <div class="neutral">💡 <b>한 줄</b>: 신규사업은 ①무료 진단으로 리드를 모아 <b>②구독·④데이터로 단독 수익</b>(본업 0 가정 BEP가 검증 관문), ③본업 전환은 가산점(매출 미계상). 독자 엣지 = <b>검증 거버넌스 OS 제품화</b>. 단 핸드오프 인센티브(0번 게이트) 합의가 사업 성립 전제. 창출 ∩ 기여.</div>
+
+  <footer>
+    어제 동작 데모(ai_roi_diagnosis_kr/jp)가 ①진단 입구로 이미 가동. AI 최소 활용(진단·제안)·본업=클래스메소드 경험. 단독 P&amp;L BEP·전환율·과금은 PoC 실측 대상. — 2026-06-29 v2(검증 정정 반영·내부용·noindex)
+  </footer>
+</div>
+</body>
+</html>

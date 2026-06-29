@@ -1,0 +1,19 @@
+# 빌드 산출물 (요청 시만 생성)
+_artifacts/
+*.pdf
+*.pptx
+
+# 의존·캐시
+node_modules/
+__pycache__/
+*.pyc
+
+# OS·에디터
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+
+# 스크래치
+scratch/
+tmp/

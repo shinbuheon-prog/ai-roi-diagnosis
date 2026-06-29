@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI導入ROI診断 — 8原則 診断エージェント</title>
+<style>
+  :root{
+    --mint-700:#0c7b6e; --mint-600:#138a7c; --mint-500:#16a394; --mint-300:#7fd3c7; --mint-100:#d6efea; --mint-50:#e8f7f4;
+    --gold:#E8C547; --goldL:#fbf6e3; --ink:#1d2b2a; --sub:#5a6b69; --line:#d8e6e3; --warn:#c0563a; --bg:#f4faf9;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Meiryo",sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px; margin:0 auto; padding:30px 20px 60px}
+  header.top{border-bottom:3px solid var(--mint-500); padding-bottom:15px; margin-bottom:22px}
+  .eyebrow{font-size:12px; letter-spacing:.1em; color:var(--mint-700); font-weight:700}
+  h1{font-size:23px; margin:6px 0 7px}
+  .lead{font-size:14px; color:var(--sub)}
+  .note-mini{font-size:11px; color:var(--sub); margin-top:6px}
+  h2{font-size:17px; margin:26px 0 12px; display:flex; align-items:center; gap:8px}
+  h2 .n{display:inline-grid; place-items:center; width:23px; height:23px; border-radius:7px; background:var(--mint-500); color:#fff; font-size:13px; font-weight:700}
+  .q{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:11px}
+  .q .axis{font-size:11px; font-weight:700; color:var(--mint-700); margin-bottom:3px}
+  .q .qt{font-size:14px; font-weight:600; margin-bottom:9px}
+  .opts{display:flex; flex-direction:column; gap:6px}
+  .opt{display:flex; align-items:center; gap:9px; font-size:13px; color:var(--ink); padding:8px 11px; border:1px solid var(--line); border-radius:8px; cursor:pointer; transition:.15s}
+  .opt:hover{border-color:var(--mint-300); background:var(--mint-50)}
+  .opt input{accent-color:var(--mint-600); width:15px; height:15px}
+  .opt.sel{border-color:var(--mint-500); background:var(--mint-50); font-weight:600}
+  .bar{display:flex; gap:10px; margin-top:18px; flex-wrap:wrap}
+  button{font-family:inherit; font-size:14px; font-weight:700; border:none; border-radius:9px; padding:12px 22px; cursor:pointer}
+  .btn-go{background:var(--mint-600); color:#fff}
+  .btn-go:hover{background:var(--mint-700)}
+  .btn-ghost{background:#fff; color:var(--mint-700); border:1px solid var(--mint-300)}
+  #report{display:none; margin-top:8px}
+  .score-hero{display:flex; align-items:center; gap:20px; background:var(--mint-700); color:#fff; border-radius:14px; padding:18px 22px; flex-wrap:wrap}
+  .score-hero .big{font-size:40px; font-weight:800; line-height:1}
+  .score-hero .grade{font-size:15px; font-weight:700; color:var(--gold)}
+  .score-hero .desc{font-size:12.5px; color:var(--mint-100); flex:1; min-width:200px}
+  .radar-wrap{display:flex; gap:18px; align-items:center; flex-wrap:wrap; margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px}
+  svg.radar{width:300px; height:300px; flex:0 0 auto}
+  .axis-list{flex:1; min-width:220px; display:grid; grid-template-columns:1fr 1fr; gap:5px 14px}
+  .axis-item{display:flex; justify-content:space-between; font-size:12px; padding:2px 0; border-bottom:1px dotted var(--line)}
+  .axis-item b{color:var(--mint-700)}
+  .axis-item .lo{color:var(--warn); font-weight:700}
+  .leak, .improve{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-top:12px}
+  .leak h3, .improve h3{font-size:14px; margin-bottom:8px}
+  .leak ul{list-style:none}
+  .leak li{font-size:12.5px; color:var(--sub); padding:5px 0; border-bottom:1px dotted var(--line); display:flex; gap:8px}
+  .leak li b{color:var(--warn)}
+  .imp-row{display:flex; gap:10px; font-size:12.5px; padding:6px 0; border-bottom:1px dotted var(--line)}
+  .imp-row .when{flex:0 0 64px; font-weight:700; color:var(--mint-700)}
+  .roi-note{background:var(--goldL); border:1px solid #e8d99a; border-radius:10px; padding:11px 14px; font-size:12.5px; color:#7a6410; margin-top:12px}
+  .dogfood{background:var(--mint-50); border:1px solid var(--mint-300); border-radius:10px; padding:11px 14px; font-size:12px; color:var(--mint-700); margin-top:12px}
+  footer{margin-top:26px; font-size:11px; color:var(--sub); border-top:1px solid var(--line); padding-top:13px}
+  /* ガバナンスバー + BANT 真性ゲート */
+  .govbar{display:flex; gap:7px; flex-wrap:wrap; margin:12px 0 0}
+  .gb{font-size:11px; font-weight:700; background:var(--mint-50); color:var(--mint-700); border:1px solid var(--mint-300); border-radius:20px; padding:4px 11px}
+  .gb.hit{background:var(--goldL); color:#9a7d12; border-color:#e8d99a}
+  .bant{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:11px}
+  .bant-h{font-size:13px; font-weight:700; color:var(--mint-700); margin-bottom:9px}
+  .bant-grid{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+  .bant label{display:flex; flex-direction:column; font-size:11.5px; color:var(--sub); gap:3px; font-weight:600}
+  .bant select{font-family:inherit; font-size:13px; padding:7px 9px; border:1px solid var(--line); border-radius:8px; color:var(--ink); background:#fff}
+  .bant-note{font-size:11px; color:var(--sub); margin-top:9px}
+  .route{border-radius:10px; padding:11px 14px; margin-top:12px; font-size:12.5px; font-weight:600}
+  .route.sql{background:#e7f6ef; border:1px solid #9bd9bf; color:#0c7b6e}
+  .route.mql{background:var(--goldL); border:1px solid #e8d99a; color:#9a7d12}
+  .route.none{background:#f1f4f3; border:1px solid var(--line); color:var(--sub)}
+  @media(max-width:560px){ .axis-list{grid-template-columns:1fr} svg.radar{width:260px;height:260px} .bant-grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Classmethod · AI運用ガバナンス &nbsp;·&nbsp; <a href="ai_roi_diagnosis_kr.html" style="color:var(--mint-700);text-decoration:underline">한국어판 →</a></div>
+    <h1>AI導入ROI診断</h1>
+    <p class="lead">「AIを使っているが、ROIは出ているか?」— 8原則でコスト漏れ・改善点・ROI余地を30秒で診断。</p>
+    <p class="note-mini">※ 本デモは<b>サンプル診断ロジック</b>(クライアント)。実際の診断は Claude 8チーム マルチエージェント + クロス検証で実行(Phase)。社内用・noindex。</p>
+  </header>
+
+  <div class="govbar" id="govbar">
+    <span class="gb" id="gb_model">🪶 軽量モデル デフォルト (原則 E・D)</span>
+    <span class="gb" id="gb_rate">🚦 無料 日次上限 <b id="gb_rateN">5</b>回 (原則 H)</span>
+    <span class="gb" id="gb_cache">♻ キャッシュ待機 (原則 G)</span>
+    <span class="gb" id="gb_route">🛡 高リスク軸のみ昇格 (原則 F)</span>
+  </div>
+  <p class="note-mini" style="margin-top:7px">🐶 この無料診断の入口は自ら8原則(D・E・F・G・H)を適用 — 軽量デフォルト・キャッシュ・日次上限で<b>無料入口のコスト漏れを遮断</b>(生きたドッグフーディング)。</p>
+
+  <section id="survey">
+    <h2><span class="n">Q</span> AI活用状況の診断(8問)</h2>
+    <div id="questions"></div>
+    <div class="bant" id="bant">
+      <div class="bant-h">📋 リードコンテキスト — 真性ゲート(本業ハンドオフ判定用・任意)</div>
+      <div class="bant-grid">
+        <label>業種
+          <select id="b_ind"><option value="">選択</option><option>IT・SW</option><option>金融</option><option>製造</option><option>流通・コマース</option><option>医療・ヘルスケア</option><option>公共</option><option>その他</option></select>
+        </label>
+        <label>企業規模
+          <select id="b_size"><option value="">選択</option><option value="1">〜49名</option><option value="2">50〜300名</option><option value="3">300名+</option></select>
+        </label>
+        <label>AI予算の権限
+          <select id="b_auth"><option value="">選択</option><option value="1">なし</option><option value="2">影響力あり</option><option value="3">決定権</option></select>
+        </label>
+        <label>導入時期
+          <select id="b_time"><option value="">選択</option><option value="1">情報収集のみ</option><option value="2">6ヶ月以内</option><option value="3">即時(3ヶ月)</option></select>
+        </label>
+      </div>
+      <div class="bant-note">※ BANT(規模・予算権・導入時期)で<b>SQL(真性)のみ本業ハンドオフ</b>、それ以外はナーチャリング継続(SPOF・無差別ハンドオフを遮断)。自己申告ベース(デモ) — 実際はコンタクト確認後に確定。</div>
+    </div>
+    <div class="bar">
+      <button class="btn-go" onclick="diagnose()">ROIを診断する →</button>
+      <button class="btn-ghost" onclick="loadDogfood()">例:「自社ケース」で記入</button>
+    </div>
+  </section>
+
+  <section id="report">
+    <h2><span class="n">★</span> 診断レポート</h2>
+    <div class="score-hero">
+      <div><div class="big" id="totalScore">–</div><div class="grade" id="grade"></div></div>
+      <div class="desc" id="heroDesc"></div>
+    </div>
+
+    <div class="route none" id="routeBadge"></div>
+
+    <div class="radar-wrap">
+      <svg class="radar" id="radar" viewBox="0 0 300 300" role="img" aria-label="8原則 診断レーダーチャート"></svg>
+      <div class="axis-list" id="axisList"></div>
+    </div>
+
+    <div class="leak">
+      <h3>💸 コスト・品質の漏れ Top 3</h3>
+      <ul id="leakList"></ul>
+    </div>
+
+    <div class="improve">
+      <h3>🛠 改善の優先順位</h3>
+      <div id="impList"></div>
+    </div>
+
+    <div class="roi-note" id="roiNote"></div>
+    <div class="dogfood">🐶 <b>ドッグフーディング</b>: 本診断ツールは、1人のオーナーが Claude 8チーム マルチエージェントで新規事業BM 5案を数日で検証しながら作り上げた「AI運用OS」を製品化したものです。私たちがAIで多角検証を素早く運用した方法を、あなたのAI導入に。<b>※上記スコアは自社プリセットのサンプル(実測・外部検証ではない)。</b></div>
+
+    <div class="nurture" style="margin-top:14px;background:var(--mint-700);color:#fff;border-radius:12px;padding:15px 17px">
+      <div style="font-size:14px;font-weight:700;color:var(--gold)">🤝 次のステップ — 改善をクラスメソッドと</div>
+      <div style="font-size:12.5px;color:var(--mint-100);margin-top:5px">弱い軸をコスト対策〜技術サポートで一緒に改善し、AWSインフラ・生成AI導入・クラウドのデジタル支援まで — アジャイルに運用・改善を繰り返します。</div>
+      <div style="font-size:11px;color:var(--mint-300);margin-top:6px">※ 本診断は本業(クラウド・AIコンサルティング)へつなぐ入口です(リードナーチャリング)。</div>
+    </div>
+    <div class="bar"><button class="btn-ghost" onclick="reset()">← もう一度診断</button></div>
+  </section>
+
+  <footer>
+    8原則 = AIコストガバナンス(支出分解・作業単位・集中点・ベンチ・デフォルト・例外ルーティング・再価格化・中央ゲート)。無料入口は軽量デフォルト・キャッシュ(原則 G)・日次上限(原則 H)・真性ゲート(SQL)をクライアントで試演 — コスト漏れ・無差別ハンドオフを遮断。診断精度・ROI推定値・需要はデモサンプル(📐)、実診断は Claude 8チーム・検証後。 — 2026-06-29 PoC v1.1(社内用)
+  </footer>
+</div>
+
+<script>
+const AXES = [
+  {k:"A", name:"支出分解", q:"AIコストをどう把握していますか?",
+   o:[["全く測定していない",0],["月間総額のみ",2],["作業/チーム別に分解",3.5],["作業×成功率まで分解",5]],
+   leak:"どこで漏れているか不明 → 最適化不可", imp:"AI支出を作業単位で分解(コスト台帳)"},
+  {k:"B", name:"作業単位", q:"AIの価値をどう捉えていますか?",
+   o:[["測っていない",0],["呼び出し回数のみ",2],["成功作業数",3.5],["成功あたりコスト(ユニットエコノミクス)",5]],
+   leak:"ROI測定不可 → 投資正当化できない", imp:"コスト=試行×単価 / 価値=成功×価値 でユニット化"},
+  {k:"C", name:"集中点", q:"最もコストの高いAIワークフローを把握していますか?",
+   o:[["不明",0],["何となく",2],["上位いくつか把握",3.5],["上位コストを定量追跡",5]],
+   leak:"見当違いの最適化 → 労力の無駄", imp:"上位コストのワークフローから測定・最適化"},
+  {k:"D", name:"ベンチ", q:"軽量モデルを比較(ベンチ)していますか?",
+   o:[["していない",0],["たまに感覚で",2],["一部ベンチ",3.5],["ゴールデンセットで定量ベンチ",5]],
+   leak:"高価なモデルの乱用 → 過剰支出", imp:"ゴールデンセットでモデル別の品質・コストをベンチ"},
+  {k:"E", name:"デフォルト", q:"ルーティン作業のデフォルトモデルは?",
+   o:[["全て最上位",0],["感覚で統一",2],["ルーティン=中位",3.5],["ルーティン=検証済み軽量",5]],
+   leak:"単純作業に高コストモデル", imp:"ルーティンは軽量デフォルト(品質ゲート通過時)"},
+  {k:"F", name:"例外ルーティング", q:"高リスク作業をどう扱いますか?",
+   o:[["区別なし",0],["感覚で",2],["一部高位",3.5],["高リスク=高位+クロス検証",5]],
+   leak:"品質漏れ または 過剰支出", imp:"高リスクのみ高位+クロスベンダー昇格ルーティング"},
+  {k:"G", name:"再価格化", q:"新モデル登場時の対応は?",
+   o:[["変えない",0],["たまに",2],["検討はする",3.5],["定期的に再配置",5]],
+   leak:"旧価格・旧モデルに固定", imp:"新モデル登場時に配置表を再価格化"},
+  {k:"H", name:"中央ゲート", q:"AIモデルの呼び出しを統制していますか?",
+   o:[["チームごとにバラバラ",0],["推奨のみ",2],["部分統制",3.5],["単一配置表で中央ゲート",5]],
+   leak:"分散呼び出し → 統制・コスト不能", imp:"モデル呼び出しを単一配置表で中央統制"},
+];
+
+let answers = new Array(8).fill(null);
+
+// === 無料入口のコストガバナンス(ドッグフーディング: 8原則 D・E・F・G・H 自己適用) ===
+const DAILY_CAP = 5;          // 原則 H: 無料入口の日次呼び出し上限(乱用・コスト漏れ遮断)
+let lastKey = null;           // 原則 G: 同一入力キャッシュ
+function rateKey(){ return 'roi_diag_' + new Date().toISOString().slice(0,10); }
+function rateUsed(){ return +(localStorage.getItem(rateKey())||0); }
+function rateLeft(){ return Math.max(0, DAILY_CAP - rateUsed()); }
+function refreshGov(){ const el=document.getElementById('gb_rateN'); if(el) el.textContent = rateLeft(); }
+function bant(){ return ['b_size','b_auth','b_time','b_ind'].map(id=>document.getElementById(id).value); }
+function sqlVerdict(){
+  const [size,auth,time] = bant().map(v=>+v||0);
+  if(!size||!auth||!time) return {tier:'none'};
+  return {tier:(auth>=2 && time>=2 && size>=2)?'SQL':'MQL', size,auth,time};
+}
+function renderRoute(){
+  const v=sqlVerdict(), el=document.getElementById('routeBadge');
+  if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>SQL · 真性リード</b> — 本業N日以内のコンタクトSLA対象(未コンタクト時は回収)。ソーシングクレジット帰属。<span style="font-weight:400">自己申告BANTベース(デモ) — コンタクト確認後に確定。</span>'; }
+  else if(v.tier==='MQL'){ el.className='route mql'; el.innerHTML='🟡 <b>MQL · ナーチャリング継続</b> — ハンドオフせず。弱点改善コンテンツで育成後に再評価(無差別ハンドオフを遮断)。'; }
+  else { el.className='route none'; el.innerHTML='⚪ リードコンテキスト未入力 — ハンドオフ保留(真性ゲート通過前)。上のBANT入力でSQL/MQLを自動判定。'; }
+}
+
+// データエンジン蓄積(匿名・band only・PII 0)。GAS_URL が空ならネットワーク0(ローカルのみ) — デモ無コスト維持。
+const GAS_URL = "";
+function uid(){ return 'rd-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); }
+function recordDiagnosis(pct){
+  const [size,auth,time]=bant().map(v=>+v||0);
+  const v=sqlVerdict();
+  const lp=new URLSearchParams(location.search).get('v')||'';
+  const p={id:uid(), industry:document.getElementById('b_ind').value||'', size_band:size, auth_band:auth, time_band:time,
+    axis_A:answers[0],axis_B:answers[1],axis_C:answers[2],axis_D:answers[3],axis_E:answers[4],axis_F:answers[5],axis_G:answers[6],axis_H:answers[7],
+    total_pct:pct, sql_flag:v.tier, lp_variant:lp};
+  try{ const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]'); L.push(p); localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200))); }catch(e){}
+  if(GAS_URL){ try{ fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'roi_diagnosis',payload:p})}); }catch(e){} }
+}
+
+function renderQ(){
+  const c = document.getElementById('questions');
+  c.innerHTML = AXES.map((a,i)=>`
+    <div class="q">
+      <div class="axis">${a.k}. ${a.name}</div>
+      <div class="qt">${a.q}</div>
+      <div class="opts" data-qi="${i}">
+        ${a.o.map((o,j)=>`<label class="opt" onclick="pick(${i},${j},${o[1]},this)"><input type="radio" name="q${i}">${o[0]}</label>`).join('')}
+      </div>
+    </div>`).join('');
+}
+function pick(qi,oj,score,el){
+  answers[qi]=score;
+  [...el.parentNode.children].forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  el.querySelector('input').checked=true;
+}
+function loadDogfood(){
+  const preset=[5,5,3.5,3.5,5,5,5,5];
+  document.querySelectorAll('.opts').forEach((opts,qi)=>{
+    const target=preset[qi];
+    const idx=AXES[qi].o.findIndex(o=>o[1]===target);
+    const lbl=opts.children[idx>=0?idx:opts.children.length-1];
+    lbl.click();
+  });
+}
+function polygon(cx,cy,r,scores){
+  return scores.map((s,i)=>{
+    const ang=(-90 + i*45)*Math.PI/180;
+    const rr=r*(s/5);
+    return `${(cx+rr*Math.cos(ang)).toFixed(1)},${(cy+rr*Math.sin(ang)).toFixed(1)}`;
+  }).join(' ');
+}
+function drawRadar(scores){
+  const cx=150,cy=150,R=110;
+  let s='';
+  [0.25,0.5,0.75,1].forEach(g=>{
+    const pts=AXES.map((_,i)=>{const ang=(-90+i*45)*Math.PI/180;return `${(cx+R*g*Math.cos(ang)).toFixed(1)},${(cy+R*g*Math.sin(ang)).toFixed(1)}`;}).join(' ');
+    s+=`<polygon points="${pts}" fill="none" stroke="#d8e6e3" stroke-width="1"/>`;
+  });
+  AXES.forEach((a,i)=>{
+    const ang=(-90+i*45)*Math.PI/180;
+    const lx=cx+(R+16)*Math.cos(ang), ly=cy+(R+16)*Math.sin(ang);
+    s+=`<line x1="${cx}" y1="${cy}" x2="${(cx+R*Math.cos(ang)).toFixed(1)}" y2="${(cy+R*Math.sin(ang)).toFixed(1)}" stroke="#e2eeeb" stroke-width="1"/>`;
+    s+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#0c7b6e">${a.k}</text>`;
+  });
+  s+=`<polygon points="${polygon(cx,cy,R,scores)}" fill="rgba(22,163,148,0.25)" stroke="#16a394" stroke-width="2"/>`;
+  document.getElementById('radar').innerHTML=s;
+}
+function diagnose(){
+  if(answers.includes(null)){ alert('8問すべて選択してください。'); return; }
+  // 原則 G(キャッシュ) + 原則 H(日次上限): 無料入口が自らコスト漏れを遮断
+  const key = answers.join(',') + '|' + bant().join(',');
+  const wasCached = (key === lastKey);
+  const gbCache = document.getElementById('gb_cache');
+  if(wasCached){
+    gbCache.className='gb hit'; gbCache.innerHTML='♻ キャッシュ適中 · 再計算・再呼び出し 0 (原則 G)';
+  } else {
+    if(rateLeft() <= 0){ alert('無料診断の日次上限(' + DAILY_CAP + '回)に達しました — 乱用・コスト漏れ防止(8原則 H)。明日また、または有料の深堀り診断をご利用ください。'); return; }
+    localStorage.setItem(rateKey(), rateUsed()+1);
+    lastKey = key; refreshGov();
+    gbCache.className='gb'; gbCache.innerHTML='♻ 新規計算 1回 (キャッシュミス · 原則 G)';
+  }
+  // 原則 F(例外ルーティング): 高リスク軸(F・H=0)検知時に高位+クロス検証へ昇格表示
+  const gbRoute = document.getElementById('gb_route');
+  if(answers[5]<=0 || answers[7]<=0){ gbRoute.className='gb hit'; gbRoute.innerHTML='🛡 高リスク軸を検知 → 高位+クロス検証へ昇格 (原則 F)'; }
+  else { gbRoute.className='gb'; gbRoute.innerHTML='🛡 高リスク軸のみ昇格 (原則 F)'; }
+  const total = answers.reduce((a,b)=>a+b,0);
+  const pct = Math.round(total/40*100);
+  document.getElementById('totalScore').textContent = pct;
+  let grade, desc;
+  if(pct>=80){grade='ROI優秀 (Lv.4-5)'; desc='AIをユニットエコノミクスで統制中。微細な漏れのみ点検を。';}
+  else if(pct>=55){grade='ROI良好 (Lv.3)'; desc='基礎は整っているが、コスト・品質ゲートに改善余地があります。';}
+  else if(pct>=30){grade='ROI注意 (Lv.2)'; desc='AIを使っているがROIが漏れている可能性大。まず測定から。';}
+  else {grade='ROI危険 (Lv.1)'; desc='AI支出が統制外の可能性。8原則の基礎導入が急務です。';}
+  document.getElementById('grade').textContent = grade + ' / 100点満点 ' + pct + ' (デモサンプル)';
+  document.getElementById('heroDesc').textContent = desc + ' ※本スコアはデモのサンプルロジック(自己申告ベース)・実測ではありません。実診断は Claude 8チーム。';
+  drawRadar(answers);
+  document.getElementById('axisList').innerHTML = AXES.map((a,i)=>{
+    const lo = answers[i]<=2;
+    return `<div class="axis-item"><span>${a.k}. ${a.name}</span><span class="${lo?'lo':''}"><b>${answers[i]}</b>/5</span></div>`;
+  }).join('');
+  const weak = AXES.map((a,i)=>({a,s:answers[i]})).filter(x=>x.s<=2).sort((x,y)=>x.s-y.s).slice(0,3);
+  const leakHtml = (weak.length?weak:AXES.map((a,i)=>({a,s:answers[i]})).sort((x,y)=>x.s-y.s).slice(0,3))
+    .map(x=>`<li><b>${x.a.k}. ${x.a.name}</b> — ${x.a.leak}</li>`).join('');
+  document.getElementById('leakList').innerHTML = leakHtml;
+  const weakest = AXES.map((a,i)=>({a,s:answers[i]})).sort((x,y)=>x.s-y.s).slice(0,3);
+  const whenLabel=['即時','短期','中期'];
+  document.getElementById('impList').innerHTML = weakest.map((x,i)=>
+    `<div class="imp-row"><span class="when">${whenLabel[i]}</span><span>${x.a.imp}</span></div>`).join('');
+  document.getElementById('roiNote').innerHTML =
+    `📈 <b>ROI改善余地(📐仮説)</b>: 弱軸 ${weakest.length}個を8原則で補強すると、AIコスト効率・出力品質に改善余地(現 ${pct}点 → 目標 85点+)。※実測はコスト台帳・ゴールデンセットのベンチ後に確定。`;
+  if(!wasCached) recordDiagnosis(pct);
+  renderRoute();
+  document.getElementById('survey').style.display='none';
+  document.getElementById('report').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function reset(){
+  document.getElementById('report').style.display='none';
+  document.getElementById('survey').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+renderQ(); refreshGov();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# 진단 익명 적재 백엔드 (의존)
+
+> 진단 결과 익명 적재는 **공유 GAS collector**에 의존한다. 본 폴더는 코드를 두지 않고 의존·스키마만 문서화한다(분리 운영 시 §3 참조).
+
+## 1. 의존 대상
+- 프로젝트: `~/Desktop/gas-projects/kbeauty-collector`(clasp·disk, K-Beauty와 공유 GAS).
+- 엔드포인트: **type 10 `roi_diagnosis`** → 시트 `10_roi_diagnosis_log`.
+- 집계: `buildRoiAggregates()`(타임 트리거 일 1회 권장) → 시트 `10agg_roi_industry`.
+
+## 2. 스키마 (band only · PII 0)
+`timestamp · id · industry · size_band(1-3) · auth_band(1-3) · time_band(1-3) · axis_A~H(0|2|3.5|5) · total_pct · sql_flag(SQL|MQL|none) · lp_variant(A|B|C)`
+- **비수집**: 연락처·기업명·이메일·자유서술.
+- **k-익명성**: 집계 셀(industry × size_band) N<`K_ANON`(5) 마스킹.
+
+## 3. 적재 동선
+- 클라이언트: `demo/ai_roi_diagnosis_{kr,jp}.html`의 `recordDiagnosis()`.
+  - `GAS_URL` **빈 기본값 = 네트워크 0**(localStorage `roi_diag_log`만, 데모 무비용).
+  - 배포 시: 오너가 `GAS_URL`에 Web App URL 주입 → `fetch(no-cors)` 적재.
+- 신규 진단만 기록(캐시 적중 시 미중복).
+
+## 4. 배포 게이트 (오너 수동)
+1. `SPREADSHEET_ID` 설정 · `clasp push` · Web App 배포(실행=본인·접근=전원).
+2. 발급 URL을 데모 `GAS_URL`에 주입.
+3. `buildRoiAggregates` 타임 트리거 등록(일 1회).
+
+## 5. 분리 운영 옵션 (향후)
+- K-Beauty와 GAS를 분리하려면: 본 폴더에 독립 `Code.gs`(roi_diagnosis만) + 별도 Spreadsheet/clasp 프로젝트로 포크. 현재는 공유가 린(추가 인프라 0).
