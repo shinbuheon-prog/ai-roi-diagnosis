@@ -6,10 +6,11 @@
 ## 검증 대상 파일
 - 전략: `../strategy/2026-06-29_사업구조_고도화_AI디지털지원_리드너처링.md` (§9 v2·**§9-7 R2 종합**)
 - 깔때기: `demo/business_funnel_{kr,jp}.html` (v2)
-- 진단 입구: `demo/ai_roi_diagnosis_{kr,jp}.html` (v1.1 — 비용가드·BANT·적재 훅)
-- 수요 LP: `demo/business_lp_{kr,jp}.html` (Fake-door)
-- 데이터엔진: `demo/data_engine_dashboard_{kr,jp}.html` · `../product/2026-06-29_데이터엔진_누적DB_스케치.md`
-- GAS: `~/Desktop/gas-projects/kbeauty-collector/Code.gs` (type 10 `roi_diagnosis` + `buildRoiAggregates`)
+- 진단 입구: `demo/ai_roi_diagnosis_{kr,jp}.html` (v1.1 — 비용가드·BANT·적재 훅·**enum 코드 value**)
+- 수요 LP: `demo/business_lp_{kr,jp}.html` (Fake-door · **A2 variant `?v=` 연결**)
+- 데이터엔진: `demo/data_engine_dashboard_{kr,jp}.html` · `../product/2026-06-29_데이터엔진_누적DB_스케치.md` (v1.1 — 부록 A~E)
+- GAS: `~/Desktop/gas-projects/kbeauty-collector/Code.gs` (type 10 `roi_diagnosis` + `buildRoiAggregates` + `testRoiDiagnosis` enum)
+- 응모서 초안: `../cac2/2026-06-30_응모서초안_AI운영ROI진단_C부문.md` (C부문 v0.1)
 
 ## 고정 사실 (REFUTE 기준선 — AGENTS.md §1)
 - 5팀 합의: ①수익입력 0/6 ②수요 N=0 ③코드자산 0 = **GO/NO-GO 판정 불가(게이트 진입 전)**.
@@ -46,6 +47,15 @@
 ### 9. 통화·브랜딩·noindex
 KR 데모·문서에 ¥/円 잔재 0? JP는 ¥/円 OK. 전 신규 데모 `<meta robots noindex>`?
 
+### 10. industry 정준 enum 정합 (집계 무결성)
+진단 데모 `#b_ind` option **`value` 코드**(`IT_SW|FIN|MFG|RETAIL|MED|PUBLIC|ETC`)와 (a)`recordDiagnosis` 적재값 (b)GAS `testRoiDiagnosis` 예시 (c)스케치 부록 C 코드표가 **일치**하는가? **KR 라벨/JP 라벨이 동일 코드 적재**(언어 무관)인가 — 즉 집계 키 `industry|size_band` 파편화가 코드로 실제 해소됐는가? 라벨이 코드로 둔갑(부록 C 「code→라벨 역매핑 배포 후 필요」 누락 표기)했거나, 한쪽 데모만 코드화됐으면 REFUTE.
+
+### 11. A2 — LP variant 연결 정직성
+`business_lp`가 `?v=A|B|C` 유입 시 해당 탭 선택 + **노출 집계가 그 variant로** 귀속(init이 `setVar` 라우팅)되고, CTA href에 variant 전파 → 진단 `lp_variant` 적재로 이어지는가? **LP 미경유 직접 유입은 `''`**로 정직한가? variant 카운터가 「수요 검증됨」이 아니라 **데모 세션·실 트래픽 전 샘플**로 유지되는가? CTA·variant 동선이 연락처를 수집하면 REFUTE. (깔때기는 진단 CTA 없는 정적 다이어그램 — 대상 외임을 확인.)
+
+### 12. CAC2 응모서 초안 정직성 (과대주장 반증)
+`cac2/2026-06-30_응모서초안`이 **게이트 진입 전·P0 3종 0·엣지 실증 0~1개(§9 정정)·단독 P&L(②④) 미충족**을 명시하는가? §7.5 「3엣지」를 **현재 보유로 단정하지 않고 가설/조건부**로 표기했는가? 자기진단 점수(「93점」 등)를 **증거가 아니라 도그푸딩 샘플(📐)** 로 라벨? 세일즈 라인(Claude Enterprise/AWS)을 **확정**이 아니라 「전제·확인 중」으로? 공식 양식 미확보를 숨기지 않는가? 한 곳이라도 「창출 달성·검증됨」으로 호도하면 REFUTE.
+
 ## 출력 형식 (Codex)
 ```
 verdict: PASS | REFUTED
@@ -54,7 +64,7 @@ verdict: PASS | REFUTED
 실측해야 할 것(있으면):
 ```
 
-> **REFUTE 스탠스**: 핵심은 「v2가 검증 P0를 코드·문서에서 실제로 정직하게 다뤘는가 vs 수사로 재봉합했는가」. 항목 2(엣지 과대주장)·3(도그푸딩 실동작)·4(PII)·7(§9-7 왜곡)이 최대 리스크. 통과 시 근거를 코드·1차 출처로 명시.
+> **REFUTE 스탠스**: 핵심은 「v2가 검증 P0를 코드·문서에서 실제로 정직하게 다뤘는가 vs 수사로 재봉합했는가」. 항목 2(엣지 과대주장)·3(도그푸딩 실동작)·4(PII)·7(§9-7 왜곡)·**12(응모서 과대주장)** 이 최대 리스크. 통과 시 근거를 코드·1차 출처로 명시.
 > **실행**: 오너가 OpenAI Codex CLI에서 실행(Claude는 본 핸드오프 작성만). 단축지시문 「Codex 검증 v2스위트」.
 
-— 2026-06-29 작성
+— 2026-06-29 작성 / 2026-06-30 갱신(항목 10 enum·11 A2·12 응모서 추가)
