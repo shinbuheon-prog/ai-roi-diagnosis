@@ -10,7 +10,7 @@
 | 진단 엔진 정의 | `prompts/ai_roi_diagnosis_prompt_v1.md` | 8원칙 SYSTEM·JSON 스키마·정직성 규칙 |
 | 데모(동작) | `demo/*.html` | HTML이 마스터. 4쌍 KR/JP |
 | 데이터엔진 DB | `product/2026-06-29_데이터엔진_누적DB_스케치.md` | Sheets 2탭·k-익명성·린 구현(미배포) |
-| CAC2 응모 | `cac2/2026-06-22_재프레임제안_AI운영ROI도구.md` | 응모서 본체 반영=오너 결정 |
+| CAC2 응모 | `cac2/2026-06-22_재프레임제안_AI운영ROI도구.md`(방향) · `cac2/2026-06-30_응모서초안_AI운영ROI진단_C부문.md`(초안 v0.1·13섹션) | 응모서 본체 반영·양식 매핑=오너 결정 |
 | 교차검증 | `codex_tasks/verify-ai-roi-{diagnosis,v2-suite}.md` | REFUTE-first |
 | 적재 백엔드 | 공유 collector `~/Desktop/gas-projects/kbeauty-collector`(type 10 `roi_diagnosis`) | [gas/README](gas/README.md) |
 
@@ -35,7 +35,8 @@
 
 ## 5. 다음 태스크 후보
 - **게이트 통과 선결(외부/오너)**: ①토큰비 실측(`w2_ai_test.py`+API키) ②LP 실 트래픽 소액 집행 ③②구독 ARPA 청취(大森さん) ④GAS 배포·Codex v2스위트 실행·응모서 반영.
-- **내부(게이트 무관)**: ~~복사 스냅샷 내부경로 정리~~(✅ 2026-06-30) · ~~데이터엔진 배포 스케치 구체화~~(✅ 2026-06-30 v1.1: 런북·계약·enum·체크리스트·임계가설) · ~~enum 정준코드표 확정+데모 반영~~(✅ 2026-06-30 IT_SW|FIN|MFG|RETAIL|MED|PUBLIC|ETC·KR/JP→동일코드 검증) · ~~LP→진단 variant `?v=` 연결~~(✅ 2026-06-30 A2: 캠페인 param→탭자동선택+CTA전파→lp_variant 적재 엔드투엔드 검증) · 응모서 초안.
+- **내부(게이트 무관)**: ~~복사 스냅샷 내부경로 정리~~(✅ 2026-06-30) · ~~데이터엔진 배포 스케치 구체화~~(✅ 2026-06-30 v1.1: 런북·계약·enum·체크리스트·임계가설) · ~~enum 정준코드표 확정+데모 반영~~(✅ 2026-06-30 IT_SW|FIN|MFG|RETAIL|MED|PUBLIC|ETC·KR/JP→동일코드 검증) · ~~LP→진단 variant `?v=` 연결~~(✅ 2026-06-30 A2) · ~~응모서 초안~~(✅ 2026-06-30 [cac2/2026-06-30_응모서초안](cac2/2026-06-30_응모서초안_AI운영ROI진단_C부문.md) v0.1·게이트 진입 전 프레임·양식 매핑은 오너).
+- **내부 후보 소진** — 다음은 게이트 통과 선결(외부/오너): 토큰비 실측·LP 트래픽·ARPA 청취·GAS 배포·Codex v2스위트.
 - **검증**: 데모/문서 변경 시 Codex v2스위트(REFUTE) 재실행.
 
 ## 6. 작업 원칙
