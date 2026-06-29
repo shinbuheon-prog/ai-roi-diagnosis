@@ -77,7 +77,7 @@
       <div class="vlabel" id="vlabel">변형 A · 거버넌스 OS</div>
       <h3 id="hHead">AI로 검증한 AI 진단 — 우리가 8팀·교차벤더로 검증한 방식 그대로</h3>
       <p id="hSub">설문이 아니라 검증된 진단. 우리가 신규사업 BM을 며칠에 다각 검증한 「AI 운영 OS」를 당신의 AI 도입에.</p>
-      <a class="cta" id="ctaBtn" href="ai_roi_diagnosis_kr.html" onclick="trackCTA()">30초 무료 진단 시작 →</a>
+      <a class="cta" id="ctaBtn" href="ai_roi_diagnosis_kr.html?v=A" onclick="trackCTA()">30초 무료 진단 시작 →</a>
       <div class="micro">실제 테스트에선 방문자마다 A/B/C 중 1개를 무작위 노출하고 클릭·완료율을 비교합니다.</div>
     </div>
   </section>
@@ -139,6 +139,7 @@ function setVar(i){
   document.getElementById('vlabel').textContent=VARS[i].label;
   document.getElementById('hHead').textContent=VARS[i].head;
   document.getElementById('hSub').textContent=VARS[i].sub;
+  document.getElementById('ctaBtn').href='ai_roi_diagnosis_kr.html?v='+['A','B','C'][i];
   const s=load(); s['exp'+i]=(s['exp'+i]||0)+1; save(s); render();
 }
 function trackCTA(){ const s=load(); s['cta'+curVar]=(s['cta'+curVar]||0)+1; save(s); render(); /* href가 진단으로 이동 */ }
@@ -159,7 +160,7 @@ function render(){
 }
 function resetTally(){ localStorage.removeItem(K); document.getElementById('intentAck').style.display='none'; render(); }
 // 첫 노출 기록(변형 A)
-(function(){ const s=load(); s['exp0']=(s['exp0']||0)+1; save(s); render(); })();
+(function(){ const m={A:0,B:1,C:2}; const q=new URLSearchParams(location.search).get('v'); setVar(m[q]!=null?m[q]:0); })();
 </script>
 </body>
 </html>
