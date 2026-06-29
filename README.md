@@ -53,6 +53,7 @@ python -m http.server 8765     # 프로젝트 루트에서
 ## 5. K-Beauty와의 관계
 - **모태**: K-Beauty 속마음 리뷰(`../기획안_韓国美容_本音レビュー_workspace`). 그 8팀×Codex 검증 운영·정직성 루프·비용 거버넌스 8원칙이 이 프로젝트의 **도그푸딩 시드**.
 - **분리 이유**: 법무 5리스크로 BM 원점 재설계 → 별개 사업 정체성.
-- ⚠️ **복사 스냅샷(2026-06-29)**: 문서 내 일부 상대경로(`_handoff/`·`scripts/`)는 원본 K-Beauty 워크스페이스를 가리킬 수 있음(heritage 참조). 이 폴더 기준 경로로 점진 정리 예정.
+- ✅ **경로 정리(2026-06-29)**: 워크스페이스 문서의 `_handoff/`·`scripts/`·`../../AGENTS.md` 상대링크를 이 폴더 기준으로 정규화. 누락 4파일(PoC스펙·8원칙원천 `ai_cost_governance`·`scripts/w2_ai_test.py`·`AGENTS.md`)은 원본에서 복사해 자기완결화.
+- ✅ **heritage 링크 repoint(2026-06-30)**: 복사한 K-Beauty 원천문서(`ai_cost_governance`·`AGENTS.md`) 내 K-Beauty 전용 자산(`PRODUCT.md`·`team_operating_manual`·`c-6_model_router`·`ai_ops_structure_jp.html`·`codex_외부검증_설계`) 교차링크를 모태 워크스페이스(`../기획안_韓国美容_本音レビュー_workspace/…`) 상대참조로 정리. 5종 모두 타깃 존재 확인. 보존경계 준수(콘텐츠 무변경).
 
 — 2026-06-29 분기 v1

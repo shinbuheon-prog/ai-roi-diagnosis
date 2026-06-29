@@ -1,15 +1,15 @@
 # Codex 교차검증 — AI ROI 진단 v2 스위트 (피봇 데모·전략·데이터엔진)
 
-> [`AGENTS.md`](../../AGENTS.md) 규약 적용. **REFUTE-first**(동의 말고 반증). 「다분히 맞다」 PASS 금지.
+> [`AGENTS.md`](../AGENTS.md) 규약 적용. **REFUTE-first**(동의 말고 반증). 「다분히 맞다」 PASS 금지.
 > 배경: 5팀 검증(R2)이 v2를 **「게이트 진입 전·3대 실측 0」**으로 판정. 이 검증은 **그 정직성이 데모·코드·문서에 일관 반영됐는지**, 그리고 v2가 검증 P0를 **수사로 재봉합하지 않았는지**를 반증한다.
 
 ## 검증 대상 파일
-- 전략: `_handoff/strategy/2026-06-29_사업구조_고도화_AI디지털지원_리드너처링.md` (§9 v2·**§9-7 R2 종합**)
+- 전략: `../strategy/2026-06-29_사업구조_고도화_AI디지털지원_리드너처링.md` (§9 v2·**§9-7 R2 종합**)
 - 깔때기: `demo/business_funnel_{kr,jp}.html` (v2)
 - 진단 입구: `demo/ai_roi_diagnosis_{kr,jp}.html` (v1.1 — 비용가드·BANT·적재 훅)
 - 수요 LP: `demo/business_lp_{kr,jp}.html` (Fake-door)
-- 데이터엔진: `demo/data_engine_dashboard_{kr,jp}.html` · `_handoff/product/2026-06-29_데이터엔진_누적DB_스케치.md`
-- GAS: `../gas-projects/kbeauty-collector/Code.gs` (type 10 `roi_diagnosis` + `buildRoiAggregates`)
+- 데이터엔진: `demo/data_engine_dashboard_{kr,jp}.html` · `../product/2026-06-29_데이터엔진_누적DB_스케치.md`
+- GAS: `~/Desktop/gas-projects/kbeauty-collector/Code.gs` (type 10 `roi_diagnosis` + `buildRoiAggregates`)
 
 ## 고정 사실 (REFUTE 기준선 — AGENTS.md §1)
 - 5팀 합의: ①수익입력 0/6 ②수요 N=0 ③코드자산 0 = **GO/NO-GO 판정 불가(게이트 진입 전)**.

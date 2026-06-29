@@ -1,6 +1,6 @@
 # AI 도입 ROI 진단 프롬프트 v1 (8원칙)
 
-> [PoC 스펙](../_handoff/product/2026-06-22_AI도입ROI진단_PoC스펙.md)의 진단 엔진. 데모(`demo/ai_roi_diagnosis_*.html`)의 클라이언트 샘플 로직을 **실제 Claude 진단**으로 대체.
+> [PoC 스펙](../product/2026-06-22_AI도입ROI진단_PoC스펙.md)의 진단 엔진. 데모(`demo/ai_roi_diagnosis_*.html`)의 클라이언트 샘플 로직을 **실제 Claude 진단**으로 대체.
 > 모델 배정(우리 규칙): 진단 추론 = Sonnet 主 / 다각 심층 = 8팀 멀티에이전트(Phase2) / 수치·과장 검증 = Codex 교차(AGENTS.md).
 > 정직성: 진단은 **자기보고 입력 기반 추정**(실측 아님)·ROI 잠재는 **범위·가설** 표기. 단정 금지.
 > v1 (2026-06-22).

@@ -1,6 +1,6 @@
 # Codex 교차검증 — AI 도입 ROI 진단 신규사업
 
-> [`AGENTS.md`](../../AGENTS.md) 규약 적용. **REFUTE-first**(동의 말고 반증). 「다분히 맞다」 PASS 금지.
+> [`AGENTS.md`](../AGENTS.md) 규약 적용. **REFUTE-first**(동의 말고 반증). 「다분히 맞다」 PASS 금지.
 > 대상: 신규사업(AI 운영 ROI 진단 도구) 산출물 — 데모·스펙·프롬프트·재프레임·세일즈 시너지 주장.
 > v1 (2026-06-22).
 
@@ -8,13 +8,13 @@
 
 ## 검증 대상 파일
 - `demo/ai_roi_diagnosis_kr.html` · `demo/ai_roi_diagnosis_jp.html` (데모)
-- `_handoff/product/2026-06-22_AI도입ROI진단_PoC스펙.md` (스펙)
+- `../product/2026-06-22_AI도입ROI진단_PoC스펙.md` (스펙)
 - `prompts/ai_roi_diagnosis_prompt_v1.md` (진단 엔진)
-- `_handoff/strategy/2026-06-22_신규사업_AI_ROI관점_구조화.md` (BM·세일즈 앵커)
-- `_handoff/cac2_C_submission/2026-06-22_재프레임제안_AI운영ROI도구.md` (CAC2 재프레임)
+- `../strategy/2026-06-22_신규사업_AI_ROI관점_구조화.md` (BM·세일즈 앵커)
+- `../cac2/2026-06-22_재프레임제안_AI운영ROI도구.md` (CAC2 재프레임)
 
 ## 고정 사실(REFUTE 기준선)
-- AI 비용 거버넌스 8원칙(A~H) = `_handoff/strategy/2026-06-21_ai_cost_governance.md` §2. **진단 8축이 이 8원칙과 1:1 정합해야 함.**
+- AI 비용 거버넌스 8원칙(A~H) = `../strategy/2026-06-21_ai_cost_governance.md` §2. **진단 8축이 이 8원칙과 1:1 정합해야 함.**
 - 정직성 규칙: 「실측·확정·달성」 단정 금지. ROI 잠재=가설(📐). 다운시프트는 품질게이트 통과 시만.
 - 본사 자산≠우리 리드(`kbeauty-honsha-not-kbeauty-asset`). Claude Enterprise 세일즈 라인=오너 전제(미확정).
 
