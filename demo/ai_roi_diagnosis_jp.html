@@ -211,10 +211,11 @@ function uid(){ return 'rd-'+Date.now().toString(36)+'-'+Math.random().toString(
 function recordDiagnosis(pct){
   const [size,auth,time]=bant().map(v=>+v||0);
   const v=sqlVerdict();
-  const lp=new URLSearchParams(location.search).get('v')||'';
+  const q=new URLSearchParams(location.search);
+  const lp=q.get('v')||''; const pilot=q.get('pilot')||'';
   const p={id:uid(), industry:document.getElementById('b_ind').value||'', size_band:size, auth_band:auth, time_band:time,
     axis_A:answers[0],axis_B:answers[1],axis_C:answers[2],axis_D:answers[3],axis_E:answers[4],axis_F:answers[5],axis_G:answers[6],axis_H:answers[7],
-    total_pct:pct, sql_flag:v.tier, lp_variant:lp};
+    total_pct:pct, sql_flag:v.tier, lp_variant:lp, pilot_id:pilot};
   try{ const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]'); L.push(p); localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200))); }catch(e){}
   if(GAS_URL){ try{ fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'roi_diagnosis',payload:p})}); }catch(e){} }
 }

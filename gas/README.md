@@ -8,7 +8,7 @@
 - 집계: `buildRoiAggregates()`(타임 트리거 일 1회 권장) → 시트 `10agg_roi_industry`.
 
 ## 2. 스키마 (band only · PII 0)
-`timestamp · id · industry · size_band(1-3) · auth_band(1-3) · time_band(1-3) · axis_A~H(0|2|3.5|5) · total_pct · sql_flag(SQL|MQL|none) · lp_variant(A|B|C)`
+`timestamp · id · industry · size_band(1-3) · auth_band(1-3) · time_band(1-3) · axis_A~H(0|2|3.5|5) · total_pct · sql_flag(SQL|MQL|none) · lp_variant(A|B|C) · pilot_id(파일럿 attribution·익명)`
 - **비수집**: 연락처·기업명·이메일·자유서술.
 - **k-익명성**: 집계 셀(industry × size_band) N<`K_ANON`(5) 마스킹.
 
