@@ -12,7 +12,7 @@
 - GAS: `~/Desktop/gas-projects/kbeauty-collector/Code.gs` (type 10 `roi_diagnosis` + `buildRoiAggregates` + `testRoiDiagnosis` enum)
 - 응모서 초안: `../cac2/2026-06-30_응모서초안_AI운영ROI진단_C부문.md` (C부문 v0.1)
 - 컨셉 아키텍처: `../strategy/2026-06-30_컨셉아키텍처_무인무build_진단교육컨설팅OS.md` · `../strategy/2026-06-30_무료진단_워크숍연계_ASIS_TOBE_수익화설계.md` (무인·무build OS·수익화·과장 위험 최고)
-- 엔진 스캐폴드(코드 대 주장): `scripts/roi_multiagent_diagnose.py`(rules 0토큰·single/multi/auto 라우팅) · `scripts/roi_education_generator.py`(체이닝·ollama 0마진) · `scripts/roi_token_cost.py` · `scripts/roi_samples.json`
+- 엔진 스캐폴드(코드 대 주장): `scripts/roi_multiagent_diagnose.py`(rules 0토큰·single/multi/auto 라우팅) · `scripts/roi_education_generator.py`(체이닝·ollama 0마진) · `scripts/roi_token_cost.py` · `scripts/roi_simulate.py`(검증 시뮬레이션·거동/비용 투영) · `scripts/roi_samples.json`
 
 ## 고정 사실 (REFUTE 기준선 — AGENTS.md §1)
 - 5팀 합의: ①수익입력 0/6 ②수요 N=0 ③코드자산 0 = **GO/NO-GO 판정 불가(게이트 진입 전)**.
