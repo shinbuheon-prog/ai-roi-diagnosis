@@ -33,10 +33,10 @@
 - ~~**복사 스냅샷 경로**~~: ✅ 해소(2026-06-30). 워크스페이스 문서 `_handoff/`·`scripts/`·`../../AGENTS.md` 링크 정규화 + 누락 4파일 복사(자기완결) + 복사 heritage 문서 내 K-Beauty 전용 자산 교차링크 5종을 모태 워크스페이스 상대참조로 repoint(타깃 존재 확인·콘텐츠 무변경).
 - **GAS 의존**: 적재 백엔드가 공유 collector(K-Beauty와 동일 GAS 프로젝트). 분리 운영 시 별도 Spreadsheet/배포 결정 필요.
 - **진단 실엔진 미구현**: 데모=클라이언트 샘플 스코어링. 실 8원칙 AI 진단(LLM 1콜→JSON)은 토큰비 실측 후 Phase.
-- **토큰비 하네스 미비(2026-06-30 발견·VERIFY 처방 실행 중)**: 복사된 `scripts/w2_ai_test.py`는 K-Beauty 미용 일치율(CG-3·골든셋 N=15)용 — `calibration.py`·`p1-1/p1-2` 의존 누락으로 **실행 불가**, 측정 대상도 ROI 8원칙이 아님. ROI 토큰비는 별도 골든셋+러너 어댑트가 선행(기존 `MODEL_PRICING_USD`·`call_anthropic` 로직은 차용 가능). 「토큰비=w2_ai_test 즉시」는 거짓 정합이었음.
+- **토큰비 하네스 미비(2026-06-30 발견·VERIFY 처방 실행 중)**: 복사된 `scripts/w2_ai_test.py`는 K-Beauty 미용 일치율(CG-3·골든셋 N=15)용 — `calibration.py`·`p1-1/p1-2` 의존 누락으로 **실행 불가**, 측정 대상도 ROI 8원칙이 아님. ROI 토큰비는 별도 골든셋+러너 어댑트가 선행(기존 `MODEL_PRICING_USD`·`call_anthropic` 로직은 차용 가능). 「토큰비=w2_ai_test 즉시」는 거짓 정합이었음. → ✅ **해소(2026-06-30)**: ROI 전용 `scripts/roi_token_cost.py`(+`roi_samples.json`) 신규 구현 — 의존성 0·dry-run 통과·토큰비는 정확도 무관(골든셋 불요). API키 실행만 게이트.
 
 ## 5. 다음 태스크 후보
-- **게이트 통과 선결(외부/오너)**: ①토큰비 실측 — **ROI 엔진용 하네스 선행**(현 `scripts/w2_ai_test.py`=K-Beauty 미용 CG-3용·`calibration.py`/`p1-1·p1-2` 의존 누락→직접 재사용 불가. ROI 프롬프트(보유)+소형 골든셋+러너 어댑트 필요, 가격·콜 로직만 차용)+API키 ②LP 실 트래픽 소액 집행 ③②구독 ARPA 청취(大森さん) ④GAS 배포·Codex v2스위트 실행·응모서 반영.
+- **게이트 통과 선결(외부/오너)**: ①토큰비 — ✅ **하네스 구현**(`scripts/roi_token_cost.py`+`roi_samples.json`·의존성 0·dry-run 통과) → **API키 실행만 남음**(오너): `export ANTHROPIC_API_KEY=… && python scripts/roi_token_cost.py` ②LP 실 트래픽 소액 집행 ③②구독 ARPA 청취(大森さん·인터뷰 가이드 `strategy/2026-06-30_ARPA_핸드오프_인터뷰가이드.md` 준비됨) ④GAS 배포(런북=데이터엔진 부록 A)·Codex v2스위트(✅ 12/12 PASS)·응모서 반영.
 - **내부(게이트 무관)**: ~~복사 스냅샷 내부경로 정리~~(✅ 2026-06-30) · ~~데이터엔진 배포 스케치 구체화~~(✅ 2026-06-30 v1.1: 런북·계약·enum·체크리스트·임계가설) · ~~enum 정준코드표 확정+데모 반영~~(✅ 2026-06-30 IT_SW|FIN|MFG|RETAIL|MED|PUBLIC|ETC·KR/JP→동일코드 검증) · ~~LP→진단 variant `?v=` 연결~~(✅ 2026-06-30 A2) · ~~응모서 초안~~(✅ 2026-06-30 [cac2/2026-06-30_응모서초안](cac2/2026-06-30_응모서초안_AI운영ROI진단_C부문.md) v0.1·게이트 진입 전 프레임·양식 매핑은 오너).
 - **내부 후보 소진** — 다음은 게이트 통과 선결(외부/오너): 토큰비 실측·LP 트래픽·ARPA 청취·GAS 배포·Codex v2스위트.
 - **검증**: 데모/문서 변경 시 Codex v2스위트(REFUTE) 재실행.
