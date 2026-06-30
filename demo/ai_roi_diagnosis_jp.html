@@ -279,7 +279,7 @@ function diagnose(){
   const wasCached = (key === lastKey);
   const gbCache = document.getElementById('gb_cache');
   if(wasCached){
-    gbCache.className='gb hit'; gbCache.innerHTML='♻ キャッシュ適中 · 再計算・再呼び出し 0 (原則 G)';
+    gbCache.className='gb hit'; gbCache.innerHTML='♻ 直前と同一入力 · 未記録・上限未消費 (結果は再計算・原則 G)';
   } else {
     if(rateLeft() <= 0){ alert('無料診断の日次上限(' + DAILY_CAP + '回)に達しました — 乱用・コスト漏れ防止(8原則 H)。明日また、または有料の深堀り診断をご利用ください。'); return; }
     localStorage.setItem(rateKey(), rateUsed()+1);

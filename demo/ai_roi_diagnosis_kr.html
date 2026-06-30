@@ -288,7 +288,7 @@ function diagnose(){
   const wasCached = (key === lastKey);
   const gbCache = document.getElementById('gb_cache');
   if(wasCached){
-    gbCache.className='gb hit'; gbCache.innerHTML='♻ 캐시 적중 · 재계산·재호출 0 (원칙 G)';
+    gbCache.className='gb hit'; gbCache.innerHTML='♻ 직전 동일입력 · 미적재·한도 미소비 (결과는 재계산·원칙 G)';
   } else {
     if(rateLeft() <= 0){ alert('무료 진단 일일 한도(' + DAILY_CAP + '회)에 도달했습니다 — 남용·비용 누수 방지(8원칙 H). 내일 다시, 또는 유료 심층진단을 이용하세요.'); return; }
     localStorage.setItem(rateKey(), rateUsed()+1);
