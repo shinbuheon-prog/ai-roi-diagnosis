@@ -142,6 +142,7 @@
     </div>
 
     <div class="roi-note" id="roiNote"></div>
+    <div class="roi-note" id="refBox" style="margin-top:8px;font-size:13px"></div>
     <div class="dogfood">🐶 <b>도그푸딩</b>: 이 진단 도구는 1인 오너가 Claude 8팀 멀티에이전트로 신규사업 BM 5안을 며칠에 검증하며 만든 「AI 운영 OS」를 제품화한 것입니다. 우리가 AI로 다각 검증을 빠르게 운영한 방법을, 당신의 AI 도입에. <b>※위 점수는 자기 프리셋 샘플(실측·외부검증 아님).</b></div>
 
     <div class="nurture" style="margin-top:14px;background:var(--mint-700);color:#fff;border-radius:12px;padding:15px 17px">
@@ -211,12 +212,12 @@ function renderRoute(){
 // 데이터 엔진 적재(익명·band only·PII 0). GAS_URL 비면 네트워크 0(로컬만) — 데모 무비용 유지.
 const GAS_URL = "";
 function uid(){ return 'rd-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); }
-function recordDiagnosis(pct){
+function recordDiagnosis(pct, code){
   const [size,auth,time]=bant().map(v=>+v||0);
   const v=sqlVerdict();
   const q=new URLSearchParams(location.search);
   const lp=q.get('v')||''; const pilot=q.get('pilot')||'';
-  const p={id:uid(), industry:document.getElementById('b_ind').value||'', size_band:size, auth_band:auth, time_band:time,
+  const p={id:(code||uid()), industry:document.getElementById('b_ind').value||'', size_band:size, auth_band:auth, time_band:time,
     axis_A:answers[0],axis_B:answers[1],axis_C:answers[2],axis_D:answers[3],axis_E:answers[4],axis_F:answers[5],axis_G:answers[6],axis_H:answers[7],
     total_pct:pct, sql_flag:v.tier, lp_variant:lp, pilot_id:pilot};
   try{ const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]'); L.push(p); localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200))); }catch(e){}
@@ -330,7 +331,9 @@ function diagnose(){
   document.getElementById('roiNote').innerHTML =
     `📈 <b>ROI 개선 잠재(📐가설)</b>: 약축 ${weakest.length}개를 8원칙으로 보완 시, AI 비용 효율·출력 품질에 개선 여지(현 ${pct}점 → 목표 85점+). ※실측은 비용 대장·골든셋 벤치 후 확정.`;
 
-  if(!wasCached) recordDiagnosis(pct);
+  const refCode=uid();
+  if(!wasCached) recordDiagnosis(pct, refCode);
+  document.getElementById('refBox').innerHTML='🔖 진단 참조코드 <b>'+refCode+'</b> — 상담 시 제시하면 결과가 연계됩니다(연락처 등 개인정보 미수집).';
   renderRoute();
   document.getElementById('survey').style.display='none';
   document.getElementById('report').style.display='block';

@@ -140,6 +140,7 @@
     </div>
 
     <div class="roi-note" id="roiNote"></div>
+    <div class="roi-note" id="refBox" style="margin-top:8px;font-size:13px"></div>
     <div class="dogfood">🐶 <b>ドッグフーディング</b>: 本診断ツールは、1人のオーナーが Claude 8チーム マルチエージェントで新規事業BM 5案を数日で検証しながら作り上げた「AI運用OS」を製品化したものです。私たちがAIで多角検証を素早く運用した方法を、あなたのAI導入に。<b>※上記スコアは自社プリセットのサンプル(実測・外部検証ではない)。</b></div>
 
     <div class="nurture" style="margin-top:14px;background:var(--mint-700);color:#fff;border-radius:12px;padding:15px 17px">
@@ -208,12 +209,12 @@ function renderRoute(){
 // データエンジン蓄積(匿名・band only・PII 0)。GAS_URL が空ならネットワーク0(ローカルのみ) — デモ無コスト維持。
 const GAS_URL = "";
 function uid(){ return 'rd-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); }
-function recordDiagnosis(pct){
+function recordDiagnosis(pct, code){
   const [size,auth,time]=bant().map(v=>+v||0);
   const v=sqlVerdict();
   const q=new URLSearchParams(location.search);
   const lp=q.get('v')||''; const pilot=q.get('pilot')||'';
-  const p={id:uid(), industry:document.getElementById('b_ind').value||'', size_band:size, auth_band:auth, time_band:time,
+  const p={id:(code||uid()), industry:document.getElementById('b_ind').value||'', size_band:size, auth_band:auth, time_band:time,
     axis_A:answers[0],axis_B:answers[1],axis_C:answers[2],axis_D:answers[3],axis_E:answers[4],axis_F:answers[5],axis_G:answers[6],axis_H:answers[7],
     total_pct:pct, sql_flag:v.tier, lp_variant:lp, pilot_id:pilot};
   try{ const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]'); L.push(p); localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200))); }catch(e){}
@@ -312,7 +313,9 @@ function diagnose(){
     `<div class="imp-row"><span class="when">${whenLabel[i]}</span><span>${x.a.imp}</span></div>`).join('');
   document.getElementById('roiNote').innerHTML =
     `📈 <b>ROI改善余地(📐仮説)</b>: 弱軸 ${weakest.length}個を8原則で補強すると、AIコスト効率・出力品質に改善余地(現 ${pct}点 → 目標 85点+)。※実測はコスト台帳・ゴールデンセットのベンチ後に確定。`;
-  if(!wasCached) recordDiagnosis(pct);
+  const refCode=uid();
+  if(!wasCached) recordDiagnosis(pct, refCode);
+  document.getElementById('refBox').innerHTML='🔖 診断リファレンスコード <b>'+refCode+'</b> — ご相談時に提示いただくと結果が連携されます(連絡先など個人情報は収集しません)。';
   renderRoute();
   document.getElementById('survey').style.display='none';
   document.getElementById('report').style.display='block';
