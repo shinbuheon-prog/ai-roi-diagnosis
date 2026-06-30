@@ -1,0 +1,196 @@
+"""ROI 진단 — 멀티에이전트 오케스트레이터 (컨셉 §2 「멀티에이전트 엔진」 1차 코드).
+
+목적: 컨셉 아키텍처(strategy/2026-06-30_컨셉아키텍처_…)의 멀티에이전트 엔진을
+**산문이 아니라 실행 가능한 코드**로 1차 구현. §9 「실 엔진 0·코드 0」 비판을
+「코드 있음·dry-run 통과·실행=게이트(API키)」로 전환한다.
+
+⚠️ 정직성(필독):
+- 본 스크립트는 **오케스트레이션 스캐폴드**다. 「무인운영 달성」이 아니다.
+- 진단 **정확도(일치율)는 미검증** — 골든셋 vs 전문가 합의 측정은 Phase2(8원칙 8팀).
+  이 코드가 증명하는 것 = 「멀티에이전트 구조가 코드로 존재하고 돈다」이지 「진단이 옳다」가 아니다.
+- 무build 커스터마이징 시연: org 프로파일(roi_samples.json)만 바꾸면 코드 변경 0으로
+  진단 대상이 바뀐다 = 컨셉 §3의 「프로파일/데이터 기반 무build」 1차 예시.
+
+모드:
+- single : 1콜 진단(PoC 스펙 — Sonnet 1콜→JSON)
+- multi  : 8축 에이전트(A~H) 병렬 채점 + 집계 에이전트 1콜 (컨셉 Phase2 비전)
+
+실행:
+    export ANTHROPIC_API_KEY=sk-ant-...
+    python scripts/roi_multiagent_diagnose.py --mode multi          # 전 샘플
+    python scripts/roi_multiagent_diagnose.py --mode single --only mid-maturity
+    python scripts/roi_multiagent_diagnose.py --mode multi --dry-run  # API키 없이 오케스트레이션 계획만
+
+요구: pip install "anthropic>=0.40.0" (실 실행 시). 가격·프롬프트 로직은 roi_token_cost.py 재사용.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+
+# 같은 scripts/ 의 토큰비 하네스에서 공통 로직 재사용(중복 방지)
+from roi_token_cost import (
+    extract_system_prompt, build_user_message, cost_usd, rough_tokens,
+    MODEL_ALIASES, MODEL_PRICING_USD, PROMPT_PATH, SAMPLES_PATH, RESULTS_DIR,
+)
+
+try:
+    import anthropic
+except ImportError:
+    anthropic = None
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[attr-defined]
+except Exception:
+    pass
+
+# 8원칙(A~H) — CLAUDE.md §2 canonical. multi 모드의 축별 에이전트 정의.
+AXES = [
+    ("A", "지출 분해", "비용을 작업별로 분해하나"),
+    ("B", "작업 단위", "비용=시도×단가 / 가치=성공×가치로 보나"),
+    ("C", "집중점", "Top 비용 워크플로를 아나"),
+    ("D", "벤치", "경량 모델을 정량 벤치하나"),
+    ("E", "기본값", "루틴 디폴트가 경량인가"),
+    ("F", "예외 라우팅", "고위험만 고급+교차검증인가"),
+    ("G", "재가격화", "신모델 출시 시 재배정하나"),
+    ("H", "중앙 게이트", "모델 호출을 단일 통제하나"),
+]
+
+
+def axis_agent_system(code: str, name: str, q: str) -> str:
+    return (f"당신은 AI 비용 거버넌스 8원칙 중 **{code} {name}** 단일 축 전문 평가자다.\n"
+            f"핵심 질문: {q}\n"
+            f"기업 자기보고 현황(자기보고 추정·실측 아님)을 보고 이 축만 0~5로 채점하라.\n"
+            f'JSON만 출력: {{"axis":"{code}","score":0-5,"rationale":"근거 한 줄"}}')
+
+
+AGG_SYSTEM = (
+    "당신은 8원칙 진단 집계 에이전트다. 8축 점수(0~5)를 받아 종합한다.\n"
+    "다운시프트가 품질 게이트를 깨면 가치가 더 깎임을 고려(원칙 D·F). ROI 잠재는 범위·가설(📐).\n"
+    'JSON만: {"total_pct":0-100,"grade":"ROI 위험|주의|양호|우수",'
+    '"leaks_top3":[{"axis":"D","loss":"...","impact":"high|mid|low"}],'
+    '"improvements":[{"when":"즉시|단기|중기","axis":"D","action":"..."}],'
+    '"roi_potential":{"note":"📐 범위·가설 — 실측 후 확정"}}'
+)
+
+
+def plan_calls(mode: str, n_samples: int) -> list[str]:
+    """오케스트레이션 계획(dry-run 표시용)."""
+    if mode == "single":
+        return [f"sample×{n_samples} → [진단 에이전트 1콜] → JSON"]
+    return [
+        f"sample×{n_samples} → 축 에이전트 8개(A~H) 각 1콜 = {8} 진단콜",
+        "             → 집계 에이전트 1콜 = 종합",
+        f"             = 샘플당 9콜 · 총 {9*n_samples}콜",
+    ]
+
+
+def call_json(client, model_id: str, system: str, user: str, max_tokens: int):
+    """1콜 → (parsed_json|None, in_tok, out_tok)."""
+    resp = client.messages.create(
+        model=model_id, max_tokens=max_tokens, system=system,
+        messages=[{"role": "user", "content": user}],
+    )
+    txt = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+    parsed = None
+    try:
+        s = txt[txt.find("{"): txt.rfind("}") + 1]
+        parsed = json.loads(s)
+    except Exception:
+        parsed = {"_raw": txt[:200], "_parse_error": True}
+    return parsed, resp.usage.input_tokens, resp.usage.output_tokens
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="ROI 멀티에이전트 진단 오케스트레이터(스캐폴드)")
+    ap.add_argument("--mode", choices=["single", "multi"], default="multi")
+    ap.add_argument("--only", help="특정 샘플 id만")
+    ap.add_argument("--model", default="sonnet", help="haiku/sonnet/opus 또는 전체 ID")
+    ap.add_argument("--dry-run", action="store_true", help="API 없이 오케스트레이션 계획·토큰 추정")
+    ap.add_argument("--max-tokens", type=int, default=700)
+    args = ap.parse_args()
+
+    model_id = MODEL_ALIASES.get(args.model, args.model)
+    if model_id not in MODEL_PRICING_USD:
+        print(f"ERROR: 미등록 모델 '{model_id}'"); return 2
+
+    system_full = extract_system_prompt(PROMPT_PATH.read_text(encoding="utf-8"))
+    samples = json.loads(SAMPLES_PATH.read_text(encoding="utf-8"))["samples"]
+    if args.only:
+        samples = [s for s in samples if s["id"] == args.only]
+        if not samples:
+            print(f"ERROR: 샘플 '{args.only}' 없음"); return 2
+
+    print(f"✅ 모드={args.mode} · 모델={model_id} · 샘플={len(samples)}건 · 진단프롬프트 {len(system_full)}자")
+    print("⚠️ 스캐폴드: 정확도(일치율) 미검증 — 구조 동작 증명용. 진단 옳음은 Phase2 골든셋 후.")
+    print("\n[오케스트레이션 계획]")
+    for line in plan_calls(args.mode, len(samples)):
+        print("  " + line)
+
+    if args.dry_run:
+        print("\n[DRY-RUN 토큰 추정 · 거침 — 실값 아님]")
+        sysA = rough_tokens(axis_agent_system("A", "지출 분해", "x"))
+        for s in samples:
+            um = rough_tokens(build_user_message(s))
+            if args.mode == "single":
+                est = rough_tokens(system_full) + um
+            else:
+                est = 8 * (sysA + um) + (200 + um)  # 8축 + 집계
+            print(f"  - {s['id']:14s} 입력≈{est:6d}tok ({'1콜' if args.mode=='single' else '9콜'})")
+        print("\n구성 정상. 무build 시연: roi_samples.json 프로파일만 바꾸면 코드 변경 0.")
+        print("실측: export ANTHROPIC_API_KEY=... 후 --dry-run 제거.")
+        return 0
+
+    # ----- 실 실행 -----
+    api_key = os.environ.get("ANTHROPIC_API_KEY")
+    if not api_key:
+        print("ERROR: ANTHROPIC_API_KEY 미설정."); return 1
+    if anthropic is None:
+        print("ERROR: pip install \"anthropic>=0.40.0\""); return 1
+    client = anthropic.Anthropic(api_key=api_key)
+
+    results, tot_cost = [], 0.0
+    for s in samples:
+        um = build_user_message(s)
+        rec = {"id": s["id"], "mode": args.mode}
+        if args.mode == "single":
+            parsed, it, ot = call_json(client, model_id, system_full, um, args.max_tokens)
+            c = cost_usd(model_id, it, ot)
+            rec.update(diagnosis=parsed, cost_usd=round(c, 6), calls=1)
+        else:
+            axis_scores, ci, co = {}, 0, 0
+            for code, name, q in AXES:
+                p, it, ot = call_json(client, model_id, axis_agent_system(code, name, q), um, 200)
+                axis_scores[code] = p
+                ci += it; co += ot
+            agg_user = "8축 채점 결과:\n" + json.dumps(axis_scores, ensure_ascii=False)
+            agg, it, ot = call_json(client, model_id, AGG_SYSTEM, agg_user, args.max_tokens)
+            ci += it; co += ot
+            c = cost_usd(model_id, ci, co)
+            rec.update(axis_scores=axis_scores, aggregate=agg, cost_usd=round(c, 6), calls=9)
+        tot_cost += rec["cost_usd"]
+        print(f"  - {s['id']:14s} ${rec['cost_usd']:.5f} ({rec['calls']}콜)")
+        results.append(rec)
+
+    summary = {
+        "mode": args.mode, "model": model_id, "n": len(results),
+        "total_cost_usd": round(tot_cost, 6),
+        "avg_cost_usd": round(tot_cost / len(results), 6) if results else 0,
+        "honesty": "스캐폴드 — 정확도 미검증(Phase2 골든셋). 비용=USD 실청구, 원/엔 환산 별도.",
+        "results": results, "generated_at": datetime.now(timezone.utc).isoformat(),
+    }
+    RESULTS_DIR.mkdir(exist_ok=True)
+    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    out = RESULTS_DIR / f"roi_multiagent_{args.mode}_{args.model}_{ts}.json"
+    out.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"\n총 ${tot_cost:.5f} USD · 평균 ${summary['avg_cost_usd']:.5f}/건 · → {out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

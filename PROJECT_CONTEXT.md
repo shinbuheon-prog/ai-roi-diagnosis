@@ -33,6 +33,7 @@
 - ~~**복사 스냅샷 경로**~~: ✅ 해소(2026-06-30). 워크스페이스 문서 `_handoff/`·`scripts/`·`../../AGENTS.md` 링크 정규화 + 누락 4파일 복사(자기완결) + 복사 heritage 문서 내 K-Beauty 전용 자산 교차링크 5종을 모태 워크스페이스 상대참조로 repoint(타깃 존재 확인·콘텐츠 무변경).
 - **GAS 의존**: 적재 백엔드가 공유 collector(K-Beauty와 동일 GAS 프로젝트). 분리 운영 시 별도 Spreadsheet/배포 결정 필요.
 - **진단 실엔진 미구현**: 데모=클라이언트 샘플 스코어링. 실 8원칙 AI 진단(LLM 1콜→JSON)은 토큰비 실측 후 Phase.
+- **멀티에이전트 「코드 0」 → 스캐폴드 있음(2026-06-30)**: `scripts/roi_multiagent_diagnose.py`(single 1콜/multi 8축+집계 9콜·dry-run 통과·`roi_token_cost` 로직 재사용). §9 「실엔진 0」 비판을 「코드 있음·실행=게이트」로 전환. **단 정확도(일치율) 미검증**(Phase2 골든셋·8팀). 무build 시연: `roi_samples.json` 프로파일만 바꾸면 코드 변경 0.
 - **토큰비 하네스 미비(2026-06-30 발견·VERIFY 처방 실행 중)**: 복사된 `scripts/w2_ai_test.py`는 K-Beauty 미용 일치율(CG-3·골든셋 N=15)용 — `calibration.py`·`p1-1/p1-2` 의존 누락으로 **실행 불가**, 측정 대상도 ROI 8원칙이 아님. ROI 토큰비는 별도 골든셋+러너 어댑트가 선행(기존 `MODEL_PRICING_USD`·`call_anthropic` 로직은 차용 가능). 「토큰비=w2_ai_test 즉시」는 거짓 정합이었음. → ✅ **해소(2026-06-30)**: ROI 전용 `scripts/roi_token_cost.py`(+`roi_samples.json`) 신규 구현 — 의존성 0·dry-run 통과·토큰비는 정확도 무관(골든셋 불요). API키 실행만 게이트.
 
 ## 5. 다음 태스크 후보
