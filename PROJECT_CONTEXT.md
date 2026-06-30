@@ -27,14 +27,14 @@
 - **5팀 검증(R2) = GO/NO-GO 판정 불가**: 3대 실측 0(①수익입력 ②수요 ③코드자산). §9-7 반영, 9-6=「PoC 게이트 진입 조건」으로 강등, 0순위 수요 트리거(Fake-door) 추가.
 - **구현 완료(정적·내부)**: 데모 4쌍 / 진단 비용가드 4종+BANT SQL 게이트(도그푸딩) / Fake-door 수요검증 LP / 데이터엔진 누적 DB 린 구현(GAS type 10·k-익명성 집계·익명 적재 훅·PII 0·네트워크 0 기본) / Codex v2스위트 검증 태스크.
 - **검증 통과**: 전 데모 오버플로 0(1280·390)·콘솔 0·KR 통화 클린·noindex 8/8·적재 PII 0.
-- **Codex 교차검증 통과(2026-06-30)**: v2스위트 12항목 **verdict PASS**(단독 P&L·비용가드·PII·k-익명·Fake-door·§9-7·enum·A2 variant·응모서 정직성 등). 정직성 3계층 「사실값(Codex)」 레이어 충족. **Codex 지적 정정**: 9-6 「조건부 GO」 잔재 → 「PoC 게이트 진입 조건」 강등 명시(발표 시 9-7 우선). 미정정 리스크 = ①SPREADSHEET_ID/GAS_URL placeholder(실배포 전·게이트) ②진단 엔진 클라이언트 샘플(실콜·토큰비 전).
+- **Codex 교차검증 통과(2026-06-30·2회)**: v2스위트 **13항목 verdict PASS**(단독 P&L·비용가드·PII·k-익명·Fake-door·§9-7·enum·A2·응모서·**13 컨셉 무인·무build·확장성 + 코드 대 주장**). 항목 13-e는 Codex가 **코드 직접 실행**으로 확인(rules low0/mid48/high85%·0토큰, auto 라우팅, multi 9콜, 진단→교육 체이닝). 정직성 3계층 「사실값(Codex)」 충족. **Codex 지적 정정**: ①9-6 「조건부 GO」→「PoC 게이트 진입 조건」 강등 ②컨셉 「멀티에이전트 코드 0」 잔재 표현 → 「실증 0·스캐폴드 있음」 통일 ③「풀 파이프 검증」 → 「dry-run 체이닝 검증」. 미정정 리스크(게이트) = SPREADSHEET_ID/GAS_URL placeholder·샘플 엔진·본실행 품질/비용 미실측.
 
 ## 4. 열린 이슈
 - ~~**복사 스냅샷 경로**~~: ✅ 해소(2026-06-30). 워크스페이스 문서 `_handoff/`·`scripts/`·`../../AGENTS.md` 링크 정규화 + 누락 4파일 복사(자기완결) + 복사 heritage 문서 내 K-Beauty 전용 자산 교차링크 5종을 모태 워크스페이스 상대참조로 repoint(타깃 존재 확인·콘텐츠 무변경).
 - **GAS 의존**: 적재 백엔드가 공유 collector(K-Beauty와 동일 GAS 프로젝트). 분리 운영 시 별도 Spreadsheet/배포 결정 필요.
 - **진단 실엔진 미구현**: 데모=클라이언트 샘플 스코어링. 실 8원칙 AI 진단(LLM 1콜→JSON)은 토큰비 실측 후 Phase.
 - **멀티에이전트 「코드 0」 → 스캐폴드 있음(2026-06-30)**: `scripts/roi_multiagent_diagnose.py`(**provider=rules=Tier-0 토큰비 0원 디폴트**·외부 API 0콜·실측 low0%/mid48%/high85% / provider=api: single·multi·auto=8원칙 자기적용 라우팅·dry-run 통과). §9 「실엔진 0」 비판을 「코드 있음·실행=게이트」로 전환. **단 정확도(일치율) 미검증**(Phase2 골든셋·8팀). 무build 시연: `roi_samples.json` 프로파일만 바꾸면 코드 변경 0.
-- **L2 교육 생성 + 체이닝 + Tier-1 로컬(2026-06-30)**: `scripts/roi_education_generator.py` — `--from-diagnosis`로 진단 출력→약축 자동 추출(진단→교육 풀 파이프 검증), `--provider ollama`(로컬 0마진 디폴트)/api. **진단 Tier-0(0토큰)→교육 Tier-1(0마진)=외부비용 0** 파이프. 교육 품질 미검증=사람 게이트, ollama 실행=오너 로컬.
+- **L2 교육 생성 + 체이닝 + Tier-1 로컬(2026-06-30)**: `scripts/roi_education_generator.py` — `--from-diagnosis`로 진단 출력→약축 자동 추출(진단→교육 dry-run 체이닝 검증·본실행 품질 미검증), `--provider ollama`(로컬 0마진 디폴트)/api. **진단 Tier-0(0토큰)→교육 Tier-1(0마진)=외부비용 0** 파이프. 교육 품질 미검증=사람 게이트, ollama 실행=오너 로컬.
 - **토큰비 하네스 미비(2026-06-30 발견·VERIFY 처방 실행 중)**: 복사된 `scripts/w2_ai_test.py`는 K-Beauty 미용 일치율(CG-3·골든셋 N=15)용 — `calibration.py`·`p1-1/p1-2` 의존 누락으로 **실행 불가**, 측정 대상도 ROI 8원칙이 아님. ROI 토큰비는 별도 골든셋+러너 어댑트가 선행(기존 `MODEL_PRICING_USD`·`call_anthropic` 로직은 차용 가능). 「토큰비=w2_ai_test 즉시」는 거짓 정합이었음. → ✅ **해소(2026-06-30)**: ROI 전용 `scripts/roi_token_cost.py`(+`roi_samples.json`) 신규 구현 — 의존성 0·dry-run 통과·토큰비는 정확도 무관(골든셋 불요). API키 실행만 게이트.
 
 ## 5. 다음 태스크 후보
