@@ -94,8 +94,25 @@ FIELD_AXIS = {
 }
 
 
+AXIS_NAME = {c: n for c, n, _q in AXES}
+
+
+def sdr_qualify(total_pct: int, leaks: list) -> dict:
+    """AI-SDR 0차 자격화(휴리스틱·📐·미검증). 낮은 점수=높은 누수=높은 need=hot lead.
+    BANT(예산·시기)가 있으면 정밀화 — 룰 샘플엔 없어 need(점수) 기반 근사."""
+    if total_pct < 40:
+        verdict, prio, action = "SQL후보", "high", "즉시 인사이드세일즈 핸드오프"
+    elif total_pct < 60:
+        verdict, prio, action = "MQL", "mid", "너처링(상시 거버넌스 구독 제안)"
+    else:
+        verdict, prio, action = "저우선", "low", "관망·데이터 적재(상위 성숙)"
+    top = leaks[0]["axis"] if leaks else "-"
+    hook = f"{top} {AXIS_NAME.get(top, '')} 누수가 최대 — 여기부터"
+    return {"verdict": verdict, "priority": prio, "next_action": action, "talk_track_hook": hook}
+
+
 def rule_diagnose(sample: dict) -> dict:
-    """LLM 콜 0 — enum 입력에서 8축 점수를 결정론으로 산출(토큰비 0원)."""
+    """LLM 콜 0 — enum 입력에서 8축 점수를 결정론으로 산출(토큰비 0원) + AI-SDR 자격화."""
     scores = {}
     for field, (axis, opts) in FIELD_AXIS.items():
         v = sample.get(field, "")
@@ -104,9 +121,10 @@ def rule_diagnose(sample: dict) -> dict:
     grade = ("우수" if total >= 80 else "양호" if total >= 60
              else "주의" if total >= 40 else "ROI 위험")
     weak = sorted(scores.items(), key=lambda kv: kv[1])[:2]
+    leaks = [{"axis": a, "score": s} for a, s in weak]
     return {"axis_scores": scores, "total_pct": total, "grade": grade,
-            "leaks_top2": [{"axis": a, "score": s} for a, s in weak],
-            "honesty": ["자기보고 추정", "룰 기반 0토큰", "ROI 잠재=가설"]}
+            "leaks_top2": leaks, "sdr": sdr_qualify(total, leaks),
+            "honesty": ["자기보고 추정", "룰 기반 0토큰", "ROI 잠재=가설", "SDR 자격화=휴리스틱·미검증"]}
 
 
 def run_rules(samples: list) -> int:
@@ -115,7 +133,9 @@ def run_rules(samples: list) -> int:
     for s in samples:
         d = rule_diagnose(s)
         weak = ", ".join(f"{w['axis']}({w['score']})" for w in d["leaks_top2"])
-        print(f"  - {s['id']:14s} total={d['total_pct']:3d}% · {d['grade']} · 약축 {weak}")
+        sdr = d["sdr"]
+        print(f"  - {s['id']:14s} total={d['total_pct']:3d}% · {d['grade']} · "
+              f"[SDR {sdr['verdict']}/{sdr['priority']}→{sdr['next_action']}] · 약축 {weak}")
         out.append({"id": s["id"], **d, "cost_usd": 0.0})
     RESULTS_DIR.mkdir(exist_ok=True)
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")

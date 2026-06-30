@@ -1,0 +1,82 @@
+{
+  "n": 1000,
+  "seed": 42,
+  "scale": 10000,
+  "model": "claude-sonnet-4-6",
+  "score": {
+    "mean": 52.9,
+    "p25": 44,
+    "p50": 52,
+    "p75": 61
+  },
+  "histogram": {
+    "0-20": 1,
+    "20-40": 148,
+    "40-60": 529,
+    "60-80": 295,
+    "80-100": 27
+  },
+  "grades": {
+    "ROI 위험": 149,
+    "주의": 529,
+    "양호": 295,
+    "우수": 27
+  },
+  "weak_axis_freq": {
+    "A": 384,
+    "G": 143,
+    "E": 236,
+    "C": 313,
+    "B": 334,
+    "D": 292,
+    "H": 121,
+    "F": 177
+  },
+  "routing_escalation_rate": 0.149,
+  "cost_projection_usd": 39.75,
+  "assumptions": "합성=균등 분포(📐)·Tier-2 토큰 가정(📐). 거동·비용 투영이지 정확도/실수요 검증 아님.",
+  "generated_at": "2026-06-30T06:18:38.325745+00:00",
+  "threshold_sweep": {
+    "OR(구정책)": {
+      "esc_rate": 0.436,
+      "proj_cost_usd": 116.38,
+      "high_risk_recall": 0.6846
+    },
+    "AND(엄격)": {
+      "esc_rate": 0.062,
+      "proj_cost_usd": 16.56,
+      "high_risk_recall": 0.2013
+    },
+    "가시성만": {
+      "esc_rate": 0.257,
+      "proj_cost_usd": 68.63,
+      "high_risk_recall": 0.443
+    },
+    "점수<30": {
+      "esc_rate": 0.039,
+      "proj_cost_usd": 10.4,
+      "high_risk_recall": 0.2617
+    },
+    "점수<40(채택)": {
+      "esc_rate": 0.149,
+      "proj_cost_usd": 39.75,
+      "high_risk_recall": 1.0
+    },
+    "점수<50": {
+      "esc_rate": 0.414,
+      "proj_cost_usd": 110.44,
+      "high_risk_recall": 1.0
+    }
+  },
+  "sdr_efficiency": {
+    "verdict_dist": {
+      "SQL후보": 149,
+      "MQL": 529,
+      "저우선": 322
+    },
+    "scale": 10000,
+    "manual_qual_hours_saved": 3333.0,
+    "human_touch_rate": 0.149,
+    "assumption": "수기 자격화 20분/건(📐)·자격화 정확도 미검증"
+  }
+}

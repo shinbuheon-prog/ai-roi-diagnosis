@@ -65,6 +65,8 @@ def main() -> int:
     ap.add_argument("--scale", type=int, default=10000, help="비용 투영 대상 진단 건수")
     ap.add_argument("--model", default="sonnet", help="에스컬레이션 Tier-2 단가 기준")
     ap.add_argument("--sweep", action="store_true", help="라우팅 임계 정책별 비용 vs 고위험 커버리지 곡선")
+    ap.add_argument("--sdr", action="store_true", help="AI-SDR 효율 시뮬(자동 자격화 vs 사람 SDR rep-hour)")
+    ap.add_argument("--sdr-minutes", type=int, default=20, help="사람 SDR 1건 자격화 소요(분·📐 가정)")
     args = ap.parse_args()
 
     model_id = MODEL_ALIASES.get(args.model, args.model)
@@ -142,8 +144,28 @@ def main() -> int:
         "assumptions": "합성=균등 분포(📐)·Tier-2 토큰 가정(📐). 거동·비용 투영이지 정확도/실수요 검증 아님.",
         "generated_at": datetime.now(timezone.utc).isoformat(),
     }
+    sdr_out = None
+    if args.sdr:
+        vc = {}
+        for _s, d, _mc in pop:
+            v = d["sdr"]["verdict"]; vc[v] = vc.get(v, 0) + 1
+        hot = vc.get("SQL후보", 0) / n
+        manual_hours = args.scale * args.sdr_minutes / 60  # 사람 SDR이 전수 자격화 시
+        print("\n[AI-SDR 효율 시뮬 📐 — 자동 자격화 vs 사람 SDR]")
+        print("자격화 분포 " + " ".join(f"{k}:{v}({v/n*100:.0f}%)" for k, v in vc.items()))
+        print(f"규모 {args.scale:,}건: 사람 전수 자격화 ≈ {manual_hours:,.0f} rep-hour"
+              f"(@{args.sdr_minutes}분/건 📐) → 자동=0h → **절감 {manual_hours:,.0f}h**")
+        print(f"인간 즉시터치 = SQL후보 {hot*100:.0f}%만(나머지 자동 너처링/적재) → 인력 부하 약 {(1-hot)*100:.0f}%↓")
+        print("⚠️ 자격화 정확도 미검증(휴리스틱)·수기 분/건=가정. 거동·효율 투영(📐).")
+        sdr_out = {"verdict_dist": vc, "scale": args.scale,
+                   "manual_qual_hours_saved": round(manual_hours, 0),
+                   "human_touch_rate": round(hot, 4),
+                   "assumption": f"수기 자격화 {args.sdr_minutes}분/건(📐)·자격화 정확도 미검증"}
+
     if sweep_out:
         out["threshold_sweep"] = sweep_out
+    if sdr_out:
+        out["sdr_efficiency"] = sdr_out
     from roi_token_cost import RESULTS_DIR
     RESULTS_DIR.mkdir(exist_ok=True)
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
