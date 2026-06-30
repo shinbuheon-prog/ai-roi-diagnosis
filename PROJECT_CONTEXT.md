@@ -10,7 +10,7 @@
 | 진단 엔진 정의 | `prompts/ai_roi_diagnosis_prompt_v1.md` | 8원칙 SYSTEM·JSON 스키마·정직성 규칙 |
 | 데모(동작) | `demo/*.html` | HTML이 마스터. 4쌍 KR/JP |
 | 데이터엔진 DB | `product/2026-06-29_데이터엔진_누적DB_스케치.md` | Sheets 2탭·k-익명성·린 구현(미배포) |
-| CAC2 응모 | `cac2/2026-06-22_재프레임제안_AI운영ROI도구.md`(방향) · `cac2/2026-06-30_응모서초안_AI운영ROI진단_C부문.md`(초안 v0.1·13섹션) | 응모서 본체 반영·양식 매핑=오너 결정 |
+| CAC2 응모 | `cac2/2026-06-22_재프레임제안_AI운영ROI도구.md`(방향) · `cac2/2026-06-30_응모서초안_AI운영ROI진단_C부문.md`(정직성 마스터) · `cac2/2026-06-30_제안서_AI운영ROI진단_고객향_ghoost구조.md`(고객향·ghoost 구조) | 응모서 본체 반영·양식 매핑=오너 결정 |
 | 교차검증 | `codex_tasks/verify-ai-roi-{diagnosis,v2-suite}.md` | REFUTE-first |
 | 적재 백엔드 | 공유 collector `~/Desktop/gas-projects/kbeauty-collector`(type 10 `roi_diagnosis`) | [gas/README](gas/README.md) |
 
