@@ -79,6 +79,55 @@ AGG_SYSTEM = (
 )
 
 
+# ===== Tier-0: 룰 기반 결정론 채점 (외부 API 0 = 토큰비 0원) =====
+# 9개 enum 입력 → 8축 점수. 데모 무비용 원칙을 엔진에 자기적용(8원칙 E·도그푸딩).
+SCORE_SCALE = [0, 2, 3.5, 5]
+FIELD_AXIS = {
+    "월 AI 비용 파악": ("A", ["측정 안 함", "총액만", "작업별", "성공당"]),
+    "가치 측정": ("B", ["안 함", "호출 수", "성공 작업", "단위경제"]),
+    "Top 비용 워크플로 인지": ("C", ["모름", "감", "일부", "정량"]),
+    "모델 벤치": ("D", ["안 함", "감", "일부", "골든셋"]),
+    "루틴 디폴트 모델": ("E", ["최고급", "감 통일", "중급", "검증 경량"]),
+    "고위험 처리": ("F", ["구분 없음", "감", "일부 고급", "고급+교차검증"]),
+    "신모델 대응": ("G", ["안 바꿈", "가끔", "검토", "주기 재배정"]),
+    "모델 호출 통제": ("H", ["제각각", "권고", "부분", "단일 게이트"]),
+}
+
+
+def rule_diagnose(sample: dict) -> dict:
+    """LLM 콜 0 — enum 입력에서 8축 점수를 결정론으로 산출(토큰비 0원)."""
+    scores = {}
+    for field, (axis, opts) in FIELD_AXIS.items():
+        v = sample.get(field, "")
+        scores[axis] = SCORE_SCALE[opts.index(v)] if v in opts else 0
+    total = round(sum(scores.values()) / (len(scores) * 5) * 100)
+    grade = ("우수" if total >= 80 else "양호" if total >= 60
+             else "주의" if total >= 40 else "ROI 위험")
+    weak = sorted(scores.items(), key=lambda kv: kv[1])[:2]
+    return {"axis_scores": scores, "total_pct": total, "grade": grade,
+            "leaks_top2": [{"axis": a, "score": s} for a, s in weak],
+            "honesty": ["자기보고 추정", "룰 기반 0토큰", "ROI 잠재=가설"]}
+
+
+def run_rules(samples: list) -> int:
+    print(f"✅ provider=rules (Tier-0·룰 기반) · 샘플={len(samples)}건 — 외부 API 0콜·토큰비 0원")
+    out = []
+    for s in samples:
+        d = rule_diagnose(s)
+        weak = ", ".join(f"{w['axis']}({w['score']})" for w in d["leaks_top2"])
+        print(f"  - {s['id']:14s} total={d['total_pct']:3d}% · {d['grade']} · 약축 {weak}")
+        out.append({"id": s["id"], **d, "cost_usd": 0.0})
+    RESULTS_DIR.mkdir(exist_ok=True)
+    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    p = RESULTS_DIR / f"roi_rules_{ts}.json"
+    p.write_text(json.dumps({"provider": "rules", "cost_usd": 0.0, "results": out,
+                             "honesty": "룰 기반 0토큰·자기보고 추정·정확도 미검증(고위험만 Tier-1/2 승급)",
+                             "generated_at": datetime.now(timezone.utc).isoformat()},
+                            ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"\n총 비용 $0.00 (외부 API 0콜) · → {p}")
+    return 0
+
+
 def route_mode(sample: dict) -> tuple[str, str]:
     """8원칙 자기적용 라우팅(도그푸딩): E(경량 디폴트)=single, F(예외만 고급)=multi.
     📐 임계는 가설 — 실데이터로 튜닝 대상. 비용 가시성 0·통제 부재 = 고위험."""
@@ -112,8 +161,10 @@ def call_json(client, model_id: str, system: str, user: str, max_tokens: int):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="ROI 멀티에이전트 진단 오케스트레이터(스캐폴드)")
+    ap.add_argument("--provider", choices=["rules", "api"], default="rules",
+                    help="rules=Tier-0 룰 기반 0토큰(디폴트·확장성) / api=미터링 API(고위험·검증용)")
     ap.add_argument("--mode", choices=["single", "multi", "auto"], default="auto",
-                    help="auto=8원칙 자기적용 라우팅(경량 디폴트·고위험만 multi)")
+                    help="(--provider api 전용) auto=8원칙 자기적용 라우팅(경량 디폴트·고위험만 multi)")
     ap.add_argument("--only", help="특정 샘플 id만")
     ap.add_argument("--model", default="sonnet", help="haiku/sonnet/opus 또는 전체 ID")
     ap.add_argument("--dry-run", action="store_true", help="API 없이 오케스트레이션 계획·토큰 추정")
@@ -130,6 +181,10 @@ def main() -> int:
         samples = [s for s in samples if s["id"] == args.only]
         if not samples:
             print(f"ERROR: 샘플 '{args.only}' 없음"); return 2
+
+    # Tier-0 디폴트: 외부 API 0·토큰비 0원 (확장성). 고위험만 --provider api로 승급.
+    if args.provider == "rules":
+        return run_rules(samples)
 
     routed = [(s, *(route_mode(s) if args.mode == "auto" else (args.mode, "지정"))) for s in samples]
     print(f"✅ 모드={args.mode} · 모델={model_id} · 샘플={len(samples)}건 · 진단프롬프트 {len(system_full)}자")
