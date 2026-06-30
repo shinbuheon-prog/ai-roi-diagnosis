@@ -10,10 +10,12 @@
 > 도입 대상을 고르는 진단(본사 AI適用診断)이 아니라, **도입 후 운영 비용 거버넌스** 진단.
 
 ## 02. 해결하려는 과제
-- AI를 도입했지만 **비용이 얼마인지·효과가 있는지 불투명**(작업별 분해·성공당 비용 미측정).
-- 모델 과지출(루틴에 최고급 모델)·고위험 미구분·호출 통제 부재.
-- 「무엇부터 손볼지」 우선순위 부재.
-- 📐 *정량 통계(AI 비용 낭비율 등)는 출처 확보 후 삽입* — 날조하지 않음.
+> 업계 전반: AI를 **도입했지만 ROI가 안 보인다**(외부 통계·§12 출전).
+- **측정가능한 ROI 0 = 95%**: 생성AI 도입 조직의 95%가 측정가능한 수익 0 (MIT NANDA 2025·300+ 사례·약 300~400억$ 무성과).
+- **PoC 후 폐기 ≥30%**: 데이터 품질·비용 급등·불명확한 가치로 PoC 후 폐기 (Gartner 2024).
+- **AI 프로젝트 실패율 >80%**: 비AI IT의 2배 (RAND 2024).
+- **AI 이니셔티브 포기 17%→42%**(2024→2025, S&P Global).
+- 공통 원인 = **비용·가치 미측정·거버넌스 부재** = 우리 8원칙이 푸는 문제. (현장: 모델 과지출·고위험 미구분·호출 통제 부재·우선순위 부재.)
 
 ## 03. 어떻게 진단하나 (8원칙 · 하이브리드)
 - **8원칙(A~H)**: 지출분해·작업단위·집중점·벤치·기본값·예외라우팅·재가격화·중앙게이트.
@@ -75,4 +77,12 @@
 - 현 단계=**게이트 진입 전**·실증 0(코드=스캐폴드·N=0). 효과·료금·그룹전개=📐.
 - 검증 사활: close-rate A/B + 본사 핸드오프 경계. 상세=[응모서](2026-06-30_응모서초안_AI운영ROI진단_C부문.md)·strategy.
 
-— 2026-06-30 v1 (고객향 제안서 · ghoost 구조 차용 · 게이트 진입 전 · 수치 📐)
+## 12. 出典 (외부 통계 — 실출처·날조 없음)
+- MIT 「Project NANDA」(2025): 생성AI 도입 조직 95% 측정가능 수익 0. (Fortune 보도 2025-08-18: https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/)
+- Gartner (2024-07-29): 생성AI 프로젝트 30%+ PoC 후 폐기. (https://www.gartner.com/en/newsroom/press-releases/2024-07-29-gartner-predicts-30-percent-of-generative-ai-projects-will-be-abandoned-after-proof-of-concept-by-end-of-2025)
+- Gartner (2026-04-07): I&O AI 유스케이스 중 28%만 ROI 충족. (https://www.gartner.com/en/newsroom/press-releases/2026-04-07-gartner-says-artificial-intelligence-projects-in-infrastructure-and-operations-stall-ahead-of-meaningful-roi-returns)
+- RAND (2024): AI 프로젝트 실패율 >80%(비AI IT 2배).
+- S&P Global Market Intelligence: AI 이니셔티브 포기 17%(2024)→42%(2025).
+> ⚠️ 통계는 **「AI 도입 후 ROI 미측정」 산업 문제**를 입증할 뿐, 우리 도구의 효과(클로즈율·절감)는 별개로 close-rate A/B 실증 필요(📐).
+
+— 2026-06-30 v1 (고객향 제안서 · ghoost 구조 차용 · 게이트 진입 전 · 효과 수치 📐 / 課題 통계=실출처)
