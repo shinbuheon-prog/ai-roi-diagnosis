@@ -79,15 +79,19 @@ AGG_SYSTEM = (
 )
 
 
-def plan_calls(mode: str, n_samples: int) -> list[str]:
-    """오케스트레이션 계획(dry-run 표시용)."""
-    if mode == "single":
-        return [f"sample×{n_samples} → [진단 에이전트 1콜] → JSON"]
-    return [
-        f"sample×{n_samples} → 축 에이전트 8개(A~H) 각 1콜 = {8} 진단콜",
-        "             → 집계 에이전트 1콜 = 종합",
-        f"             = 샘플당 9콜 · 총 {9*n_samples}콜",
-    ]
+def route_mode(sample: dict) -> tuple[str, str]:
+    """8원칙 자기적용 라우팅(도그푸딩): E(경량 디폴트)=single, F(예외만 고급)=multi.
+    📐 임계는 가설 — 실데이터로 튜닝 대상. 비용 가시성 0·통제 부재 = 고위험."""
+    vis = sample.get("월 AI 비용 파악", "")
+    ctl = sample.get("모델 호출 통제", "")
+    reasons = []
+    if vis == "측정 안 함":
+        reasons.append("비용 가시성 0")
+    if ctl == "제각각":
+        reasons.append("호출 통제 부재")
+    if reasons:
+        return "multi", "고위험→8축 심층: " + "·".join(reasons)
+    return "single", "루틴→경량 1콜(원칙 E)"
 
 
 def call_json(client, model_id: str, system: str, user: str, max_tokens: int):
@@ -108,7 +112,8 @@ def call_json(client, model_id: str, system: str, user: str, max_tokens: int):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="ROI 멀티에이전트 진단 오케스트레이터(스캐폴드)")
-    ap.add_argument("--mode", choices=["single", "multi"], default="multi")
+    ap.add_argument("--mode", choices=["single", "multi", "auto"], default="auto",
+                    help="auto=8원칙 자기적용 라우팅(경량 디폴트·고위험만 multi)")
     ap.add_argument("--only", help="특정 샘플 id만")
     ap.add_argument("--model", default="sonnet", help="haiku/sonnet/opus 또는 전체 ID")
     ap.add_argument("--dry-run", action="store_true", help="API 없이 오케스트레이션 계획·토큰 추정")
@@ -126,22 +131,23 @@ def main() -> int:
         if not samples:
             print(f"ERROR: 샘플 '{args.only}' 없음"); return 2
 
+    routed = [(s, *(route_mode(s) if args.mode == "auto" else (args.mode, "지정"))) for s in samples]
     print(f"✅ 모드={args.mode} · 모델={model_id} · 샘플={len(samples)}건 · 진단프롬프트 {len(system_full)}자")
     print("⚠️ 스캐폴드: 정확도(일치율) 미검증 — 구조 동작 증명용. 진단 옳음은 Phase2 골든셋 후.")
-    print("\n[오케스트레이션 계획]")
-    for line in plan_calls(args.mode, len(samples)):
-        print("  " + line)
+    print("\n[라우팅 — 8원칙 E(경량 디폴트)·F(예외만 고급)·H(중앙 게이트) 자기적용 / 임계=📐 가설]")
+    for s, m, why in routed:
+        print(f"  - {s['id']:14s} → {m:6s} ({why})")
 
     if args.dry_run:
         print("\n[DRY-RUN 토큰 추정 · 거침 — 실값 아님]")
         sysA = rough_tokens(axis_agent_system("A", "지출 분해", "x"))
-        for s in samples:
+        for s, m, why in routed:
             um = rough_tokens(build_user_message(s))
-            if args.mode == "single":
-                est = rough_tokens(system_full) + um
+            if m == "single":
+                est, calls = rough_tokens(system_full) + um, "1콜"
             else:
-                est = 8 * (sysA + um) + (200 + um)  # 8축 + 집계
-            print(f"  - {s['id']:14s} 입력≈{est:6d}tok ({'1콜' if args.mode=='single' else '9콜'})")
+                est, calls = 8 * (sysA + um) + (200 + um), "9콜"  # 8축 + 집계
+            print(f"  - {s['id']:14s} 입력≈{est:6d}tok ({calls})")
         print("\n구성 정상. 무build 시연: roi_samples.json 프로파일만 바꾸면 코드 변경 0.")
         print("실측: export ANTHROPIC_API_KEY=... 후 --dry-run 제거.")
         return 0
@@ -155,10 +161,10 @@ def main() -> int:
     client = anthropic.Anthropic(api_key=api_key)
 
     results, tot_cost = [], 0.0
-    for s in samples:
+    for s, eff_mode, why in routed:
         um = build_user_message(s)
-        rec = {"id": s["id"], "mode": args.mode}
-        if args.mode == "single":
+        rec = {"id": s["id"], "mode": eff_mode, "route_reason": why}
+        if eff_mode == "single":
             parsed, it, ot = call_json(client, model_id, system_full, um, args.max_tokens)
             c = cost_usd(model_id, it, ot)
             rec.update(diagnosis=parsed, cost_usd=round(c, 6), calls=1)
