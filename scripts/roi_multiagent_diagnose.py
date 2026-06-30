@@ -130,17 +130,12 @@ def run_rules(samples: list) -> int:
 
 def route_mode(sample: dict) -> tuple[str, str]:
     """8원칙 자기적용 라우팅(도그푸딩): E(경량 디폴트)=single, F(예외만 고급)=multi.
-    📐 임계는 가설 — 실데이터로 튜닝 대상. 비용 가시성 0·통제 부재 = 고위험."""
-    vis = sample.get("월 AI 비용 파악", "")
-    ctl = sample.get("모델 호출 통제", "")
-    reasons = []
-    if vis == "측정 안 함":
-        reasons.append("비용 가시성 0")
-    if ctl == "제각각":
-        reasons.append("호출 통제 부재")
-    if reasons:
-        return "multi", "고위험→8축 심층: " + "·".join(reasons)
-    return "single", "루틴→경량 1콜(원칙 E)"
+    임계=룰점수<40(📐·검증 시뮬 sweep로 채택: 구 OR정책 대비 비용 ~65%↓·고위험
+    recall 73%→100%, roi_simulate.py --sweep). 실데이터로 재튜닝 대상."""
+    score = rule_diagnose(sample)["total_pct"]
+    if score < 40:
+        return "multi", f"고위험(룰점수 {score}%<40)→8축 심층"
+    return "single", f"루틴(룰점수 {score}%)→경량 1콜(원칙 E)"
 
 
 def call_json(client, model_id: str, system: str, user: str, max_tokens: int):

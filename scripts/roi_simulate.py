@@ -64,6 +64,7 @@ def main() -> int:
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--scale", type=int, default=10000, help="비용 투영 대상 진단 건수")
     ap.add_argument("--model", default="sonnet", help="에스컬레이션 Tier-2 단가 기준")
+    ap.add_argument("--sweep", action="store_true", help="라우팅 임계 정책별 비용 vs 고위험 커버리지 곡선")
     args = ap.parse_args()
 
     model_id = MODEL_ALIASES.get(args.model, args.model)
@@ -74,9 +75,12 @@ def main() -> int:
     buckets = {"0-20": 0, "20-40": 0, "40-60": 0, "60-80": 0, "80-100": 0}
     grades, weak_freq, totals = {}, {}, []
     escalated, esc_cost = 0, 0.0
+    pop = []                            # (sample, diagnosis, multi_cost_est) — sweep 재사용
     for _ in range(args.n):
         s = synth(rng)
         d = rule_diagnose(s)            # Tier-0 0토큰
+        mc = multi_cost_est(s, model_id)
+        pop.append((s, d, mc))
         t = d["total_pct"]; totals.append(t)
         b = ("0-20" if t < 20 else "20-40" if t < 40 else "40-60" if t < 60
              else "60-80" if t < 80 else "80-100")
@@ -84,10 +88,9 @@ def main() -> int:
         grades[d["grade"]] = grades.get(d["grade"], 0) + 1
         for w in d["leaks_top2"]:
             weak_freq[w["axis"]] = weak_freq.get(w["axis"], 0) + 1
-        mode, _why = route_mode(s)
-        if mode == "multi":
+        if route_mode(s)[0] == "multi":
             escalated += 1
-            esc_cost += multi_cost_est(s, model_id)
+            esc_cost += mc
 
     n = args.n
     esc_rate = escalated / n
@@ -106,6 +109,30 @@ def main() -> int:
           f"× ~${avg_esc_cost:.5f} = **~${proj_cost:.2f}** ({model_id} 단가·토큰 가정 📐)")
     print("⚠️ 시뮬은 거동·비용 투영. 정확도(일치율)·실수요 분포는 미검증(골든셋·실트래픽 필요).")
 
+    sweep_out = None
+    if args.sweep:
+        hi = [q for q in pop if q[1]["total_pct"] < 40]   # 고위험 프록시(룰점수<40·정확도 미검증)
+        policies = {
+            "OR(구정책)": lambda s, d: s.get("월 AI 비용 파악") == "측정 안 함" or s.get("모델 호출 통제") == "제각각",
+            "AND(엄격)": lambda s, d: s.get("월 AI 비용 파악") == "측정 안 함" and s.get("모델 호출 통제") == "제각각",
+            "가시성만": lambda s, d: s.get("월 AI 비용 파악") == "측정 안 함",
+            "점수<30": lambda s, d: d["total_pct"] < 30,
+            "점수<40(채택)": lambda s, d: d["total_pct"] < 40,
+            "점수<50": lambda s, d: d["total_pct"] < 50,
+        }
+        print("\n[임계 최적화 — 정책별 비용 vs 고위험 커버리지 (0토큰 sweep)]")
+        print(f"  {'정책':10s} {'에스컬%':>7s} {'1만건$📐':>9s} {'고위험recall':>11s}")
+        sweep_out = {}
+        for name, fn in policies.items():
+            esc = [q for q in pop if fn(q[0], q[1])]
+            rate = len(esc) / len(pop)
+            cost = args.scale * rate * (sum(q[2] for q in esc) / len(esc) if esc else 0)
+            recall = (sum(1 for q in esc if q[1]["total_pct"] < 40) / len(hi)) if hi else 0
+            print(f"  {name:10s} {rate*100:6.1f}% {cost:8.0f} {recall*100:10.1f}%")
+            sweep_out[name] = {"esc_rate": round(rate, 4), "proj_cost_usd": round(cost, 2),
+                               "high_risk_recall": round(recall, 4)}
+        print("  ※ 고위험=룰점수<40 프록시(정확도 미검증). 최적=고위험 recall↑ & 비용↓ 균형점.")
+
     out = {
         "n": n, "seed": args.seed, "scale": args.scale, "model": model_id,
         "score": {"mean": round(sum(totals)/n, 1), "p25": p(.25), "p50": p(.5), "p75": p(.75)},
@@ -115,6 +142,8 @@ def main() -> int:
         "assumptions": "합성=균등 분포(📐)·Tier-2 토큰 가정(📐). 거동·비용 투영이지 정확도/실수요 검증 아님.",
         "generated_at": datetime.now(timezone.utc).isoformat(),
     }
+    if sweep_out:
+        out["threshold_sweep"] = sweep_out
     from roi_token_cost import RESULTS_DIR
     RESULTS_DIR.mkdir(exist_ok=True)
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
