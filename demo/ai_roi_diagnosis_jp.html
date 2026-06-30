@@ -213,7 +213,7 @@ function recordDiagnosis(pct, code){
   const [size,auth,time]=bant().map(v=>+v||0);
   const v=sqlVerdict();
   const q=new URLSearchParams(location.search);
-  const lp=q.get('v')||''; const pilot=q.get('pilot')||'';
+  const lp=q.get('v')||''; const pilot=(q.get('pilot')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,16); // 불투명 코드만(기업명·식별자·CJK 차단=PII 방지)
   const p={id:(code||uid()), industry:document.getElementById('b_ind').value||'', size_band:size, auth_band:auth, time_band:time,
     axis_A:answers[0],axis_B:answers[1],axis_C:answers[2],axis_D:answers[3],axis_E:answers[4],axis_F:answers[5],axis_G:answers[6],axis_H:answers[7],
     total_pct:pct, sql_flag:v.tier, lp_variant:lp, pilot_id:pilot};

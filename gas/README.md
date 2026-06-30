@@ -16,7 +16,7 @@
 - 클라이언트: `demo/ai_roi_diagnosis_{kr,jp}.html`의 `recordDiagnosis()`.
   - `GAS_URL` **빈 기본값 = 네트워크 0**(localStorage `roi_diag_log`만, 데모 무비용).
   - 배포 시: 오너가 `GAS_URL`에 Web App URL 주입 → `fetch(no-cors)` 적재.
-- 신규 진단만 기록(캐시 적중 시 미중복).
+- 신규 진단만 기록(**직전 동일 입력 재제출 시 미적재·중복 0**. 결과 캐시/미재계산 아님).
 
 ## 4. 배포 게이트 (오너 수동)
 1. `SPREADSHEET_ID` 설정 · `clasp push` · Web App 배포(실행=본인·접근=전원).
