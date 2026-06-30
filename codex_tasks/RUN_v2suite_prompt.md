@@ -53,6 +53,26 @@ codex exec "$(sed -n '/^\[프롬프트\]/,/^\[끝\]/p' codex_tasks/RUN_v2suite_p
 
 ---
 
+## 재검증 (정정 반영 확인 — 3회차 REFUTED 4건)
+> 전체 대신 정정 4건 + PII 해시만 빠르게 재검증. 아래 [재검증] 블록 붙여넣기.
+
+[재검증]
+이전 Codex 회차에서 REFUTED된 4건의 정정이 제대로 반영됐는지 재검증하라(REFUTE-first·AGENTS.md 규약). 정정이 불완전·재과장이면 다시 REFUTE.
+
+- 항목2·12 「코드자산 0」: `CLAUDE.md §2` · `strategy/2026-06-29_사업구조_고도화_AI디지털지원_리드너처링.md:221` · `cac2/2026-06-30_응모서초안_AI운영ROI진단_C부문.md`(§8 P0)가 **「검증된 코드자산 0(스캐폴드 有·정확도/실고객/본실행 0)」** 으로 일관 정정됐나? 단정 「코드자산 0」 잔존·스캐폴드와 충돌 남았나?
+- 항목3 캐시: `codex_tasks/verify-ai-roi-v2-suite.md`(항목3) · `gas/README.md` · `product/2026-06-29_데이터엔진_누적DB_스케치.md`가 **「직전 동일입력 미적재(중복0·결과 재계산·결과캐시 아님)」** 으로 정정됐나? 「동일 입력 미재계산」 과장 잔존하나?
+- 항목4 PII: `demo/ai_roi_diagnosis_{kr,jp}.html`의 `hashPilot`+sanitize(`replace(/[^A-Za-z0-9_-]/g,'').slice(0,16)`)가 pilot_id를 **불투명 해시로 적재**하나? CJK·기업명이 저장값에 **readable로 남는가**(남으면 REFUTE)? 해시 비크립토 한계(결정적 재식별)가 문서에 정직 표기됐나?
+
+회귀 확인(직접 실행·이전과 동일 동작?):
+  python scripts/roi_multiagent_diagnose.py            # rules 0토큰
+  python scripts/roi_multiagent_diagnose.py --provider api --mode auto --dry-run
+  python scripts/roi_simulate.py --n 3000 --sweep --sdr
+  python scripts/roi_golden.py
+  python scripts/roi_token_cost.py --dry-run
+
+출력: verdict PASS|REFUTED (항목 2·3·4·12별) · 잔존 이슈 · 근거(파일:라인).
+[끝]
+
 ## 끝나면
 결과 전문을 Claude Code 세션에 붙여넣으면 — REFUTED 항목은 그 자리에서 정정, PASS는 PROJECT_CONTEXT §3에 로깅(감사 루프).
 
