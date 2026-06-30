@@ -209,11 +209,13 @@ function renderRoute(){
 // データエンジン蓄積(匿名・band only・PII 0)。GAS_URL が空ならネットワーク0(ローカルのみ) — デモ無コスト維持。
 const GAS_URL = "";
 function uid(){ return 'rd-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); }
+// pilot_id 비가역 불투명화(PII 차단·djb2). 오너는 동일 알고로 코호트 코드 해시해 매핑.
+function hashPilot(s){ if(!s) return ''; let h=5381; for(let i=0;i<s.length;i++){ h=((h<<5)+h+s.charCodeAt(i))>>>0; } return 'h'+h.toString(36); }
 function recordDiagnosis(pct, code){
   const [size,auth,time]=bant().map(v=>+v||0);
   const v=sqlVerdict();
   const q=new URLSearchParams(location.search);
-  const lp=q.get('v')||''; const pilot=(q.get('pilot')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,16); // 불투명 코드만(기업명·식별자·CJK 차단=PII 방지)
+  const lp=q.get('v')||''; const pilot=hashPilot((q.get('pilot')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,16)); // sanitize→해시(영문 기업명도 불투명화·PII 차단)
   const p={id:(code||uid()), industry:document.getElementById('b_ind').value||'', size_band:size, auth_band:auth, time_band:time,
     axis_A:answers[0],axis_B:answers[1],axis_C:answers[2],axis_D:answers[3],axis_E:answers[4],axis_F:answers[5],axis_G:answers[6],axis_H:answers[7],
     total_pct:pct, sql_flag:v.tier, lp_variant:lp, pilot_id:pilot};
