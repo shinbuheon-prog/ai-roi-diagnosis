@@ -23,7 +23,7 @@
 > 크로스셀 = 진단 1건이 성숙도별로 **다른 제품**을 정확히 가리킴. 업셀 = 재진단·성숙도 상승 시 상위 제품으로.
 
 ## 3. AI駆動開発支援 연계 (신규 라우팅 대상)
-- 본사 실 제품: 生成AI로 개발 프로세스 가속(요구분석→설계/개발 병행·검증 ABテスト→학습 반복). 사용툴=Claude Code(MAX 정액)·Kiro·GitHub Copilot Agent.
+- 본사 실 제품(✅URL 검증 WebFetch 2026-07-01: `classmethod.jp/services/aidd/`·가격 정합): 生成AI로 개발 프로세스 가속(요구분석→설계/개발 병행·검증 ABテスト→학습 반복). 사용툴=Claude Code(MAX 정액)·Kiro·GitHub Copilot Agent. 보너스=AI駆動인프라 `/aws/services/aidd-infra/`.
 - 페인 정합: 「新規事業 개발 리소스 부족·内製化·엔지니어 육성·실험문화」 = **중~고 성숙 org**의 다음 병목. AI-Scan이 거버넌스(AI-Starter) *이후* 단계로 안내.
 - 가격 실 데이터 → `roi_project_pnl.py` 사다리 매출 기여(라이트 50万·스타터 100万).
 
