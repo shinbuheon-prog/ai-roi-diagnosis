@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>AI-Scan × AI-Starter 営業支援シート（社内用）</title>
+<!--
+  本社営業向け1枚セールスシート。AI-Scan(無料8原則診断)→AI-Starter転換の営業enablement。
+  正直性: AI-Scanはパイロット準備(スキャフォールド稼働・N=0)。診断スコア例=サンプル・転換率=未実測(A/Bゲート)。
+    AI-Starter実績=本社公開情報。PII0。JP文書=¥使用可。noindex(社内)。
+-->
+<style>
+  :root{
+    --mint:#0c7b6e; --mint-d:#0a665b; --mint-l:#e6f4f2;
+    --blue:#1e3a8a; --blue-l:#eef2ff; --gold:#b88d00; --gold-l:#fef9e6;
+    --ink:#1e293b; --muted:#64748b; --line:#e2e8f0; --bg:#f8fafc; --white:#fff;
+    --f:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--f);color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased;padding:16px}
+  .sheet{max-width:900px;margin:0 auto;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:26px 30px}
+  .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--mint);padding-bottom:12px;margin-bottom:16px}
+  .brand{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .brand .arrow{color:var(--muted);font-weight:400;margin:0 6px}
+  .brand .as{color:var(--mint)} .brand .st{color:var(--blue)}
+  .tagline{font-size:12px;color:var(--muted);margin-top:3px}
+  .badge{font-size:10.5px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:4px 10px}
+  h2{font-size:14px;font-weight:800;margin:18px 0 8px;display:flex;align-items:center;gap:7px}
+  h2::before{content:"";width:4px;height:15px;background:var(--mint);border-radius:2px}
+  .lead{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .card{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:12px}
+  .card .n{font-size:11px;font-weight:800;color:var(--mint)}
+  .card .t{font-size:13px;font-weight:700;margin:3px 0}
+  .card .d{font-size:11.5px;color:var(--muted)}
+  .flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:700;margin:4px 0 2px}
+  .flow .step{background:var(--mint-l);color:var(--mint);border-radius:7px;padding:7px 11px}
+  .flow .step.blue{background:var(--blue-l);color:var(--blue)}
+  .flow .a{color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:4px}
+  th,td{text-align:left;padding:6px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--mint-l);color:var(--mint);font-weight:700}
+  td .ax{font-weight:800;color:var(--ink)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+  .box{border:1px solid var(--line);border-radius:9px;padding:12px}
+  .box.blue{background:var(--blue-l);border-color:#c7d2fe}
+  .box h3{font-size:12.5px;font-weight:800;color:var(--blue);margin-bottom:5px}
+  .box.mint{background:var(--mint-l);border-color:#b6e0d9}
+  .box.mint h3{color:var(--mint)}
+  .box ul{margin:4px 0 0 15px;font-size:11.5px;color:var(--ink)}
+  .box li{margin-bottom:2px}
+  .facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .fact{font-size:11px;background:var(--blue-l);color:var(--blue);border:1px solid #c7d2fe;border-radius:20px;padding:4px 11px;font-weight:700}
+  .talk{background:var(--gold-l);border:1px solid #eadfae;border-radius:9px;padding:11px 14px;font-size:12px;color:#6b5300;margin-top:4px}
+  .talk b{color:var(--gold)}
+  .foot{margin-top:16px;border-top:1px solid var(--line);padding-top:10px;font-size:10.5px;color:var(--muted);line-height:1.5}
+  @media print{body{background:#fff;padding:0}.sheet{border:none}}
+  @media(max-width:640px){.cols,.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="top">
+    <div>
+      <div class="brand"><span class="as">AI-Scan</span><span class="arrow">→</span><span class="st">AI-Starter</span></div>
+      <div class="tagline">「Scan, then Start」— 無料AI運用スキャンで"導入前"のホットリードを見つける</div>
+    </div>
+    <span class="badge">社内営業支援 · v1</span>
+  </div>
+
+  <h2>AI-Scan とは</h2>
+  <p class="lead">顧客が<b>30秒・無料・登録不要</b>で自社のAI運用を<b>8原則</b>で自己診断。個人情報・企業名は一切収集しません（PII 0）。診断結果から<b>弱点Top2</b>を自動抽出し、最適なClassmethodソリューションへ案内します。</p>
+  <div class="cols">
+    <div class="card"><div class="n">MERIT 01</div><div class="t">弱点が"数値"で見える</div><div class="d">自己申告8問→成熟度スコア。顧客自身が課題を認知＝押し売りでない自然な信頼形成。</div></div>
+    <div class="card"><div class="n">MERIT 02</div><div class="t">ホットリードを特定</div><div class="d">8原則の弱点＝AI-Starterが解くペインと1:1。低成熟スコア＝最適リードを自動資格化。</div></div>
+    <div class="card"><div class="n">MERIT 03</div><div class="t">提案根拠を数値提供</div><div class="d">「原則H/A/Gが弱い→統制・コスト対策が必要」と数値で示し、AI-Starter転換を後押し。</div></div>
+  </div>
+
+  <h2>診断 → 提案フロー</h2>
+  <div class="flow">
+    <span class="step">顧客がAI-Scan診断（無料30秒）</span><span class="a">→</span>
+    <span class="step">弱点Top2 自動抽出</span><span class="a">→</span>
+    <span class="step blue">AI-Starter 提案</span><span class="a">/</span>
+    <span class="step blue">Claude Enterprise（上級）</span><span class="a">→</span>
+    <span class="step">商談</span>
+  </div>
+
+  <h2>8原則の弱点 × AI-Starter が解くペイン</h2>
+  <table>
+    <tr><th>AI-Scan 弱点（原則）</th><th>顧客の状況</th><th>AI-Starter の解</th></tr>
+    <tr><td><span class="ax">H</span> 中央ゲート</td><td>各部署が個別にAI契約（シャドウIT）</td><td>公式窓口・全利用ログ・権限設定</td></tr>
+    <tr><td><span class="ax">A / G</span> 支出・再価格化</td><td>コスト把握・最適化ができない</td><td>コスト一元管理・定額（規模拡大で有利）</td></tr>
+    <tr><td><span class="ax">D / E</span> モデル選択・軽量優先</td><td>モデル乱立・最適選択の基準なし</td><td>マルチモデル統一IF・管理者が承認制御</td></tr>
+    <tr><td><span class="ax">F</span> 例外ルーティング</td><td>セキュリティ・情報漏洩リスク</td><td>SSO・閉域網・専用インフラ（学習利用なし）</td></tr>
+  </table>
+
+  <h2>2段ルーティング（本社COMBINATIONに整合）</h2>
+  <div class="two">
+    <div class="box mint"><h3>低成熟 → AI-Starter</h3><ul><li>全社共通のガバナンス基盤</li><li>ITリテラシー不問・テンプレートで全社展開</li><li>シャドウITから公式窓口へ</li></ul></div>
+    <div class="box blue"><h3>高成熟・パワーユーザー → Claude Enterprise</h3><ul><li>高度なAgenticタスク・コーディング支援</li><li>専門チーム・複雑な業務自動化</li></ul></div>
+  </div>
+
+  <h2>AI-Starter 実績・スペック（本社公開情報）</h2>
+  <div class="facts">
+    <span class="fact">月額 ¥200,000〜（税別・最短2週間展開）</span>
+    <span class="fact">SSO・閉域網・VPN対応</span>
+    <span class="fact">AWS 生成AIコンピテンシー認定</span>
+    <span class="fact">金融：三井住友トラストクラブ（約700名）</span>
+    <span class="fact">製造・文具：コクヨ（約3,000名）</span>
+  </div>
+
+  <h2>営業トークの型</h2>
+  <div class="talk">「診断の結果、御社は<b>原則H（中央ゲート）</b>が弱く、部署ごとのAI利用が分散＝<b>シャドウITリスク</b>が高い状態です。<b>AI-Starter</b>なら管理者が使えるモデル・権限を統制でき、最短2週間で安全に全社展開できます。まずは<b>資料</b>をお持ちしましょうか？」</div>
+
+  <div class="foot">
+    ※ <b>正直性（社内向け注記）</b>：AI-Scanはパイロット準備段階（スキャフォールド稼働・実顧客データ N=0）。診断スコア例・成熟度は<b>サンプル／自己申告ベース</b>、AI-Scan→AI-Starter <b>転換率は未実測</b>（close-rate A/Bで実測予定）。AI-Starterの価格・実績は<b>本社公開情報</b>。診断は個人情報・企業名を収集しません（PII 0）。本シートは社内営業支援用（社外配布は要確認）。<br>
+    — AI-Scan × AI-Starter 営業支援シート v1（2026-07-01・社内・noindex）
+  </div>
+</div>
+</body>
+</html>
