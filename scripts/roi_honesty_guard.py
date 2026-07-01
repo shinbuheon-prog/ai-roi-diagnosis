@@ -1,0 +1,100 @@
+"""정직성 가드 — 문서 간 stale·과장·통화 드리프트를 0원으로 자동 검출.
+
+배경: 토큰비 「실측 완료」 상태변화가 5개 문서에 미전파돼 Codex v3에서 3라운드 REFUTE.
+근본원인 = 실측 수치가 문서에 복제돼 상태변화 시 산발적 충돌. 자가 스캔(수동 grep)이 3번 놓침.
+→ 알려진 드리프트 패턴을 코드로 고정해 **자가 정직성 레이어를 재현 가능하게** 만든다(8원칙 자기적용).
+
+CANONICAL FACTS (2026-07-01·단일 진실):
+  - 토큰비 = ✅실측 $0.02087(single·Sonnet·진단 1건). ①수익입력 = 1/6.
+  - 마진/BEP = ARPA·빈도·단가·CVR·churn 미실측이라 **가정 기반 📐(확정 아님)**.
+  - 수요 N = 0(공급). P3 값매김 = 오너 방향 확인이나 실 지불/규모 미실측.
+  - 통화: KR 문서 ¥/￥ 금지(「N만엔」)·JP만 ¥.
+
+실행(0원): python scripts/roi_honesty_guard.py   → 위반 시 exit 1(CI·커밋 전 게이트용).
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[attr-defined]
+except Exception:
+    pass
+
+ROOT = Path(__file__).resolve().parent.parent
+SKIP_DIRS = {".git", "node_modules", "_results", "scratchpad"}
+# 통화 규칙 자체를 서술하는 파일은 ¥ 검사 제외(규칙 문구는 위반 아님)
+YEN_EXEMPT_FILES = {"AGENTS.md", "CLAUDE.md"}
+
+# 각 체크: (이름, 정규식, 사유, 무해화 substring들 — 라인에 있으면 통과)
+CHECKS = [
+    (
+        "토큰비=미실측 충돌",
+        re.compile(r"토큰비.{0,12}미실측"),
+        "토큰비는 2026-07-01 실측 완료($0.02087). '미실측'으로 묶으면 상태 충돌.",
+        [],  # 예외 없음 — 토큰비 근처 '미실측'은 항상 stale
+    ),
+    (
+        "stale '실행만 남음'",
+        re.compile(r"실행만\s*남음|실행으로\s*분모\s*확정"),
+        "토큰비 실측 전 시점 문구. 실측 완료 상태와 모순.",
+        [],
+    ),
+    (
+        "마진/분모 '확정' 과장",
+        re.compile(r"(마진|분모)[^\n]{0,15}확정"),
+        "마진/BEP는 ARPA 등 미실측이라 가정 📐(확정 아님). '확정' 단정 금지.",
+        ["확정 아님", "확정은", "확정 후", "확정값", "가정 대체·확정"],
+    ),
+    (
+        "KR 문서 ¥/￥ 잔재",
+        re.compile(r"[¥￥]"),
+        "KR 문서는 「N만엔」 표기(¥ 금지). JP 문서·원화원천 예외만 허용.",
+        ["¥금지", "¥ 금지", "¥ 잔재", "¥1≈", "¥1 ≈", "환산", "원천", "約¥", "约¥",
+         "약¥", "万엔(¥", "¥/円", "¥ 기호", "ウォン", "(¥ 금지", "¥ 사용", "¥ 우선"],
+    ),
+]
+
+
+def iter_md() -> list[Path]:
+    out = []
+    for p in ROOT.rglob("*.md"):
+        if any(part in SKIP_DIRS for part in p.parts):
+            continue
+        out.append(p)
+    return sorted(out)
+
+
+def main() -> int:
+    violations = []
+    for path in iter_md():
+        rel = path.relative_to(ROOT).as_posix()
+        try:
+            lines = path.read_text(encoding="utf-8").splitlines()
+        except Exception:
+            continue
+        for name, rx, why, allow in CHECKS:
+            if name.startswith("KR") and path.name in YEN_EXEMPT_FILES:
+                continue
+            for i, line in enumerate(lines, 1):
+                if rx.search(line) and not any(a in line for a in allow):
+                    violations.append((rel, i, name, why, line.strip()[:90]))
+
+    print("=== 정직성 가드 (문서 드리프트 검출·0원) ===")
+    print(f"스캔: {len(iter_md())} .md · 체크 {len(CHECKS)}종\n")
+    if not violations:
+        print("✅ 위반 0 — CANONICAL FACTS와 충돌하는 stale·과장·통화 드리프트 없음.")
+        return 0
+    for rel, i, name, why, snippet in violations:
+        print(f"🔴 [{name}] {rel}:{i}")
+        print(f"     사유: {why}")
+        print(f"     문구: …{snippet}…")
+    print(f"\n총 {len(violations)}건 위반. 정정 후 재실행(exit 1).")
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
