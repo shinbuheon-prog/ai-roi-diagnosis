@@ -37,6 +37,7 @@ STEPS = [
     ("교육 모듈 체이닝(dry)", ["roi_education_generator.py", "--sample", "mid-maturity", "--weak-axes", "E", "--dry-run"], None),
     ("A/B 표본·검정력", ["roi_ab_power.py"], "close"),
     ("프로젝트 P&L(대표 스탯)", ["roi_project_pnl.py"], "이익률"),
+    ("IRT vs 단순평균(순위 신뢰)", ["roi_irt_demo.py"], "IRT"),
     ("정직성 가드(문서 드리프트)", ["roi_honesty_guard.py"], "위반"),
 ]
 
