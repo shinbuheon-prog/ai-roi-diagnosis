@@ -61,7 +61,24 @@ AXIS_TO_SERVICE = {
 }
 
 
-def route(sample: dict) -> dict:
+# ── 해외법인 확장(CMKR 등) — 진단 코어는 범용·법인별 카탈로그/통화/주력제품만 config ──
+# 8원칙 진단·약축 매핑은 법인 무관(범용). 바뀌는 것 = cases base URL·주력 제품·통화·게이트.
+ENTITIES = {
+    "jp": {  # 本社 = 검증됨
+        "label": "本社(Classmethod Japan)", "base": "https://classmethod.jp/cases",
+        "verified": True, "primary": "AI-Starter(月20万円〜·정액)", "cur": "円",
+        "note": "cases 딥링크 WebFetch 검증·주력=AI-Starter/本業",
+    },
+    "kr": {  # CMKR = 구조는 동일·실 URL/재판매 라이선스는 게이트
+        "label": "CMKR(Classmethod Korea)", "base": None,
+        "verified": False, "primary": "AI-Starter 재판매(라이선스 게이트) 또는 CMKR 현지 서비스", "cur": "원",
+        "note": "⚠️ 카탈로그 URL·AI-Starter 재판매 라이선스·데이터 주권·현지어 진단=오너/조직 확인 게이트",
+    },
+}
+
+
+def route(sample: dict, entity: str = "jp") -> dict:
+    ent = ENTITIES.get(entity, ENTITIES["jp"])
     d = rule_diagnose(sample)
     weak = [l["axis"] for l in d["leaks_top2"]]
     services = []
@@ -74,11 +91,16 @@ def route(sample: dict) -> dict:
     ind = sample.get("industry", "ETC")
     gyoshu = INDUSTRY_TO_GYOSHU.get(ind, "全業種")
     top_svc = services[0] if services else "AWS"
-    base = "https://classmethod.jp/cases"
-    svc_url = f"{base}/{SERVICE_PATH.get(top_svc, 'category/ai')}/"     # ✅경로 기반 실 딥링크
-    ind_path = INDUSTRY_PATH.get(ind)
-    ind_url = f"{base}/{ind_path}/" if ind_path else f"{base}/ (業種 path 미확인)"
+    base = ent["base"]
+    if base:  # 검증된 법인(本社) = 실 딥링크
+        svc_url = f"{base}/{SERVICE_PATH.get(top_svc, 'category/ai')}/"
+        ind_path = INDUSTRY_PATH.get(ind)
+        ind_url = f"{base}/{ind_path}/" if ind_path else f"{base}/ (業種 path 미확인)"
+    else:     # 미검증 법인(CMKR 등) = 카탈로그 URL 게이트(날조 금지)
+        svc_url = f"[{entity} 카탈로그 URL 게이트] · 서비스={SERVICE_PATH.get(top_svc, 'category/ai')}"
+        ind_url = f"[{entity} 카탈로그 URL 게이트] · 業種={INDUSTRY_TO_GYOSHU.get(ind, '全業種')}"
     return {
+        "entity": ent["label"], "primary": ent["primary"], "entity_note": ent["note"],
         "maturity": d["grade"], "score": d["total_pct"],
         "weak_axes": [f"{a}·{AXIS_NAME.get(a,'')}" for a in weak],
         "gyoshu": gyoshu,
@@ -86,15 +108,23 @@ def route(sample: dict) -> dict:
         "case_link_service": svc_url,
         "case_link_industry": ind_url,
         "routed_services": services[:4],
-        "our_revenue": "②라우팅/모니터링 구독·④데이터 (라우팅 전환=본사 매출·크레딧=0번 게이트)",
+        "our_revenue": "②라우팅/모니터링 구독·④데이터 (라우팅 전환=법인 매출·크레딧=0번 게이트)",
     }
 
 
 def main() -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="지능형 수익 라우터(0원·📐·다법인)")
+    ap.add_argument("--entity", default="jp", choices=list(ENTITIES.keys()),
+                    help="법인: jp(本社·검증) / kr(CMKR·카탈로그 게이트)")
+    entity = ap.parse_args().entity
+    ent = ENTITIES[entity]
     samples = json.loads(SAMPLES_PATH.read_text(encoding="utf-8"))["samples"]
-    print("=== 지능형 수익 라우터 (진단→사례→본사 전 서비스 연계·0원·📐) ===")
+    print(f"=== 지능형 수익 라우터 · 법인={ent['label']} (0원·📐) ===")
+    print(f"주력 제품: {ent['primary']} · 통화: {ent['cur']}")
+    print(f"{'✅ 검증' if ent['verified'] else '⚠️ 게이트'}: {ent['note']}")
     for s in samples:
-        r = route(s)
+        r = route(s, entity)
         print(f"\n▶ {s['id']} [{r['gyoshu']}] — {r['maturity']}({r['score']}%) · 약축 {', '.join(r['weak_axes'])}")
         print(f"  사례 매칭: {r['case_match']}")
         print(f"  → 사례 딥링크(サービス): {r['case_link_service']}")
