@@ -29,6 +29,18 @@ INDUSTRY_TO_GYOSHU = {
     "IT_SW": "IT・インターネット", "FIN": "金融", "MFG": "機械・自動車",
     "RETAIL": "小売", "MED": "医療・ヘルスケア", "PUBLIC": "公共機関・公共サービス", "ETC": "全業種",
 }
+# 딥링크 경로(classmethod.jp/cases — 경로 기반 필터·WebFetch 확인). None=미확인→전체 폴백.
+INDUSTRY_PATH = {  # ✅확인: internet/finance/retail/medicalcare/publicservice
+    "IT_SW": "industry/internet", "FIN": "industry/finance", "RETAIL": "industry/retail",
+    "MED": "industry/medicalcare", "PUBLIC": "industry/publicservice", "MFG": None, "ETC": None,
+}
+SERVICE_PATH = {  # ✅확인: aws/data-analytics/ai/costcut · 나머지=근사 폴백
+    "データ分析": "category/data-analytics", "データ基盤構築": "category/data-analytics",
+    "AI": "category/ai", "生成AI技術支援": "category/ai", "CCoE構築支援": "category/ai",
+    "AI・ガバナンス": "category/ai", "組織支援": "category/ai",
+    "AWSコンサルティング": "category/aws", "運用代行": "category/aws", "AWS": "category/aws",
+    "AWSコスト最適化": "service/costcut",
+}
 # 약축(8원칙) → 본사 サービス(사례·카탈로그 매칭·실 taxonomy)
 AXIS_TO_SERVICE = {
     "A": ["データ分析", "AWSコスト最適化"],       # 지출 분해
@@ -52,14 +64,20 @@ def route(sample: dict) -> dict:
                 services.append(s)
     if d["total_pct"] < 40:
         services.append("組織支援(教育・研修)")
-    gyoshu = INDUSTRY_TO_GYOSHU.get(sample.get("industry", "ETC"), "全業種")
+    ind = sample.get("industry", "ETC")
+    gyoshu = INDUSTRY_TO_GYOSHU.get(ind, "全業種")
     top_svc = services[0] if services else "AWS"
+    base = "https://classmethod.jp/cases"
+    svc_url = f"{base}/{SERVICE_PATH.get(top_svc, 'category/ai')}/"     # ✅경로 기반 실 딥링크
+    ind_path = INDUSTRY_PATH.get(ind)
+    ind_url = f"{base}/{ind_path}/" if ind_path else f"{base}/ (業種 path 미확인)"
     return {
         "maturity": d["grade"], "score": d["total_pct"],
         "weak_axes": [f"{a}·{AXIS_NAME.get(a,'')}" for a in weak],
         "gyoshu": gyoshu,
         "case_match": f"{gyoshu} × {top_svc}",
-        "case_link": f"classmethod.jp/cases (필터: 業種={gyoshu} · サービス={top_svc}) ⚠️URL 파라미터 syntax 확인",
+        "case_link_service": svc_url,
+        "case_link_industry": ind_url,
         "routed_services": services[:4],
         "our_revenue": "②라우팅/모니터링 구독·④데이터 (라우팅 전환=본사 매출·크레딧=0번 게이트)",
     }
@@ -72,7 +90,8 @@ def main() -> int:
         r = route(s)
         print(f"\n▶ {s['id']} [{r['gyoshu']}] — {r['maturity']}({r['score']}%) · 약축 {', '.join(r['weak_axes'])}")
         print(f"  사례 매칭: {r['case_match']}")
-        print(f"  → 딥링크: {r['case_link']}")
+        print(f"  → 사례 딥링크(サービス): {r['case_link_service']}")
+        print(f"  → 사례 딥링크(業種):     {r['case_link_industry']}")
         print(f"  연계 서비스(본사 카탈로그): {' · '.join(r['routed_services'])}")
         print(f"  우리 수익: {r['our_revenue']}")
     print("\n⚠️ 휴리스틱·📐 — 사례 전달=본사 cases 필터 딥링크(DB 재구축 불요·URL syntax 확인)·크레딧=0번 게이트·우리 독립 수익=②④.")
