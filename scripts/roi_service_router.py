@@ -47,7 +47,20 @@ SERVICE_PATH = {  # ✅검증 경로(category: aws/data-analytics/ai/organizatio
     "Claude導入・活用支援": "category/ai", "セキュアアカウント": "service/security",
     "CCoE総合支援": "category/organization",
     "AI-Starter": "category/ai",  # 본사 실 제품(멀티모델 챗·앱호스팅·MCP)·스크린샷 확인 2026-07-01
+    "AI駆動開発支援": "category/ai",  # 본사 실 제품(생성AI 개발 가속·Claude Code/Kiro/Copilot)·라이트50万/스타터100万/엔터 要相談
 }
+
+# 성숙도 기반 제품 사다리(크로스셀/업셀) — 니즈는 있는데 「투자 대비 효율」 판단을 AI-Scan이 지원.
+# 저성숙=거버넌스부터(AI-Starter) / 중~고=개발 가속(AI駆動개발) / 파워유저=Claude Enterprise.
+def product_ladder(score: float) -> dict:
+    if score < 40:
+        return {"tier": "거버넌스 우선", "primary": "AI-Starter(月20万円〜)",
+                "why": "저성숙=シャドウIT·통제 부재 → 전사 안전 기반 먼저"}
+    if score < 70:
+        return {"tier": "개발 가속", "primary": "AI駆動開発支援(ライト50万/スターター100万円〜)",
+                "why": "거버넌스 어느정도→개발 리소스·内製化·실험문화 가속"}
+    return {"tier": "고도 활용", "primary": "AI駆動開発支援 + Claude Enterprise",
+            "why": "고성숙 파워유저→Agentic·복잡 자동화 업셀"}
 # 약축(8원칙) → 본사 수익 엔드포인트(2026-07 최신 영업자료 반영). 첫 항목=최신 상품.
 AXIS_TO_SERVICE = {
     "A": ["Members Cost Explorer", "データ分析"],        # 지출 분해 → AWS 비용 가시화(신규)
@@ -99,8 +112,10 @@ def route(sample: dict, entity: str = "jp") -> dict:
     else:     # 미검증 법인(CMKR 등) = 카탈로그 URL 게이트(날조 금지)
         svc_url = f"[{entity} 카탈로그 URL 게이트] · 서비스={SERVICE_PATH.get(top_svc, 'category/ai')}"
         ind_url = f"[{entity} 카탈로그 URL 게이트] · 業種={INDUSTRY_TO_GYOSHU.get(ind, '全業種')}"
+    ladder = product_ladder(d["total_pct"])
     return {
         "entity": ent["label"], "primary": ent["primary"], "entity_note": ent["note"],
+        "ladder_tier": ladder["tier"], "ladder_primary": ladder["primary"], "ladder_why": ladder["why"],
         "maturity": d["grade"], "score": d["total_pct"],
         "weak_axes": [f"{a}·{AXIS_NAME.get(a,'')}" for a in weak],
         "gyoshu": gyoshu,
@@ -130,6 +145,7 @@ def main() -> int:
         print(f"  → 사례 딥링크(サービス): {r['case_link_service']}")
         print(f"  → 사례 딥링크(業種):     {r['case_link_industry']}")
         print(f"  연계 서비스(본사 카탈로그): {' · '.join(r['routed_services'])}")
+        print(f"  ★ 제품 사다리[{r['ladder_tier']}]: {r['ladder_primary']} — {r['ladder_why']}")
         print(f"  우리 수익: {r['our_revenue']}")
     print("\n⚠️ 휴리스틱·📐 — 사례 전달=본사 cases 필터 딥링크(DB 재구축 불요·URL syntax 확인)·크레딧=0번 게이트·우리 독립 수익=②④.")
     return 0

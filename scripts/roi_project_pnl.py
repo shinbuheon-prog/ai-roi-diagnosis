@@ -22,7 +22,9 @@ except Exception:
     pass
 
 JPY_KRW = 9.5           # ¥1 ≈ 9.5원
-AISTARTER_JPY = 200000  # AI-Starter 月額 20万円〜(税別·공개 가격)
+AISTARTER_JPY = 200000   # AI-Starter 月額 20万円〜(税別·공개가·월)
+AIDRIVEN_LIGHT = 500000  # AI駆動開発支援 ライト 50万円〜(1회)
+AIDRIVEN_START = 1000000 # AI駆動開発支援 スターター 100万円〜(1회)
 
 
 def won(n: float) -> str:
@@ -81,6 +83,15 @@ def main() -> int:
         r = routing_projection(n, c)
         print(f"    {r['진단월']:>7} | {r['close율']*100:>6.0f}% | {r['전환건']:>6.0f} | {won(r['본사_월매출_기여']):>16}")
     print(f"    ⚠️ close율·진단량=📐(미실측). 본사 매출≠우리 창출(우리=②구독·④데이터). 크레딧 배분=0번 게이트.")
+
+    print(f"\n[3] 제품 사다리별 딜 사이즈 (크로스셀/업셀·공개가·📐)")
+    print(f"    저성숙 → AI-Starter {man_en(AISTARTER_JPY*JPY_KRW)}/월(정액·최소6개월)")
+    print(f"    중성숙 → AI駆動개발 ライト {man_en(AIDRIVEN_LIGHT*JPY_KRW)} / スターター {man_en(AIDRIVEN_START*JPY_KRW)}(1회)")
+    print(f"    고성숙 → AI駆動개발 + Claude Enterprise(업셀)")
+    print(f"    예: 진단 1,000/월·전환 5% = 50건 → 사다리 배분(저60%·중30%·고10%)")
+    aistarter = 50*0.6*AISTARTER_JPY*JPY_KRW
+    aidriven = 50*0.3*AIDRIVEN_START*JPY_KRW
+    print(f"      AI-Starter 30건×{man_en(AISTARTER_JPY*JPY_KRW)}/월 = {won(aistarter)}/월 + AI駆動개발 15건×{man_en(AIDRIVEN_START*JPY_KRW)} = {won(aidriven)}(1회·📐)")
 
     print(f"\n해석: 우리 프로젝트는 투자단계(매출0·정직 스탯으로 평가). 라우팅은 AI-Starter 실 정액가로")
     print(f"      매출 기여를 정량화(전환율은 close-rate A/B 게이트로 실측 필요·roi_ab_power.py).")
