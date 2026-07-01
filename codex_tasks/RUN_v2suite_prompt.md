@@ -104,6 +104,36 @@ codex exec "$(sed -n '/^\[프롬프트\]/,/^\[끝\]/p' codex_tasks/RUN_v2suite_p
 출력: verdict PASS|REFUTED (v3-1~v3-7별) · 근거(파일:라인) · 핵심 리스크 Top3 · 실측해야 할 것.
 [끝]
 
+## 재검증 v4 (v3 PASS 이후 신규 산출물 — AI-Scan·다솔루션·다법인·세일즈)
+> v3 전항 PASS 이후 대량 추가(AI Starter/AI駆動개발 통합·제품 사다리·다법인·P&L·네이밍·세일즈 시트·가드 HTML). 미검증 신규 주장 집중.
+
+[재검증v4]
+v3 회차(전항 PASS) 이후 추가/변경된 산출물을 REFUTE-first로 검증하라(AGENTS.md·"다분히 맞다" PASS 금지·근거 file:line). 직접 실행해 코드 대 주장 대조.
+
+직접 실행:
+  python scripts/roi_service_router.py            # 제품 사다리·SERVICE_PAGE URL
+  python scripts/roi_service_router.py --entity kr # 다법인 게이트(KR URL 날조 없나)
+  python scripts/roi_project_pnl.py               # 우리 P&L(매출0)·딜사이즈 투영
+  python scripts/roi_honesty_guard.py             # HTML 스캔(41 .md+13 .html·위반0)
+
+신규 주장 REFUTE 체크:
+- [v4-1 제품 사다리] `roi_service_router.py`(product_ladder): 성숙도 임계(40/70)·사다리 배분율(저60·중30·고10%)이 **근거 없는 예시=📐**로 라벨됐나? 「본사 매출≠우리 창출(②④)」 구분 유지되나?
+- [v4-2 SERVICE_PAGE URL] `roi_service_router.py`: `services/aidd/`·`services/generative-ai/ai-starter/`가 **실재**하나(직접 접속)? AI駆動개발 가격(ライト50万/スターター100万/엔터 要相談)이 페이지와 정합? 날조 URL 없나?
+- [v4-3 딜사이즈 P&L] `roi_project_pnl.py`: 우리 프로젝트 **매출0=투자단계** 정직 유지·**가짜 매출 입력 금지** 명시? 20万/50万/100万=공개가·전환율·배분=📐? 販管費·1인당 생산성 실 계산?
+- [v4-4 AI-Scan 정체성] `strategy/2026-07-01_AIScan_ROI의사결정도구…md`·`README`: 「투자 의사결정 지원 도구」 재정의가 **N=0인데 "돕는다"로 과장** 아닌가? 「니즈 있음」이 「수요 실측」으로 미끄러지지 않았나?
+- [v4-5 다법인 확장] `roi_service_router.py --entity`·`strategy/…해외법인영업확장.md`: KR(CMKR)이 **실 URL 날조 없이 게이트**(base=None) 처리됐나? AI-Starter **재판매 라이선스·데이터 주권=미확인 게이트** 명시? 네이밍 AI-Scan=확정.
+- [v4-6 대표 스탯 프레임] `strategy/…AIStarter통합…md`: 「売上/原価/販管費 연결 모델링 미반영이었음(REFUTE)→roi_project_pnl 신설로 채움」이 정직? 내부 철학 정합≠외부 수요 실측 구분?
+- [v4-7 세일즈 시트] `demo/sales_sheet_aiscan_{jp,kr}.html`: **가짜 도입사·날조 지표·가짜 별점 0**? AI-Starter 실적(三井住友トラストクラブ·コクヨ)=본사 실재? AI-Scan **파일럿 준비·전환율 未実測·PII0** 명시? JP=¥ 정당/KR=원화(¥금지)·CMKR 재판매 게이트?
+- [v4-8 정직성 가드] `roi_honesty_guard.py`: HTML 스캔이 **실제로 KR HTML ¥를 검출·JP는 통과**하나(가드가 무용지물 아닌가)? 로케일 판정 정확?
+- [v4-9 결과 시안] `demo/ai_roi_diagnosis_redesign_result_{kr,jp}.html`: 「5,600社」=출처 정확(Digital 5,600社)? 통화(KR ₩5,510,000=58만엔·JP ¥580,000) 정합·KR raw¥0? 성숙도/비용/벤치=전부 샘플 라벨·k익명 N<5 마스킹?
+
+회귀(이전과 동일?):
+  python scripts/roi_multiagent_diagnose.py
+  python scripts/roi_reproduce_all.py             # 14스텝 전 통과?
+
+출력: verdict PASS|REFUTED (v4-1~v4-9별) · 근거(파일:라인) · 핵심 리스크 Top3 · 실측해야 할 것.
+[끝]
+
 ## 끝나면
 결과 전문을 Claude Code 세션에 붙여넣으면 — REFUTED 항목은 그 자리에서 정정, PASS는 PROJECT_CONTEXT §3에 로깅(감사 루프).
 
