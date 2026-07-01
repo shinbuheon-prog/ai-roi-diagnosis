@@ -13,7 +13,7 @@
 |------|------|
 | `demo/` | 동작 데모 4쌍(KR/JP·noindex·API 0·무비용) — 진단 입구·수요 LP·깔때기·데이터엔진 |
 | `prompts/` | 진단 엔진 프롬프트 v1(8원칙 SYSTEM·JSON 스키마·정직성 규칙) |
-| `strategy/` | 사업구조 고도화(§9 v2·§9-7 R2 검증종합) + AI ROI 관점 구조화(heritage) |
+| `strategy/` | 사업구조 고도화(§9 v2·§9-7 R2 검증종합) + AI ROI 관점 구조화(heritage) + **데이터 가치사슬**(무엇→누구→값매김·P1→P3 등반) |
 | `product/` | 데이터엔진 누적 DB 스케치(린 구현·k-익명성) |
 | `cac2/` | CAC2 재프레임 제안(미용 검증→AI 운영 ROI 도구) |
 | `codex_tasks/` | Codex 교차벤더 검증 태스크 2종(REFUTE-first) |
