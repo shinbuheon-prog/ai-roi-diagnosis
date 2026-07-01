@@ -64,26 +64,46 @@ CHECKS = [
 ]
 
 
-def iter_md() -> list[Path]:
+def iter_files() -> list[Path]:
     out = []
-    for p in ROOT.rglob("*.md"):
-        if any(part in SKIP_DIRS for part in p.parts):
-            continue
-        out.append(p)
+    for pat in ("*.md", "*.html"):
+        for p in ROOT.rglob(pat):
+            if any(part in SKIP_DIRS for part in p.parts):
+                continue
+            out.append(p)
     return sorted(out)
+
+
+def is_kr_doc(path: Path, text: str) -> bool:
+    """¥ 검사 대상(KR 문서)인가. JP는 ¥ 정당→제외."""
+    if path.suffix == ".md":
+        return path.name not in YEN_EXEMPT_FILES        # 규칙 서술 파일(AGENTS/CLAUDE)만 제외
+    # .html: lang 속성/파일명으로 로케일 판정. JP(ja/_jp)=제외, 그 외(ko/_kr/불명)=엄격.
+    head = text[:400]
+    if 'lang="ja"' in head or path.stem.endswith("_jp"):
+        return False
+    return True
 
 
 def main() -> int:
     violations = []
-    for path in iter_md():
+    files = iter_files()
+    n_md = sum(1 for p in files if p.suffix == ".md")
+    n_html = sum(1 for p in files if p.suffix == ".html")
+    for path in files:
         rel = path.relative_to(ROOT).as_posix()
         try:
-            lines = path.read_text(encoding="utf-8").splitlines()
+            text = path.read_text(encoding="utf-8")
         except Exception:
             continue
+        lines = text.splitlines()
+        kr = is_kr_doc(path, text)
         for name, rx, why, allow in CHECKS:
-            if name.startswith("KR") and path.name in YEN_EXEMPT_FILES:
-                continue
+            is_yen = name.startswith("KR")
+            if is_yen and not kr:
+                continue                                 # JP 문서/규칙파일=¥ 검사 제외
+            if not is_yen and path.suffix != ".md":
+                continue                                 # 과장/stale 체크는 .md 문서에만
             for i, line in enumerate(lines, 1):
                 if any(g in line for g in GLOBAL_ALLOW):
                     continue  # 가드/규칙 메타서술 라인 — 패턴 인용이지 위반 아님
@@ -91,7 +111,7 @@ def main() -> int:
                     violations.append((rel, i, name, why, line.strip()[:90]))
 
     print("=== 정직성 가드 (문서 드리프트 검출·0원) ===")
-    print(f"스캔: {len(iter_md())} .md · 체크 {len(CHECKS)}종\n")
+    print(f"스캔: {n_md} .md + {n_html} .html(KR 로케일만 ¥검사) · 체크 {len(CHECKS)}종\n")
     if not violations:
         print("✅ 위반 0 — CANONICAL FACTS와 충돌하는 stale·과장·통화 드리프트 없음.")
         return 0
