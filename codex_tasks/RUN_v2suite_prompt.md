@@ -134,6 +134,33 @@ v3 회차(전항 PASS) 이후 추가/변경된 산출물을 REFUTE-first로 검�
 출력: verdict PASS|REFUTED (v4-1~v4-9별) · 근거(파일:라인) · 핵심 리스크 Top3 · 실측해야 할 것.
 [끝]
 
+## 재검증 v5 (v4 PASS 이후 — 외부 차용·방법론·정직 라우팅)
+> v4 이후 누적: IRT/평가실패 스케일링·평가 계산기·의료 삼자 모델·4키워드·검증 매트릭스·측정+목표 라우팅·データ初期診断·뚱냥이. 차용의 과장·미측정을 REFUTE.
+
+[재검증v5]
+v4 회차(전항 PASS) 이후 추가된 외부 차용·방법론·라우팅을 REFUTE-first로 검증하라(AGENTS.md·"다분히 맞다" PASS 금지·근거 file:line). 직접 실행.
+
+직접 실행:
+  python scripts/roi_irt_demo.py                  # IRT vs 단순평균 순위붕괴
+  python scripts/roi_irt_demo.py --calc           # 계산기 차용(Δ Rank·74%)
+  python scripts/roi_service_router.py            # 측정 기반만(AI-Starter/본업)
+  python scripts/roi_service_router.py --goal dev  # 목표 기반(명시 시만)
+  python scripts/roi_reproduce_all.py             # 15스텝 전 통과?
+
+신규 주장 REFUTE 체크:
+- [v5-1 IRT/평가실패] `roi_irt_demo.py`·`strategy/…IRT…md`: 논문(2605.11205) 인용 정확? 우리 결함 주장(total_pct=단순합산·벤치=단순평균=논문 실패조건)이 정직? IRT 효과=**합성·항목모수 기지·실 캘리브레이션 게이트**로 한정? moat **partial-REFUTE**(1/√N만으론 불충분)가 정직?
+- [v5-2 계산기 74%] `roi_irt_demo.py --calc`: **|Δ Rank|>2=74%**가 **합성 조건(커버리지60·격차2.0)의 산물**로 라벨됐나? 실측·실 순위 아님 명시? 실 a/b(EM)=데이터 게이트?
+- [v5-3 삼자/免責] `strategy/…삼자…md`·결과시안: 의료 사례(로드먼)=**차용 analogy(우리 검증 아님·인용)**로 한정? 免責 재프레임(양날→강점)이 과장 아닌가? 「정보부족 시 우위」=**가설·미측정** 명시? 免責이 결과시안 kr/jp에 실재?
+- [v5-4 4키워드] `strategy/…4키워드…md`: ②팩트체크·③협업모델=**중복 폐기**가 정직(예스맨 아님)? ④AI수용과정=**신규 코드 0·효과 📐**? ①교차검증=데이터 게이트?
+- [v5-5 검증 매트릭스 R1] `strategy/…검증매트릭스…md`·`roi_service_router.py`: **8원칙이 개발/데이터/ML 니즈 미측정**을 정직 인정? 라우터 caveat 실제 코드에 반영(성숙도≠니즈 특정)?
+- [v5-6 측정+목표 라우팅] `roi_service_router.py`(route_recommend): 저성숙=AI-Starter(측정)·거버넌스 양호=**본업 심화**(AI駆動개발 자동 안 함)·개발/데이터=**--goal 명시 시만**「8원칙 미측정」 라벨? 세일즈 시트 jp/kr도 측정+목표 2단으로 일관(성숙도 3단 잔재 없나)?
+- [v5-7 データ初期診断] `strategy/…데이터초기진단…md`: URL 실재? 흡수 차별=**렌즈**(데이터 적합성 vs AI 비용)? 퍼널 본사 검증=**모델 타당성이지 우리 수요 실측 아님**? 免責 미러링 출처?
+- [v5-8 뚱냥이] `strategy/…뚱냥이…md`: 귀여운 마스코트=**B2B 신뢰 상충 미차용**으로 정직 한정? ambient 모니터=**신규 코드 0·구현 아님**? 서사 차용이 과장 아닌가?
+- [v5-9 통화·정직 회귀] KR .md/.html raw 엔기호 0(JP 제외)? 전 신규 수치(74%·Δ+0.04·20万/50万/100万·5,600社以上) 출처·📐 라벨? 가드 41+ .md·13+ .html 위반 0?
+
+출력: verdict PASS|REFUTED (v5-1~v5-9별)·근거(파일:라인)·핵심 리스크 Top3·실측해야 할 것.
+[끝]
+
 ## 끝나면
 결과 전문을 Claude Code 세션에 붙여넣으면 — REFUTED 항목은 그 자리에서 정정, PASS는 PROJECT_CONTEXT §3에 로깅(감사 루프).
 
