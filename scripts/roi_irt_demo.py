@@ -87,7 +87,56 @@ def trial(n: int, coverage: float, diff_gap: float, seed: int) -> tuple[float, f
     return spearman(simple, true_theta), spearman(irt, true_theta)
 
 
+def calc_view(n: int, coverage: float, diff_gap: float, seed: int) -> None:
+    """계산기 차용 — 벤치 매트릭스(org×8축) 진단: Avg/IRT 순위·Δ Rank·항목 b·커버리지.
+    (github testofschool 인터랙티브 계산기의 |Δ Rank|>2 강조 방식 차용)."""
+    rng = random.Random(seed)
+    b = [(-diff_gap + 2 * diff_gap * j / (N_AXES - 1)) for j in range(N_AXES)]
+    rows = []
+    for i in range(n):
+        th = rng.gauss(0, 1)
+        obs = []
+        for j in range(N_AXES):
+            if rng.random() <= coverage:
+                p = logistic(1.4 * (th - b[j]))
+                obs.append((j, 1 if rng.random() < p else 0))
+        if not obs:
+            obs = [(0, 0)]
+        rows.append({"i": i, "true": th, "avg": sum(c for _, c in obs) / len(obs),
+                     "irt": theta_mle(obs, b), "cov": len(obs) / N_AXES})
+    avg_order = sorted(range(n), key=lambda k: -rows[k]["avg"])
+    irt_order = sorted(range(n), key=lambda k: -rows[k]["irt"])
+    for r, k in enumerate(avg_order, 1):
+        rows[k]["avg_rank"] = r
+    for r, k in enumerate(irt_order, 1):
+        rows[k]["irt_rank"] = r
+    flagged = 0
+    print("=== 계산기 차용 — 벤치 순위 신뢰도 진단 (org×8축·0원·합성·📐) ===")
+    print(f"커버리지 {coverage*100:.0f}% · 난이도격차 {diff_gap} · org {n}\n")
+    print(f"{'org':>4} | {'Avg점수':>7} | {'Avg순위':>7} | {'IRTθ':>6} | {'IRT순위':>7} | {'ΔRank':>6} | flag")
+    for k in avg_order[:10]:
+        d = rows[k]["avg_rank"] - rows[k]["irt_rank"]
+        flag = "⚠️>2" if abs(d) > 2 else ""
+        print(f"{k:>4} | {rows[k]['avg']:>7.2f} | {rows[k]['avg_rank']:>7} | {rows[k]['irt']:>6.2f} | {rows[k]['irt_rank']:>7} | {d:>+6} | {flag}")
+    for k in range(n):
+        if abs(rows[k]["avg_rank"] - rows[k]["irt_rank"]) > 2:
+            flagged += 1
+    print(f"\n항목(8축) 난이도 b: " + " ".join(f"A{j}:{b[j]:+.1f}" for j in range(N_AXES)))
+    print(f"|Δ Rank|>2 (단순평균 순위 신뢰불가) = **{flagged}/{n} org** ({flagged/n*100:.0f}%)")
+    print("→ 차용 포인트: Δ Rank 플래그로 **단순 벤치가 틀리는 org를 특정**·항목 b로 문항 품질.")
+    print("⚠️ 합성·항목모수 기지·실 a/b 캘리브레이션(EM)=실 응답 데이터 게이트(N=0).")
+
+
 def main() -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="IRT vs 단순평균(0원·📐)")
+    ap.add_argument("--calc", action="store_true", help="계산기 차용: 벤치 매트릭스 순위 진단")
+    ap.add_argument("--coverage", type=float, default=0.6)
+    ap.add_argument("--diff-gap", type=float, default=2.0)
+    args = ap.parse_args()
+    if args.calc:
+        calc_view(200, args.coverage, args.diff_gap, seed=42)
+        return 0
     print("=== IRT vs 단순평균 — 진단·벤치 순위 신뢰도 (0원·합성·📐) ===")
     print("차용: Scaling Law of Evaluation Failure(2605.11205). 참 θ와 순위 상관(스피어만·↑좋음)\n")
     print(f"{'커버리지':>8} | {'난이도격차':>9} | {'단순평균 ρ':>11} | {'IRT ρ':>8} | 판정")
