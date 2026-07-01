@@ -55,6 +55,9 @@ SERVICE_PAGE = {
     "AI-Starter": "https://classmethod.jp/services/generative-ai/ai-starter/",  # ✅확인
     "AI駆動開発支援": "https://classmethod.jp/services/aidd/",                     # ✅확인(가격 정합)
     "AI駆動インフラ開発": "https://classmethod.jp/aws/services/aidd-infra/",       # ✅확인(보너스)
+    # 데이터/ML 트랙(병렬 진단·본사 실 제품·WebFetch 확인 2026-07-01) — AI-Scan과 다른 렌즈(데이터 적합성)
+    "データ初期診断": "https://classmethod.jp/services/machine-learning/data-assessment/",  # ✅ML 전 데이터 진단→레포트→유상 서포트
+    "機械学習モデル活用": "https://classmethod.jp/services/machine-learning/",              # ✅SageMaker·Personalize·Forecast 등
 }
 
 # 성숙도 기반 제품 사다리(크로스셀/업셀) — 니즈는 있는데 「투자 대비 효율」 판단을 AI-Scan이 지원.
