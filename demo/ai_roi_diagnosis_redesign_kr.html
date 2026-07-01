@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>AI 거버넌스 8원칙 자율 진단 도구 (Gemini 리디자인 시안·비기능)</title>
+  <!--
+    출처: Gemini UI/UX 산출물(2026-07-01) 진단 입구 시안. 감사 후 채택.
+    ※ 이것은 '비주얼 리디자인 시안'이다 — 실 8문항 엔진·스코어링·pilot_id 해시는
+      기능 데모(ai_roi_diagnosis_kr.html)에 있고 여기엔 미배선. 디자인 방향 비교용.
+    감사 반영: noindex 추가·PII 0 유지·외부 CDN 0·통화 규칙(이 화면은 통화 미노출).
+  -->
+  <style>
+    :root {
+      --color-mint-primary: #0c7b6e;
+      --color-mint-hover: #0a665b;
+      --color-mint-light: #e6f4f2;
+      --color-gold-accent: #b88d00;
+      --color-neutral-dark: #1e293b;
+      --color-neutral-muted: #64748b;
+      --color-neutral-light: #f8fafc;
+      --color-neutral-border: #e2e8f0;
+      --color-white: #ffffff;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans KR", "Noto Sans JP", sans-serif;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-full: 9999px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-family);
+      background-color: var(--color-neutral-light);
+      color: var(--color-neutral-dark);
+      line-height: 1.6;
+      padding: var(--space-4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app-wrapper {
+      width: 100%;
+      max-width: 600px;
+      background-color: var(--color-white);
+      border: 1.5px solid var(--color-neutral-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+    .locale-bar { display: flex; justify-content: flex-end; gap: var(--space-2); margin-bottom: var(--space-4); }
+    .locale-button {
+      background: none; border: 1.5px solid var(--color-neutral-border);
+      padding: 6px 12px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+      border-radius: var(--radius-sm); color: var(--color-neutral-muted); transition: all 0.15s ease;
+    }
+    .locale-button.active { border-color: var(--color-mint-primary); color: var(--color-mint-primary); background-color: var(--color-mint-light); }
+    .app-header { text-align: center; margin-bottom: var(--space-6); }
+    .app-title { font-size: 1.5rem; font-weight: 800; color: var(--color-neutral-dark); margin-bottom: var(--space-2); letter-spacing: -0.025em; }
+    .app-subtitle { font-size: 0.875rem; color: var(--color-neutral-muted); }
+    .progress-wrapper { margin-bottom: var(--space-6); }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; color: var(--color-neutral-muted); margin-bottom: var(--space-2); }
+    .progress-track { height: 8px; background-color: var(--color-neutral-border); border-radius: var(--radius-full); overflow: hidden; }
+    .progress-fill { width: 37.5%; height: 100%; background-color: var(--color-mint-primary); border-radius: var(--radius-full); transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .question-card { margin-bottom: var(--space-6); }
+    .question-headline { font-size: 1.125rem; font-weight: 700; margin-bottom: var(--space-4); color: var(--color-neutral-dark); line-height: 1.4; }
+    .choices-stack { display: flex; flex-direction: column; gap: var(--space-2); }
+    .choice-container { position: relative; }
+    .choice-native-input { position: absolute; opacity: 0; width: 100%; height: 100%; top: 0; left: 0; cursor: pointer; z-index: 2; }
+    .choice-visual-card {
+      display: block; padding: var(--space-4); border: 1.5px solid var(--color-neutral-border);
+      border-radius: var(--radius-md); font-size: 0.95rem; font-weight: 500;
+      background-color: var(--color-white); transition: all 0.15s ease-in-out;
+    }
+    .choice-native-input:hover + .choice-visual-card { border-color: var(--color-mint-primary); background-color: var(--color-neutral-light); }
+    .choice-native-input:checked + .choice-visual-card { border-color: var(--color-mint-primary); background-color: var(--color-mint-light); font-weight: 600; }
+    .choice-native-input:focus-visible + .choice-visual-card { outline: 3px solid var(--color-mint-light); outline-offset: 2px; }
+    .action-panel { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); margin-bottom: var(--space-6); }
+    .button-link {
+      background: none; border: 1px solid transparent; color: var(--color-neutral-muted);
+      font-size: 0.875rem; font-weight: 600; cursor: pointer; padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-sm); transition: all 0.15s ease;
+    }
+    .button-link:hover { color: var(--color-neutral-dark); background-color: var(--color-neutral-light); }
+    .button-primary {
+      background-color: var(--color-mint-primary); color: var(--color-white); border: none;
+      padding: var(--space-3) var(--space-6); font-size: 0.95rem; font-weight: 700;
+      border-radius: var(--radius-md); cursor: pointer; transition: background-color 0.15s ease;
+    }
+    .button-primary:hover { background-color: var(--color-mint-hover); }
+    .guardrail-banner { border-top: 1.5px solid var(--color-neutral-border); padding-top: var(--space-4); display: flex; gap: var(--space-2); }
+    .guardrail-icon { fill: var(--color-neutral-muted); width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; }
+    .guardrail-text { font-size: 0.75rem; color: var(--color-neutral-muted); line-height: 1.5; }
+    .lang-kr .jp-only, .lang-jp .kr-only { display: none !important; }
+  </style>
+</head>
+<body class="lang-kr" id="app-root-body">
+  <main class="app-wrapper" aria-label="AI거버넌스 자율 진단 인터페이스">
+    <div class="locale-bar">
+      <button class="locale-button active" id="lang-switch-kr" onclick="toggleLocale('kr')" aria-label="한국어 화면으로 전환">KR</button>
+      <button class="locale-button" id="lang-switch-jp" onclick="toggleLocale('jp')" aria-label="日本語画面へ切り替え">JP</button>
+    </div>
+    <header class="app-header">
+      <h1 class="app-title kr-only">AI 운영 거버넌스 8원칙 진단</h1>
+      <h1 class="app-title jp-only">AI運用ガバナンス8原則診断</h1>
+      <p class="app-subtitle kr-only">불필요한 클라우드 및 API 모델 지출 리스크를 자율 탐지합니다.</p>
+      <p class="app-subtitle jp-only">無駄なクラウドおよびAPIモデルの支出リスクを自動的に検出します。</p>
+    </header>
+    <section class="progress-wrapper" aria-label="진단 질문 단계 및 진행률 안내">
+      <div class="progress-meta">
+        <span class="kr-only">진단 진행: 3단계 / 8단계 완료</span>
+        <span class="jp-only">進行段階: 3 / 8 設問完了</span>
+        <span>37.5%</span>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill"></div></div>
+    </section>
+    <section class="question-card" aria-label="현재 활성 상태 질문 내용">
+      <h2 class="question-headline kr-only">Q3. 현재 사내 프로젝트 개발 단계에서 생성형 AI 모델을 지정하고 선택하는 일관된 기준은 무엇입니까?</h2>
+      <h2 class="question-headline jp-only">Q3. 現在、社内プロジェクト開発において生成AIモデルを選択する一貫した基準は何ですか？</h2>
+      <div class="choices-stack">
+        <div class="choice-container">
+          <input type="radio" name="axis-choice" id="choice-1" class="choice-native-input" value="A">
+          <label for="choice-1" class="choice-visual-card">
+            <span class="kr-only">A) 특별한 내부 조건 없이, 성능이 가장 뛰어난 최고 단가의 폐쇄형 모델 API(예: 상용 최상위 LLM)를 전사적으로 일관 적용한다.</span>
+            <span class="jp-only">A) 特別な基準はなく、最高性能かつ最高単価の外部APIモデルを全社に一律適用している。</span>
+          </label>
+        </div>
+        <div class="choice-container">
+          <input type="radio" name="axis-choice" id="choice-2" class="choice-native-input" value="B">
+          <label for="choice-2" class="choice-visual-card">
+            <span class="kr-only">B) 구체적인 표준 가이드라인이 부재하여, 개별 엔지니어들이 업무 진행 편의에 따라 즉흥적으로 선택하여 적용한다.</span>
+            <span class="jp-only">B) 明文化された基準がなく、各開発者がその時々の業務のしやすさに基づいて個別に判断している。</span>
+          </label>
+        </div>
+        <div class="choice-container">
+          <input type="radio" name="axis-choice" id="choice-3" class="choice-native-input" value="C">
+          <label for="choice-3" class="choice-visual-card">
+            <span class="kr-only">C) 해결 과제가 필요로 하는 지연 시간, 허용 예산 범위를 객관화하여 그에 최적인 상용 모델 세그먼트를 맵핑해 호출한다.</span>
+            <span class="jp-only">C) タスクが要求する遅延時間や許容コストを客観化し、要件に合致した最適な商用モデルを選択・使用している。</span>
+          </label>
+        </div>
+        <div class="choice-container">
+          <input type="radio" name="axis-choice" id="choice-4" class="choice-native-input" value="D">
+          <label for="choice-4" class="choice-visual-card">
+            <span class="kr-only">D) 비용 효율 및 보안 극대화를 통제하기 위해, 오픈소스 경량 모델(SLM) 영역과 상용 고성능 API 레이어를 분할 라우팅한다.</span>
+            <span class="jp-only">D) コスト効率とセキュリティ向上のため、軽量オープンソースモデル（SLM）と商用モデルを適切にルーティングしている。</span>
+          </label>
+        </div>
+      </div>
+    </section>
+    <section class="action-panel" aria-label="진단 컨트롤">
+      <button class="button-link" onclick="alert('건너뛰기(시안)')" aria-label="이번 질문을 넘기고 다음 문항 보기">
+        <span class="kr-only">이 문항 건너뛰기</span>
+        <span class="jp-only">この設問をスキップ</span>
+      </button>
+      <button class="button-primary" onclick="alert('로컬 임시 저장 후 다음 문항(시안)')" aria-label="선택 값을 제출하고 다음 단계로 진행">
+        <span class="kr-only">다음 문항으로 계속하기 ➜</span>
+        <span class="jp-only">次の設問に進む ➜</span>
+      </button>
+    </section>
+    <footer class="guardrail-banner">
+      <svg class="guardrail-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+      </svg>
+      <div class="guardrail-text">
+        <span class="kr-only">개인정보 보호 정책 고지: 본 시스템은 이메일이나 기업 식별 정보를 절대 요구하거나 백엔드로 유출하지 않는 로컬 디바이스 독립 연산 모듈로 안전하게 보호됩니다.</span>
+        <span class="jp-only">個人情報保護方針: 本ツールは、メールアドレスや企業名などの収集を一切行わず、お使いのブラウザ内部でのみ演算が完結する安全な仕組みを採用しています。</span>
+      </div>
+    </footer>
+  </main>
+  <script>
+    function toggleLocale(langCode) {
+      const bodyNode = document.getElementById('app-root-body');
+      const switchKr = document.getElementById('lang-switch-kr');
+      const switchJp = document.getElementById('lang-switch-jp');
+      if (langCode === 'kr') {
+        bodyNode.className = 'lang-kr';
+        switchKr.classList.add('active');
+        switchJp.classList.remove('active');
+      } else {
+        bodyNode.className = 'lang-jp';
+        switchJp.classList.add('active');
+        switchKr.classList.remove('active');
+      }
+    }
+  </script>
+</body>
+</html>
