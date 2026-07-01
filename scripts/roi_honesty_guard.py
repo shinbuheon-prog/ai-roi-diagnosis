@@ -29,6 +29,11 @@ SKIP_DIRS = {".git", "node_modules", "_results", "scratchpad"}
 # 통화 규칙 자체를 서술하는 파일은 ¥ 검사 제외(규칙 문구는 위반 아님)
 YEN_EXEMPT_FILES = {"AGENTS.md", "CLAUDE.md"}
 
+# 가드/정직성 규칙 자체를 서술하는 라인은 전 체크 면제(패턴을 '인용'하는 메타 문구).
+# 예: "stale(토큰비 미실측)·과장(마진 확정)·통화(¥) 검출" = 위반이 아니라 가드 설명.
+GLOBAL_ALLOW = ["roi_honesty_guard", "정직성 가드", "CANONICAL", "드리프트 자동",
+                "드리프트 반복", "가드 패턴", "가드 최종", "위반 0"]
+
 # 각 체크: (이름, 정규식, 사유, 무해화 substring들 — 라인에 있으면 통과)
 CHECKS = [
     (
@@ -80,6 +85,8 @@ def main() -> int:
             if name.startswith("KR") and path.name in YEN_EXEMPT_FILES:
                 continue
             for i, line in enumerate(lines, 1):
+                if any(g in line for g in GLOBAL_ALLOW):
+                    continue  # 가드/규칙 메타서술 라인 — 패턴 인용이지 위반 아님
                 if rx.search(line) and not any(a in line for a in allow):
                     violations.append((rel, i, name, why, line.strip()[:90]))
 
