@@ -60,20 +60,27 @@ SERVICE_PAGE = {
     "機械学習モデル活用": "https://classmethod.jp/services/machine-learning/",              # ✅SageMaker·Personalize·Forecast 등
 }
 
-# 성숙도 기반 제품 사다리(크로스셀/업셀) — 니즈는 있는데 「투자 대비 효율」 판단을 AI-Scan이 지원.
-# 저성숙=거버넌스부터(AI-Starter) / 중~고=개발 가속(AI駆動개발) / 파워유저=Claude Enterprise.
-def product_ladder(score: float) -> dict:
-    if score < 40:
-        return {"tier": "거버넌스 우선", "primary": "AI-Starter(月20万円〜)",
-                "why": "저성숙=シャドウIT·통제 부재 → 전사 안전 기반 먼저",
-                "page": SERVICE_PAGE["AI-Starter"]}
-    if score < 70:
-        return {"tier": "개발 가속", "primary": "AI駆動開発支援(ライト50万/スターター100万円〜)",
-                "why": "거버넌스 어느정도→개발 리소스·内製化·실험문화 가속",
-                "page": SERVICE_PAGE["AI駆動開発支援"]}
-    return {"tier": "고도 활용", "primary": "AI駆動開発支援 + Claude Enterprise",
-            "why": "고성숙 파워유저→Agentic·복잡 자동화 업셀",
-            "page": SERVICE_PAGE["AI駆動開発支援"]}
+# 정직 라우팅(검증 R1 반영): **측정 기반**(8원칙→AI-Starter/본업)과 **목표 기반**(명시 입력 시만) 분리.
+# 8원칙은 AI 운영 비용 거버넌스만 측정 → 개발/데이터/ML 니즈는 성숙도로 추정 금지·목표 입력 있을 때만 안내.
+GOAL_SERVICES = {
+    "dev":  ("AI駆動開発支援(ライト50万/スターター100万円〜)", SERVICE_PAGE["AI駆動開発支援"]),
+    "data": ("データ初期診断→機械学習モデル活用", SERVICE_PAGE["データ初期診断"]),
+    "ml":   ("機械学習モデル活用(SageMaker等)", SERVICE_PAGE["機械学習モデル活用"]),
+}
+
+
+def route_recommend(score: float, goal: str | None = None) -> dict:
+    if score < 40:  # 8원칙 H/A/G 결손=거버넌스 갭이 **진단에서 측정됨** → AI-Starter 근거 있음
+        m = {"tier": "거버넌스 우선(측정)", "primary": "AI-Starter(月20万円〜)",
+             "why": "8원칙 H/A/G 결손=통제·비용 갭이 진단에서 측정됨", "page": SERVICE_PAGE["AI-Starter"]}
+    else:           # 비용 거버넌스 양호 → AI-Starter 급하지 않음(추가 투자는 목표에 따라)
+        m = {"tier": "거버넌스 양호(측정)", "primary": "본업 심화·유지(AI-Starter 급하지 않음)",
+             "why": "비용 거버넌스 결손 낮음 → 추가 투자는 목표(개발/데이터) 확인 후", "page": None}
+    g = None
+    if goal in GOAL_SERVICES:  # 8원칙이 못 재는 니즈 = 명시적 목표 입력 있을 때만(성숙도 추정 아님)
+        name, page = GOAL_SERVICES[goal]
+        g = {"primary": name, "page": page, "note": "목표 입력 기반(8원칙 미측정·성숙도 추정 아님)"}
+    return {"measured": m, "goal": g}
 # 약축(8원칙) → 본사 수익 엔드포인트(2026-07 최신 영업자료 반영). 첫 항목=최신 상품.
 AXIS_TO_SERVICE = {
     "A": ["Members Cost Explorer", "データ分析"],        # 지출 분해 → AWS 비용 가시화(신규)
@@ -103,7 +110,7 @@ ENTITIES = {
 }
 
 
-def route(sample: dict, entity: str = "jp") -> dict:
+def route(sample: dict, entity: str = "jp", goal: str | None = None) -> dict:
     ent = ENTITIES.get(entity, ENTITIES["jp"])
     d = rule_diagnose(sample)
     weak = [l["axis"] for l in d["leaks_top2"]]
@@ -125,10 +132,11 @@ def route(sample: dict, entity: str = "jp") -> dict:
     else:     # 미검증 법인(CMKR 등) = 카탈로그 URL 게이트(날조 금지)
         svc_url = f"[{entity} 카탈로그 URL 게이트] · 서비스={SERVICE_PATH.get(top_svc, 'category/ai')}"
         ind_url = f"[{entity} 카탈로그 URL 게이트] · 業種={INDUSTRY_TO_GYOSHU.get(ind, '全業種')}"
-    ladder = product_ladder(d["total_pct"])
+    rec = route_recommend(d["total_pct"], goal)
     return {
         "entity": ent["label"], "primary": ent["primary"], "entity_note": ent["note"],
-        "ladder_tier": ladder["tier"], "ladder_primary": ladder["primary"], "ladder_why": ladder["why"], "ladder_page": ladder["page"],
+        "m_tier": rec["measured"]["tier"], "m_primary": rec["measured"]["primary"],
+        "m_why": rec["measured"]["why"], "m_page": rec["measured"]["page"], "goal_rec": rec["goal"],
         "maturity": d["grade"], "score": d["total_pct"],
         "weak_axes": [f"{a}·{AXIS_NAME.get(a,'')}" for a in weak],
         "gyoshu": gyoshu,
@@ -145,21 +153,28 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="지능형 수익 라우터(0원·📐·다법인)")
     ap.add_argument("--entity", default="jp", choices=list(ENTITIES.keys()),
                     help="법인: jp(本社·검증) / kr(CMKR·카탈로그 게이트)")
-    entity = ap.parse_args().entity
+    ap.add_argument("--goal", default=None, choices=list(GOAL_SERVICES.keys()),
+                    help="명시적 목표(진단 미측정): dev(개발) / data(데이터) / ml(기계학습)")
+    args = ap.parse_args()
+    entity, goal = args.entity, args.goal
     ent = ENTITIES[entity]
     samples = json.loads(SAMPLES_PATH.read_text(encoding="utf-8"))["samples"]
     print(f"=== 지능형 수익 라우터 · 법인={ent['label']} (0원·📐) ===")
     print(f"주력 제품: {ent['primary']} · 통화: {ent['cur']}")
     print(f"{'✅ 검증' if ent['verified'] else '⚠️ 게이트'}: {ent['note']}")
     for s in samples:
-        r = route(s, entity)
+        r = route(s, entity, goal)
         print(f"\n▶ {s['id']} [{r['gyoshu']}] — {r['maturity']}({r['score']}%) · 약축 {', '.join(r['weak_axes'])}")
         print(f"  사례 매칭: {r['case_match']}")
         print(f"  → 사례 딥링크(サービス): {r['case_link_service']}")
         print(f"  → 사례 딥링크(業種):     {r['case_link_industry']}")
         print(f"  연계 서비스(본사 카탈로그): {' · '.join(r['routed_services'])}")
-        print(f"  ★ 제품 사다리[{r['ladder_tier']}]: {r['ladder_primary']} — {r['ladder_why']}")
-        print(f"      → {r['ladder_page']}")
+        print(f"  ★ 측정 기반[{r['m_tier']}]: {r['m_primary']} — {r['m_why']}")
+        if r['m_page']:
+            print(f"      → {r['m_page']}")
+        if r['goal_rec']:
+            print(f"  ★ 목표 기반: {r['goal_rec']['primary']} ({r['goal_rec']['note']})")
+            print(f"      → {r['goal_rec']['page']}")
         print(f"  우리 수익: {r['our_revenue']}")
     print("\n⚠️ 휴리스틱·📐 — 사례 전달=본사 cases 필터 딥링크(DB 재구축 불요·URL syntax 확인)·크레딧=0번 게이트·우리 독립 수익=②④.")
     print("⚠️ 정합 caveat(검증 R1): 사다리=**성숙도 휴리스틱**. 8원칙은 AI 운영 비용만 측정 → 개발(AI駆動개발)·데이터(データ初期診断) 니즈는 진단이 감지 못 함. 그 라우팅은 **명시적 목표 입력** 있을 때만 유효(성숙도 추정≠니즈 특정).")
