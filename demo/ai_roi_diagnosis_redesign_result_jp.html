@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>AI-Scan 診断結果 ＋ 業種ベンチマーク（リデザイン試案・非機能）</title>
+  <!--
+    KR結果試案(ai_roi_diagnosis_redesign_result_kr.html)のJPミラー。感査修正C1〜C4反映。
+    通貨: JP=¥使用可(¥580,000=約58万円). C3 サービス=実カタログ名. C4 ベンチ/コスト=全て[サンプル](実データN=0). k-匿名 N<5 マスキング. PII 0・外部CDN 0・noindex.
+    ※ 非機能の試案. 実スコアリング/ルーティングは roi_multiagent_diagnose.py・roi_service_router.py.
+  -->
+  <style>
+    :root{
+      --color-mint-primary:#0c7b6e; --color-mint-hover:#0a665b; --color-mint-light:#e6f4f2;
+      --color-gold-accent:#b88d00; --color-gold-light:#fef9e6;
+      --color-neutral-dark:#1e293b; --color-neutral-muted:#64748b; --color-neutral-light:#f8fafc;
+      --color-neutral-border:#e2e8f0; --color-white:#ffffff;
+      --font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;
+      --space-2:.5rem; --space-3:.75rem; --space-4:1rem; --space-6:1.5rem; --space-8:2rem;
+      --radius-sm:4px; --radius-md:8px; --radius-lg:12px; --radius-full:9999px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:var(--font-family);background:var(--color-neutral-light);color:var(--color-neutral-dark);line-height:1.6;padding:var(--space-4);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:760px;margin:0 auto}
+    .backlink{background:none;border:none;color:var(--color-neutral-muted);font-size:.8rem;font-weight:600;cursor:pointer;padding:var(--space-2) 0;margin-bottom:var(--space-2)}
+    .report-title{font-size:1.5rem;font-weight:800;letter-spacing:-.025em;margin-bottom:var(--space-2)}
+    .report-sub{font-size:.9rem;color:var(--color-neutral-muted);margin-bottom:var(--space-6)}
+    .grade-chip{display:inline-block;background:var(--color-mint-light);color:var(--color-mint-primary);font-weight:800;font-size:.85rem;padding:3px 12px;border-radius:var(--radius-full);margin-left:6px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-bottom:var(--space-6)}
+    .card{background:var(--color-white);border:1.5px solid var(--color-neutral-border);border-radius:var(--radius-lg);padding:var(--space-6)}
+    .card .ct{font-size:.8rem;font-weight:700;color:var(--color-mint-primary);margin-bottom:var(--space-3)}
+    .gauge{width:120px;height:120px;border-radius:50%;margin:0 auto;display:grid;place-items:center;
+      background:conic-gradient(var(--color-mint-primary) 0% 58%, var(--color-neutral-border) 58% 100%)}
+    .gauge .inner{width:88px;height:88px;border-radius:50%;background:var(--color-white);display:grid;place-items:center;font-size:1.6rem;font-weight:800;color:var(--color-neutral-dark)}
+    .cost-v{font-size:1.5rem;font-weight:800;color:var(--color-neutral-dark);margin:var(--space-2) 0 2px}
+    .cost-d{font-size:.8rem;color:var(--color-neutral-muted)}
+    .sample-tag{display:inline-block;font-size:.68rem;font-weight:700;color:var(--color-gold-accent);background:var(--color-gold-light);border:1px solid #eadfae;border-radius:var(--radius-sm);padding:2px 7px;margin-top:var(--space-3)}
+    .bench{background:var(--color-white);border:1.5px solid var(--color-neutral-border);border-radius:var(--radius-lg);padding:var(--space-6);margin-bottom:var(--space-6)}
+    .bench h3{font-size:1.05rem;font-weight:700;margin-bottom:var(--space-2)}
+    .bench-bar{position:relative;height:14px;border-radius:var(--radius-full);margin:26px 0 8px;
+      background:linear-gradient(90deg,#fde2d6,#fde7c4,var(--color-mint-light))}
+    .marker{position:absolute;top:-22px;transform:translateX(-50%);font-size:.68rem;font-weight:700;white-space:nowrap}
+    .marker.me{color:var(--color-mint-primary)} .marker.avg{color:var(--color-neutral-muted)}
+    .marker .dot{display:block;width:2px;height:20px;margin:2px auto 0}
+    .marker.me .dot{background:var(--color-mint-primary)} .marker.avg .dot{background:var(--color-neutral-muted)}
+    .bench-rows{font-size:.82rem;color:var(--color-neutral-dark);margin-top:var(--space-4);border-top:1px solid var(--color-neutral-border);padding-top:var(--space-3)}
+    .bench-rows div{display:flex;justify-content:space-between;padding:3px 0}
+    .masked{color:var(--color-neutral-muted);font-style:italic}
+    .wk{background:var(--color-white);border:1.5px solid var(--color-neutral-border);border-left:4px solid var(--color-gold-accent);border-radius:var(--radius-md);padding:var(--space-4) var(--space-6);margin-bottom:var(--space-4)}
+    .wk .tag{font-size:.72rem;font-weight:800;color:var(--color-gold-accent);letter-spacing:.03em}
+    .wk h4{font-size:1.05rem;margin:4px 0 var(--space-2)}
+    .wk p{font-size:.85rem;color:var(--color-neutral-muted);margin-bottom:var(--space-2)}
+    .route{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;color:var(--color-mint-primary);text-decoration:none;background:var(--color-mint-light);padding:9px 13px;border-radius:var(--radius-md);margin-top:var(--space-2)}
+    .route:hover{background:#d5ece8}
+    .route .svc{font-family:ui-monospace,Menlo,monospace;font-size:.78rem}
+    .sec-label{font-size:.9rem;font-weight:800;margin:var(--space-8) 0 var(--space-3)}
+    .banner{background:var(--color-neutral-light);border:1px dashed var(--color-neutral-border);border-radius:var(--radius-md);padding:var(--space-4);font-size:.76rem;color:var(--color-neutral-muted);line-height:1.6;margin-top:var(--space-6)}
+    @media(max-width:560px){.grid2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <button class="backlink" onclick="alert('最初に戻って再診断（試案）')">◄ 最初に戻って再診断</button>
+    <h1 class="report-title">総合AIガバナンス成熟度レポート</h1>
+    <p class="report-sub">御社の成熟度は <span class="grade-chip">Mid・中位</span> です。（以下の数値は<b>サンプル分析</b>ベース）</p>
+
+    <div class="grid2">
+      <div class="card" style="text-align:center">
+        <div class="ct">総合8原則 達成度</div>
+        <div class="gauge" role="img" aria-label="成熟度58パーセント（サンプル）"><div class="inner">58%</div></div>
+        <div class="sample-tag">📐 サンプル・実診断はローカル演算</div>
+      </div>
+      <div class="card">
+        <div class="ct">推定アーキテクチャコスト浪費</div>
+        <div class="cost-v">月 約 ¥580,000</div>
+        <div class="cost-d">約58万円相当</div>
+        <div class="sample-tag">📐 サンプル仮定値・実測ではない</div>
+      </div>
+    </div>
+
+    <div class="bench">
+      <h3>業種ベンチマーク — 御社の位置 <span class="sample-tag" style="margin-top:0">📐 サンプル・概念検証（実データ N=0）</span></h3>
+      <div class="bench-bar" aria-label="ベンチマーク位置（サンプル）">
+        <span class="marker avg" style="left:64%">金融平均 64%<span class="dot"></span></span>
+        <span class="marker me" style="left:58%">御社 58%<span class="dot"></span></span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--color-neutral-muted)"><span>0%</span><span>100%</span></div>
+      <div class="bench-rows">
+        <div><span>金融プラットフォーム（N=84・サンプル）</span><span>平均成熟度 64%</span></div>
+        <div><span>Eコマース（N=143・サンプル）</span><span>平均成熟度 52%</span></div>
+        <div class="masked"><span>バイオ創薬（N=3）</span><span>🔒 標本不足 — k-匿名マスキング</span></div>
+      </div>
+    </div>
+
+    <div class="sec-label">早急に改善すべき弱点 Top 2</div>
+
+    <div class="wk">
+      <div class="tag">弱点 1 ・ 原則 D（モデル選択ベンチ）</div>
+      <h4>高単価モデルへの集中</h4>
+      <p>軽量な単純タスクにも最高単価の外部モデルが無防備に呼ばれている。短期課題＝タスク単位でのモデルトリガー再設定により固定費を削減。</p>
+      <a class="route" href="https://classmethod.jp/cases/category/ai/" target="_blank" rel="noopener noreferrer">➜ 本社連携: <span class="svc">生成AI総合支援 / AI-Starter（社内生成AI環境）</span></a>
+    </div>
+
+    <div class="wk">
+      <div class="tag">弱点 2 ・ 原則 H（中央ゲート）</div>
+      <h4>中央ゲートの不在</h4>
+      <p>各部署が個別にAPIキーを発行・課金している（シャドウIT）。短期課題＝全社中央APIルーター・コスト可視化の導入。</p>
+      <a class="route" href="https://classmethod.jp/cases/category/organization/" target="_blank" rel="noopener noreferrer">➜ 本社連携: <span class="svc">CCoE総合支援 / Members Cost Explorer / セキュアアカウント</span></a>
+    </div>
+
+    <div class="banner">
+      <b>連携のご案内（押し売りではありません）</b> — 上記リンクは診断の弱点に沿った本社Classmethodの実サービスカタログへのご案内です（単一サービスの販売ではなく・ディープリンクは公式casesパス）。アジア最上位AWSプレミアパートナー・本社Digital支援実績5,600社（社内資料基準）。<br>
+      <b>正直性の告知</b> — 成熟度・コスト・ベンチマークの数値は全て<b>サンプル／概念検証の仮説</b>であり、実顧客・実トラフィックのデータではありません。連絡先・企業名は収集しません（PII 0）。実ベンチマークはデータ蓄積（N≥5/セル）後に提供。
+    </div>
+  </div>
+</body>
+</html>
