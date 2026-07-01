@@ -25,7 +25,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="단위경제: Bedrock 비용 vs 구독 매출(📐)")
     ap.add_argument("--arpa", type=int, default=50000, help="월 구독료/org(원·📐·ARPA 청취 전 가정)")
     ap.add_argument("--escalation", type=float, default=0.155, help="Tier-2 에스컬레이션율(시뮬 0.155)")
-    ap.add_argument("--tier2-usd", type=float, default=0.18, help="Tier-2 진단 1회 비용($·multi≈single×9·📐)")
+    ap.add_argument("--tier2-usd", type=float, default=0.02087, help="Tier-2 진단 1회 비용($·실측 2026-07-01 single 1콜=$0.02087·multi 9콜≈$0.19)")
     ap.add_argument("--rediag", type=int, default=4, help="월 재진단 횟수/org(상시 구독·📐)")
     ap.add_argument("--orgs", type=int, default=100, help="구독 org 수")
     ap.add_argument("--usd-krw", type=int, default=1350, help="USD→원 환율(📐)")

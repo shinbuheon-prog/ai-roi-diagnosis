@@ -15,7 +15,7 @@
 - 엔진 스캐폴드(코드 대 주장): `scripts/roi_multiagent_diagnose.py`(rules 0토큰·single/multi/auto 라우팅) · `scripts/roi_education_generator.py`(체이닝·ollama 0마진) · `scripts/roi_token_cost.py` · `scripts/roi_simulate.py`(검증 시뮬레이션·거동/비용 투영) · `scripts/roi_golden.{json,py}`(룰 calibration·합성 80/90%·실정확도 아님 점검) · `scripts/roi_revenue_model.py`(수익모델 에이전트·휴리스틱·신규수익 ②④만·가격📐) · `scripts/roi_unit_economics.py`(Bedrock 비용 vs 구독 마진·BEP·전부 📐 가정) · `scripts/roi_service_router.py`(지능형 수익 라우터·약축→본사 카탈로그·사례 태깅 미구현·📐) · `scripts/roi_samples.json`
 
 ## 고정 사실 (REFUTE 기준선 — AGENTS.md §1)
-- 5팀 합의: ①수익입력 0/6 ②수요 N=0 ③코드자산 0 = **GO/NO-GO 판정 불가(게이트 진입 전)**.
+- 5팀 합의: ①수익입력 1/6(토큰비 $0.02087 실측 2026-07-01·나머지 5 📐) ②수요 N=0 ③검증된 코드자산 0 = **GO/NO-GO 판정 불가(게이트 진입 전·수요 미실측)**.
 - 9-6 = 「조건부 GO」 아니라 **PoC 게이트 진입 조건**으로 강등(finance 순환논증 지적 반영).
 - 통화: KR 문서 ¥/円 금지(N만엔). 브랜딩 혼용 금지. 전 데모 noindex.
 - 정직성: 미실측을 「실측·달성」으로 단정 금지 → 📐/샘플/가설.
