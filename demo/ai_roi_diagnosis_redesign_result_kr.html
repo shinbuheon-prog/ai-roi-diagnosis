@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>AI 거버넌스 진단 결과 + 업종 벤치마크 (리디자인 시안·비기능)</title>
+  <!--
+    출처: Gemini UI/UX 화면2(결과·라우팅)+화면5(벤치) 시안. 감사 정정 C1~C4 선반영.
+    C1 통화: ₩5,510,000 = 약 58만엔(¥1≈9.5·¥기호 미사용).  C3 서비스=실 카탈로그명(生成AI総合支援·AI-Starter·CCoE·Members Cost Explorer).
+    C4 벤치·비용=전부 [샘플] 라벨(우리 실데이터 N=0).  k-익명 N<5 마스킹.  PII 0·외부 CDN 0·noindex.
+    ※ 비주얼 시안(비기능) — 실 스코어링/라우팅 엔진은 roi_multiagent_diagnose.py·roi_service_router.py. JP는 승인 후 미러.
+  -->
+  <style>
+    :root{
+      --color-mint-primary:#0c7b6e; --color-mint-hover:#0a665b; --color-mint-light:#e6f4f2;
+      --color-gold-accent:#b88d00; --color-gold-light:#fef9e6;
+      --color-neutral-dark:#1e293b; --color-neutral-muted:#64748b; --color-neutral-light:#f8fafc;
+      --color-neutral-border:#e2e8f0; --color-white:#ffffff; --color-error:#b91c1c; --color-error-light:#fef2f2;
+      --font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Noto Sans JP",sans-serif;
+      --space-2:.5rem; --space-3:.75rem; --space-4:1rem; --space-6:1.5rem; --space-8:2rem;
+      --radius-sm:4px; --radius-md:8px; --radius-lg:12px; --radius-full:9999px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:var(--font-family);background:var(--color-neutral-light);color:var(--color-neutral-dark);line-height:1.6;padding:var(--space-4);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:760px;margin:0 auto}
+    .backlink{background:none;border:none;color:var(--color-neutral-muted);font-size:.8rem;font-weight:600;cursor:pointer;padding:var(--space-2) 0;margin-bottom:var(--space-2)}
+    .report-title{font-size:1.5rem;font-weight:800;letter-spacing:-.025em;margin-bottom:var(--space-2)}
+    .report-sub{font-size:.9rem;color:var(--color-neutral-muted);margin-bottom:var(--space-6)}
+    .grade-chip{display:inline-block;background:var(--color-mint-light);color:var(--color-mint-primary);font-weight:800;font-size:.85rem;padding:3px 12px;border-radius:var(--radius-full);margin-left:6px}
+    /* summary grid */
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-bottom:var(--space-6)}
+    .card{background:var(--color-white);border:1.5px solid var(--color-neutral-border);border-radius:var(--radius-lg);padding:var(--space-6)}
+    .card .ct{font-size:.8rem;font-weight:700;color:var(--color-mint-primary);margin-bottom:var(--space-3)}
+    .gauge{width:120px;height:120px;border-radius:50%;margin:0 auto;display:grid;place-items:center;
+      background:conic-gradient(var(--color-mint-primary) 0% 58%, var(--color-neutral-border) 58% 100%)}
+    .gauge .inner{width:88px;height:88px;border-radius:50%;background:var(--color-white);display:grid;place-items:center;font-size:1.6rem;font-weight:800;color:var(--color-neutral-dark)}
+    .cost-v{font-size:1.5rem;font-weight:800;color:var(--color-neutral-dark);margin:var(--space-2) 0 2px}
+    .cost-d{font-size:.8rem;color:var(--color-neutral-muted)}
+    .sample-tag{display:inline-block;font-size:.68rem;font-weight:700;color:var(--color-gold-accent);background:var(--color-gold-light);border:1px solid #eadfae;border-radius:var(--radius-sm);padding:2px 7px;margin-top:var(--space-3)}
+    /* benchmark */
+    .bench{background:var(--color-white);border:1.5px solid var(--color-neutral-border);border-radius:var(--radius-lg);padding:var(--space-6);margin-bottom:var(--space-6)}
+    .bench h3{font-size:1.05rem;font-weight:700;margin-bottom:var(--space-2)}
+    .bench-bar{position:relative;height:14px;border-radius:var(--radius-full);margin:26px 0 8px;
+      background:linear-gradient(90deg,#fde2d6,#fde7c4,var(--color-mint-light))}
+    .marker{position:absolute;top:-22px;transform:translateX(-50%);font-size:.68rem;font-weight:700;white-space:nowrap}
+    .marker.me{color:var(--color-mint-primary)} .marker.avg{color:var(--color-neutral-muted)}
+    .marker .dot{display:block;width:2px;height:20px;margin:2px auto 0}
+    .marker.me .dot{background:var(--color-mint-primary)} .marker.avg .dot{background:var(--color-neutral-muted)}
+    .bench-rows{font-size:.82rem;color:var(--color-neutral-dark);margin-top:var(--space-4);border-top:1px solid var(--color-neutral-border);padding-top:var(--space-3)}
+    .bench-rows div{display:flex;justify-content:space-between;padding:3px 0}
+    .masked{color:var(--color-neutral-muted);font-style:italic}
+    /* weakness */
+    .wk{background:var(--color-white);border:1.5px solid var(--color-neutral-border);border-left:4px solid var(--color-gold-accent);border-radius:var(--radius-md);padding:var(--space-4) var(--space-6);margin-bottom:var(--space-4)}
+    .wk .tag{font-size:.72rem;font-weight:800;color:var(--color-gold-accent);letter-spacing:.03em}
+    .wk h4{font-size:1.05rem;margin:4px 0 var(--space-2)}
+    .wk p{font-size:.85rem;color:var(--color-neutral-muted);margin-bottom:var(--space-2)}
+    .route{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;color:var(--color-mint-primary);text-decoration:none;background:var(--color-mint-light);padding:9px 13px;border-radius:var(--radius-md);margin-top:var(--space-2)}
+    .route:hover{background:#d5ece8}
+    .route .svc{font-family:ui-monospace,Menlo,monospace;font-size:.78rem}
+    .sec-label{font-size:.9rem;font-weight:800;margin:var(--space-8) 0 var(--space-3)}
+    .banner{background:var(--color-neutral-light);border:1px dashed var(--color-neutral-border);border-radius:var(--radius-md);padding:var(--space-4);font-size:.76rem;color:var(--color-neutral-muted);line-height:1.6;margin-top:var(--space-6)}
+    @media(max-width:560px){.grid2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <button class="backlink" onclick="alert('처음 단계로 돌아가 다시 진단(시안)')">◄ 처음 단계로 돌아가 다시 진단</button>
+    <h1 class="report-title">종합 AI 거버넌스 성숙도 보고서</h1>
+    <p class="report-sub">귀사의 성숙도 상태는 <span class="grade-chip">Mid · 중위</span> 입니다. (아래 수치는 <b>샘플 분석</b> 기반)</p>
+
+    <div class="grid2">
+      <div class="card" style="text-align:center">
+        <div class="ct">종합 8원칙 성취도</div>
+        <div class="gauge" role="img" aria-label="성숙도 58퍼센트 (샘플)"><div class="inner">58%</div></div>
+        <div class="sample-tag">📐 샘플 · 실 진단은 로컬 연산</div>
+      </div>
+      <div class="card">
+        <div class="ct">추정 아키텍처 비용 낭비</div>
+        <div class="cost-v">월 약 ₩5,510,000</div>
+        <div class="cost-d">약 58만엔 상당 (환산 약 9.5원/엔)</div>
+        <div class="sample-tag">📐 샘플 가정치 · 실측 아님</div>
+      </div>
+    </div>
+
+    <div class="bench">
+      <h3>업종 벤치마크 — 내 위치 <span class="sample-tag" style="margin-top:0">📐 샘플·개념검증(실데이터 N=0)</span></h3>
+      <div class="bench-bar" aria-label="벤치마크 위치 (샘플)">
+        <span class="marker avg" style="left:64%">금융 평균 64%<span class="dot"></span></span>
+        <span class="marker me" style="left:58%">귀사 58%<span class="dot"></span></span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--color-neutral-muted)"><span>0%</span><span>100%</span></div>
+      <div class="bench-rows">
+        <div><span>금융 플랫폼 (N=84·샘플)</span><span>평균 성숙도 64%</span></div>
+        <div><span>이커머스 (N=143·샘플)</span><span>평균 성숙도 52%</span></div>
+        <div class="masked"><span>바이오 신약 (N=3)</span><span>🔒 표본 부족 — k-익명 마스킹</span></div>
+      </div>
+    </div>
+
+    <div class="sec-label">시급히 보완할 취약점 Top 2</div>
+
+    <div class="wk">
+      <div class="tag">약점 1 · 원칙 D (모델 선택 벤치)</div>
+      <h4>고비용 상용 모델 집중화</h4>
+      <p>경량 단순 작업에도 최고 단가 폐쇄형 모델이 무방비 호출됨. 단기 과제 = 작업 단위별 모델 트리거 재설정으로 고정비 절감.</p>
+      <a class="route" href="https://classmethod.jp/cases/category/ai/" target="_blank" rel="noopener noreferrer">➜ 본사 연계: <span class="svc">生成AI総合支援 / AI-Starter(사설 생성AI 환경)</span></a>
+    </div>
+
+    <div class="wk">
+      <div class="tag">약점 2 · 원칙 H (중앙 게이트)</div>
+      <h4>중앙 통제 게이트 부재</h4>
+      <p>각 조직이 개별 API 키를 발급·과금 중(섀도우 AI). 단기 과제 = 전사 중앙 API 라우터·비용 가시화 도입.</p>
+      <a class="route" href="https://classmethod.jp/cases/category/organization/" target="_blank" rel="noopener noreferrer">➜ 본사 연계: <span class="svc">CCoE総合支援 / Members Cost Explorer / セキュアアカウント</span></a>
+    </div>
+
+    <div class="banner">
+      <b>연계 안내(강매 아님)</b> — 위 링크는 진단 약점에 정렬된 본사 클래스메소드 실 서비스 카탈로그로의 안내입니다(단일 서비스 판매 아님·딥링크는 공식 cases 경로). 아시아 최상위 AWS 프리미어 파트너·본사 Digital 지원 실적 5,600社(사내 자료 기준). <br>
+      <b>정직성 고지</b> — 성숙도·비용·벤치마크 수치는 전부 <b>샘플/개념검증 가설</b>이며 실 고객·실 트래픽 데이터가 아닙니다. 연락처·기업명 미수집(PII 0). 실 벤치마크는 데이터 누적(N≥5/셀) 후 제공.
+    </div>
+  </div>
+</body>
+</html>
