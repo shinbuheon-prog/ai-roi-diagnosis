@@ -46,14 +46,15 @@ SERVICE_PATH = {  # ✅검증 경로(category: aws/data-analytics/ai/organizatio
     "Members Cost Explorer": "service/costcut", "生成AI総合支援": "category/ai",
     "Claude導入・活用支援": "category/ai", "セキュアアカウント": "service/security",
     "CCoE総合支援": "category/organization",
+    "AI-Starter": "category/ai",  # 본사 실 제품(멀티모델 챗·앱호스팅·MCP)·스크린샷 확인 2026-07-01
 }
 # 약축(8원칙) → 본사 수익 엔드포인트(2026-07 최신 영업자료 반영). 첫 항목=최신 상품.
 AXIS_TO_SERVICE = {
     "A": ["Members Cost Explorer", "データ分析"],        # 지출 분해 → AWS 비용 가시화(신규)
     "B": ["データ基盤構築", "AI"],                       # 작업 단위(성공당)
     "C": ["AWSコンサルティング", "運用代行"],            # 집중점(고비용 워크플로)
-    "D": ["生成AI総合支援", "Claude導入・活用支援"],     # 벤치(모델) → 생성AI 총합(신규)
-    "E": ["生成AI総合支援"],                             # 기본값(경량)
+    "D": ["生成AI総合支援", "AI-Starter", "Claude導入・活用支援"],  # 벤치(모델) → 생성AI·AI-Starter(멀티모델)
+    "E": ["AI-Starter", "生成AI総合支援"],               # 기본값(경량) → AI-Starter model router(경량 우선)
     "F": ["セキュアアカウント", "AI・ガバナンス"],       # 예외 라우팅 → 보안(신규·総務省 가이드 대응)
     "G": ["Members Cost Explorer", "AWSコスト最適化"],   # 재가격화 → 비용 가시화(신규)
     "H": ["CCoE総合支援", "組織支援"],                   # 중앙 게이트 → CCoE 총합(신규)
