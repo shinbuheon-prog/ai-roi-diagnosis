@@ -125,7 +125,7 @@ v3 회차(전항 PASS) 이후 추가/변경된 산출물을 REFUTE-first로 검�
 - [v4-6 대표 스탯 프레임] `strategy/…AIStarter통합…md`: 「売上/原価/販管費 연결 모델링 미반영이었음(REFUTE)→roi_project_pnl 신설로 채움」이 정직? 내부 철학 정합≠외부 수요 실측 구분?
 - [v4-7 세일즈 시트] `demo/sales_sheet_aiscan_{jp,kr}.html`: **가짜 도입사·날조 지표·가짜 별점 0**? AI-Starter 실적(三井住友トラストクラブ·コクヨ)=본사 실재? AI-Scan **파일럿 준비·전환율 未実測·PII0** 명시? JP=¥ 정당/KR=원화(¥금지)·CMKR 재판매 게이트?
 - [v4-8 정직성 가드] `roi_honesty_guard.py`: HTML 스캔이 **실제로 KR HTML ¥를 검출·JP는 통과**하나(가드가 무용지물 아닌가)? 로케일 판정 정확?
-- [v4-9 결과 시안] `demo/ai_roi_diagnosis_redesign_result_{kr,jp}.html`: 「5,600社」=출처 정확(Digital 5,600社)? 통화(KR ₩5,510,000=58만엔·JP ¥580,000) 정합·KR raw¥0? 성숙도/비용/벤치=전부 샘플 라벨·k익명 N<5 마스킹?
+- [v4-9 결과 시안] `demo/ai_roi_diagnosis_redesign_result_{kr,jp}.html`: 「5,600社」=출처 정확(Digital 5,600社)? 통화(KR ₩5,510,000=58만엔·JP 580,000엔) 정합·KR raw 엔기호 0? 성숙도/비용/벤치=전부 샘플 라벨·k익명 N<5 마스킹?
 
 회귀(이전과 동일?):
   python scripts/roi_multiagent_diagnose.py
