@@ -73,6 +73,37 @@ codex exec "$(sed -n '/^\[프롬프트\]/,/^\[끝\]/p' codex_tasks/RUN_v2suite_p
 출력: verdict PASS|REFUTED (항목 2·3·4·12별) · 잔존 이슈 · 근거(파일:라인).
 [끝]
 
+## 재검증 v3 (Round 5 PASS 이후 신규 산출물 — 미검증 주장 집중)
+> Round 5 전부 PASS는 **구 파일 기준**. 아래는 그 후 추가된 산출물의 신규 주장 — 아직 REFUTE 안 됨. 이 블록만 별도 실행 가능.
+
+[재검증v3]
+아래는 이전 Codex 회차(전부 PASS) 이후 새로 추가/변경된 산출물이다. 각 신규 주장을 REFUTE-first로 검증하라(AGENTS.md 규약·"다분히 맞다" PASS 금지·근거는 코드 file:line/문서). 직접 실행해 코드 대 주장 대조.
+
+직접 실행:
+  python scripts/roi_unit_economics.py          # 마진·BEP 주장
+  python scripts/roi_service_router.py           # 라우팅·딥링크·202607 상품
+  python scripts/roi_benchmark_moat.py           # ~1/√N·모방난
+  python scripts/roi_benchmark_moat.py --buyers  # P1/P2/P3 가치사슬
+  python scripts/roi_revenue_model.py            # 신규수익 ②④
+
+신규 주장 REFUTE 체크:
+- [v3-1 단위경제] `roi_unit_economics.py`·증거스냅샷: 「마진 99.7%·BEP 여유 배수」가 **가정(ARPA 5만원·토큰비 $0.02087만 실측·나머지 📐)** 임을 코드/문서가 명시하나? 99.7%를 "달성/실적"으로 단정한 곳 있나(있으면 REFUTE)?
+- [v3-2 토큰비 실측] `roi_token_cost.py`·README·응모서: $0.02087가 **single·Sonnet·진단 1건** 조건으로 한정됐나? 다른 모델/멀티모드로 **일반화 과장** 없나? 「1/6 부분 실측」이 「①수익입력 해소」로 과장 안 됐나?
+- [v3-3 라우터 딥링크] `roi_service_router.py`: 「딥링크 검증」이 **URL 경로/syntax 확인**이지 「사례 자동 태깅이 동작한다」로 과장 안 됐나? 크레딧 배분=0번 게이트·우리 독립수익=②④만인가? 202607 상품명(Members Cost Explorer 등)이 실 출처(PDF) 근거인가 날조인가?
+- [v3-4 데이터 해자] `roi_benchmark_moat.py`: ~1/√N·모방난이 **합성 몬테카를로·N=0 콜드스타트**로 라벨됐나? 「해자가 형성됐다」 아니라 「메커니즘 실증」으로 한정됐나?
+- [v3-5 가치사슬 --buyers] `roi_benchmark_moat.py --buyers`·`strategy/2026-07-01_데이터_가치사슬_무엇_누구_값매김.md`: (a)P3가 **N=50에서 LIVE**로 뜨는 균등분포 낙관을 「폭만 시뮬·**시간축 미시뮬**」로 정직 표기했나? (b)수요측 「P3 값매김=오너 확인(YES)」이 **도메인 판단이지 실 지불·규모 실측 아님**으로 한정됐나(「수요 검증됨」 과장이면 REFUTE)? (c)「창출 wedge=P1→P3」가 실현이 아니라 설계 경로임을 명시하나?
+- [v3-6 우수작 차용] `strategy/2026-07-01_우수작_차용_시너지.md`: 우수작=본사 직원 실작 **인용/아이디어 차용(복제 아님)**인가? 「검증됨」이 **개별 요소가 우수작이었다**는 뜻이지 **우리 통합이 검증됐다**가 아님을 구분하나? §5-3 뾰족 엣지가 과장인가?
+- [v3-7 증거스냅샷] `cac2/2026-07-01_증거스냅샷_제출준비.md`: 「✅검증」 전부가 **0원 재현(스캐폴드/합성)** 이지 실매출·실고객 정확도·실수요 아님을 일관 표기하나? 신규 2행(가치사슬·해자)이 게이트와 뒤섞이지 않았나?
+
+회귀(이전과 동일 동작?):
+  python scripts/roi_multiagent_diagnose.py
+  python scripts/roi_multiagent_diagnose.py --provider api --mode auto --dry-run
+  python scripts/roi_simulate.py --n 3000 --sweep --sdr
+  python scripts/roi_golden.py
+
+출력: verdict PASS|REFUTED (v3-1~v3-7별) · 근거(파일:라인) · 핵심 리스크 Top3 · 실측해야 할 것.
+[끝]
+
 ## 끝나면
 결과 전문을 Claude Code 세션에 붙여넣으면 — REFUTED 항목은 그 자리에서 정정, PASS는 PROJECT_CONTEXT §3에 로깅(감사 루프).
 
