@@ -30,15 +30,17 @@ INDUSTRY_TO_GYOSHU = {
     "RETAIL": "小売", "MED": "医療・ヘルスケア", "PUBLIC": "公共機関・公共サービス", "ETC": "全業種",
 }
 # 딥링크 경로(classmethod.jp/cases — 경로 기반 필터·WebFetch 확인). None=미확인→전체 폴백.
-INDUSTRY_PATH = {  # ✅확인: internet/finance/retail/medicalcare/publicservice
-    "IT_SW": "industry/internet", "FIN": "industry/finance", "RETAIL": "industry/retail",
-    "MED": "industry/medicalcare", "PUBLIC": "industry/publicservice", "MFG": None, "ETC": None,
+INDUSTRY_PATH = {  # ✅전 15 業種 확인(WebFetch)·우리 enum 6종 전부 검증
+    "IT_SW": "industry/internet", "FIN": "industry/finance", "MFG": "industry/machinery",
+    "RETAIL": "industry/retail", "MED": "industry/medicalcare", "PUBLIC": "industry/publicservice",
+    "ETC": None,
 }
-SERVICE_PATH = {  # ✅확인: aws/data-analytics/ai/costcut · 나머지=근사 폴백
+SERVICE_PATH = {  # ✅검증 경로(category: aws/data-analytics/ai/organization · service: costcut/security/devops/insource)
     "データ分析": "category/data-analytics", "データ基盤構築": "category/data-analytics",
-    "AI": "category/ai", "生成AI技術支援": "category/ai", "CCoE構築支援": "category/ai",
-    "AI・ガバナンス": "category/ai", "組織支援": "category/ai",
-    "AWSコンサルティング": "category/aws", "運用代行": "category/aws", "AWS": "category/aws",
+    "AI": "category/ai", "生成AI技術支援": "category/ai",
+    "AI・ガバナンス": "service/security", "CCoE構築支援": "category/organization",
+    "組織支援": "category/organization",
+    "AWSコンサルティング": "category/aws", "AWS": "category/aws", "運用代行": "service/devops",
     "AWSコスト最適化": "service/costcut",
 }
 # 약축(8원칙) → 본사 サービス(사례·카탈로그 매칭·실 taxonomy)
