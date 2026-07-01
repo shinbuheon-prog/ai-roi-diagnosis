@@ -24,22 +24,21 @@ try:
 except Exception:
     pass
 
-# 약축(8원칙) → 본사 카탈로그 서비스 매핑 (이미지 기반)
-AXIS_TO_SERVICE = {
-    "A": ["데이터활용기반", "AWS 코스트 최적화"],        # 지출 분해
-    "B": ["데이터 기반 구축", "AI適用診断"],             # 작업 단위(성공당)
-    "C": ["운용대행·서버감시", "AWS 코스트 최적화"],     # 집중점(고비용 워크플로)
-    "D": ["생성AI 총합지원", "Claude 연수"],             # 벤치(모델)
-    "E": ["생성AI 환경구축", "Bedrock 프라이빗"],        # 기본값(경량)
-    "F": ["AI 거버넌스·AI-Starter", "보안 설계"],        # 예외 라우팅
-    "G": ["AWS 코스트 최적화"],                          # 재가격화
-    "H": ["AI 거버넌스 체제 구축", "멀티계정 관리"],     # 중앙 게이트
+# 본사 사례 taxonomy (classmethod.jp/cases — 業種 15·サービス 8+). 진단→事例 필터 딥링크.
+INDUSTRY_TO_GYOSHU = {
+    "IT_SW": "IT・インターネット", "FIN": "金融", "MFG": "機械・自動車",
+    "RETAIL": "小売", "MED": "医療・ヘルスケア", "PUBLIC": "公共機関・公共サービス", "ETC": "全業種",
 }
-# 업종 → 業界別支援 + 사례 카테고리(placeholder — 본사 사례 DB 태깅 선행)
-INDUSTRY_TRACK = {
-    "FIN": "금융 사례·컴플라이언스", "MFG": "製造業 지원·SmartFactory 사례",
-    "RETAIL": "小売 지원·CS애널리틱스 사례", "MED": "의료·데이터 거버넌스 사례",
-    "PUBLIC": "公共機関 지원 사례", "IT_SW": "ISV·개발 지원 사례", "ETC": "범용 사례",
+# 약축(8원칙) → 본사 サービス(사례·카탈로그 매칭·실 taxonomy)
+AXIS_TO_SERVICE = {
+    "A": ["データ分析", "AWSコスト最適化"],       # 지출 분해
+    "B": ["データ基盤構築", "AI"],                # 작업 단위(성공당)
+    "C": ["AWSコンサルティング", "運用代行"],     # 집중점(고비용 워크플로)
+    "D": ["生成AI技術支援", "AI"],                # 벤치(모델)
+    "E": ["生成AI技術支援"],                      # 기본값(경량)
+    "F": ["AI・ガバナンス", "CCoE構築支援"],      # 예외 라우팅
+    "G": ["AWSコスト最適化"],                     # 재가격화
+    "H": ["CCoE構築支援", "組織支援"],            # 중앙 게이트
 }
 
 
@@ -51,14 +50,16 @@ def route(sample: dict) -> dict:
         for s in AXIS_TO_SERVICE.get(a, []):
             if s not in services:
                 services.append(s)
-    ind = sample.get("industry") or "ETC"
-    # 성숙도별 추가 니즈 라우팅
     if d["total_pct"] < 40:
-        services += ["교육·연수", "내製化 지원"]
+        services.append("組織支援(教育・研修)")
+    gyoshu = INDUSTRY_TO_GYOSHU.get(sample.get("industry", "ETC"), "全業種")
+    top_svc = services[0] if services else "AWS"
     return {
         "maturity": d["grade"], "score": d["total_pct"],
         "weak_axes": [f"{a}·{AXIS_NAME.get(a,'')}" for a in weak],
-        "case_track": INDUSTRY_TRACK.get(ind, "범용 사례") + " (⚠️자동 전달=본사 사례 DB 태깅 선행)",
+        "gyoshu": gyoshu,
+        "case_match": f"{gyoshu} × {top_svc}",
+        "case_link": f"classmethod.jp/cases (필터: 業種={gyoshu} · サービス={top_svc}) ⚠️URL 파라미터 syntax 확인",
         "routed_services": services[:4],
         "our_revenue": "②라우팅/모니터링 구독·④데이터 (라우팅 전환=본사 매출·크레딧=0번 게이트)",
     }
@@ -69,11 +70,12 @@ def main() -> int:
     print("=== 지능형 수익 라우터 (진단→사례→본사 전 서비스 연계·0원·📐) ===")
     for s in samples:
         r = route(s)
-        print(f"\n▶ {s['id']} — {r['maturity']}({r['score']}%) · 약축 {', '.join(r['weak_axes'])}")
-        print(f"  사례 트랙: {r['case_track']}")
+        print(f"\n▶ {s['id']} [{r['gyoshu']}] — {r['maturity']}({r['score']}%) · 약축 {', '.join(r['weak_axes'])}")
+        print(f"  사례 매칭: {r['case_match']}")
+        print(f"  → 딥링크: {r['case_link']}")
         print(f"  연계 서비스(본사 카탈로그): {' · '.join(r['routed_services'])}")
         print(f"  우리 수익: {r['our_revenue']}")
-    print("\n⚠️ 휴리스틱·📐 — 사례 자동 전달=본사 DB 태깅 선행·크레딧=0번 게이트·우리 독립 수익=②④.")
+    print("\n⚠️ 휴리스틱·📐 — 사례 전달=본사 cases 필터 딥링크(DB 재구축 불요·URL syntax 확인)·크레딧=0번 게이트·우리 독립 수익=②④.")
     return 0
 
 
