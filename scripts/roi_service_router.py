@@ -42,17 +42,21 @@ SERVICE_PATH = {  # ✅검증 경로(category: aws/data-analytics/ai/organizatio
     "組織支援": "category/organization",
     "AWSコンサルティング": "category/aws", "AWS": "category/aws", "運用代行": "service/devops",
     "AWSコスト最適化": "service/costcut",
+    # 2026-07 최신 상품(신규 수익 엔드포인트)
+    "Members Cost Explorer": "service/costcut", "生成AI総合支援": "category/ai",
+    "Claude導入・活用支援": "category/ai", "セキュアアカウント": "service/security",
+    "CCoE総合支援": "category/organization",
 }
-# 약축(8원칙) → 본사 サービス(사례·카탈로그 매칭·실 taxonomy)
+# 약축(8원칙) → 본사 수익 엔드포인트(2026-07 최신 영업자료 반영). 첫 항목=최신 상품.
 AXIS_TO_SERVICE = {
-    "A": ["データ分析", "AWSコスト最適化"],       # 지출 분해
-    "B": ["データ基盤構築", "AI"],                # 작업 단위(성공당)
-    "C": ["AWSコンサルティング", "運用代行"],     # 집중점(고비용 워크플로)
-    "D": ["生成AI技術支援", "AI"],                # 벤치(모델)
-    "E": ["生成AI技術支援"],                      # 기본값(경량)
-    "F": ["AI・ガバナンス", "CCoE構築支援"],      # 예외 라우팅
-    "G": ["AWSコスト最適化"],                     # 재가격화
-    "H": ["CCoE構築支援", "組織支援"],            # 중앙 게이트
+    "A": ["Members Cost Explorer", "データ分析"],        # 지출 분해 → AWS 비용 가시화(신규)
+    "B": ["データ基盤構築", "AI"],                       # 작업 단위(성공당)
+    "C": ["AWSコンサルティング", "運用代行"],            # 집중점(고비용 워크플로)
+    "D": ["生成AI総合支援", "Claude導入・活用支援"],     # 벤치(모델) → 생성AI 총합(신규)
+    "E": ["生成AI総合支援"],                             # 기본값(경량)
+    "F": ["セキュアアカウント", "AI・ガバナンス"],       # 예외 라우팅 → 보안(신규·総務省 가이드 대응)
+    "G": ["Members Cost Explorer", "AWSコスト最適化"],   # 재가격화 → 비용 가시화(신규)
+    "H": ["CCoE総合支援", "組織支援"],                   # 중앙 게이트 → CCoE 총합(신규)
 }
 
 
