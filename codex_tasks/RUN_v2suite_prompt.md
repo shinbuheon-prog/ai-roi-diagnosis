@@ -161,7 +161,34 @@ v4 회차(전항 PASS) 이후 추가된 외부 차용·방법론·라우팅을 R
 출력: verdict PASS|REFUTED (v5-1~v5-9별)·근거(파일:라인)·핵심 리스크 Top3·실측해야 할 것.
 [끝]
 
+## 재검증 v6 (v5 PASS 이후 — 수익구조 심화·비의존·한일 브릿지)
+> v5 이후 누적: 수익 사각 3종·창구 모델·비의존(CMKR 직판)·한일 브릿지(SDR/일본진출/AI)·촘촘한 수익(Members 리셀 척추·Claude Marketplace)·시장 tailwind(PDF)·대조 노트 다수. **응모서 통합 정리 전 필수 검증**(과장을 헤드라인에 굳히지 않도록).
+
+[재검증v6]
+v5 회차 이후 추가된 수익구조·비의존·한일 브릿지 산출물을 REFUTE-first로 검증하라(AGENTS.md·"다분히 맞다" PASS 금지·근거 file:line). 직접 실행.
+
+직접 실행:
+  python scripts/roi_gateway_value.py       # 의존 vs 비의존(직판+Members recurring)
+  python scripts/roi_project_pnl.py         # 크레딧 3안·본사 미합의시 0
+  python scripts/roi_cac_ltv.py             # CAC/LTV·무료 BEP
+  python scripts/roi_reproduce_all.py       # 17스텝 전 통과?
+  python scripts/roi_honesty_guard.py       # 가드 위반 0?
+
+신규 주장 REFUTE 체크:
+- [v6-1 확인 vs 신규 경계] Members(AWS 리셀·5%할인·원화 청구대행·볼륨 마진·3,000社)·Claude Enterprise(AWS Marketplace)·오프쇼어 SDR=**「확인/기존」**으로, B 일본진출 IT·AI 컨설팅·②구독=**「신규 오퍼링·미실증」**으로 정직 구분됐나? 신규를 기존인 척하지 않았나?(PDF 근거 대조)
+- [v6-2 비의존 척추] `roi_gateway_value.py`·촘촘 문서: 「AI 도입=AWS/Claude spend=Members 리셀 마진(recurring·비의존)」이 정당? 의존(크레딧·HQ 게이트) vs 비의존(Members·CMKR 100%) 분리? Members가 크레딧 게이트를 실제로 회피하나?
+- [v6-3 이해상충] 촘촘 문서 §5: **8원칙 비용절감 vs Members spend 마진 긴장**을 은폐 않고 명시? 상쇄 논리(신뢰→도입폭↑)가 과장 아닌가? 「최적화하면서 spend 마진」 투명 고지 명시?
+- [v6-4 수익 사각 3종] ②구독=AI-Starter 위 판단층(중복 아님) 논리 정직? 크레딧=본사 미합의시 우리 0 명시? CAC/LTV 9x=가정 산물·전부 📐 라벨?
+- [v6-5 창구 모델] `roi_gateway_value.py`: 본사 기대매출(창구) vs 우리 창출 분리(중복 방지)? 퍼널·전환·크레딧·ARPA=전부 📐?
+- [v6-6 시장 tailwind] 응모 왜지금: 「2026 글로벌 AI 시장」($2.52T·78%·+80.8%)=**외부 리포트 인용**(우리 실측 아님) 명시? 수치 왜곡 없나?
+- [v6-7 한일 브릿지] CMKR=AWS 중심(classmethod.kr 확인)·B 일본진출=한일 브릿지(경쟁 적음) 주장이 **논리(미실증)**로 한정? 일본인 스탭·일본진출 수요=게이트?
+- [v6-8 대조 노트 예스맨 점검] Metaforge·CookieDeal·IRT·Macrogic·뚱냥이·BOC·SPARK 등 대조가 **연결 강도에 따라 차등**(약한 건 미차용·마스코트 거절)됐나? 무관한 걸 시너지로 부풀리지 않았나?
+- [v6-9 통화·정직 회귀] KR .md/.html raw 엔기호 0(JP 제외)? 신규 수치(20万/50万/100万·5%·$2.52T·크레딧율·마진율)=출처/📐? 가드·재현 17 정상?
+
+출력: verdict PASS|REFUTED (v6-1~v6-9별)·근거(파일:라인)·핵심 리스크 Top3·실측해야 할 것.
+[끝]
+
 ## 끝나면
-결과 전문을 Claude Code 세션에 붙여넣으면 — REFUTED 항목은 그 자리에서 정정, PASS는 PROJECT_CONTEXT §3에 로깅(감사 루프).
+결과 전문을 Claude Code 세션에 붙여넣으면 — REFUTED 항목은 그 자리에서 정정, PASS는 PROJECT_CONTEXT §3에 로깅(감사 루프). **v6 정정 완료 후 → 응모서 통합 정리**(검증된 창출 스토리를 한 흐름으로).
 
 — 2026-06-30 (오너 실행용 핸드오프)
