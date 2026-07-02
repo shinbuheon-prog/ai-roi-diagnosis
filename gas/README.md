@@ -29,3 +29,9 @@
 
 ## 5. 분리 운영 옵션 (향후)
 - K-Beauty와 GAS를 분리하려면: 본 폴더에 독립 `Code.gs`(roi_diagnosis만) + 별도 Spreadsheet/clasp 프로젝트로 포크. 현재는 공유가 린(추가 인프라 0).
+
+## 6. 네이밍 정리 (2026-07-02)
+- 사용자 표면(doGet·summary) 표기 「K-Beauty PoC…」 → **「AI-ROI Data Collector」** 수정·push(구 type 01~09=공유 스키마로 유지·heritage 보존).
+- GAS 클라우드 프로젝트명 `kbeauty-ai-roi-collector` → `ai-roi-collector` 변경은 오너 에디터 10초(링크 불변·URL에 이름 미포함). 로컬 폴더명(kbeauty-collector)은 K-Beauty 문서 참조가 많아 유지.
+- 전 링크 재검증(비로그인 curl): 데모 KR/JP 200·Forms 200(외부 렌더·K뷰티 흔적 0)·exec=SSO 도메인 한정(정상).
+- ※ 배포된 웹앱은 버전 고정이라 doGet 표시 반영엔 [배포 관리→새 버전] 필요(표시 문자열뿐·급하지 않음).
