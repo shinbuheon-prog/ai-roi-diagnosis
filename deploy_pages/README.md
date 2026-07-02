@@ -21,4 +21,7 @@ Copy-Item "..\demo\ai_roi_diagnosis_kr.html","..\demo\ai_roi_diagnosis_jp.html" 
 - 결과 코드(`AIS1|…`)는 클라이언트 생성 → 응답자가 Forms Q10에 붙여넣는 서버리스 회수.
 - ⚠️ 데모 원본(demo/)과 이 폴더는 **복사본 관계** — 원본 수정 후 동기화 잊으면 구버전 배포됨(위 1줄).
 
+## 배포 기록
+- **2026-07-02 v1 배포 완료(오너)**: 프로젝트 `ai-scan-402` → `https://ai-scan-402.pages.dev` (KR `/ai_roi_diagnosis_kr` · JP `/ai_roi_diagnosis_jp`) — curl 검증: 루트 리다이렉트 200·noindex·파라미터 동작·.html→308 정규화.
+
 — 2026-07-02 (배포 대상 2+1파일·최소 공개 원칙)
