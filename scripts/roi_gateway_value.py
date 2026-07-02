@@ -1,0 +1,82 @@
+"""영업 창구 기대매출 모델 — AI-Scan을 「잠재수요 인입 창구」로 정량화 (실측 엣지·0원·📐).
+
+오너 방향: AI-Scan = 본사 서비스와 **중복 아닌 영업 창구** — 잠재수요를 클래스메소드 카탈로그로
+**인입**시키고 **기대 매출을 극대화**하며, **해외법인에서도 신규 매출**로 확장.
+
+이 모델이 그 창구 가치를 정량화(실측 엣지):
+  진단 트래픽 → 완료 → 자격화(SQL) → 인입(상담) → 계약  (퍼널)
+  × 제품 믹스(AI-Starter/AI駆動개발/본업) × 딜사이즈 = **본사 기대매출(창구 기여)**
+  우리 창출 = 크레딧(라우팅 %) + ②구독(인입 고객 일부 × ARPA)  ← 본사 매출과 **분리**(중복 방지)
+  법인 합산(JP 검증 + KR 게이트) = 그룹 신규매출 기여
+
+정직성: 퍼널율·전환·딜믹스·크레딧율·ARPA = 전부 📐(미실측·게이트). 딜사이즈=본사 공개가.
+   본사 매출 ≠ 우리 창출(명확 분리). KR 재판매=미확인 게이트. 통화 원화+「N만엔」.
+실행(0원): python scripts/roi_gateway_value.py
+"""
+
+from __future__ import annotations
+
+import sys
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[attr-defined]
+except Exception:
+    pass
+
+JPY_KRW = 9.5
+# 딜사이즈(본사 공개가·원화 환산·📐 믹스 비중)
+DEALS = {  # (월매출/1회, 비중, 반복?)
+    "AI-Starter":     (200000 * JPY_KRW, 0.60, True),   # 月20万円·정액(반복)
+    "AI駆動開発支援":  (1000000 * JPY_KRW, 0.30, False),  # スターター100万円·1회
+    "본업(AWS/구축)":  (5000000, 0.10, False),            # 📐 가정 500만·1회
+}
+# 퍼널율(전부 📐·미실측)
+COMPLETE = 0.40   # 진단 완료
+SQL = 0.15        # 자격화(SQL후보)
+INFLOW = 0.30     # 인입(자격화→본사 상담)
+CLOSE = 0.30      # 계약(상담→성약)
+CREDIT_RATE = 0.15  # 라우팅 크레딧(우리 몫·B안·📐·0번 게이트)
+SUB_CONV = 0.20   # 인입 고객 중 ②구독 전환(📐)
+SUB_ARPA = 50000  # ②구독 月 ARPA(원·WTP 게이트)
+
+ENTITIES = [("JP 本社", 1000, True), ("KR CMKR", 400, False)]  # (법인, 진단/월 📐, 검증여부)
+
+
+def won(n: float) -> str:
+    return f"{round(n):,}원"
+
+
+def gateway(diag: int) -> dict:
+    qualified = diag * COMPLETE * SQL          # 자격화 리드
+    inflow = qualified * INFLOW                 # 본사 상담 인입
+    closed = inflow * CLOSE                     # 계약
+    honsha = sum(closed * w * d for d, w, _ in DEALS.values())  # 본사 기대매출(창구 기여)
+    our_credit = honsha * CREDIT_RATE           # 우리 크레딧(라우팅)
+    our_sub = inflow * SUB_CONV * SUB_ARPA      # 우리 ②구독(인입 고객 일부)
+    return {"자격화": qualified, "인입": inflow, "계약": closed,
+            "본사_기대매출": honsha, "우리_크레딧": our_credit, "우리_구독": our_sub,
+            "우리_창출계": our_credit + our_sub}
+
+
+def main() -> int:
+    print("=== 영업 창구 기대매출 모델 (인입→클래스메소드→기대매출·0원·📐) ===")
+    print(f"퍼널(📐): 완료 {COMPLETE*100:.0f}%·자격화 {SQL*100:.0f}%·인입 {INFLOW*100:.0f}%·계약 {CLOSE*100:.0f}% · 크레딧 {CREDIT_RATE*100:.0f}%·구독전환 {SUB_CONV*100:.0f}%\n")
+    grp_honsha = grp_our = 0.0
+    for name, diag, verified in ENTITIES:
+        g = gateway(diag)
+        tag = "✅검증 딜" if verified else "⚠️재판매 게이트(딜=JP 준거·미확정)"
+        print(f"[{name}] 진단 {diag}/월 · {tag}")
+        print(f"  자격화 {g['자격화']:.0f} → 인입 {g['인입']:.0f} → 계약 {g['계약']:.1f}")
+        print(f"  본사 기대매출(창구 기여): {won(g['본사_기대매출'])}/월")
+        print(f"  우리 창출: 크레딧 {won(g['우리_크레딧'])} + ②구독 {won(g['우리_구독'])}/월 = {won(g['우리_창출계'])}/월")
+        grp_honsha += g['본사_기대매출']; grp_our += g['우리_창출계']
+    print(f"\n== 그룹 합산(JP+KR·📐) ==")
+    print(f"  본사 기대매출(창구 기여): {won(grp_honsha)}/월  ← AI-Scan이 여는 잠재수요 인입")
+    print(f"  우리 창출(크레딧+②구독): {won(grp_our)}/월        ← 본사 매출과 분리(중복 방지)")
+    print(f"\n엣지: AI-Scan=본사 서비스 **대체 아닌 창구**(진단→인입→기대매출 극대화)·법인 확장=신규매출 배가.")
+    print(f"⚠️ 퍼널·전환·크레딧율·ARPA=전부 📐(close-rate A/B·ARPA·크레딧 합의 게이트)·KR 재판매=미확인·본사 매출≠우리 창출.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

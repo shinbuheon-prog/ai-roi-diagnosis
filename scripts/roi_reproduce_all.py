@@ -38,6 +38,7 @@ STEPS = [
     ("A/B 표본·검정력", ["roi_ab_power.py"], "close"),
     ("프로젝트 P&L(대표 스탯·크레딧)", ["roi_project_pnl.py"], "이익률"),
     ("CAC/LTV·무료 BEP(획득 경제)", ["roi_cac_ltv.py"], "LTV"),
+    ("영업 창구 기대매출(인입·법인)", ["roi_gateway_value.py"], "창출"),
     ("IRT vs 단순평균(순위 신뢰)", ["roi_irt_demo.py"], "IRT"),
     ("정직성 가드(문서 드리프트)", ["roi_honesty_guard.py"], "위반"),
 ]
