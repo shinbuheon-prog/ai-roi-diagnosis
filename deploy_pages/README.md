@@ -1,0 +1,24 @@
+# deploy_pages — CF Pages 드래그&드롭 배포 패키지 (최소 공개)
+
+> 광역 앙케이트용 데모 공개 URL 패키지. **포함 = 진단 데모 2파일 + index 리다이렉트만.**
+> 제외(비공개 유지): business_funnel(사업 전략)·data_engine_dashboard·sales_sheet·redesign(내부 검토용).
+
+## 배포 (오너·5분)
+1. dash.cloudflare.com 무료 가입/로그인
+2. **Workers & Pages → Create → Pages → Upload assets**(Direct Upload)
+3. 프로젝트명 예: `ai-scan` → **이 폴더(deploy_pages)를 통째로 드래그** → Deploy
+4. 발급 URL(예: `https://ai-scan.pages.dev`) 확인 → Forms Q4·Q10 설명에 삽입
+   - KR: `…/ai_roi_diagnosis_kr.html` · JP: `…/ai_roi_diagnosis_jp.html`(상호 링크 상대경로=함께 동작)
+   - 채널 파라미터: `?v=A|B`(A/B)·`?pilot=<코호트>`(익명 해시) 그대로 사용 가능
+5. **재배포**: `demo/` 원본 수정 시 아래 동기화 1줄 실행 후 같은 화면에 재드래그(새 버전 생성)
+
+```powershell
+Copy-Item "..\demo\ai_roi_diagnosis_kr.html","..\demo\ai_roi_diagnosis_jp.html" . -Force
+```
+
+## 성질 (정직·안전)
+- noindex·외부 API 0·PII 0(GAS_URL 빈 값=네트워크 0·localStorage만) — 공개해도 적재·비용 발생 없음.
+- 결과 코드(`AIS1|…`)는 클라이언트 생성 → 응답자가 Forms Q10에 붙여넣는 서버리스 회수.
+- ⚠️ 데모 원본(demo/)과 이 폴더는 **복사본 관계** — 원본 수정 후 동기화 잊으면 구버전 배포됨(위 1줄).
+
+— 2026-07-02 (배포 대상 2+1파일·최소 공개 원칙)
