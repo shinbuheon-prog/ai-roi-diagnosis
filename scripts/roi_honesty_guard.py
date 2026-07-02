@@ -27,7 +27,8 @@ except Exception:
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {".git", "node_modules", "_results", "scratchpad"}
 # 통화 규칙 자체를 서술하는 파일은 ¥ 검사 제외(규칙 문구는 위반 아님)
-YEN_EXEMPT_FILES = {"AGENTS.md", "CLAUDE.md"}
+YEN_EXEMPT_FILES = {"AGENTS.md", "CLAUDE.md",
+                    "verify-ai-roi-v2-suite.md", "RUN_v2suite_prompt.md"}  # 규칙/Codex 프롬프트=¥/円 규칙 서술 정당
 
 # 가드/정직성 규칙 자체를 서술하는 라인은 전 체크 면제(패턴을 '인용'하는 메타 문구).
 # 예: "stale(토큰비 미실측)·과장(마진 확정)·통화(¥) 검출" = 위반이 아니라 가드 설명.
@@ -55,9 +56,9 @@ CHECKS = [
         ["확정 아님", "확정은", "확정 후", "확정값", "가정 대체·확정"],
     ),
     (
-        "KR 문서 ¥/￥ 잔재",
-        re.compile(r"[¥￥]"),
-        "KR 문서는 「N만엔」 표기(¥ 금지). JP 문서·원화원천 예외만 허용.",
+        "KR 문서 ¥/￥/円 잔재",
+        re.compile(r"[¥￥]|万?円"),
+        "KR 문서는 「N만엔」 표기(¥·円 금지·한자 円/万円도 만엔으로). JP 문서·원화원천 예외만 허용.",
         ["¥금지", "¥ 금지", "¥ 잔재", "¥1≈", "¥1 ≈", "환산", "원천", "約¥", "约¥",
          "약¥", "万엔(¥", "¥/円", "¥ 기호", "ウォン", "(¥ 금지", "¥ 사용", "¥ 우선"],
     ),

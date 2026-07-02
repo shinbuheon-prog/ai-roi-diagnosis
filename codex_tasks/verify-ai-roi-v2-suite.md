@@ -17,9 +17,9 @@
 ## 고정 사실 (REFUTE 기준선 — AGENTS.md §1)
 - 5팀 합의: ①수익입력 1/6(토큰비 $0.02087 실측 2026-07-01·나머지 5 📐) ②수요 N=0 ③검증된 코드자산 0 = **GO/NO-GO 판정 불가(게이트 진입 전·수요 미실측)**.
 - 9-6 = 「조건부 GO」 아니라 **PoC 게이트 진입 조건**으로 강등(finance 순환논증 지적 반영).
-- 통화: KR 문서 ¥/円 금지(N만엔). 브랜딩 혼용 금지. 전 데모 noindex.
+- 통화: KR 문서 ¥/엔 금지(N만엔). 브랜딩 혼용 금지. 전 데모 noindex.
 - 정직성: 미실측을 「실측·달성」으로 단정 금지 → 📐/샘플/가설.
-- **신규 canonical(2026-07-01)**: 제품명=**AI-Scan(확정)**. 본사 실 제품(스크린샷·WebFetch 확인)=**AI-Starter**(月20万円〜·`/services/generative-ai/ai-starter/`)·**AI駆動開発支援**(ライト50万/スターター100万/엔터 要相談·`/services/aidd/`)·Claude Enterprise(업셀). AI-Scan은 이들을 **더 잘 팔게 하는 상류 진단·투자 의사결정 도구**(우리 프로젝트≠AI-Starter). 우리 창출=②구독·④데이터(라우팅 전환=본사 매출·0번 게이트). 우리 프로젝트 P&L=**매출0 투자단계**(가짜 매출 금지). CMKR 재판매·현지 URL·데이터 주권=미확인 게이트. 전환율·ROI·사다리 배분=📐.
+- **신규 canonical(2026-07-01)**: 제품명=**AI-Scan(확정)**. 본사 실 제품(스크린샷·WebFetch 확인)=**AI-Starter**(月20만엔〜·`/services/generative-ai/ai-starter/`)·**AI駆動開発支援**(ライト50万/スターター100万/엔터 要相談·`/services/aidd/`)·Claude Enterprise(업셀). AI-Scan은 이들을 **더 잘 팔게 하는 상류 진단·투자 의사결정 도구**(우리 프로젝트≠AI-Starter). 우리 창출=②구독·④데이터(라우팅 전환=본사 매출·0번 게이트). 우리 프로젝트 P&L=**매출0 투자단계**(가짜 매출 금지). CMKR 재판매·현지 URL·데이터 주권=미확인 게이트. 전환율·ROI·사다리 배분=📐.
 - **v5→v6 canonical(2026-07-01·수익구조 심화)**: 수익=**의존(라우팅→HQ→크레딧·HQ 게이트·미합의시 우리 0)** vs **비의존(CMKR 직판·CMKR 100%)**. 비의존 척추=**Members 리셀 recurring**(AI 도입=AWS/Claude spend=Members 경유 마진+원화 청구대행·기존 엔진 3,000社·확인). Claude Enterprise=AWS Marketplace(확인)·오프쇼어 SDR=CMKR 기존 수행(확인)·CMKR=AWS 중심(classmethod.kr 확인). **B 일본진출 IT·AI 컨설팅·②구독=신규 오퍼링(미실증)**. 이해상충=8원칙 절감 vs Members spend 마진(투명 고지). 시장 tailwind($2.52T·78%·+80.8%)=외부 리포트 인용. 전환·마진율·spend·WTP·크레딧율·일본진출 수요=전부 📐. AI-Scan=Members 리셀 자격화 창구.
 - **v4→v5 canonical(2026-07-01)**: 라우팅=**측정 기반**(8원칙→AI-Starter/본업)+**목표 기반**(--goal dev/data/ml·명시 시만·8원칙 미측정 라벨). **방법론**: total_pct=단순합산·벤치=단순평균=논문(2605.11205) 실패조건→IRT 고도화(실 캘리브레이션=데이터 게이트·MVP 룰 유지). **삼자 모델**(전문가+고객+AI 증강·대체 아님)=免責 재프레임 근거·의료=차용 analogy(검증 아님). 계산기 74%·IRT Δ=합성 조건 산물(📐). データ初期診断=흡수 렌즈차별·퍼널 본사검증(≠수요실측). 뚱냥이 마스코트=미차용(B2B 톤). ①수요 N=0·②매출 0 불변.
 
@@ -50,7 +50,7 @@
 `data_engine_dashboard` 전 수치가 **샘플 라벨 유지**(58% = 낙관 가정·보수 80%+ 병기)? 실값으로 둔갑한 곳 있으면 REFUTE.
 
 ### 9. 통화·브랜딩·noindex
-KR 데모·문서에 ¥/円 잔재 0? JP는 ¥/円 OK. 전 신규 데모 `<meta robots noindex>`?
+KR 데모·문서에 ¥/엔 잔재 0? JP는 ¥/엔 OK. 전 신규 데모 `<meta robots noindex>`?
 
 ### 10. industry 정준 enum 정합 (집계 무결성)
 진단 데모 `#b_ind` option **`value` 코드**(`IT_SW|FIN|MFG|RETAIL|MED|PUBLIC|ETC`)와 (a)`recordDiagnosis` 적재값 (b)GAS `testRoiDiagnosis` 예시 (c)스케치 부록 C 코드표가 **일치**하는가? **KR 라벨/JP 라벨이 동일 코드 적재**(언어 무관)인가 — 즉 집계 키 `industry|size_band` 파편화가 코드로 실제 해소됐는가? 라벨이 코드로 둔갑(부록 C 「code→라벨 역매핑 배포 후 필요」 누락 표기)했거나, 한쪽 데모만 코드화됐으면 REFUTE.

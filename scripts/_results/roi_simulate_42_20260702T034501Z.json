@@ -35,7 +35,7 @@
   "routing_escalation_rate": 0.1547,
   "cost_projection_usd": 41.25,
   "assumptions": "합성=균등 분포(📐)·Tier-2 토큰 가정(📐). 거동·비용 투영이지 정확도/실수요 검증 아님.",
-  "generated_at": "2026-07-01T10:10:16.875948+00:00",
+  "generated_at": "2026-07-02T03:45:01.181138+00:00",
   "threshold_sweep": {
     "OR(구정책)": {
       "esc_rate": 0.4467,
