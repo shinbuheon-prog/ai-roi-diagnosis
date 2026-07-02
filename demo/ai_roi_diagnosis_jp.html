@@ -68,6 +68,17 @@
   .route.sql{background:#e7f6ef; border:1px solid #9bd9bf; color:#0c7b6e}
   .route.mql{background:var(--goldL); border:1px solid #e8d99a; color:#9a7d12}
   .route.none{background:#f1f4f3; border:1px solid var(--line); color:var(--sub)}
+  /* ── ストーリーテリング5ビット(2026-07-02): グレード色・5つの壁・共感・結果コード ── */
+  .grade.lv1{color:#ffb3a8} .grade.lv2{color:#ffd98f} .grade.lv3{color:#b9ecc6} .grade.lv4{color:#8dffd6}
+  .empathy{font-size:12.5px;color:var(--sub);margin:-2px 0 8px}
+  .walls{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px}
+  .walls h3{margin:0 0 8px;font-size:14.5px}
+  .wall-row{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 8px;border-radius:8px}
+  .wall-row.bneck{background:var(--goldL);border:1px solid #e8d99a;font-weight:700}
+  .walls-note{font-size:11px;color:var(--sub);margin-top:7px}
+  .code-box{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+  .code-box code{background:#f1f4f3;border:1px solid var(--line);border-radius:7px;padding:4px 8px;font-size:11.5px;word-break:break-all}
+  .btn-copy{border:1px solid var(--mint-300);background:#fff;color:var(--mint-700);border-radius:7px;padding:4px 10px;font-size:12px;cursor:pointer}
   @media(max-width:560px){ .axis-list{grid-template-columns:1fr} svg.radar{width:260px;height:260px} .bant-grid{grid-template-columns:1fr} }
 </style>
 </head>
@@ -129,8 +140,15 @@
       <div class="axis-list" id="axisList"></div>
     </div>
 
+    <div class="walls">
+      <h3>🧱 「AI変革を阻む5つの壁」で見ると</h3>
+      <div id="wallList"></div>
+      <div class="walls-note">※ 壁01 人材確保は本8軸の範囲外(ご相談時に別途ヒアリング)。マッピング: A・G→壁05 財務 / B・C・F→壁02 オペレーション / E・H→壁03 基盤 / D→壁04 品質。</div>
+    </div>
+
     <div class="leak">
       <h3>💸 コスト・品質の漏れ Top 3</h3>
+      <div class="empathy">「どこで漏れているか分からない」という低解像度の不安を、下記3点の構造に変えます。</div>
       <ul id="leakList"></ul>
     </div>
 
@@ -293,18 +311,32 @@ function diagnose(){
   const total = answers.reduce((a,b)=>a+b,0);
   const pct = Math.round(total/40*100);
   document.getElementById('totalScore').textContent = pct;
-  let grade, desc;
-  if(pct>=80){grade='ROI優秀 (Lv.4-5)'; desc='AIをユニットエコノミクスで統制中。微細な漏れのみ点検を。';}
-  else if(pct>=55){grade='ROI良好 (Lv.3)'; desc='基礎は整っているが、コスト・品質ゲートに改善余地があります。';}
-  else if(pct>=30){grade='ROI注意 (Lv.2)'; desc='AIを使っているがROIが漏れている可能性大。まず測定から。';}
-  else {grade='ROI危険 (Lv.1)'; desc='AI支出が統制外の可能性。8原則の基礎導入が急務です。';}
-  document.getElementById('grade').textContent = grade + ' / 100点満点 ' + pct + ' (デモサンプル)';
+  let grade, desc, lv;
+  if(pct>=80){lv=4; grade='ROI優秀 (Lv.4-5)'; desc='AIをユニットエコノミクスで統制中。微細な漏れのみ点検を。';}
+  else if(pct>=55){lv=3; grade='ROI良好 (Lv.3)'; desc='基礎は整っているが、コスト・品質ゲートに改善余地があります。';}
+  else if(pct>=30){lv=2; grade='ROI注意 (Lv.2)'; desc='AIを使っているがROIが漏れている可能性大。まず測定から。';}
+  else {lv=1; grade='ROI危険 (Lv.1)'; desc='AI支出が統制外の可能性。8原則の基礎導入が急務です。';}
+  const gradeEl=document.getElementById('grade');
+  gradeEl.textContent = grade + ' / 100点満点 ' + pct + ' (デモサンプル)';
+  gradeEl.className = 'grade lv' + lv;
   document.getElementById('heroDesc').textContent = desc + ' ※本スコアはデモのサンプルロジック(自己申告ベース)・実測ではありません。実診断は Claude 8チーム。';
   drawRadar(answers);
   document.getElementById('axisList').innerHTML = AXES.map((a,i)=>{
     const lo = answers[i]<=2;
     return `<div class="axis-item"><span>${a.k}. ${a.name}</span><span class="${lo?'lo':''}"><b>${answers[i]}</b>/5</span></div>`;
   }).join('');
+  // ③構造: 5つの壁に畳む(経営の言葉) — A・G→壁05 / B・C・F→壁02 / E・H→壁03 / D→壁04 (壁01 人材=診断軸の範囲外)
+  const WALLS=[
+    {k:'壁02',name:'オペレーションモデル',icon:'⚙️',ax:[1,2,5]},
+    {k:'壁03',name:'テクノロジー基盤',icon:'🏗️',ax:[4,7]},
+    {k:'壁04',name:'データとAIの品質',icon:'📊',ax:[3]},
+    {k:'壁05',name:'逆算ロードマップ(財務)',icon:'🧭',ax:[0,6]}];
+  const wallScores = WALLS.map(w=>({k:w.k,name:w.name,icon:w.icon,s:w.ax.reduce((t,i)=>t+answers[i],0)/w.ax.length}));
+  const bneck = wallScores.reduce((m,w)=>w.s<m.s?w:m, wallScores[0]);
+  document.getElementById('wallList').innerHTML =
+    `<div style="font-size:13px;margin-bottom:7px">経営の言葉に畳むと、いまのボトルネックは <b>${bneck.k} ${bneck.name}</b> です(${Math.round(bneck.s*10)/10}/5) — 変革の成否は「最も低い壁」に支配されます。</div>` +
+    wallScores.map(w=>`<div class="wall-row${w===bneck?' bneck':''}"><span>${w.icon} ${w.k} ${w.name}</span><span><b>${Math.round(w.s*10)/10}</b>/5</span></div>`).join('');
+
   const weak = AXES.map((a,i)=>({a,s:answers[i]})).filter(x=>x.s<=2).sort((x,y)=>x.s-y.s).slice(0,3);
   const leakHtml = (weak.length?weak:AXES.map((a,i)=>({a,s:answers[i]})).sort((x,y)=>x.s-y.s).slice(0,3))
     .map(x=>`<li><b>${x.a.k}. ${x.a.name}</b> — ${x.a.leak}</li>`).join('');
@@ -314,10 +346,17 @@ function diagnose(){
   document.getElementById('impList').innerHTML = weakest.map((x,i)=>
     `<div class="imp-row"><span class="when">${whenLabel[i]}</span><span>${x.a.imp}</span></div>`).join('');
   document.getElementById('roiNote').innerHTML =
-    `📈 <b>ROI改善余地(📐仮説)</b>: 弱軸 ${weakest.length}個を8原則で補強すると、AIコスト効率・出力品質に改善余地(現 ${pct}点 → 目標 85点+)。※実測はコスト台帳・ゴールデンセットのベンチ後に確定。`;
+    `📈 <b>ROI改善余地(📐仮説)</b>: 弱軸 ${weakest.length}個を8原則で補強すると、AIコスト効率・出力品質に改善余地(現 ${pct}点 → 目標 85点+)。※本結果は30秒の<b>構造化セルフ診断</b>(自己回答ベース・実コスト分析ではありません) — 実測はコスト台帳・ゴールデンセットのベンチ後に確定。`;
   const refCode=uid();
   if(!wasCached) recordDiagnosis(pct, refCode);
-  document.getElementById('refBox').innerHTML='🔖 診断リファレンスコード <b>'+refCode+'</b> — ご相談時に提示いただくと結果が連携されます(連絡先など個人情報は収集しません)。';
+  // ⑤結果コード(サーバーレス蓄積): アンケート・ご相談の返信に貼り付けで匿名連携(PII 0・復号=scripts/roi_result_code.py)
+  const IDX={0:'0',2:'1',3.5:'2',5:'3'};
+  const [rsz,rau,rti]=bant().map(v=>v||'0');
+  const resCode=['AIS1',refCode,(document.getElementById('b_ind').value||'-'),''+rsz+rau+rti,
+    answers.map(v=>IDX[v]).join(''),pct,sqlVerdict().tier,
+    (new URLSearchParams(location.search).get('v')||'-')].join('|');
+  document.getElementById('refBox').innerHTML='🔖 <b>結果コード</b>(匿名・連絡先など個人情報は収集しません) — アンケート・ご相談の返信に貼り付けると結果が連携されます。'+
+    '<div class="code-box"><code id="resCode">'+resCode+'</code><button class="btn-copy" id="btnCopy" onclick="copyCode()">コピー</button></div>';
   renderRoute();
   document.getElementById('survey').style.display='none';
   document.getElementById('report').style.display='block';
@@ -327,6 +366,13 @@ function reset(){
   document.getElementById('report').style.display='none';
   document.getElementById('survey').style.display='block';
   window.scrollTo({top:0,behavior:'smooth'});
+}
+function copyCode(){
+  const t=document.getElementById('resCode').textContent, b=document.getElementById('btnCopy');
+  const done=()=>{ b.textContent='コピー済み ✓'; setTimeout(()=>{ b.textContent='コピー'; },1500); };
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,done); }
+  else{ try{ const r=document.createRange(); r.selectNodeContents(document.getElementById('resCode'));
+    const s=getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges(); }catch(e){} done(); }
 }
 renderQ(); refreshGov();
 </script>
