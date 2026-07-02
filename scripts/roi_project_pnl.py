@@ -26,6 +26,13 @@ AISTARTER_JPY = 200000   # AI-Starter 月額 20万円〜(税別·공개가·월)
 AIDRIVEN_LIGHT = 500000  # AI駆動開発支援 ライト 50万円〜(1회)
 AIDRIVEN_START = 1000000 # AI駆動開発支援 スターター 100万円〜(1회)
 
+# 크레딧/레퍼럴 3안(사각 B 해소) — 라우팅 전환에서 **우리가** 받는 몫. 전부 📐·0번 게이트(본사 협의).
+CREDIT_SCENARIOS = {
+    "A 고정 소개료": ("전환당 정액", 100000),        # 자격화 핸드오프당 10만원(고정·리스크 낮음)
+    "B %전환(초년)": ("본사 매출 %", 0.15),           # 라우팅 딜 초년 매출의 15%
+    "C %+크레딧": ("매출%+AWS 크레딧", 0.25),          # 25%(적극·AWS/Bedrock 크레딧 배분 포함)
+}
+
 
 def won(n: float) -> str:
     return f"{round(n):,}원"
@@ -92,6 +99,19 @@ def main() -> int:
     aistarter = 50*0.6*AISTARTER_JPY*JPY_KRW
     aidriven = 50*0.3*AIDRIVEN_START*JPY_KRW
     print(f"      AI-Starter 30건×{man_en(AISTARTER_JPY*JPY_KRW)}/월 = {won(aistarter)}/월 + AI駆動개발 15건×{man_en(AIDRIVEN_START*JPY_KRW)} = {won(aidriven)}(1회·📐)")
+
+    print(f"\n[4] 크레딧/레퍼럴 — 라우팅에서 **우리** 몫 (사각 B·📐·0번 게이트)")
+    conv = 1000 * 0.05  # 예: 진단 1,000/월·close 5% = 50 전환
+    honsha_month = conv * AISTARTER_JPY * JPY_KRW  # 본사 월매출 기여(AI-Starter 정액)
+    print(f"    예: 진단 1,000/월·close 5% = {conv:.0f} 전환 → 본사 월매출 기여 {won(honsha_month)}")
+    for name, (how, rate) in CREDIT_SCENARIOS.items():
+        if rate < 1:  # % 시나리오(월 반복)
+            take = honsha_month * rate
+            print(f"    {name}({how} {rate*100:.0f}%): 우리 {won(take)}/월(반복)")
+        else:         # 고정 소개료(전환당 1회)
+            take = conv * rate
+            print(f"    {name}({how} {won(rate)}): 우리 {won(take)}(1회 소개료)")
+    print(f"    ⚠️ 본사 미합의 시 라우팅 우리 몫=0원. 크레딧 계약=창출 현금흐름의 전제(0번 게이트 협의 안건).")
 
     print(f"\n해석: 우리 프로젝트는 투자단계(매출0·정직 스탯으로 평가). 라우팅은 AI-Starter 실 정액가로")
     print(f"      매출 기여를 정량화(전환율은 close-rate A/B 게이트로 실측 필요·roi_ab_power.py).")
