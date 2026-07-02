@@ -38,6 +38,8 @@ CLOSE = 0.30      # 계약(상담→성약)
 CREDIT_RATE = 0.15  # 라우팅 크레딧(우리 몫·B안·📐·0번 게이트)
 SUB_CONV = 0.20   # 인입 고객 중 ②구독 전환(📐)
 SUB_ARPA = 50000  # ②구독 月 ARPA(원·WTP 게이트)
+# 비의존 매출(CMKR 직판) — CMKR이 자기 서비스(AWS/AI 구축·거버넌스 컨설팅)로 직접 클로징=CMKR 것(HQ 크레딧 의존 아님).
+CMKR_DIRECT_DEAL = 8000000  # CMKR 자기 서비스 평균 딜(원·1회·📐·재판매 라이선스 불요=자기 제품)
 
 ENTITIES = [("JP 本社", 1000, True), ("KR CMKR", 400, False)]  # (법인, 진단/월 📐, 검증여부)
 
@@ -61,18 +63,22 @@ def gateway(diag: int) -> dict:
 def main() -> int:
     print("=== 영업 창구 기대매출 모델 (인입→클래스메소드→기대매출·0원·📐) ===")
     print(f"퍼널(📐): 완료 {COMPLETE*100:.0f}%·자격화 {SQL*100:.0f}%·인입 {INFLOW*100:.0f}%·계약 {CLOSE*100:.0f}% · 크레딧 {CREDIT_RATE*100:.0f}%·구독전환 {SUB_CONV*100:.0f}%\n")
-    grp_honsha = grp_our = 0.0
+    grp_honsha = grp_our = grp_direct = 0.0
     for name, diag, verified in ENTITIES:
         g = gateway(diag)
         tag = "✅검증 딜" if verified else "⚠️재판매 게이트(딜=JP 준거·미확정)"
         print(f"[{name}] 진단 {diag}/월 · {tag}")
         print(f"  자격화 {g['자격화']:.0f} → 인입 {g['인입']:.0f} → 계약 {g['계약']:.1f}")
-        print(f"  본사 기대매출(창구 기여): {won(g['본사_기대매출'])}/월")
-        print(f"  우리 창출: 크레딧 {won(g['우리_크레딧'])} + ②구독 {won(g['우리_구독'])}/월 = {won(g['우리_창출계'])}/월")
+        print(f"  ▸ 의존형(라우팅→HQ→크레딧): 본사 기대매출 {won(g['본사_기대매출'])}/월 · 우리 크레딧 {won(g['우리_크레딧'])}(HQ 합의 게이트)")
+        print(f"  ▸ 우리 창출(구독): ②구독 {won(g['우리_구독'])}/월")
         grp_honsha += g['본사_기대매출']; grp_our += g['우리_창출계']
+        if not verified:  # KR CMKR — 비의존(자기 서비스 직판) 옵션
+            direct = g['계약'] * CMKR_DIRECT_DEAL
+            print(f"  ★ 비의존형(CMKR 직판·자기 서비스): 계약 {g['계약']:.1f} × {won(CMKR_DIRECT_DEAL)} = {won(direct)}(1회·**CMKR 100% 매출**·재판매 게이트 불요)")
+            grp_direct += direct
     print(f"\n== 그룹 합산(JP+KR·📐) ==")
-    print(f"  본사 기대매출(창구 기여): {won(grp_honsha)}/월  ← AI-Scan이 여는 잠재수요 인입")
-    print(f"  우리 창출(크레딧+②구독): {won(grp_our)}/월        ← 본사 매출과 분리(중복 방지)")
+    print(f"  [의존] 본사 기대매출(창구): {won(grp_honsha)}/월 · 우리 크레딧+구독: {won(grp_our)}/월(HQ 크레딧 합의 의존)")
+    print(f"  [★비의존] CMKR 직판 매출: {won(grp_direct)}(1회·CMKR 100%·HQ 의존 아님=진짜 창출)")
     print(f"\n엣지: AI-Scan=본사 서비스 **대체 아닌 창구**(진단→인입→기대매출 극대화)·법인 확장=신규매출 배가.")
     print(f"⚠️ 퍼널·전환·크레딧율·ARPA=전부 📐(close-rate A/B·ARPA·크레딧 합의 게이트)·KR 재판매=미확인·본사 매출≠우리 창출.")
     return 0
