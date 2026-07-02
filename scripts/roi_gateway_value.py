@@ -41,7 +41,7 @@ SUB_ARPA = 50000  # ②구독 月 ARPA(원·WTP 게이트)
 # 비의존 매출(CMKR 직판) — CMKR이 자기 서비스(AWS/AI 구축·거버넌스 컨설팅)로 직접 클로징=CMKR 것(HQ 크레딧 의존 아님).
 CMKR_DIRECT_DEAL = 8000000  # CMKR 자기 서비스 평균 딜(원·1회·📐·재판매 라이선스 불요=자기 제품)
 # ★ Members 리셀 recurring — AI 도입(Claude Enterprise via AWS Marketplace)=AWS spend=Members 경유=CMKR 마진(recurring·비의존).
-MEMBERS_SPEND_MO = 5000000  # 전환 고객 월 AWS+AI(Claude Enterprise 등) spend·Members 경유(원·📐)
+MEMBERS_SPEND_MO = 2720000  # 계정당 월 spend·실 평균(89.9M÷33社·2026-07 스냅샷)·AI-Scan發 신규도 유사 가정(원·📐)
 MEMBERS_MARGIN = 0.08       # 순 리셀 마진 8% = 본사 볼륨할인 13% − 고객 제공 5%(+청구대행)·담당자 확인(단가 구조)·단 recurring 물량은 N=0 게이트
 
 ENTITIES = [("JP 本社", 1000, True), ("KR CMKR", 400, False)]  # (법인, 진단/월 📐, 검증여부)
