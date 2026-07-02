@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-Scan 아키텍처 — 진단→창출 플라이휠</title>
+<style>
+  :root{--ink:#1a1a1a;--red:#d0021b;--gray:#f5f5f5;--line:#ddd;--ok:#0a7d32;--hyp:#b8860b;--gate:#c0392b;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI','Noto Sans KR',sans-serif;color:var(--ink);max-width:960px;margin:0 auto;padding:24px 16px;line-height:1.55;}
+  h1{font-size:1.5rem;border-bottom:3px solid var(--red);padding-bottom:8px;margin-bottom:4px;}
+  .sub{color:#555;font-size:.85rem;margin-bottom:16px;}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;background:var(--gray);padding:8px 12px;border-radius:6px;margin-bottom:18px;}
+  .ok{color:var(--ok);font-weight:700;} .hyp{color:var(--hyp);font-weight:700;} .gate{color:var(--gate);font-weight:700;}
+  .layer{border:1px solid var(--line);border-left:5px solid var(--red);border-radius:6px;padding:12px 14px;margin-bottom:0;background:#fff;}
+  .layer h2{font-size:1rem;margin-bottom:4px;}
+  .layer p{font-size:.85rem;color:#333;}
+  .arrow{text-align:center;font-size:1.1rem;color:var(--red);padding:2px 0;}
+  .split{display:flex;gap:10px;flex-wrap:wrap;}
+  .split .layer{flex:1 1 280px;border-left-color:#888;}
+  .split .spine{border-left-color:var(--ok);}
+  .gov{border:2px dashed var(--red);border-radius:6px;padding:12px 14px;margin-top:18px;background:#fffafa;}
+  .gov h2{font-size:.95rem;color:var(--red);margin-bottom:4px;}
+  .gov p{font-size:.82rem;}
+  footer{margin-top:18px;font-size:.78rem;color:#666;border-top:1px solid var(--line);padding-top:10px;}
+</style>
+</head>
+<body>
+<h1>AI-Scan 아키텍처 — 진단 → 창출 플라이휠</h1>
+<p class="sub">정적 HTML · 외부 API 0 · PII 0 · CAC2 C부문(창출) 사전준비 자료 · 2026-07-02</p>
+<div class="legend">
+  <span><span class="ok">✅ 실측·구현</span></span>
+  <span><span class="hyp">📐 가설·설계</span></span>
+  <span><span class="gate">⛔ 게이트(오너/외부 실측)</span></span>
+</div>
+
+<div class="layer">
+  <h2>① 입구 — 무료 30초 진단 (창구)</h2>
+  <p>LP(KR/JP) · <code>?v=</code> A/B · <code>?pilot=</code> 익명 attribution(djb2 해시) <span class="ok">✅구현</span> · 실 트래픽 <span class="gate">⛔수요 N=0</span></p>
+</div>
+<div class="arrow">▼</div>
+<div class="layer">
+  <h2>② 진단 엔진 — 8원칙(A~H) Tier-0 룰</h2>
+  <p>0토큰·외부 API 0콜 <span class="ok">✅$0 실증</span> · 저해상도 불안 → 고해상도 구조(어디가·얼마나·왜) · PII 0(band·점수만) · 문진 확장(5개 벽 人材·기반 축 + 오프쇼어 트리거 3축) <span class="hyp">📐설계</span></p>
+</div>
+<div class="arrow">▼</div>
+<div class="layer">
+  <h2>③ 자격화 — 약축 Top2 · 성숙도 tier · SQL 플래그</h2>
+  <p>「가장 낮은 기둥이 지배」= 약축 중심 처방 <span class="ok">✅구현</span> · 합성 calibration 80/90% <span class="ok">✅</span> · 실고객 정확도 <span class="gate">⛔전문가 라벨</span></p>
+</div>
+<div class="arrow">▼</div>
+<div class="layer">
+  <h2>④ 라우팅 — 성숙도 사다리 크로스셀/업셀</h2>
+  <p>저성숙→AI-Starter(월 20만엔~) · 중→AI駆動開発(50/100만엔) · 고→Claude Enterprise <span class="ok">✅카탈로그 딥링크 검증</span> · 전환율 <span class="hyp">📐 close-rate A/B로 실증</span></p>
+</div>
+<div class="arrow">▼</div>
+<div class="split">
+  <div class="layer spine">
+    <h2>⑤a 비의존 척추 (CMKR 100%)</h2>
+    <p><b>Members 리셀</b>(AWS spend 마진 8%·recurring) — 엔진 실가동 <span class="ok">✅</span>·AI-Scan 증분 <span class="gate">⛔N=0</span><br>
+    <b>오프쇼어 개입 3층</b>(투입 전 자격화·수행 중 AI/사람 라우팅·산출 후 ROI 계측) <span class="hyp">📐</span><br>
+    <b>한일 브릿지</b>(진출 IT 원스톱) <span class="hyp">📐수요 게이트</span></p>
+  </div>
+  <div class="layer">
+    <h2>⑤b 보조·의존</h2>
+    <p>②상시 거버넌스 구독(판단층·ARPA <span class="gate">⛔청취 중</span>) · ④데이터 라이선스 <span class="hyp">📐</span><br>
+    본사 JP 라우팅 크레딧 = 의존형 보너스 <span class="gate">⛔HQ 합의</span></p>
+  </div>
+</div>
+<div class="arrow">▼</div>
+<div class="layer">
+  <h2>⑥ 데이터 복리 — 업종 벤치마크 (해자)</h2>
+  <p>GAS 적재(k-익명·셀 N&lt;5 마스킹) <span class="ok">✅린 구현</span> · N↑→벤치 정밀↑→진단·라우팅 적중↑(플라이휠 가속) <span class="hyp">📐 N=0 콜드스타트</span></p>
+</div>
+
+<div class="gov">
+  <h2>거버넌스 레이어 (전 층 관통 — 차별화)</h2>
+  <p>정직성 가드(stale·과장·통화 자동검출·위반 0) <span class="ok">✅</span> · Codex 교차벤더 REFUTE-first(v6 8 PASS) <span class="ok">✅</span> · 0원 재현 러너(17스텝) <span class="ok">✅</span> · A/B 검정력 설계 <span class="ok">✅</span> — 8원칙의 자기적용(도그푸딩)</p>
+</div>
+
+<footer>정직성: 본 도면의 <span class="hyp">📐</span>·<span class="gate">⛔</span> 항목은 미실측(게이트 진입 전). 「구조 완성 ≠ 매출 실현」. 실측 = T1(close-rate A/B·LP 트래픽·ARPA 청취). 통화: 원화 우선 + 「N만엔」.</footer>
+</body>
+</html>
