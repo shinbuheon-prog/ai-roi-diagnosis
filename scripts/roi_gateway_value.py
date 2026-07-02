@@ -40,6 +40,9 @@ SUB_CONV = 0.20   # 인입 고객 중 ②구독 전환(📐)
 SUB_ARPA = 50000  # ②구독 月 ARPA(원·WTP 게이트)
 # 비의존 매출(CMKR 직판) — CMKR이 자기 서비스(AWS/AI 구축·거버넌스 컨설팅)로 직접 클로징=CMKR 것(HQ 크레딧 의존 아님).
 CMKR_DIRECT_DEAL = 8000000  # CMKR 자기 서비스 평균 딜(원·1회·📐·재판매 라이선스 불요=자기 제품)
+# ★ Members 리셀 recurring — AI 도입(Claude Enterprise via AWS Marketplace)=AWS spend=Members 경유=CMKR 마진(recurring·비의존).
+MEMBERS_SPEND_MO = 5000000  # 전환 고객 월 AWS+AI(Claude Enterprise 등) spend·Members 경유(원·📐)
+MEMBERS_MARGIN = 0.04       # 순 리셀 마진(볼륨 할인 spread·고객 5% 할인 차감 후·+청구대행·📐)
 
 ENTITIES = [("JP 本社", 1000, True), ("KR CMKR", 400, False)]  # (법인, 진단/월 📐, 검증여부)
 
@@ -76,9 +79,14 @@ def main() -> int:
             direct = g['계약'] * CMKR_DIRECT_DEAL
             print(f"  ★ 비의존형(CMKR 직판·자기 서비스): 계약 {g['계약']:.1f} × {won(CMKR_DIRECT_DEAL)} = {won(direct)}(1회·**CMKR 100% 매출**·재판매 게이트 불요)")
             grp_direct += direct
+    # ★ Members 리셀 recurring(비의존 척추): 전 법인 인입 고객의 AWS+AI(Claude Enterprise) spend가 Members 경유
+    total_close = sum(gateway(d)['계약'] for _, d, _ in ENTITIES)
+    members_mo = total_close * MEMBERS_SPEND_MO * MEMBERS_MARGIN  # 이달 신규 전환분 recurring 마진(누적)
     print(f"\n== 그룹 합산(JP+KR·📐) ==")
     print(f"  [의존] 본사 기대매출(창구): {won(grp_honsha)}/월 · 우리 크레딧+구독: {won(grp_our)}/월(HQ 크레딧 합의 의존)")
-    print(f"  [★비의존] CMKR 직판 매출: {won(grp_direct)}(1회·CMKR 100%·HQ 의존 아님=진짜 창출)")
+    print(f"  [★비의존 1회] CMKR 직판(구축·컨설팅·SDR): {won(grp_direct)}(CMKR 100%·재판매 불요)")
+    print(f"  [★비의존 recurring] Members 리셀(AI 도입=AWS/Claude spend×마진): 신규 {won(members_mo)}/월(누적·CMKR 100%·기존 엔진)")
+    print(f"    └ 척추: AI-Scan이 AI 도입 유도→AWS spend↑→Members 리셀 마진↑(비의존·recurring). ⚠️ 8원칙 비용절감과 완만한 긴장(신뢰→도입폭↑로 상쇄).")
     print(f"\n엣지: AI-Scan=본사 서비스 **대체 아닌 창구**(진단→인입→기대매출 극대화)·법인 확장=신규매출 배가.")
     print(f"⚠️ 퍼널·전환·크레딧율·ARPA=전부 📐(close-rate A/B·ARPA·크레딧 합의 게이트)·KR 재판매=미확인·본사 매출≠우리 창출.")
     return 0
