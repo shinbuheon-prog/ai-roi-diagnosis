@@ -8,7 +8,7 @@
 - 집계: `buildRoiAggregates()`(타임 트리거 일 1회 권장) → 시트 `10agg_roi_industry`.
 
 ## 2. 스키마 (band only · PII 0)
-`timestamp · id · industry · size_band(1-3) · auth_band(1-3) · time_band(1-3) · axis_A~H(0|2|3.5|5) · total_pct · sql_flag(SQL|MQL|none) · lp_variant(A|B|C) · pilot_id(파일럿 attribution·**djb2 해시 불투명**·오너 동일알고 매핑)`
+`timestamp · id · industry(본사 15코드) · size_band(1-6) · aws_status(도입상황 8종) · axis_A~H(0|2|3.5|5) · total_pct · sql_flag(SQL|MQL|none) · lp_variant(A|B|C) · pilot_id(파일럿 attribution·**djb2 해시 불투명**·오너 동일알고 매핑)` ※2026-07-03 본사 기준 통일(구 auth_band/time_band → aws_status)
 - ⚠️ **pilot_id 해시 한계**: djb2 = **비암호학적 결정 해시** → 짧은 코드·후보값 대조(사전공격)로 **재식별 가능**. casual readable leak은 차단하나 암호학적 익명성 아님 → **불투명 코드만 사용**·k-익명 집계서 pilot_id 제외·완전 익명성 필요 시 salted crypto hash(오너 salt).
 - **비수집**: 연락처·기업명·이메일·자유서술.
 - **k-익명성**: 집계 셀(industry × size_band) N<`K_ANON`(5) 마스킹.

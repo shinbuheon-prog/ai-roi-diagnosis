@@ -63,7 +63,7 @@ aws cloudformation describe-stacks --stack-name roi-ingest --region ap-northeast
 ```bash
 URL="<Function URL>"
 curl "$URL?action=summary"                       # rows:0
-curl -X POST "$URL" -d '{"type":"roi_diagnosis","payload":{"id":"rd-smoke-001","industry":"IT_SW","size_band":3,"auth_band":3,"time_band":2,"axis_A":5,"axis_B":3.5,"axis_C":3.5,"axis_D":2,"axis_E":5,"axis_F":5,"axis_G":3.5,"axis_H":2,"total_pct":74,"sql_flag":"SQL","lp_variant":"A"}}'
+curl -X POST "$URL" -d '{"type":"roi_diagnosis","payload":{"id":"rd-smoke-001","industry":"AUTO","size_band":3,"aws_status":"agent","axis_A":5,"axis_B":3.5,"axis_C":3.5,"axis_D":2,"axis_E":5,"axis_F":5,"axis_G":3.5,"axis_H":2,"total_pct":74,"sql_flag":"SQL","lp_variant":"A"}}'
 curl "$URL?action=summary"                       # rows:1 → ✅
 ```
 

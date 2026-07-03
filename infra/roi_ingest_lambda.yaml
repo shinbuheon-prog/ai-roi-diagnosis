@@ -70,7 +70,9 @@ Resources:
           from decimal import Decimal
           import boto3
           TABLE = boto3.resource("dynamodb").Table(os.environ["TABLE_NAME"])
-          IND = {"IT_SW","FIN","MFG","RETAIL","MED","PUBLIC","ETC",""}
+          IND = {"IT_NET","AD","GAME","FOOD","RETAIL","ELEC","AUTO","ENERGY",
+                 "LOGI","TRAVEL","FIN","CONST","MED","EDU","PUBLIC",""}
+          AWSV = {"direct","agent","m3","m6","y1","y1p","none_plan","other",""}
           SQLF = {"SQL","MQL","none",""}
           LPV = {"A","B","C",""}
           AXES = ["axis_A","axis_B","axis_C","axis_D","axis_E","axis_F","axis_G","axis_H"]
@@ -83,7 +85,7 @@ Resources:
               return str(v)[:n] if isinstance(v, (str, int, float, Decimal)) else ""
           def band(v):
               try:
-                  i = int(v); return i if 1 <= i <= 3 else None
+                  i = int(v); return i if 1 <= i <= 6 else None
               except Exception:
                   return None
           def axis(v):
@@ -125,15 +127,16 @@ Resources:
               ind = txt(p.get("industry"))
               sq = txt(p.get("sql_flag"))
               lp = txt(p.get("lp_variant"))
+              aws = txt(p.get("aws_status"))
               item = {"id": txt(p.get("id")) or "anon-" + uuid.uuid4().hex[:12],
                       "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                       "industry": ind if ind in IND else "",
+                      "aws_status": aws if aws in AWSV else "",
                       "total_pct": pct(p.get("total_pct")),
                       "sql_flag": sq if sq in SQLF else "",
                       "lp_variant": lp if lp in LPV else "",
                       "pilot_id": txt(p.get("pilot_id"))}
-              for k in ("size_band", "auth_band", "time_band"):
-                  b = band(p.get(k)); item[k] = b if b is not None else ""
+              b = band(p.get("size_band")); item["size_band"] = b if b is not None else ""
               for k in AXES:
                   a = axis(p.get(k)); item[k] = a if a is not None else ""
               TABLE.put_item(Item=item)

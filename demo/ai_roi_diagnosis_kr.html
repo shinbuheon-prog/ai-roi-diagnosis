@@ -112,22 +112,19 @@
     <h2><span class="n">Q</span> AI 활용 현황 진단 (8문항)</h2>
     <div id="questions"></div>
     <div class="bant" id="bant">
-      <div class="bant-h">📋 리드 컨텍스트 — 진성 게이트(본업 핸드오프 판정용·선택)</div>
+      <div class="bant-h">📋 기업 컨텍스트 — 본사 기준(규모·업종·AWS 도입상황)·진성 게이트용·선택</div>
       <div class="bant-grid">
         <label>업종
-          <select id="b_ind"><option value="">선택</option><option value="IT_SW">IT·SW</option><option value="FIN">금융</option><option value="MFG">제조</option><option value="RETAIL">유통·커머스</option><option value="MED">의료·헬스케어</option><option value="PUBLIC">공공</option><option value="ETC">기타</option></select>
+          <select id="b_ind"><option value="">선택</option><option value="IT_NET">IT·인터넷</option><option value="AD">광고·미디어</option><option value="GAME">게임·엔터</option><option value="FOOD">식품·음료</option><option value="RETAIL">소매</option><option value="ELEC">전기·정밀</option><option value="AUTO">자동차·기계</option><option value="ENERGY">에너지·자원</option><option value="LOGI">운수·물류</option><option value="TRAVEL">여행·접객</option><option value="FIN">금융</option><option value="CONST">건설·부동산</option><option value="MED">의료·헬스케어</option><option value="EDU">교육·연구기관</option><option value="PUBLIC">공공서비스</option></select>
         </label>
-        <label>기업 규모
-          <select id="b_size"><option value="">선택</option><option value="1">~49명</option><option value="2">50–300명</option><option value="3">300명+</option></select>
+        <label>종업원 수
+          <select id="b_size"><option value="">선택</option><option value="1">1-19명</option><option value="2">20-99명</option><option value="3">100-499명</option><option value="4">500-999명</option><option value="5">1000-9999명</option><option value="6">10,000명+</option></select>
         </label>
-        <label>AI 예산 권한
-          <select id="b_auth"><option value="">선택</option><option value="1">없음</option><option value="2">영향력 있음</option><option value="3">결정권</option></select>
-        </label>
-        <label>도입 시기
-          <select id="b_time"><option value="">선택</option><option value="1">정보 수집만</option><option value="2">6개월 내</option><option value="3">즉시(3개월)</option></select>
+        <label>AWS 도입 상황
+          <select id="b_aws"><option value="">선택</option><option value="direct">도입완료(직접계약)</option><option value="agent">도입완료(대리점 경유)</option><option value="m3">3개월 내</option><option value="m6">반년 내</option><option value="y1">1년 내</option><option value="y1p">1년 후</option><option value="none_plan">예정 없음</option><option value="other">AWS 외 퍼블릭클라우드 이용</option></select>
         </label>
       </div>
-      <div class="bant-note">※ BANT(규모·예산권·도입시기)로 <b>SQL(진성)만 본업 핸드오프</b>, 나머지는 너처링 유지(SPOF·무차별 핸드오프 차단). 자기보고 기반(데모) — 실제는 컨택 확인 후 확정.</div>
+      <div class="bant-note">※ 규모·업종·<b>AWS 도입상황</b>(본사 기준)으로 <b>진성 리드(SQL)만 본업 핸드오프</b>, 나머지는 너처링(무차별 핸드오프 차단). 자기보고 기반(데모) — 컨택 확인 후 확정.</div>
     </div>
     <div class="bar">
       <button class="btn-go" onclick="diagnose()">ROI 진단하기 →</button>
@@ -230,11 +227,16 @@ function rateKey(){ return 'roi_diag_' + new Date().toISOString().slice(0,10); }
 function rateUsed(){ return +(localStorage.getItem(rateKey())||0); }
 function rateLeft(){ return Math.max(0, DAILY_CAP - rateUsed()); }
 function refreshGov(){ const el=document.getElementById('gb_rateN'); if(el) el.textContent = rateLeft(); }
-function bant(){ return ['b_size','b_auth','b_time','b_ind'].map(id=>document.getElementById(id).value); }
+// 본사 기준 컨텍스트(2026-07-03): 규모(1-6)·업종(15)·AWS도입상황(8)
+function ctx(){ return {ind:document.getElementById('b_ind').value, size:+document.getElementById('b_size').value||0, aws:document.getElementById('b_aws').value}; }
+const AWS_HOT=['direct','agent','m3','m6'];   // 도입완료 or 반년 내 = 핫
+const AWS_WARM=['y1','y1p','other'];          // 1년+ or AWS外(TAM) = 너처링
 function sqlVerdict(){
-  const [size,auth,time] = bant().map(v=>+v||0);
-  if(!size||!auth||!time) return {tier:'none'};
-  return {tier:(auth>=2 && time>=2 && size>=2)?'SQL':'MQL', size,auth,time};
+  const c=ctx();
+  if(!c.size||!c.aws) return {tier:'none'};
+  if(AWS_HOT.includes(c.aws)) return {tier:'SQL', ...c};
+  if(AWS_WARM.includes(c.aws)) return {tier:'MQL', ...c};
+  return {tier:'none', ...c};                 // 예정 없음
 }
 function renderRoute(){
   const v=sqlVerdict(), el=document.getElementById('routeBadge');
@@ -249,11 +251,11 @@ function uid(){ return 'rd-'+Date.now().toString(36)+'-'+Math.random().toString(
 // pilot_id 비가역 불투명화(PII 차단·djb2). 오너는 동일 알고로 코호트 코드 해시해 매핑.
 function hashPilot(s){ if(!s) return ''; let h=5381; for(let i=0;i<s.length;i++){ h=((h<<5)+h+s.charCodeAt(i))>>>0; } return 'h'+h.toString(36); }
 function recordDiagnosis(pct, code){
-  const [size,auth,time]=bant().map(v=>+v||0);
+  const c=ctx();
   const v=sqlVerdict();
   const q=new URLSearchParams(location.search);
   const lp=q.get('v')||''; const pilot=hashPilot((q.get('pilot')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,16)); // sanitize→해시(영문 기업명도 불투명화·PII 차단)
-  const p={id:(code||uid()), industry:document.getElementById('b_ind').value||'', size_band:size, auth_band:auth, time_band:time,
+  const p={id:(code||uid()), industry:c.ind||'', size_band:c.size, aws_status:c.aws||'',
     axis_A:answers[0],axis_B:answers[1],axis_C:answers[2],axis_D:answers[3],axis_E:answers[4],axis_F:answers[5],axis_G:answers[6],axis_H:answers[7],
     total_pct:pct, sql_flag:v.tier, lp_variant:lp, pilot_id:pilot};
   try{ const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]'); L.push(p); localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200))); }catch(e){}
@@ -318,7 +320,7 @@ function drawRadar(scores){
 function diagnose(){
   if(answers.includes(null)){ alert('8문항을 모두 선택해주세요.'); return; }
   // 원칙 G(캐시) + 원칙 H(일일 캡): 무료 입구가 스스로 비용 누수를 차단
-  const key = answers.join(',') + '|' + bant().join(',');
+  const key = answers.join(',') + '|' + [ctx().ind,ctx().size,ctx().aws].join(',');
   const wasCached = (key === lastKey);
   const gbCache = document.getElementById('gb_cache');
   if(wasCached){
@@ -385,8 +387,9 @@ function diagnose(){
   if(!wasCached) recordDiagnosis(pct, refCode);
   // ⑤결과 코드(서버리스 축적): 설문·상담 회신에 붙여넣으면 익명 연계(PII 0·복호=scripts/roi_result_code.py)
   const IDX={0:'0',2:'1',3.5:'2',5:'3'};
-  const [rsz,rau,rti]=bant().map(v=>v||'0');
-  const resCode=['AIS1',refCode,(document.getElementById('b_ind').value||'-'),''+rsz+rau+rti,
+  const AWSC={direct:'D',agent:'A',m3:'3',m6:'6',y1:'Y',y1p:'P',none_plan:'N',other:'O'};
+  const c=ctx();
+  const resCode=['AIS2',refCode,(c.ind||'-'),(c.size||'-'),(AWSC[c.aws]||'-'),
     answers.map(v=>IDX[v]).join(''),pct,sqlVerdict().tier,
     (new URLSearchParams(location.search).get('v')||'-')].join('|');
   document.getElementById('refBox').innerHTML='🔖 <b>결과 코드</b>(익명·연락처 등 개인정보 미수집) — 설문·상담 회신에 붙여넣으면 결과가 연계됩니다.'+

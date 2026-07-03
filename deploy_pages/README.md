@@ -18,7 +18,7 @@ Copy-Item "..\demo\ai_roi_diagnosis_kr.html","..\demo\ai_roi_diagnosis_jp.html" 
 
 ## 성질 (정직·안전)
 - noindex·외부 API 0·PII 0(GAS_URL 빈 값=네트워크 0·localStorage만) — 공개해도 적재·비용 발생 없음.
-- 결과 코드(`AIS1|…`)는 클라이언트 생성 → 응답자가 Forms Q10에 붙여넣는 서버리스 회수.
+- 결과 코드(`AIS2|…`)는 클라이언트 생성 → 응답자가 Forms Q10에 붙여넣는 서버리스 회수.
 - ⚠️ 데모 원본(demo/)과 이 폴더는 **복사본 관계** — 원본 수정 후 동기화 잊으면 구버전 배포됨(위 1줄).
 
 ## 배포 기록

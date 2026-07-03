@@ -110,22 +110,19 @@
     <h2><span class="n">Q</span> AI活用状況の診断(8問)</h2>
     <div id="questions"></div>
     <div class="bant" id="bant">
-      <div class="bant-h">📋 リードコンテキスト — 真性ゲート(本業ハンドオフ判定用・任意)</div>
+      <div class="bant-h">📋 企業コンテキスト — 本社基準(規模・業種・AWS導入状況)・真性ゲート用・任意</div>
       <div class="bant-grid">
         <label>業種
-          <select id="b_ind"><option value="">選択</option><option value="IT_SW">IT・SW</option><option value="FIN">金融</option><option value="MFG">製造</option><option value="RETAIL">流通・コマース</option><option value="MED">医療・ヘルスケア</option><option value="PUBLIC">公共</option><option value="ETC">その他</option></select>
+          <select id="b_ind"><option value="">選択</option><option value="IT_NET">IT・インターネット</option><option value="AD">広告・メディア</option><option value="GAME">ゲーム・エンタメ</option><option value="FOOD">食品・飲食</option><option value="RETAIL">小売</option><option value="ELEC">電機・精密</option><option value="AUTO">自動車・機械</option><option value="ENERGY">エネルギー・資源</option><option value="LOGI">運輸・物流</option><option value="TRAVEL">旅行・接客</option><option value="FIN">金融</option><option value="CONST">建設・不動産</option><option value="MED">医療・ヘルスケア</option><option value="EDU">教育・研究機関</option><option value="PUBLIC">公共サービス</option></select>
         </label>
-        <label>企業規模
-          <select id="b_size"><option value="">選択</option><option value="1">〜49名</option><option value="2">50〜300名</option><option value="3">300名+</option></select>
+        <label>従業員数
+          <select id="b_size"><option value="">選択</option><option value="1">1-19名</option><option value="2">20-99名</option><option value="3">100-499名</option><option value="4">500-999名</option><option value="5">1000-9999名</option><option value="6">10,000名-</option></select>
         </label>
-        <label>AI予算の権限
-          <select id="b_auth"><option value="">選択</option><option value="1">なし</option><option value="2">影響力あり</option><option value="3">決定権</option></select>
-        </label>
-        <label>導入時期
-          <select id="b_time"><option value="">選択</option><option value="1">情報収集のみ</option><option value="2">6ヶ月以内</option><option value="3">即時(3ヶ月)</option></select>
+        <label>AWS導入状況
+          <select id="b_aws"><option value="">選択</option><option value="direct">導入済み(直接契約)</option><option value="agent">導入済み(代理店経由)</option><option value="m3">3か月以内</option><option value="m6">半年以内</option><option value="y1">1年以内</option><option value="y1p">1年後以降</option><option value="none_plan">予定していない</option><option value="other">AWS以外のパブリッククラウド利用中</option></select>
         </label>
       </div>
-      <div class="bant-note">※ BANT(規模・予算権・導入時期)で<b>SQL(真性)のみ本業ハンドオフ</b>、それ以外はナーチャリング継続(SPOF・無差別ハンドオフを遮断)。自己申告ベース(デモ) — 実際はコンタクト確認後に確定。</div>
+      <div class="bant-note">※ 規模・業種・<b>AWS導入状況</b>(本社基準)で<b>真性リード(SQL)のみ本業ハンドオフ</b>、それ以外はナーチャリング(無差別ハンドオフを遮断)。自己申告ベース(デモ) — コンタクト確認後に確定。</div>
     </div>
     <div class="bar">
       <button class="btn-go" onclick="diagnose()">ROIを診断する →</button>
@@ -227,11 +224,16 @@ function rateKey(){ return 'roi_diag_' + new Date().toISOString().slice(0,10); }
 function rateUsed(){ return +(localStorage.getItem(rateKey())||0); }
 function rateLeft(){ return Math.max(0, DAILY_CAP - rateUsed()); }
 function refreshGov(){ const el=document.getElementById('gb_rateN'); if(el) el.textContent = rateLeft(); }
-function bant(){ return ['b_size','b_auth','b_time','b_ind'].map(id=>document.getElementById(id).value); }
+// 本社基準コンテキスト(2026-07-03): 規模(1-6)・業種(15)・AWS導入状況(8)
+function ctx(){ return {ind:document.getElementById('b_ind').value, size:+document.getElementById('b_size').value||0, aws:document.getElementById('b_aws').value}; }
+const AWS_HOT=['direct','agent','m3','m6'];
+const AWS_WARM=['y1','y1p','other'];
 function sqlVerdict(){
-  const [size,auth,time] = bant().map(v=>+v||0);
-  if(!size||!auth||!time) return {tier:'none'};
-  return {tier:(auth>=2 && time>=2 && size>=2)?'SQL':'MQL', size,auth,time};
+  const c=ctx();
+  if(!c.size||!c.aws) return {tier:'none'};
+  if(AWS_HOT.includes(c.aws)) return {tier:'SQL', ...c};
+  if(AWS_WARM.includes(c.aws)) return {tier:'MQL', ...c};
+  return {tier:'none', ...c};
 }
 function renderRoute(){
   const v=sqlVerdict(), el=document.getElementById('routeBadge');
@@ -246,11 +248,11 @@ function uid(){ return 'rd-'+Date.now().toString(36)+'-'+Math.random().toString(
 // pilot_id 비가역 불투명화(PII 차단·djb2). 오너는 동일 알고로 코호트 코드 해시해 매핑.
 function hashPilot(s){ if(!s) return ''; let h=5381; for(let i=0;i<s.length;i++){ h=((h<<5)+h+s.charCodeAt(i))>>>0; } return 'h'+h.toString(36); }
 function recordDiagnosis(pct, code){
-  const [size,auth,time]=bant().map(v=>+v||0);
+  const c=ctx();
   const v=sqlVerdict();
   const q=new URLSearchParams(location.search);
   const lp=q.get('v')||''; const pilot=hashPilot((q.get('pilot')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,16)); // sanitize→해시(영문 기업명도 불투명화·PII 차단)
-  const p={id:(code||uid()), industry:document.getElementById('b_ind').value||'', size_band:size, auth_band:auth, time_band:time,
+  const p={id:(code||uid()), industry:c.ind||'', size_band:c.size, aws_status:c.aws||'',
     axis_A:answers[0],axis_B:answers[1],axis_C:answers[2],axis_D:answers[3],axis_E:answers[4],axis_F:answers[5],axis_G:answers[6],axis_H:answers[7],
     total_pct:pct, sql_flag:v.tier, lp_variant:lp, pilot_id:pilot};
   try{ const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]'); L.push(p); localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200))); }catch(e){}
@@ -309,7 +311,7 @@ function drawRadar(scores){
 function diagnose(){
   if(answers.includes(null)){ alert('8問すべて選択してください。'); return; }
   // 原則 G(キャッシュ) + 原則 H(日次上限): 無料入口が自らコスト漏れを遮断
-  const key = answers.join(',') + '|' + bant().join(',');
+  const key = answers.join(',') + '|' + [ctx().ind,ctx().size,ctx().aws].join(',');
   const wasCached = (key === lastKey);
   const gbCache = document.getElementById('gb_cache');
   if(wasCached){
@@ -367,8 +369,9 @@ function diagnose(){
   if(!wasCached) recordDiagnosis(pct, refCode);
   // ⑤結果コード(サーバーレス蓄積): アンケート・ご相談の返信に貼り付けで匿名連携(PII 0・復号=scripts/roi_result_code.py)
   const IDX={0:'0',2:'1',3.5:'2',5:'3'};
-  const [rsz,rau,rti]=bant().map(v=>v||'0');
-  const resCode=['AIS1',refCode,(document.getElementById('b_ind').value||'-'),''+rsz+rau+rti,
+  const AWSC={direct:'D',agent:'A',m3:'3',m6:'6',y1:'Y',y1p:'P',none_plan:'N',other:'O'};
+  const c=ctx();
+  const resCode=['AIS2',refCode,(c.ind||'-'),(c.size||'-'),(AWSC[c.aws]||'-'),
     answers.map(v=>IDX[v]).join(''),pct,sqlVerdict().tier,
     (new URLSearchParams(location.search).get('v')||'-')].join('|');
   document.getElementById('refBox').innerHTML='🔖 <b>結果コード</b>(匿名・連絡先など個人情報は収集しません) — アンケート・ご相談の返信に貼り付けると結果が連携されます。'+
