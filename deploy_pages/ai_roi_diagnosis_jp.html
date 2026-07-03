@@ -79,6 +79,12 @@
   .code-box{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
   .code-box code{background:#f1f4f3;border:1px solid var(--line);border-radius:7px;padding:4px 8px;font-size:11.5px;word-break:break-all}
   .btn-copy{border:1px solid var(--mint-300);background:#fff;color:var(--mint-700);border-radius:7px;padding:4px 10px;font-size:12px;cursor:pointer}
+  .ankete-cta{background:var(--mint-50);border:1.5px solid var(--mint-500);border-radius:12px;padding:14px 16px;margin-top:12px}
+  .ankete-cta .ac-h{font-size:14.5px;font-weight:700;color:var(--mint-700)}
+  .ankete-cta .ac-d{font-size:12px;color:var(--sub);margin:4px 0 10px}
+  .ac-btn{display:inline-block;background:var(--mint-600);color:#fff;font-weight:700;font-size:13.5px;padding:10px 20px;border-radius:9px;text-decoration:none}
+  .ac-btn:hover{background:var(--mint-700)}
+  .p8-legend{font-size:11px;color:var(--sub);margin-top:5px;line-height:1.5}
   @media(max-width:560px){ .axis-list{grid-template-columns:1fr} svg.radar{width:260px;height:260px} .bant-grid{grid-template-columns:1fr} }
 </style>
 </head>
@@ -88,7 +94,7 @@
     <div class="eyebrow">Classmethod Korea · AI運用ガバナンス &nbsp;·&nbsp; <a href="ai_roi_diagnosis_kr.html" style="color:var(--mint-700);text-decoration:underline">한국어판 →</a></div>
     <h1>AI-Scan <span style="font-weight:400;font-size:.62em;opacity:.7">· AI運用ROI診断</span></h1>
     <p class="lead">「AIを使っているが、ROIは出ているか?」— 8原則でコスト漏れ・改善点・ROI余地を30秒で診断。</p>
-    <p class="note-mini">※ 本デモは<b>サンプル診断ロジック</b>(クライアント)。実際の診断は Claude 8チーム マルチエージェント + クロス検証で実行(Phase)。社内用・noindex。</p>
+    <p class="note-mini">※ 本デモは<b>サンプル診断ロジック</b>(クライアント・自己回答の構造化)。実際の精密診断は<b>複数のAIエージェントによる多角クロス検証</b>で実行(Phase)。社内用・noindex。</p>
   </header>
 
   <div class="govbar" id="govbar">
@@ -97,7 +103,8 @@
     <span class="gb" id="gb_cache">♻ キャッシュ待機 (原則 G)</span>
     <span class="gb" id="gb_route">🛡 高リスク軸のみ昇格 (原則 F)</span>
   </div>
-  <p class="note-mini" style="margin-top:7px">🐶 この無料診断の入口は自ら8原則(D・E・F・G・H)を適用 — 軽量デフォルト・キャッシュ・日次上限で<b>無料入口のコスト漏れを遮断</b>(生きたドッグフーディング)。</p>
+  <p class="note-mini" style="margin-top:7px">🐶 本無料診断は<b>8原則(A〜H)</b>であなたのAI運用を診断し、<b>入口自体も8原則のうちD・E・F・G・Hを自己適用</b>(上のバッジ=軽量デフォルト・キャッシュ・日次上限で無料入口のコスト漏れを遮断・ドッグフーディング)。</p>
+  <p class="p8-legend">📐 <b>8原則</b> = A 支出分解 · B 作業単位 · C 集中点 · D ベンチ · E デフォルト · F 例外ルーティング · G 再価格化 · H 中央ゲート</p>
 
   <section id="survey">
     <h2><span class="n">Q</span> AI活用状況の診断(8問)</h2>
@@ -135,6 +142,14 @@
 
     <div class="route none" id="routeBadge"></div>
 
+    <div class="roi-note" id="roiNote"></div>
+    <div class="roi-note" id="refBox" style="margin-top:8px;font-size:13px"></div>
+    <div class="ankete-cta">
+      <div class="ac-h">🙏 3分アンケートで方向性の検証にご協力ください</div>
+      <div class="ac-d">上の<b>結果コード</b>をアンケート最後の設問に貼り付けると、匿名で連携されます(個人情報は収集しません)。診断がお役に立てたなら大きな力になります。</div>
+      <a class="ac-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfvJBwJTNSOoh5Dxp_ieJWGd8MPUoohPSdhVtcMnUzCpF6DUA/viewform" target="_blank" rel="noopener">アンケートを開く →</a>
+    </div>
+
     <div class="radar-wrap">
       <svg class="radar" id="radar" viewBox="0 0 300 300" role="img" aria-label="8原則 診断レーダーチャート"></svg>
       <div class="axis-list" id="axisList"></div>
@@ -157,16 +172,17 @@
       <div id="impList"></div>
     </div>
 
-    <div class="roi-note" id="roiNote"></div>
-    <div class="roi-note" id="refBox" style="margin-top:8px;font-size:13px"></div>
-    <div class="dogfood">🐶 <b>ドッグフーディング</b>: 本診断ツールは、1人のオーナーが Claude 8チーム マルチエージェントで新規事業BM 5案を数日で検証しながら作り上げた「AI運用OS」を製品化したものです。私たちがAIで多角検証を素早く運用した方法を、あなたのAI導入に。<b>※上記スコアは自社プリセットのサンプル(実測・外部検証ではない)。</b></div>
+    <div class="dogfood">🐶 <b>ドッグフーディング</b>: 本診断ツールは、1人のオーナーが<b>複数のAIエージェントによる多角クロス検証</b>で新規事業BM 5案を数日で検証しながら作り上げた「AI運用OS」を製品化したものです。私たちがAIで多角検証を素早く運用した方法を、あなたのAI導入に。<b>※上記スコアは自己回答ベースのデモサンプル(実測・外部検証ではない)。</b></div>
 
     <div class="nurture" style="margin-top:14px;background:var(--mint-700);color:#fff;border-radius:12px;padding:15px 17px">
       <div style="font-size:14px;font-weight:700;color:var(--gold)">🤝 次のステップ — 改善をクラスメソッドコリアと</div>
       <div style="font-size:12.5px;color:var(--mint-100);margin-top:5px">弱い軸をコスト対策〜技術サポートで一緒に改善し、AWSインフラ・生成AI導入・クラウドのデジタル支援まで — アジャイルに運用・改善を繰り返します。</div>
       <div style="font-size:11px;color:var(--mint-300);margin-top:6px">※ 本診断は本業(クラウド・AIコンサルティング)へつなぐ入口です(リードナーチャリング)。</div>
     </div>
-    <div class="bar"><button class="btn-ghost" onclick="reset()">← もう一度診断</button></div>
+    <div class="bar" style="align-items:center">
+      <a class="ac-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfvJBwJTNSOoh5Dxp_ieJWGd8MPUoohPSdhVtcMnUzCpF6DUA/viewform" target="_blank" rel="noopener">🙏 3分アンケートに参加 →</a>
+      <button class="btn-ghost" onclick="reset()">← もう一度診断</button>
+    </div>
   </section>
 
   <footer>
@@ -197,8 +213,8 @@ const AXES = [
   {k:"G", name:"再価格化", q:"新モデル登場時の対応は?",
    o:[["変えない",0],["たまに",2],["検討はする",3.5],["定期的に再配置",5]],
    leak:"旧価格・旧モデルに固定", imp:"新モデル登場時に配置表を再価格化"},
-  {k:"H", name:"中央ゲート", q:"AIモデルの呼び出しを統制していますか?",
-   o:[["チームごとにバラバラ",0],["推奨のみ",2],["部分統制",3.5],["単一配置表で中央ゲート",5]],
+  {k:"H", name:"中央ゲート", q:"AIモデルの呼び出しを組織レベルで統制していますか?",
+   o:[["チームごとにバラバラ・統制なし",0],["推奨レベルのみ",2],["一部チーム・用途のみ統制",3.5],["全員を単一ゲートで中央統制",5]],
    leak:"分散呼び出し → 統制・コスト不能", imp:"モデル呼び出しを単一配置表で中央統制"},
 ];
 
