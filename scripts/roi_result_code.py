@@ -36,7 +36,9 @@ HEADER = ["id", "industry", "size_band", "aws_status",
 def parse(code: str) -> dict:
     p = code.strip().split("|")
     if len(p) != 9 or p[0] != "AIS2":
-        raise ValueError(f"형식 오류(AIS2|9필드 아님): {code[:60]}")
+        hint = ("구버전 데모 코드(AIS1) — 응답자가 옛 링크 사용·재진단 요청" if p and p[0] == "AIS1"
+                else "복사 잘림/오타 가능 — 응답자에게 코드 원문 재요청")
+        raise ValueError(f"형식 오류(AIS2|9필드 아님): {code[:60]} → 다음: {hint}")
     _, rid, ind, size, aws, axes, pct, sql, lp = p
     if ind not in IND:
         raise ValueError(f"industry enum 위반: {ind}")
@@ -45,12 +47,12 @@ def parse(code: str) -> dict:
     if aws not in AWS:
         raise ValueError(f"aws 코드 위반: {aws}")
     if len(axes) != 8 or any(c not in IDX for c in axes):
-        raise ValueError(f"axes 형식 오류: {axes}")
+        raise ValueError(f"axes 형식 오류: {axes} → 다음: 8자리(0-3)여야 함·복사 잘림 의심(원문 재요청)")
     vals = [IDX[c] for c in axes]
     pct_i = int(pct)
     calc = round(sum(vals) / 40 * 100)          # 무결성: pct 재계산 일치(위조·오타 검출)
     if calc != pct_i:
-        raise ValueError(f"pct 불일치(코드 {pct_i} vs 재계산 {calc}) — 오타/위조 의심")
+        raise ValueError(f"pct 불일치(코드 {pct_i} vs 재계산 {calc}) — 오타/위조 의심 → 다음: 원문 재요청·재발 시 해당 응답 제외(오염 방지)")
     if sql not in {"SQL", "MQL", "none"}:
         raise ValueError(f"sql_flag 위반: {sql}")
     row = {"id": rid, "industry": "" if ind == "-" else ind,
