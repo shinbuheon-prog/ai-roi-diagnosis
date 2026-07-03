@@ -144,8 +144,8 @@
     <div class="roi-note" id="roiNote"></div>
     <div class="roi-note" id="refBox" style="margin-top:8px;font-size:13px"></div>
     <div class="ankete-cta">
-      <div class="ac-h">🙏 3분 설문으로 방향 검증을 도와주세요</div>
-      <div class="ac-d">위 <b>결과 코드</b>를 설문 마지막 문항에 붙여넣으면 익명으로 연계됩니다(개인정보 미수집). 진단이 도움 되셨다면 큰 힘이 됩니다.</div>
+      <div class="ac-h">📊 3분 설문 응답하고 「업종별 벤치 요약」 받기</div>
+      <div class="ac-d">응답이 모이면 <b>업종·규모별 8원칙 경향(익명 벤치)</b>을 같은 채널로 공개 환원합니다 — <b>우리 회사가 어디쯤인지</b> 비교해보세요. 위 <b>결과 코드</b>를 설문 마지막 문항에 붙여넣으면 익명으로 연계됩니다(개인정보 미수집·응답 수 충분 시 k-익명 집계).</div>
       <a class="ac-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfK1izkw72VBWQQHh8yclwlHDdZZ3YGUxsnc7NxOnPHFN78ig/viewform" target="_blank" rel="noopener">설문 열기 →</a>
     </div>
 
@@ -176,6 +176,7 @@
     <div class="nurture" style="margin-top:14px;background:var(--mint-700);color:#fff;border-radius:12px;padding:15px 17px">
       <div style="font-size:14px;font-weight:700;color:var(--gold)">🤝 다음 단계 — 개선을 클래스메소드 코리아와</div>
       <div style="font-size:12.5px;color:var(--mint-100);margin-top:5px">약한 축을 비용대책~기술 서포트로 함께 개선하고, AWS 인프라·생성AI 도입·클라우드 디지털 지원까지 — 애자일하게 운영·개선을 반복합니다.</div>
+      <div style="font-size:11.5px;color:var(--gold);margin-top:6px">👥 <b>팀·부서·전사 단위</b> 집계 대시보드는 준비 중입니다 — 필요하시면 설문의 상담 문항에 표시해주세요.</div>
       <div style="font-size:11px;color:var(--mint-300);margin-top:6px">※ 본 진단은 본업(클라우드·AI 컨설팅) 연결의 입구입니다(리드 너처링).</div>
     </div>
     <div class="bar" style="align-items:center">
@@ -201,8 +202,8 @@ const AXES = [
   {k:"C", name:"집중점", q:"가장 비싼 AI 워크플로를 아나요?",
    o:[["모름",0],["대충 감",2],["Top 몇 개 인지",3.5],["상위 비용 정량 추적",5]],
    leak:"엉뚱한 데 최적화 → 노력 낭비", imp:"Top 비용 워크플로부터 측정·최적화"},
-  {k:"D", name:"벤치", q:"경량 모델을 비교(벤치)하나요?",
-   o:[["안 함",0],["가끔 감으로",2],["일부 벤치",3.5],["골든셋 정량 벤치",5]],
+  {k:"D", name:"벤치", q:"더 저렴한(경량) 모델과 성능·비용을 비교(벤치마크)하나요?",
+   o:[["안 함",0],["가끔 감으로",2],["일부만 비교",3.5],["정답 세트(골든셋)로 정량 비교",5]],
    leak:"비싼 모델 남용 → 과지출", imp:"골든셋으로 모델별 품질·비용 벤치"},
   {k:"E", name:"기본값", q:"루틴 작업의 기본 모델은?",
    o:[["전부 최고급",0],["감으로 통일",2],["루틴=중급",3.5],["루틴=검증된 경량",5]],
@@ -210,7 +211,7 @@ const AXES = [
   {k:"F", name:"예외 라우팅", q:"고위험 작업을 어떻게 다루나요?",
    o:[["구분 없음",0],["감으로",2],["일부 고급",3.5],["고위험=고급+교차검증",5]],
    leak:"품질 누수 또는 과지출", imp:"고위험만 고급+교차벤더 승급 라우팅"},
-  {k:"G", name:"재가격화", q:"신모델 출시 시 대응은?",
+  {k:"G", name:"재가격화", q:"신모델 출시 때 모델 배정을 재검토(재가격화)하나요?",
    o:[["안 바꿈",0],["가끔",2],["검토는 함",3.5],["주기적 재배정",5]],
    leak:"구가격·구모델에 묶임", imp:"신모델 출시 시 배정표 재가격화"},
   {k:"H", name:"중앙 게이트", q:"AI 모델 호출을 조직 차원에서 통제하나요?",
@@ -278,6 +279,23 @@ function pick(qi,oj,score,el){
   [...el.parentNode.children].forEach(c=>c.classList.remove('sel'));
   el.classList.add('sel');
   el.querySelector('input').checked=true;
+  saveDraft();
+}
+// 입력값 유지(이탈 복귀 시 복원 — 테스터 피드백 2026-07-03): 초안 자동 저장·로드 시 복원
+function saveDraft(){
+  try{
+    const sel=[...document.querySelectorAll('.opts')].map(o=>{const i=[...o.children].findIndex(c=>c.classList.contains('sel'));return i<0?null:i;});
+    localStorage.setItem('roi_draft', JSON.stringify({sel, ind:document.getElementById('b_ind').value, size:document.getElementById('b_size').value, aws:document.getElementById('b_aws').value}));
+  }catch(e){}
+}
+function restoreDraft(){
+  try{
+    const d=JSON.parse(localStorage.getItem('roi_draft')||'null'); if(!d) return;
+    (d.sel||[]).forEach((oj,qi)=>{ if(oj==null) return; const opts=document.querySelectorAll('.opts')[qi]; const el=opts&&opts.children[oj]; if(el) el.click(); });
+    if(d.ind) document.getElementById('b_ind').value=d.ind;
+    if(d.size) document.getElementById('b_size').value=d.size;
+    if(d.aws) document.getElementById('b_aws').value=d.aws;
+  }catch(e){}
 }
 function loadDogfood(){
   // 우리 케이스 = 8원칙 다 높음
@@ -411,7 +429,8 @@ function copyCode(){
   else{ try{ const r=document.createRange(); r.selectNodeContents(document.getElementById('resCode'));
     const s=getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges(); }catch(e){} done(); }
 }
-renderQ(); refreshGov();
+renderQ(); refreshGov(); restoreDraft();
+['b_ind','b_size','b_aws'].forEach(id=>document.getElementById(id).addEventListener('change',saveDraft));
 </script>
 </body>
 </html>

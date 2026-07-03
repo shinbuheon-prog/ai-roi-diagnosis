@@ -142,8 +142,8 @@
     <div class="roi-note" id="roiNote"></div>
     <div class="roi-note" id="refBox" style="margin-top:8px;font-size:13px"></div>
     <div class="ankete-cta">
-      <div class="ac-h">🙏 3分アンケートで方向性の検証にご協力ください</div>
-      <div class="ac-d">上の<b>結果コード</b>をアンケート最後の設問に貼り付けると、匿名で連携されます(個人情報は収集しません)。診断がお役に立てたなら大きな力になります。</div>
+      <div class="ac-h">📊 3分アンケートに回答して「業種別ベンチサマリー」を受け取る</div>
+      <div class="ac-d">回答が集まり次第、<b>業種・規模別の8原則傾向(匿名ベンチマーク)</b>を同じチャネルで公開・還元します — <b>御社がどの位置か</b>を比較できます。上の<b>結果コード</b>をアンケート最後の設問に貼ると匿名で連携されます(個人情報は収集しません・回答数が十分な場合にk-匿名で集計)。</div>
       <a class="ac-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfvJBwJTNSOoh5Dxp_ieJWGd8MPUoohPSdhVtcMnUzCpF6DUA/viewform" target="_blank" rel="noopener">アンケートを開く →</a>
     </div>
 
@@ -174,6 +174,7 @@
     <div class="nurture" style="margin-top:14px;background:var(--mint-700);color:#fff;border-radius:12px;padding:15px 17px">
       <div style="font-size:14px;font-weight:700;color:var(--gold)">🤝 次のステップ — 改善をクラスメソッドコリアと</div>
       <div style="font-size:12.5px;color:var(--mint-100);margin-top:5px">弱い軸をコスト対策〜技術サポートで一緒に改善し、AWSインフラ・生成AI導入・クラウドのデジタル支援まで — アジャイルに運用・改善を繰り返します。</div>
+      <div style="font-size:11.5px;color:var(--gold);margin-top:6px">👥 <b>チーム・部署・全社単位</b>の集計ダッシュボードは準備中です — ご入用の場合はアンケートの相談設問でお知らせください。</div>
       <div style="font-size:11px;color:var(--mint-300);margin-top:6px">※ 本診断は本業(クラウド・AIコンサルティング)へつなぐ入口です(リードナーチャリング)。</div>
     </div>
     <div class="bar" style="align-items:center">
@@ -198,8 +199,8 @@ const AXES = [
   {k:"C", name:"集中点", q:"最もコストの高いAIワークフローを把握していますか?",
    o:[["不明",0],["何となく",2],["上位いくつか把握",3.5],["上位コストを定量追跡",5]],
    leak:"見当違いの最適化 → 労力の無駄", imp:"上位コストのワークフローから測定・最適化"},
-  {k:"D", name:"ベンチ", q:"軽量モデルを比較(ベンチ)していますか?",
-   o:[["していない",0],["たまに感覚で",2],["一部ベンチ",3.5],["ゴールデンセットで定量ベンチ",5]],
+  {k:"D", name:"ベンチ", q:"より安価な(軽量)モデルと性能・コストを比較(ベンチマーク)していますか?",
+   o:[["していない",0],["たまに感覚で",2],["一部のみ比較",3.5],["正解セット(ゴールデンセット)で定量比較",5]],
    leak:"高価なモデルの乱用 → 過剰支出", imp:"ゴールデンセットでモデル別の品質・コストをベンチ"},
   {k:"E", name:"デフォルト", q:"ルーティン作業のデフォルトモデルは?",
    o:[["全て最上位",0],["感覚で統一",2],["ルーティン=中位",3.5],["ルーティン=検証済み軽量",5]],
@@ -207,7 +208,7 @@ const AXES = [
   {k:"F", name:"例外ルーティング", q:"高リスク作業をどう扱いますか?",
    o:[["区別なし",0],["感覚で",2],["一部高位",3.5],["高リスク=高位+クロス検証",5]],
    leak:"品質漏れ または 過剰支出", imp:"高リスクのみ高位+クロスベンダー昇格ルーティング"},
-  {k:"G", name:"再価格化", q:"新モデル登場時の対応は?",
+  {k:"G", name:"再価格化", q:"新モデル登場時にモデル配置を見直し(再価格化)していますか?",
    o:[["変えない",0],["たまに",2],["検討はする",3.5],["定期的に再配置",5]],
    leak:"旧価格・旧モデルに固定", imp:"新モデル登場時に配置表を再価格化"},
   {k:"H", name:"中央ゲート", q:"AIモデルの呼び出しを組織レベルで統制していますか?",
@@ -275,6 +276,23 @@ function pick(qi,oj,score,el){
   [...el.parentNode.children].forEach(c=>c.classList.remove('sel'));
   el.classList.add('sel');
   el.querySelector('input').checked=true;
+  saveDraft();
+}
+// 入力値の保持(離脱→復帰時に復元 — テスターFB 2026-07-03): ドラフト自動保存・ロード時復元
+function saveDraft(){
+  try{
+    const sel=[...document.querySelectorAll('.opts')].map(o=>{const i=[...o.children].findIndex(c=>c.classList.contains('sel'));return i<0?null:i;});
+    localStorage.setItem('roi_draft', JSON.stringify({sel, ind:document.getElementById('b_ind').value, size:document.getElementById('b_size').value, aws:document.getElementById('b_aws').value}));
+  }catch(e){}
+}
+function restoreDraft(){
+  try{
+    const d=JSON.parse(localStorage.getItem('roi_draft')||'null'); if(!d) return;
+    (d.sel||[]).forEach((oj,qi)=>{ if(oj==null) return; const opts=document.querySelectorAll('.opts')[qi]; const el=opts&&opts.children[oj]; if(el) el.click(); });
+    if(d.ind) document.getElementById('b_ind').value=d.ind;
+    if(d.size) document.getElementById('b_size').value=d.size;
+    if(d.aws) document.getElementById('b_aws').value=d.aws;
+  }catch(e){}
 }
 function loadDogfood(){
   const preset=[5,5,3.5,3.5,5,5,5,5];
@@ -393,7 +411,8 @@ function copyCode(){
   else{ try{ const r=document.createRange(); r.selectNodeContents(document.getElementById('resCode'));
     const s=getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges(); }catch(e){} done(); }
 }
-renderQ(); refreshGov();
+renderQ(); refreshGov(); restoreDraft();
+['b_ind','b_size','b_aws'].forEach(id=>document.getElementById(id).addEventListener('change',saveDraft));
 </script>
 </body>
 </html>
