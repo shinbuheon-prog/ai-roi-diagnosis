@@ -24,5 +24,6 @@ Copy-Item "..\demo\ai_roi_diagnosis_kr.html","..\demo\ai_roi_diagnosis_jp.html" 
 ## 배포 기록
 - **2026-07-02 v1 배포 완료(오너)**: 프로젝트 `ai-scan-402` → `https://ai-scan-402.pages.dev` (KR `/ai_roi_diagnosis_kr` · JP `/ai_roi_diagnosis_jp`) — curl 검증: 루트 리다이렉트 200·noindex·파라미터 동작·.html→308 정규화.
 - **2026-07-03 v2 재배포 완료(오너)**: 피드백 배치1(앙케이트 CTA·결과코드 상단·8원칙 A~H 범례·H 선택지)+배치2(본사 기준: 규모6·업종15·AWS도입8·AIS2) — curl 검증: **공개본=로컬 바이트 동일(KR/JP)**·구버전 마커(b_auth·AIS1) 0.
+- **2026-07-03 v3 재배포 완료(오너)**: 테스터 피드백 배치3(초안 자동복원 saveDraft/restoreDraft·CTA 메리트 강화 「업종별 벤치 요약」·용어 주석·팀/부서/전사 예고) — 캐시버스트 curl 검증: 배치3 마커 전부 present·공개본=로컬 바이트 동일(KR/JP). ※재드래그 직후 전파 지연 있을 수 있음(캐시버스트로 확인).
 
 — 2026-07-02 (배포 대상 2+1파일·최소 공개 원칙)
