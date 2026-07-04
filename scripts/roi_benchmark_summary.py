@@ -28,6 +28,9 @@ sys.path.insert(0, __file__.rsplit("/", 1)[0] if "/" in __file__ else ".")
 from roi_result_code import parse  # noqa: E402
 
 K_ANON = 5
+# 외부 상대비교 공개 임계(2026-07-04 딥리서치 P0): k-익명(N>=5)=집계 공개 하한 /
+# 상대비교(타사 대비 문구)는 셀 N>=15부터 — 재식별·비교광고 실증 리스크 이중 방지.
+EXT_COMPARE_N = 15
 AXES = list("ABCDEFGH")
 AXIS_NAME = {"A": "지출분해", "B": "작업단위", "C": "집중점", "D": "벤치",
              "E": "기본값", "F": "예외라우팅", "G": "재가격화", "H": "중앙게이트"}
@@ -71,7 +74,8 @@ def summarize(rows: list[dict]) -> str:
             avg = round(c["pct"] / c["n"])
             weak = sorted(((a, c["axis"][a] / c["n"]) for a in AXES), key=lambda x: x[1])[:2]
             weak_s = ", ".join(f"{a}.{AXIS_NAME[a]}({round(v, 1)})" for a, v in weak)
-            out.append(f"| {il} | {sl} | {c['n']} | {avg}점 | {weak_s} |")
+            tier = "상대비교 가능" if c["n"] >= EXT_COMPARE_N else f"집계만(상대비교는 N≥{EXT_COMPARE_N}부터)"
+            out.append(f"| {il} | {sl} | {c['n']} | {avg}점 | {weak_s} · {tier} |")
 
     out.append("")
     out.append(f"## 전체 8원칙 평균/5 (N={n_total}·📐 소N 방향값)")
@@ -84,7 +88,8 @@ def summarize(rows: list[dict]) -> str:
         out.append(f"⚠️ **공개 가능 셀 0** — 전 셀 N<{K_ANON}. 정식 벤치 공개는 N≥{K_ANON} 셀부터. "
                    f"현재는 「집계 도구 준비 완료·표본 축적 중」으로 환원.")
     else:
-        out.append(f"✅ 공개 가능 셀 {published}개(N≥{K_ANON}). 나머지는 마스킹 유지.")
+        out.append(f"✅ 공개 가능 셀 {published}개(N≥{K_ANON}). 나머지는 마스킹 유지. "
+                   f"※상대비교(타사 대비) 문구는 셀 N≥{EXT_COMPARE_N} 도달 후에만 — 그 전엔 절대 권고 중심.")
     return "\n".join(out)
 
 
@@ -114,8 +119,9 @@ def main() -> int:
         rows = [parse(c) for c in codes]
         txt = summarize(rows)
         assert "공개 가능 셀 1개" in txt and "마스킹(N<5)" in txt, txt
+        assert f"집계만(상대비교는 N≥{EXT_COMPARE_N}부터)" in txt, txt  # N=5 셀: 집계 공개하되 상대비교 불가
         assert "금융 | 100-499명 | 5 | 100점" in txt, txt
-        print("✅ selftest PASS — k-익명 공개(N=5)/마스킹(N=2) 분기·약축 집계 정상")
+        print("✅ selftest PASS — k-익명 공개(N=5)/마스킹(N=2)/상대비교 임계(N≥15) 분기·약축 집계 정상")
         return 0
     if a[0] == "--codes" and len(a) > 1:
         print(summarize(_load_codes(a[1])))
