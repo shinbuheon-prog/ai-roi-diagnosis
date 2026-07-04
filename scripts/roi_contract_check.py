@@ -24,7 +24,8 @@ except Exception:
 ROOT = Path(__file__).resolve().parent.parent
 DEMO = ROOT / "demo"
 DEPLOY = ROOT / "deploy_pages"
-PAIRS = ["ai_roi_diagnosis_kr.html", "ai_roi_diagnosis_jp.html"]
+PAIRS = ["ai_roi_diagnosis_kr.html", "ai_roi_diagnosis_jp.html",
+         "bench_report_IT_jp.html"]  # 환원 리포트도 동기화·noindex·PII 훅 커버(2026-07-04)
 
 sys.path.insert(0, str(ROOT / "scripts"))
 from roi_result_code import AWS as DECODER_AWS  # noqa: E402  {코드1자: 값}
