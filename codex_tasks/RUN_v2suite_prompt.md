@@ -192,3 +192,31 @@ v5 회차 이후 추가된 수익구조·비의존·한일 브릿지 산출물�
 결과 전문을 Claude Code 세션에 붙여넣으면 — REFUTED 항목은 그 자리에서 정정, PASS는 PROJECT_CONTEXT §3에 로깅(감사 루프). **v6 정정 완료 후 → 응모서 통합 정리**(검증된 창출 스토리를 한 흐름으로).
 
 — 2026-06-30 (오너 실행용 핸드오프)
+
+---
+
+# [재검증v7] 2026-07-04 — 실가동 전환·AIS2 스키마·환원 2축·심사 매핑 (오너 실행용)
+
+컨텍스트: v6 이후 대량 변경 — 공개 배포(ai-scan-402.pages.dev v4)·첫 실응답 N=3·본사 기준 스키마 통일(AIS2)·벤치 리포트 2축·응모서 §2-6/§2-7·거버넌스 훅 2단·대외 텍스트 순화. REFUTE-first로 검증하라.
+
+사전 재현(0원):
+  python scripts/roi_reproduce_all.py          # 17스텝 전 통과?
+  python scripts/roi_honesty_guard.py          # 위반 0?
+  python scripts/roi_contract_check.py         # 계약 22건 통과?
+  python scripts/roi_result_code.py --selftest # AIS2 복호·위조 검출·구 AIS1 거부?
+  python scripts/roi_benchmark_summary.py --selftest # k-익명 공개/마스킹 분기?
+
+신규 주장 REFUTE 체크:
+- [v7-1 AIS2 스키마 정합] 데모(kr/jp) 인코더 AWSC·IDX = `roi_result_code.py` 복호 매핑 = GAS `SHEET_HEADERS.roi_diagnosis` = Lambda 화이트리스트 = 문서 계약(데이터엔진 부록 B·gas/infra README) — 5계층 전부 일치? 구 스키마(auth_band/time_band/AIS1) 잔재 0?(가시 텍스트·코드·문서 grep)
+- [v7-2 N=3 무판정 준수] `cac2/2026-07-03_앙케이트_조기신호_N3.md`·응모서 §8: N=3을 %판정·GO로 승격한 문장 없나? 「코드 회수 3/3」은 루프 실증(아키텍처)이지 수요 판정이 아님이 명확? 독립성 유보(2·3행 유사) 명시?
+- [v7-3 벤치 리포트 2축 정직] `deliverables/bench_report_IT_jp.html`·`_results/bench_sources.md`: ①축 수치가 원문 확인분만인가(総務省 49.7%/42.7%·Stanford 88%/70%/14-15%/26%/50%)? ⚠️보류 수치(스케일<10%·McKinsey·KR 2차요약)가 리포트에 미사용? ①/② 혼합 표기 0(색·라벨 분리)?
+- [v7-4 심사 4포인트 매핑] 응모서 §2-7: 각 답의 근거 링크가 실재하고 주장이 근거를 초과하지 않나?(특히 顧客貢献 「환원 1호 발행」=발행 준비이지 발송 완료 아님 — 시제 확인) 「오너 전언 기준」 라벨 유지?
+- [v7-5 순화 후 정직 캐비앗 잔존] 대외 텍스트 순화(SQL/MQL 배지 등) 후에도 「데모 샘플·자가진단·실측 아님」 캐비앗이 결과 화면·리포트에 잔존? 순화가 과장으로 변질된 곳 없나?(예: 「상담 연결 적합」이 확정적 약속처럼 읽히는지)
+- [v7-6 훅 게이트 실작동] `.git/hooks/pre-commit` 음성 테스트: 고의 위반(예: deploy_pages desync 또는 KR 문서에 엔 한자 삽입) → 커밋 차단되는가? (테스트 후 원복)
+- [v7-7 공개본=저장소 정합] `deploy_pages/*.html` = `demo/*.html` 바이트 동일(C1)? 공개 URL(ai-scan-402) 반영본과 저장소 v5 대기분의 차이가 배포 기록(README)에 정직 기재?
+- [v7-8 소스 대장 규율] `_results/bench_sources.md`: 검증상태(✅/⚠️) 표기 일관·⚠️→리포트 미사용 규칙이 실제 집행됐나? KR 수치가 어디에도 사실로 인용 안 됐나?
+
+출력: verdict PASS|REFUTED (v7-1~v7-8별)·근거(파일:라인)·핵심 리스크 Top3·실측해야 할 것.
+[끝]
+
+— 2026-07-04 (v7·오너 실행용 핸드오프. 결과 전문을 Claude Code에 붙여넣으면 REFUTED 즉시 정정·PASS는 증거스냅샷 §2 로깅)
