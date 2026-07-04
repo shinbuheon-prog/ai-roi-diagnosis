@@ -122,7 +122,7 @@
           <select id="b_aws"><option value="">選択</option><option value="direct">導入済み(直接契約)</option><option value="agent">導入済み(代理店経由)</option><option value="m3">3か月以内</option><option value="m6">半年以内</option><option value="y1">1年以内</option><option value="y1p">1年後以降</option><option value="none_plan">予定していない</option><option value="other">AWS以外のパブリッククラウド利用中</option></select>
         </label>
       </div>
-      <div class="bant-note">※ 規模・業種・<b>AWS導入状況</b>(本社基準)で<b>真性リード(SQL)のみ本業ハンドオフ</b>、それ以外はナーチャリング(無差別ハンドオフを遮断)。自己申告ベース(デモ) — コンタクト確認後に確定。</div>
+      <div class="bant-note">※ 規模・業種・<b>AWS導入状況</b>(本社基準)をもとに、<b>ご相談が有益な段階の企業のみ専門チームへおつなぎ</b>し、それ以外には改善情報のみ提供します(無差別な営業連絡を遮断)。自己回答ベース(デモ)。</div>
     </div>
     <div class="bar">
       <button class="btn-go" onclick="diagnose()">ROIを診断する →</button>
@@ -175,7 +175,7 @@
       <div style="font-size:14px;font-weight:700;color:var(--gold)">🤝 次のステップ — 改善をクラスメソッドコリアと</div>
       <div style="font-size:12.5px;color:var(--mint-100);margin-top:5px">弱い軸をコスト対策〜技術サポートで一緒に改善し、AWSインフラ・生成AI導入・クラウドのデジタル支援まで — アジャイルに運用・改善を繰り返します。</div>
       <div style="font-size:11.5px;color:var(--gold);margin-top:6px">👥 <b>チーム・部署・全社単位</b>の集計ダッシュボードは準備中です — ご入用の場合はアンケートの相談設問でお知らせください。</div>
-      <div style="font-size:11px;color:var(--mint-300);margin-top:6px">※ 本診断は本業(クラウド・AIコンサルティング)へつなぐ入口です(リードナーチャリング)。</div>
+      <div style="font-size:11px;color:var(--mint-300);margin-top:6px">※ 本診断は本業(クラウド・AIコンサルティング)へつなぐ入口です。</div>
     </div>
     <div class="bar" style="align-items:center">
       <a class="ac-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfvJBwJTNSOoh5Dxp_ieJWGd8MPUoohPSdhVtcMnUzCpF6DUA/viewform" target="_blank" rel="noopener">🙏 3分アンケートに参加 →</a>
@@ -201,7 +201,7 @@ const AXES = [
    leak:"見当違いの最適化 → 労力の無駄", imp:"上位コストのワークフローから測定・最適化"},
   {k:"D", name:"ベンチ", q:"より安価な(軽量)モデルと性能・コストを比較(ベンチマーク)していますか?",
    o:[["していない",0],["たまに感覚で",2],["一部のみ比較",3.5],["正解セット(ゴールデンセット)で定量比較",5]],
-   leak:"高価なモデルの乱用 → 過剰支出", imp:"ゴールデンセットでモデル別の品質・コストをベンチ"},
+   leak:"高価なモデルの乱用 → 過剰支出", imp:"正解セット(ゴールデンセット)でモデル別の品質・コストを比較"},
   {k:"E", name:"デフォルト", q:"ルーティン作業のデフォルトモデルは?",
    o:[["全て最上位",0],["感覚で統一",2],["ルーティン=中位",3.5],["ルーティン=検証済み軽量",5]],
    leak:"単純作業に高コストモデル", imp:"ルーティンは軽量デフォルト(品質ゲート通過時)"},
@@ -238,9 +238,9 @@ function sqlVerdict(){
 }
 function renderRoute(){
   const v=sqlVerdict(), el=document.getElementById('routeBadge');
-  if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>SQL · 真性リード</b> — 本業N日以内のコンタクトSLA対象(未コンタクト時は回収)。ソーシングクレジット帰属。<span style="font-weight:400">自己申告BANTベース(デモ) — コンタクト確認後に確定。</span>'; }
-  else if(v.tier==='MQL'){ el.className='route mql'; el.innerHTML='🟡 <b>MQL · ナーチャリング継続</b> — ハンドオフせず。弱点改善コンテンツで育成後に再評価(無差別ハンドオフを遮断)。'; }
-  else { el.className='route none'; el.innerHTML='⚪ リードコンテキスト未入力 — ハンドオフ保留(真性ゲート通過前)。上のBANT入力でSQL/MQLを自動判定。'; }
+  if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>ご相談に適した段階(SQL)</b> — AWS導入状況・規模から、専門チームへのご相談が有益な段階です(ご希望時、数日内にご連絡)。<span style="font-weight:400">自己回答ベースの自動判定(デモ)。</span>'; }
+  else if(v.tier==='MQL'){ el.className='route mql'; el.innerHTML='🟡 <b>情報提供の段階(MQL)</b> — いまは営業連絡なしで、弱点改善の情報を先にお受け取りいただくのが適切です(無差別な営業連絡を遮断)。'; }
+  else { el.className='route none'; el.innerHTML='⚪ 企業情報が未入力 — 上の項目(規模・業種・AWS導入状況)を入力すると、ご相談の適否を自動でご案内します。'; }
 }
 
 // データエンジン蓄積(匿名・band only・PII 0)。GAS_URL が空ならネットワーク0(ローカルのみ) — デモ無コスト維持。
@@ -382,7 +382,7 @@ function diagnose(){
   document.getElementById('impList').innerHTML = weakest.map((x,i)=>
     `<div class="imp-row"><span class="when">${whenLabel[i]}</span><span>${x.a.imp}</span></div>`).join('');
   document.getElementById('roiNote').innerHTML =
-    `📈 <b>ROI改善余地(📐仮説)</b>: 弱軸 ${weakest.length}個を8原則で補強すると、AIコスト効率・出力品質に改善余地(現 ${pct}点 → 目標 85点+)。※本結果は30秒の<b>構造化セルフ診断</b>(自己回答ベース・実コスト分析ではありません) — 実測はコスト台帳・ゴールデンセットのベンチ後に確定。`;
+    `📈 <b>ROI改善余地(📐仮説)</b>: 弱軸 ${weakest.length}個を8原則で補強すると、AIコスト効率・出力品質に改善余地(現 ${pct}点 → 目標 85点+)。※本結果は30秒の<b>構造化セルフ診断</b>(自己回答ベース・実コスト分析ではありません) — 実測はコスト台帳・正解セット検証後に確定。`;
   const refCode=uid();
   if(!wasCached) recordDiagnosis(pct, refCode);
   // ⑤結果コード(サーバーレス蓄積): アンケート・ご相談の返信に貼り付けで匿名連携(PII 0・復号=scripts/roi_result_code.py)
