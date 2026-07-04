@@ -171,6 +171,12 @@
 
     <div class="dogfood">🐶 <b>ドッグフーディング</b>: 本診断ツールは、1人のオーナーが<b>複数のAIエージェントによる多角クロス検証</b>で新規事業BM 5案を数日で検証しながら作り上げた「AI運用OS」を製品化したものです。私たちがAIで多角検証を素早く運用した方法を、あなたのAI導入に。<b>※上記スコアは自己回答ベースのデモサンプル(実測・外部検証ではない)。</b></div>
 
+    <div class="ankete-cta" id="deepCta" style="display:none;border-color:var(--gold)">
+      <div class="ac-h">🔬 実際の請求書ベースの1回深掘り診断 (有料・事前申込)</div>
+      <div class="ac-d">上のセルフ診断(自己回答)を超えて、<b>実際のビル・利用ログベースで検証</b>し、①優先実行案 ②90日ガードレール設計を提供する有料深掘り診断の<b>パイロット事前申込</b>を受け付けます(先着限定)。価格・範囲は申込ページでご案内 — 申込=決済ではありません。※ 成果保証ではなく<b>可視性・統制・優先順位づけ</b>を提供します。</div>
+      <a class="ac-btn" id="deepBtn" href="#" target="_blank" rel="noopener" style="background:var(--mint-700)">深掘り診断に事前申込 →</a>
+    </div>
+
     <div class="nurture" style="margin-top:14px;background:var(--mint-700);color:#fff;border-radius:12px;padding:15px 17px">
       <div style="font-size:14px;font-weight:700;color:var(--gold)">🤝 次のステップ — 改善をクラスメソッドコリアと</div>
       <div style="font-size:12.5px;color:var(--mint-100);margin-top:5px">弱い軸をコスト対策〜技術サポートで一緒に改善し、AWSインフラ・生成AI導入・クラウドのデジタル支援まで — アジャイルに運用・改善を繰り返します。</div>
@@ -245,6 +251,9 @@ function renderRoute(){
 
 // データエンジン蓄積(匿名・band only・PII 0)。GAS_URL が空ならネットワーク0(ローカルのみ) — デモ無コスト維持。
 const GAS_URL = "";
+// 有料深掘り診断の事前申込Form URL。空ならCTA非表示(デッドリンク0) — オーナーがForm作成・承認後に注入。
+const DEEP_URL = "";
+if(DEEP_URL){const dc=document.getElementById('deepCta');dc.style.display='block';document.getElementById('deepBtn').href=DEEP_URL;}
 function uid(){ return 'rd-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); }
 // pilot_id 비가역 불투명화(PII 차단·djb2). 오너는 동일 알고로 코호트 코드 해시해 매핑.
 function hashPilot(s){ if(!s) return ''; let h=5381; for(let i=0;i<s.length;i++){ h=((h<<5)+h+s.charCodeAt(i))>>>0; } return 'h'+h.toString(36); }

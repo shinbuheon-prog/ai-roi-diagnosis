@@ -173,6 +173,12 @@
 
     <div class="dogfood">🐶 <b>도그푸딩</b>: 이 진단 도구는 1인 오너가 <b>여러 AI 에이전트의 다관점 교차검증</b>으로 신규사업 BM 5안을 며칠에 검증하며 만든 「AI 운영 OS」를 제품화한 것입니다. 우리가 AI로 다각 검증을 빠르게 운영한 방법을, 당신의 AI 도입에. <b>※위 점수는 자기응답 기반 데모 샘플(실측·외부검증 아님).</b></div>
 
+    <div class="ankete-cta" id="deepCta" style="display:none;border-color:var(--gold)">
+      <div class="ac-h">🔬 실제 청구서 기준 1회 심층 진단 (유료·사전 신청)</div>
+      <div class="ac-d">위 자가진단(자기응답)을 넘어, <b>실제 빌·사용 로그 기준으로 검증</b>하고 ①우선 실행안 ②90일 가드레일 설계를 제공하는 유료 심층 진단의 <b>파일럿 사전 신청</b>을 받습니다(선착 한정). 가격·범위는 신청 페이지에서 안내 — 신청=결제 아님. ※ 성과 보장이 아닌 <b>가시성·통제·우선순위화</b>를 제공합니다.</div>
+      <a class="ac-btn" id="deepBtn" href="#" target="_blank" rel="noopener" style="background:var(--mint-700)">심층 진단 사전 신청 →</a>
+    </div>
+
     <div class="nurture" style="margin-top:14px;background:var(--mint-700);color:#fff;border-radius:12px;padding:15px 17px">
       <div style="font-size:14px;font-weight:700;color:var(--gold)">🤝 다음 단계 — 개선을 클래스메소드 코리아와</div>
       <div style="font-size:12.5px;color:var(--mint-100);margin-top:5px">약한 축을 비용대책~기술 서포트로 함께 개선하고, AWS 인프라·생성AI 도입·클라우드 디지털 지원까지 — 애자일하게 운영·개선을 반복합니다.</div>
@@ -248,6 +254,9 @@ function renderRoute(){
 
 // 데이터 엔진 적재(익명·band only·PII 0). GAS_URL 비면 네트워크 0(로컬만) — 데모 무비용 유지.
 const GAS_URL = "";
+// 유료 심층진단 사전신청 Form URL. 빈 값이면 CTA 비표시(데드링크 0) — 오너가 Form 생성·승인 후 주입.
+const DEEP_URL = "";
+if(DEEP_URL){const dc=document.getElementById('deepCta');dc.style.display='block';document.getElementById('deepBtn').href=DEEP_URL;}
 function uid(){ return 'rd-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); }
 // pilot_id 비가역 불투명화(PII 차단·djb2). 오너는 동일 알고로 코호트 코드 해시해 매핑.
 function hashPilot(s){ if(!s) return ''; let h=5381; for(let i=0;i<s.length;i++){ h=((h<<5)+h+s.charCodeAt(i))>>>0; } return 'h'+h.toString(36); }
