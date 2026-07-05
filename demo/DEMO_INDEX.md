@@ -10,8 +10,8 @@
 
 | # | 산출물 | 파일 | 공개 링크 | 버전 | 상태 |
 |---|--------|------|----------|:----:|------|
-| 1 | **AI 운영 ROI 진단 (KR)** | `ai_roi_diagnosis_kr.html` | [/ai_roi_diagnosis_kr](https://ai-scan-402.pages.dev/ai_roi_diagnosis_kr) | v5+시각정제 | ✅공개·가동 |
-| 2 | **AI 운영 ROI 진단 (JP)** | `ai_roi_diagnosis_jp.html` | [/ai_roi_diagnosis_jp](https://ai-scan-402.pages.dev/ai_roi_diagnosis_jp) | v5+시각정제 | ✅공개·가동 |
+| 1 | **AI 운영 ROI 진단 (KR)** | `ai_roi_diagnosis_kr.html` | [/ai_roi_diagnosis_kr](https://ai-scan-402.pages.dev/ai_roi_diagnosis_kr) | v5+시각정제+온보딩인트로 | ✅공개·가동 |
+| 2 | **AI 운영 ROI 진단 (JP)** | `ai_roi_diagnosis_jp.html` | [/ai_roi_diagnosis_jp](https://ai-scan-402.pages.dev/ai_roi_diagnosis_jp) | v5+시각정제+온보딩인트로 | ✅공개·가동 |
 | 3 | **업종별 벤치 리포트 (JP)** | `bench_report_IT_jp.html` | [/bench_report_IT_jp](https://ai-scan-402.pages.dev/bench_report_IT_jp) | v0+Conf배지+시각정제 | ✅공개·발행물 |
 | 4 | **비즈니스 퍼널 (KR)** | `business_funnel_kr.html` | 내부(미배포) | 5세그먼트+시각정제 | 🔒내부·noindex |
 | 5 | **비즈니스 퍼널 (JP)** | `business_funnel_jp.html` | 내부(미배포) | 5세그먼트+시각정제 | 🔒내부·noindex |
