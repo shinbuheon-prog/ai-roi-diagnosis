@@ -89,11 +89,11 @@
 
   <h2><span class="tag2">②</span>AI-Scanサンプルベンチ — 集計進行中 <span class="conf cLow" id="confBadge">Confidence: Low</span></h2>
   <div class="sample">
-    <div style="font-size:13px">個別セル(業種×規模)の集計公開は<b>k-匿名基準(N≥5)</b>から、<b>他社との相対比較の公開はセルN≥15到達後</b>から(再識別・比較実証リスクの二重防止)。それまでは絶対基準の推奨(8原則チェック)を中心にお返しします。あなたの回答がベンチを育てます。</div>
+    <div style="font-size:13px">個別グループ(業種×規模)の集計公開は<b>匿名集計の基準(5件以上)</b>から、<b>他社との相対比較の公開は同グループ15件から</b>(再識別・比較実証リスクの二重防止)。それまでは絶対基準の推奨(8原則チェック)を中心にお返しします。あなたの回答がベンチを育てます。</div>
     <div class="nbar"><div class="nfill" id="nfill"></div></div>
     <div class="nlabel" id="nlabel"></div>
     <div class="conf-legend">データ信頼度(Confidence)= <b>標本数 × 算式の完全公開 × 最新性</b>の3変数で正直に判定・表示します:
-      <span class="conf cLow">Low</span> N&lt;15・方向値のみ / <span class="conf cMid">Medium</span> N≥15・相対比較可 / <span class="conf cHigh">High</span> N≥100・パーセンタイル公開。現在は正直に<b>Low</b>です。</div>
+      <span class="conf cLow">Low</span> 15件未満・方向値のみ / <span class="conf cMid">Medium</span> 15件以上・相対比較可 / <span class="conf cHigh">High</span> 100件以上・パーセンタイル公開。現在は正直に<b>Low</b>です。</div>
     <div class="note">基準到達後、業種×規模の平均スコア·弱点軸Top2を更新版で還元します(お約束の②軸)。</div>
   </div>
 
@@ -119,7 +119,7 @@
   </div>
 
   <footer>
-    出典: [1] <a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r07/html/nd112220.html" rel="noopener">総務省 令和7年版 情報通信白書(企業におけるAI利用の現状)</a> · [2] <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report/economy" rel="noopener">Stanford AI Index 2026 (Economy)</a> — いずれも公開値を原文確認のうえ引用。<b>①は外部公開リサーチであり、AI-Scanの実測ではありません。</b>②は実回答の匿名集計(k-匿名·N&lt;5マスキング·相対比較の公開はセルN≥15から)。③は自己回答ベースの構造化セルフ診断(実測ベンチではありません)。社内用·noindex。
+    出典: [1] <a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r07/html/nd112220.html" rel="noopener">総務省 令和7年版 情報通信白書(企業におけるAI利用の現状)</a> · [2] <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report/economy" rel="noopener">Stanford AI Index 2026 (Economy)</a> — いずれも公開値を原文確認のうえ引用。<b>①は外部公開リサーチであり、AI-Scanの実測ではありません。</b>②は実回答の匿名集計(k-匿名·5件未満マスキング·相対比較の公開は同グループ15件から)。③は自己回答ベースの構造化セルフ診断(実測ベンチではありません)。社内用·noindex。
   </footer>
 </div>
 
@@ -127,7 +127,7 @@
 // ②표본 진행 게이지 (표본 N은 발행 시 갱신 — living report)
 const SAMPLE_N = 3, K_ANON = 5, EXT_COMPARE_N = 15, HIGH_N = 100;
 document.getElementById('nfill').style.width = Math.min(100, SAMPLE_N / K_ANON * 100) + '%';
-document.getElementById('nlabel').textContent = 'セル公開までの進行: ' + SAMPLE_N + ' / ' + K_ANON + ' 件(現在の回答サンプル N=' + SAMPLE_N + ')';
+document.getElementById('nlabel').textContent = 'グループ公開までの進行: ' + SAMPLE_N + ' / ' + K_ANON + ' 件(現在の回答数 ' + SAMPLE_N + '件)';
 // Elogic式 信頼度バッジ(標本数ベース·相対比較/パーセンタイル閾値と整合)
 (function(){
   const b = document.getElementById('confBadge');
