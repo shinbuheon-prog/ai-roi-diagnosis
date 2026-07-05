@@ -47,6 +47,16 @@
   .neutral b{color:var(--gold)}
   footer{margin-top:22px; font-size:11px; color:var(--sub); border-top:1px solid var(--line); padding-top:13px}
   @media(max-width:620px){ .pricing{grid-template-columns:1fr 1fr} svg.funnel{width:280px} }
+
+  /* ===== 視覚リファインレイヤー (2026-07-05 · 内容不変 · 可読性/階層/余白) ===== */
+  body{line-height:1.62; background:linear-gradient(180deg,#f4faf9 0%,#eef7f5 460px,#f4faf9 820px); background-attachment:fixed}
+  h2{letter-spacing:-0.01em}
+  .funnel-wrap,.loop,.pc,.neutral{box-shadow:0 1px 3px rgba(20,70,64,.05)}
+  .pc{border-radius:12px; transition:box-shadow .15s,transform .15s}
+  .pc:hover{box-shadow:0 4px 12px rgba(19,138,124,.12); transform:translateY(-1px)}
+  .pc .price{font-size:14px; letter-spacing:-0.01em}
+  .sc{box-shadow:0 1px 2px rgba(20,70,64,.04)}
+  .neutral{border-radius:14px; box-shadow:0 4px 16px rgba(12,123,110,.20)}
 </style>
 </head>
 <body>

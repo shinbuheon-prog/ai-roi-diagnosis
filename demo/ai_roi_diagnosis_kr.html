@@ -102,6 +102,31 @@
   .ac-btn:hover{background:var(--mint-700)}
   .p8-legend{font-size:11px;color:var(--sub);margin-top:5px;line-height:1.5}
   @media(max-width:560px){ .axis-list{grid-template-columns:1fr} svg.radar{width:260px;height:260px} .bant-grid{grid-template-columns:1fr} }
+
+  /* ===== 시각 정제 레이어 (2026-07-05 · 내용 불변 · 가독성/위계/여백 통일) ===== */
+  body{line-height:1.62; background:linear-gradient(180deg,#f4faf9 0%,#eef7f5 520px,#f4faf9 900px); background-attachment:fixed}
+  h1{letter-spacing:-0.02em}
+  h2{letter-spacing:-0.01em; margin-top:26px}
+  /* 카드류: 부드러운 그림자 + radius 통일로 부상감·경계 명확 */
+  .q,.leak,.improve,.walls,.radar-wrap,.arch,.nurture,.ankete-cta{border-radius:14px; box-shadow:0 1px 3px rgba(20,70,64,.05)}
+  .q{padding:15px 17px; transition:box-shadow .15s}
+  .q:hover{box-shadow:0 2px 8px rgba(20,70,64,.07)}
+  .q .axis{font-size:11.5px; letter-spacing:.02em; text-transform:uppercase}
+  /* 옵션: 터치 여백·가독성 */
+  .opt{padding:10px 13px; font-size:13.5px}
+  .opt:hover{box-shadow:0 1px 5px rgba(19,138,124,.10)}
+  .opt.sel{box-shadow:0 1px 6px rgba(19,138,124,.16)}
+  /* 결과 히어로: 강조 위계 */
+  .score-hero{border-radius:16px; box-shadow:0 4px 16px rgba(12,123,110,.20); padding:20px 24px}
+  .score-hero .big{font-size:46px; letter-spacing:-0.02em}
+  /* 안내 박스 위계: 좌측 accent로 종류 구분 */
+  .roi-note{border-left:3px solid var(--gold); line-height:1.6}
+  .note-mini,.p8-legend{line-height:1.62}
+  /* 섹션 간 여백 통일 */
+  .leak,.improve,.walls,.arch,.nurture,.ankete-cta,.radar-wrap{margin-top:14px}
+  button{border-radius:10px; letter-spacing:.01em}
+  /* 배지 정렬 여백 */
+  .badges,.p8{margin-top:14px}
 </style>
 </head>
 <body>
