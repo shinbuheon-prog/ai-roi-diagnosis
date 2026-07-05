@@ -50,6 +50,13 @@
   .foot{margin-top:16px;border-top:1px solid var(--line);padding-top:10px;font-size:10.5px;color:var(--muted);line-height:1.5}
   @media print{body{background:#fff;padding:0}.sheet{border:none}}
   @media(max-width:640px){.cols{grid-template-columns:1fr}}
+
+  /* ===== 시각 정제 레이어 (2026-07-05 · 내용 불변 · 가독성/위계/여백) ===== */
+  body{line-height:1.62}
+  h2{letter-spacing:-0.01em}
+  .card,.sheet,.fact,.gate{box-shadow:0 1px 3px rgba(20,70,64,.05)}
+  .card{transition:box-shadow .15s,transform .15s}
+  .card:hover{box-shadow:0 4px 12px rgba(19,138,124,.12); transform:translateY(-1px)}
 </style>
 </head>
 <body>

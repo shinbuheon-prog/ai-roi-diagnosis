@@ -50,6 +50,13 @@
   .tally button{font-size:11px; background:#fff; border:1px solid var(--line); color:var(--sub); border-radius:20px; padding:4px 11px; cursor:pointer; font-weight:700}
   footer{margin-top:24px; font-size:11px; color:var(--sub); border-top:1px solid var(--line); padding-top:13px}
   @media(max-width:560px){ .metrics{grid-template-columns:1fr} .hero h3{font-size:19px} }
+
+  /* ===== 視覚リファインレイヤー (2026-07-05 · 内容不変 · 可読性/階層/余白) ===== */
+  body{line-height:1.62; background:linear-gradient(180deg,#f4faf9 0%,#eef7f5 460px,#f4faf9 820px); background-attachment:fixed}
+  h2{letter-spacing:-0.01em}
+  .hero,.mc,.exp,.fakedoor{box-shadow:0 1px 3px rgba(20,70,64,.05)}
+  .mc{transition:box-shadow .15s,transform .15s}
+  .mc:hover{box-shadow:0 4px 12px rgba(19,138,124,.12); transform:translateY(-1px)}
 </style>
 </head>
 <body>

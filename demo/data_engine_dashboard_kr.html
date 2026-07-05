@@ -50,6 +50,13 @@
   .uc .d{font-size:11.5px; color:var(--sub); margin-top:3px}
   footer{margin-top:22px; font-size:11px; color:var(--sub); border-top:1px solid var(--line); padding-top:13px}
   @media(max-width:620px){ .kpis{grid-template-columns:1fr 1fr} .usage{grid-template-columns:1fr} .barrow .name{flex:0 0 96px} }
+
+  /* ===== 시각 정제 레이어 (2026-07-05 · 내용 불변 · 가독성/위계/여백) ===== */
+  body{line-height:1.62; background:linear-gradient(180deg,#f4faf9 0%,#eef7f5 460px,#f4faf9 820px); background-attachment:fixed}
+  h2{letter-spacing:-0.01em}
+  .kpi,.panel,.insight,.uc{box-shadow:0 1px 3px rgba(20,70,64,.05)}
+  .kpi{transition:box-shadow .15s,transform .15s}
+  .kpi:hover{box-shadow:0 4px 12px rgba(19,138,124,.12); transform:translateY(-1px)}
 </style>
 </head>
 <body>
