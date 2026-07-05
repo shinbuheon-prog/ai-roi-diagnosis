@@ -51,9 +51,31 @@ CROSS_ISSUES = [
 INFRA_AXES = {"E", "F", "H"}   # 실행 인프라(도그푸딩·코드 실재)
 DATA_AXES = {"A", "B", "C", "D", "G"}  # 실측·실고객 필요(N=0 게이트)
 MAX = 5.0
+REQUIRED_KEYS = {"axis", "name", "score", "impl", "note"}  # 8팀 출력 스키마 계약
+
+
+def validate_teams(teams: list[dict]) -> None:
+    """8팀 출력 스키마 강제(Gate 2·중앙게이트 사상) — 위반 팀은 취합 거부.
+    잘못된 형식의 에이전트 출력이 종합 점수를 오염시키지 못하게 게이트."""
+    seen = set()
+    for i, t in enumerate(teams):
+        missing = REQUIRED_KEYS - t.keys()
+        if missing:
+            raise ValueError(f"팀[{i}] 필수 키 누락: {missing}")
+        ax = t["axis"]
+        if ax not in set("ABCDEFGH"):
+            raise ValueError(f"팀[{i}] 미지의 축: {ax}")
+        if ax in seen:
+            raise ValueError(f"축 중복: {ax}")
+        seen.add(ax)
+        if not (0 <= t["score"] <= MAX):
+            raise ValueError(f"{ax} 점수 범위 이탈: {t['score']}")
+    if seen != set("ABCDEFGH"):
+        raise ValueError(f"A~H 전부 필요: 누락 {set('ABCDEFGH') - seen}")
 
 
 def aggregate(teams: list[dict]) -> dict:
+    validate_teams(teams)  # 취합 전 스키마 게이트(오염 차단)
     total = sum(t["score"] for t in teams)
     infra = [t for t in teams if t["axis"] in INFRA_AXES]
     data = [t for t in teams if t["axis"] in DATA_AXES]
@@ -117,7 +139,16 @@ def _selftest() -> int:
     assert len(CROSS_ISSUES) == 7, f"교차 이슈 7건: {len(CROSS_ISSUES)}"
     txt = render(TEAMS, CROSS_ISSUES)
     assert "수렴 확인" in txt and "20.5" in txt
-    print("✅ selftest PASS — 8팀 스키마·종합 20.5/40(51%)·수렴 패턴·교차 이슈 7 일관")
+    # 스키마 게이트: 오염 입력 거부 확인
+    for bad in ([{"axis": "A", "name": "x", "score": 1, "impl": "", "note": ""}],  # 7축 누락
+                [dict(t, score=9) if t["axis"] == "A" else t for t in TEAMS],       # 범위 이탈
+                [dict(t) for t in TEAMS if t["axis"] != "H"]):                       # H 누락
+        try:
+            aggregate(bad)
+            assert False, "오염 입력이 게이트를 통과함"
+        except ValueError:
+            pass
+    print("✅ selftest PASS — 8팀 스키마 게이트·종합 20.5/40(51%)·수렴 패턴·교차 이슈 7·오염 거부")
     return 0
 
 
