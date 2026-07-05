@@ -55,6 +55,20 @@
   .imp-row .when{flex:0 0 70px; font-weight:700; color:var(--mint-700)}
   .roi-note{background:var(--goldL); border:1px solid #e8d99a; border-radius:10px; padding:11px 14px; font-size:12.5px; color:#7a6410; margin-top:12px}
   .dogfood{background:var(--mint-50); border:1px solid var(--mint-300); border-radius:10px; padding:11px 14px; font-size:12px; color:var(--mint-700); margin-top:12px}
+  .arch{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+  .arch>summary{cursor:pointer;list-style:none;padding:11px 14px;font-size:13px;font-weight:700;color:var(--mint-700);background:var(--mint-50)}
+  .arch>summary::-webkit-details-marker{display:none}
+  .arch>summary::before{content:'▸ ';color:var(--mint-600)}
+  .arch[open]>summary::before{content:'▾ '}
+  .arch-body{padding:13px 15px;font-size:12px;color:var(--ink,#333)}
+  .arch-warn{background:#fff8e6;border:1px solid var(--gold);border-radius:8px;padding:8px 11px;font-size:11.5px;color:#7a5b00;margin-bottom:11px}
+  .arch-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;margin-bottom:11px}
+  .arch-flow .step{background:var(--mint-50);border:1px solid var(--mint-300);border-radius:7px;padding:5px 9px;color:var(--mint-700);font-weight:600}
+  .arch-flow .arw{color:var(--mint-500);font-weight:700}
+  .arch-teams{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+  .arch-teams .tm{background:var(--mint-600);color:#fff;border-radius:7px;padding:6px 4px;text-align:center;font-size:10.5px;font-weight:600}
+  .arch-adv{font-size:11.5px;color:var(--sub);line-height:1.75}
+  @media(max-width:560px){ .arch-teams{grid-template-columns:repeat(2,1fr)} }
   footer{margin-top:26px; font-size:11px; color:var(--sub); border-top:1px solid var(--line); padding-top:13px}
   /* 거버넌스 바 + BANT 진성 게이트 */
   .govbar{display:flex; gap:7px; flex-wrap:wrap; margin:12px 0 0}
@@ -172,6 +186,26 @@
     </div>
 
     <div class="dogfood">🐶 <b>도그푸딩</b>: 이 진단 도구는 1인 오너가 <b>여러 AI 에이전트의 다관점 교차검증</b>으로 신규사업 BM 5안을 며칠에 검증하며 만든 「AI 운영 OS」를 제품화한 것입니다. 우리가 AI로 다각 검증을 빠르게 운영한 방법을, 당신의 AI 도입에. <b>※위 점수는 자기응답 기반 데모 샘플(실측·외부검증 아님).</b></div>
+
+    <details class="arch">
+      <summary>🔬 이 진단 뒤의 설계 — 8팀 AI 에이전트 아키텍처</summary>
+      <div class="arch-body">
+        <div class="arch-warn">⚠️ <b>현 무료 데모 = Tier-0 경량 룰(자기응답 기반)</b>입니다. 아래는 <b>실 진단(Tier-1)의 8팀 아키텍처 설계</b> — 게이트 통과 후 순차 제공되며, <b>이 데모에서 8팀이 실행되지는 않습니다</b>(과장 방지).</div>
+        <div class="arch-flow">
+          <span class="step">입력(30초·PII 0)</span><span class="arw">→</span>
+          <span class="step">F 예외라우팅: 저위험 1콜 / 고위험 8팀 승급</span><span class="arw">→</span>
+          <span class="step">8팀 병렬(A~H)</span><span class="arw">→</span>
+          <span class="step">부대표 취합·교차검증</span><span class="arw">→</span>
+          <span class="step">H 런타임 예산 게이트</span><span class="arw">→</span>
+          <span class="step">리포트</span>
+        </div>
+        <div class="arch-teams">
+          <div class="tm">A 지출분해</div><div class="tm">B 작업단위</div><div class="tm">C 집중점</div><div class="tm">D 벤치</div>
+          <div class="tm">E 기본값</div><div class="tm">F 예외라우팅</div><div class="tm">G 재가격화</div><div class="tm">H 중앙게이트</div>
+        </div>
+        <div class="arch-adv"><b>왜 8팀(멀티에이전트)인가</b> — ① <b>축별 전문성</b>: 각 팀이 자기 축만 깊게 · ② <b>독립 채점 수렴</b>: 서로 모르고 채점해도 결론 일치(자기검증 편향 회피) · ③ <b>교차 이슈 자동 발견</b>: 병렬 팀이 축 경계 충돌을 드러냄 · ④ <b>경제성</b>: 저위험은 1콜, 고위험만 8팀 승급(비용 통제). 단가·정확도는 실 진단(게이트) 후 실측.</div>
+      </div>
+    </details>
 
     <div class="ankete-cta" id="deepCta" style="display:none;border-color:var(--gold)">
       <div class="ac-h">🔬 실제 청구서 기준 1회 심층 진단 (유료·사전 신청)</div>
