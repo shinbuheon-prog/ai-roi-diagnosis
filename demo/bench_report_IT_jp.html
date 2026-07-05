@@ -24,6 +24,11 @@
   h2{font-size:16px;margin:24px 0 10px;display:flex;align-items:center;gap:8px}
   .tag1{background:var(--blue-700);color:#fff;font-size:11px;border-radius:6px;padding:2px 9px}
   .tag2{background:var(--mint-600);color:#fff;font-size:11px;border-radius:6px;padding:2px 9px}
+  .conf{display:inline-block;font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 7px;vertical-align:middle}
+  .cLow{background:#fde8e8;color:#c0392b;border:1px solid #f5c6cb}
+  .cMid{background:#fff4d6;color:#a67c00;border:1px solid #ffe08a}
+  .cHigh{background:#e5f6ec;color:#1e7e45;border:1px solid #b7e4c7}
+  .conf-legend{font-size:11.5px;color:var(--sub);margin:8px 0 2px;line-height:1.7}
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
   .card{background:#fff;border:1px solid var(--blue-100);border-top:4px solid var(--blue-500);border-radius:10px;padding:13px 14px}
   .card .big{font-size:26px;font-weight:800;color:var(--blue-700);line-height:1.1}
@@ -72,11 +77,13 @@
     <div class="note">※この解釈はAI-Scanの視点(定性)であり、上記出典の数値主張ではありません。</div>
   </div>
 
-  <h2><span class="tag2">②</span>AI-Scanサンプルベンチ — 集計進行中</h2>
+  <h2><span class="tag2">②</span>AI-Scanサンプルベンチ — 集計進行中 <span class="conf cLow" id="confBadge">Confidence: Low</span></h2>
   <div class="sample">
     <div style="font-size:13px">個別セル(業種×規模)の集計公開は<b>k-匿名基準(N≥5)</b>から、<b>他社との相対比較の公開はセルN≥15到達後</b>から(再識別・比較実証リスクの二重防止)。それまでは絶対基準の推奨(8原則チェック)を中心にお返しします。あなたの回答がベンチを育てます。</div>
     <div class="nbar"><div class="nfill" id="nfill"></div></div>
     <div class="nlabel" id="nlabel"></div>
+    <div class="conf-legend">データ信頼度(Confidence)= <b>標本数 × 算式の完全公開 × 最新性</b>の3変数で正直に判定・表示します:
+      <span class="conf cLow">Low</span> N&lt;15・方向値のみ / <span class="conf cMid">Medium</span> N≥15・相対比較可 / <span class="conf cHigh">High</span> N≥100・パーセンタイル公開。現在は正直に<b>Low</b>です。</div>
     <div class="note">基準到達後、業種×規模の平均スコア·弱点軸Top2を更新版で還元します(お約束の②軸)。</div>
   </div>
 
@@ -108,9 +115,18 @@
 
 <script>
 // ②표본 진행 게이지 (표본 N은 발행 시 갱신 — living report)
-const SAMPLE_N = 3, K_ANON = 5;
+const SAMPLE_N = 3, K_ANON = 5, EXT_COMPARE_N = 15, HIGH_N = 100;
 document.getElementById('nfill').style.width = Math.min(100, SAMPLE_N / K_ANON * 100) + '%';
 document.getElementById('nlabel').textContent = 'セル公開までの進行: ' + SAMPLE_N + ' / ' + K_ANON + ' 件(現在の回答サンプル N=' + SAMPLE_N + ')';
+// Elogic式 信頼度バッジ(標本数ベース·相対比較/パーセンタイル閾値と整合)
+(function(){
+  const b = document.getElementById('confBadge');
+  let lv = 'Low', cls = 'cLow';
+  if (SAMPLE_N >= HIGH_N) { lv = 'High'; cls = 'cHigh'; }
+  else if (SAMPLE_N >= EXT_COMPARE_N) { lv = 'Medium'; cls = 'cMid'; }
+  b.textContent = 'Confidence: ' + lv;
+  b.className = 'conf ' + cls;
+})();
 
 // ③개인화: ?pct=66&weak=ADG (결과 코드 복호값 기반·PII 0)
 const AXIS_JA = {A:'A. 支出分解',B:'B. 作業単位',C:'C. 集中点',D:'D. ベンチ',E:'E. デフォルト',F:'F. 例外ルーティング',G:'G. 再価格化',H:'H. 中央ゲート'};
