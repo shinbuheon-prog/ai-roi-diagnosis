@@ -24,8 +24,9 @@
 | 수치 | 값 | 검증 | 출처 |
 |------|-----|------|------|
 | **AI spend 관리 조직 98%**(2년 전 31%)·FinOps for AI=최우선 과제·AI cost mgmt=#1 skillset | 2026·n=1,192·$83B spend | ✅기관 공식 프레스(2026-07-04 확인) | [Linux Foundation 프레스](https://www.linuxfoundation.org/press/state-of-finops-survey-ai-value-and-skills-top-priorities-as-finops-matures-across-technology-value-98-manage-ai-90-saas-64-licensing-48-data-center-1) · [State of FinOps 2026](https://data.finops.org/) |
-| **genAI 사용 81%**(광범위 45%)·**낭비 클라우드 spend 29%**(5년 만에 첫 반등·AI 워크로드 기인) | 2026·n=753 | ✅기관 공식 프레스(동) | [Flexera 프레스](https://www.flexera.com/about-us/press-center/flexera-finds-cloud-value-is-rising-while-ai-waste-grows) · [2026 State of the Cloud](https://www.flexera.com/blog/finops/flexera-2026-state-of-the-cloud-report-the-convergence-of-cloud-and-value/) |
-| **전세계 AI IT 지출 2029년 $1.3T·CAGR 31.9%**(2025~29) | 2025-09 발표 | ✅기관 공식 프레스(동) ※Agentic AI 중심 프레이밍·IT지출의 26%+ | [IDC 프레스 prUS53765225](https://my.idc.com/getdoc.jsp?containerId=prUS53765225) |
+| **genAI 사용 81%**(광범위 45%)·**낭비 클라우드 spend 29%**(5년 만에 첫 반등·AI 워크로드 기인) | 2026·n=753 | ⚠️1차 프레스 확인·**2회차 원문 미확인→재확인**(딥리서치2 지적) | [Flexera 프레스](https://www.flexera.com/about-us/press-center/flexera-finds-cloud-value-is-rising-while-ai-waste-grows) · [2026 State of the Cloud](https://www.flexera.com/blog/finops/flexera-2026-state-of-the-cloud-report-the-convergence-of-cloud-and-value/) |
+| **전세계 AI IT 지출 2029년 $1.3T·CAGR 31.9%**(2025~29) | 2025-09 발표 | ⚠️1차 프레스 확인·**2회차 원문 미확인→재확인**·Agentic 중심 프레이밍 | [IDC 프레스 prUS53765225](https://my.idc.com/getdoc.jsp?containerId=prUS53765225) |
+| **Gartner 2026 전세계 AI 지출 $2.52T**(안전 앵커·양 회차 공식) | 2026 | ✅공식(딥리서치2 재확인·우리 §3 기존값과 정합) | Gartner 2026 AI spending forecast |
 | Flexera ITAM: AI 가시성 관리 31%·가치 측정 29% | — | ⚠️딥리서치 인용·별도 원문 미확인 → **보류** | Flexera ITAM 조사(원문 URL 미특정) |
 | 한국 AI 시장 3.43조원(2025)→4.46조원(2027) | — | ⚠️딥리서치 인용(Invest Korea/IDC)·원문 미확인 → **보류** | Invest Korea 재확인 대상 |
 
