@@ -23,6 +23,28 @@
 | 11 | **영업지원 시트 (JP·사내)** | `sales_sheet_aiscan_jp.html` | 내부(미배포) | +시각정제 | 🔒내부·noindex |
 | — | 비기능 리디자인 시안 3종 | `_archive_redesign/` | — | 시안 | ⛔제출 제외 |
 
+> ※ **LP = Landing Page(랜딩 페이지)**. 여기서는 수요를 선검증하는 **Fake-door LP**(관심·클릭으로 수요 신호 측정).
+
+## 1-1. 앙케이트 · 취합 흐름 (진단 → 설문 → 응답 취합)
+> 진단 데모에서 이동하는 설문(Google Forms)과 응답이 모이는 시트. 결과 코드로 진단↔설문을 익명 연계(PII 0).
+
+| 언어 | 진단 데모 | → 앙케이트 Form(공개·응답용) | → 응답 취합 시트(오너 소유) |
+|------|----------|------------------------------|----------------------------|
+| **KR** | [/ai_roi_diagnosis_kr](https://ai-scan-402.pages.dev/ai_roi_diagnosis_kr) | [Forms KR](https://docs.google.com/forms/d/e/1FAIpQLSfK1izkw72VBWQQHh8yclwlHDdZZ3YGUxsnc7NxOnPHFN78ig/viewform) | [응답·채널로그 시트 KR](https://docs.google.com/spreadsheets/d/1u030mddwK62o9uXvd6LSdD06ZjgzypUuuIsj3zsTQAM/edit) |
+| **JP** | [/ai_roi_diagnosis_jp](https://ai-scan-402.pages.dev/ai_roi_diagnosis_jp) | [Forms JP](https://docs.google.com/forms/d/e/1FAIpQLSfvJBwJTNSOoh5Dxp_ieJWGd8MPUoohPSdhVtcMnUzCpF6DUA/viewform) | [응答·채널로그 시트 JP](https://docs.google.com/spreadsheets/d/1hwll1a04XsE2nfbkyJy-1GJiezWwWW9NgZ2QN8FS43M/edit) |
+
+**연계 흐름(서버리스·백엔드 0)**:
+```
+진단(데모) → 결과 코드 AIS2 생성(복사) → 앙케이트 Q10에 붙여넣기 → 응답 시트에 적재
+                                                    ↓
+                          scripts/roi_result_code.py 로 복호(업종·규모·8축·pct·SQL)
+                          scripts/roi_benchmark_summary.py 로 k-익명 집계(N≥5/N≥15)
+```
+- **결과 코드**: `AIS2|id|industry|size|aws|axes8|pct|sql|variant` (연락처 0·band/점수만·PII 0).
+- **진단 결과 CTA**: 데모 report의 「설문 열기 →」 버튼이 위 Forms로 이동(진단→설문 왕복).
+- ⚠️ **취합 시트는 오너 소유·편집 권한 필요**(응답은 익명·PII 0). 응답 도달 시 복호기·집계기로 벤치 생성.
+- 참고: 심층진단 유료 CTA(`DEEP_URL`)는 별도 Form(오너 생성 후 주입·현재 빈값=숨김).
+
 ## 2. 이번 배치 변경 이력 (2026-07-05)
 | 유형 | 대상 | 내용 |
 |------|------|------|
