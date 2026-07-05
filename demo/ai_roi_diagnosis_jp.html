@@ -190,7 +190,7 @@
   </section>
 
   <footer>
-    8原則 = AIコストガバナンス(支出分解・作業単位・集中点・ベンチ・デフォルト・例外ルーティング・再価格化・中央ゲート)。無料入口は軽量デフォルト・キャッシュ(原則 G)・日次上限(原則 H)・真性ゲート(SQL)をクライアントで試演 — コスト漏れ・無差別ハンドオフを遮断。診断精度・ROI推定値・需要はデモサンプル(📐)、実診断は Claude 8チーム・検証後。本診断は意思決定の補助(推定値)です — 実行前に実際の請求書・利用ログでの検証、高リスクの意思決定には人間によるレビューを推奨します。 — 2026-06-29 PoC v1.1(社内用)
+    8原則 = AIコストガバナンス(支出分解・作業単位・集中点・ベンチ・デフォルト・例外ルーティング・再価格化・中央ゲート)。無料入口は軽量デフォルト・キャッシュ(原則 G)・日次上限(原則 H)・真性ゲート(SQL)をクライアントで試演 — コスト漏れ・無差別ハンドオフを遮断。診断精度・ROI推定値・需要はデモサンプル(📐)、実診断(Tier-1)は<b>8原則の各軸(A〜H)専門AIエージェント8チーム + クロスベンダー(Codex)検証</b>で行う<b>設計</b>です(ゲート通過後に順次提供・現デモはTier-0ルールベース)。本診断は意思決定の補助(推定値)です — 実行前に実際の請求書・利用ログでの検証、高リスクの意思決定には人間によるレビューを推奨します。 — 2026-06-29 PoC v1.1(社内用)
   </footer>
 </div>
 
@@ -364,7 +364,7 @@ function diagnose(){
   const gradeEl=document.getElementById('grade');
   gradeEl.textContent = grade + ' / 100点満点 ' + pct + ' (デモサンプル)';
   gradeEl.className = 'grade lv' + lv;
-  document.getElementById('heroDesc').textContent = desc + ' ※本スコアはデモのサンプルロジック(自己申告ベース)・実測ではありません。実診断は Claude 8チーム。';
+  document.getElementById('heroDesc').textContent = desc + ' ※本スコアはデモのサンプルロジック(自己申告ベース)・実測ではありません。実診断は8原則の軸別AIエージェントで深掘り分析(設計・順次提供)。';
   drawRadar(answers);
   document.getElementById('axisList').innerHTML = AXES.map((a,i)=>{
     const lo = answers[i]<=2;
