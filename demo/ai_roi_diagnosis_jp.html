@@ -505,7 +505,7 @@ function copyCode(){
   else{ try{ const r=document.createRange(); r.selectNodeContents(document.getElementById('resCode'));
     const s=getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges(); }catch(e){} done(); }
 }
-renderQ(); refreshGov(); restoreDraft();
+renderQ(); refreshGov(); // 下書き自動復元OFF(2026-07-05) — 初回に選択済みに見える混乱を防止・常に空の状態で開始
 ['b_ind','b_size','b_aws'].forEach(id=>document.getElementById(id).addEventListener('change',saveDraft));
 </script>
 </body>

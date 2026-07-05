@@ -529,7 +529,7 @@ function copyCode(){
   else{ try{ const r=document.createRange(); r.selectNodeContents(document.getElementById('resCode'));
     const s=getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges(); }catch(e){} done(); }
 }
-renderQ(); refreshGov(); restoreDraft();
+renderQ(); refreshGov(); // 초안 자동복원 OFF(2026-07-05) — 첫 진입 시 미리 선택된 것처럼 보이는 혼란 방지·항상 빈 상태로 시작
 ['b_ind','b_size','b_aws'].forEach(id=>document.getElementById(id).addEventListener('change',saveDraft));
 </script>
 </body>
