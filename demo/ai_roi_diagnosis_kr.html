@@ -144,6 +144,21 @@
   .intro-steps .step-chip{background:var(--mint-50);border:1px solid var(--mint-300);border-radius:20px;padding:5px 12px;font-size:11.5px;font-weight:600;color:var(--mint-700)}
   .intro-steps .step-arw{color:var(--mint-500);font-weight:700}
   .intro-cta{font-size:12.5px;color:var(--sub);background:var(--mint-50);border-left:3px solid var(--mint-500);border-radius:8px;padding:9px 13px}
+  /* benchmark-first 진입(Phase 1·공개 리서치 시드) */
+  .bfirst{border:1.5px solid var(--mint-300);background:linear-gradient(180deg,var(--mint-50),#fff);border-radius:13px;padding:14px 16px;margin-bottom:15px}
+  .bfirst .bf-h{font-size:14.5px;font-weight:800;color:var(--mint-700);margin-bottom:3px}
+  .bfirst .bf-sub{font-size:11.5px;color:var(--sub);margin-bottom:10px}
+  .bfirst .bf-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .bfirst select{flex:1;min-width:150px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff;color:var(--ink)}
+  .bf-card{margin-top:11px;padding:11px 13px;background:#fff;border:1px solid var(--mint-100);border-radius:10px;font-size:12.5px;color:var(--ink);display:none}
+  .bf-card.on{display:block}
+  .bf-card .bf-ctx{color:var(--sub);margin-bottom:8px;line-height:1.55}
+  .bf-axes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+  .bf-ax{display:inline-flex;align-items:center;gap:4px;background:var(--goldL);border:1px solid var(--gold);color:#8a6d0e;padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:600}
+  .bf-ax b{color:var(--mint-700)}
+  .bf-samp{font-size:11px;color:var(--sub);background:var(--mint-50);border-radius:7px;padding:7px 9px;margin-bottom:10px;line-height:1.5}
+  .bf-cta{display:inline-block;background:var(--mint-600);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:9px;cursor:pointer;border:none}
+  .bf-cta:hover{background:var(--mint-700)}
   /* 답변 2×2 그리드 (여백 축소·임팩트) */
   .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .opt{align-items:center}
@@ -195,6 +210,19 @@
 
   <section id="survey">
     <section class="intro">
+      <div class="bfirst">
+        <div class="bf-h">🔍 먼저, 우리 업종은 어디쯤?</div>
+        <div class="bf-sub">내 정보를 넣기 전에 — 업종을 고르면 <b>그 업종이 흔히 새는 지점</b>을 먼저 봅니다.</div>
+        <div class="bf-row">
+          <select id="bf_ind" aria-label="업종 선택"></select>
+        </div>
+        <div class="bf-card" id="bf_card">
+          <div class="bf-ctx" id="bf_ctx"></div>
+          <div class="bf-axes" id="bf_axes"></div>
+          <div class="bf-samp">📐 위는 <b>공개 리서치·업계 관찰 기반 방향성 가설</b>(우리 실측 아님)입니다. <b>실제 유사 기업들의 스캔 벤치(업종×규모)는 표본 축적 후</b> 심화 리포트에서 환원합니다(N≥5 익명 집계·현재 축적 중).</div>
+          <button type="button" class="bf-cta" id="bf_cta">우리 회사는 실제로? 30초 진단 ↓</button>
+        </div>
+      </div>
       <div class="intro-hook">AI는 이미 쓰고 있다. 그런데 — <b>비용이 어디에·얼마나 새는지</b> 보이시나요?</div>
       <div class="stat-cards">
         <div class="stat-card"><div class="num">98%</div><div class="lbl">기업이 AI 비용 관리를 과제로</div><div class="src">FinOps Foundation 2026</div></div>
@@ -582,6 +610,47 @@ function copyCode(){
 }
 renderQ(); refreshGov(); // 초안 자동복원 OFF(2026-07-05) — 첫 진입 시 미리 선택된 것처럼 보이는 혼란 방지·항상 빈 상태로 시작
 ['b_ind','b_size','b_aws'].forEach(id=>document.getElementById(id).addEventListener('change',saveDraft));
+
+/* ── benchmark-first 진입(Phase 1·공개 리서치·업계 관찰 기반 방향성 가설) ──
+   실 스캔 벤치(N≥5)는 표본 축적 후. 여기 축 배정은 📐가설(우리 실측 아님). */
+const BF_MAP = {
+  IT_NET:{ctx:"빠른 도입·다(多)모델 난립·부서별 산발 도입이 흔한 업종.", ax:["E","H","A"]},
+  AD:    {ctx:"생성 대량·품질 편차·단발 크리에이티브 비용이 커지기 쉬운 업종.", ax:["B","G","D"]},
+  GAME:  {ctx:"실험적 다용도 활용·프로토타입 반복이 많은 업종.", ax:["E","F","A"]},
+  FOOD:  {ctx:"도입 초기·현장/본사 분리·부서 산발이 흔한 업종.", ax:["H","A","D"]},
+  RETAIL:{ctx:"고객 응대 자동화·시즌 변동·대량 문의 처리가 핵심인 업종.", ax:["F","G","B"]},
+  ELEC:  {ctx:"기술 문서·검사/품질·정밀 작업 비중이 높은 업종.", ax:["C","D","B"]},
+  AUTO:  {ctx:"설계·품질·공급망 등 고정밀·고위험 작업이 많은 업종.", ax:["C","D","H"]},
+  ENERGY:{ctx:"규제·안전·보수적 운영으로 통제 요구가 큰 업종.", ax:["H","A","E"]},
+  LOGI:  {ctx:"대량 정형 업무·반복 처리가 핵심인 업종.", ax:["B","E","G"]},
+  TRAVEL:{ctx:"다국어 응대·수요 변동·성수기 폭주가 잦은 업종.", ax:["F","G","B"]},
+  FIN:   {ctx:"규제·리스크·감사 대응으로 통제/근거가 필수인 업종.", ax:["H","D","A"]},
+  CONST: {ctx:"도입 초기·현장 분산·프로젝트 단위 운영이 흔한 업종.", ax:["H","A","C"]},
+  MED:   {ctx:"규제·정확성·안전이 최우선인 고위험 업종.", ax:["H","C","D"]},
+  EDU:   {ctx:"예산 제약·실험적 활용·부서 자율 도입이 흔한 업종.", ax:["A","E","D"]},
+  PUBLIC:{ctx:"조달·거버넌스·설명책임 요구가 큰 업종.", ax:["H","A","D"]}
+};
+(function initBenchFirst(){
+  const src=document.getElementById('b_ind'), sel=document.getElementById('bf_ind');
+  if(!src||!sel) return;
+  sel.innerHTML='<option value="">업종을 선택하세요</option>'+
+    Array.from(src.options).filter(o=>o.value).map(o=>`<option value="${o.value}">${o.textContent}</option>`).join('');
+  const axMap={}; AXES.forEach(a=>axMap[a.k]=a);
+  sel.addEventListener('change',()=>{
+    const m=BF_MAP[sel.value], card=document.getElementById('bf_card');
+    if(!m){ card.classList.remove('on'); return; }
+    document.getElementById('bf_ctx').textContent=m.ctx+' 이 업종에서 흔히 새는 지점(📐가설):';
+    document.getElementById('bf_axes').innerHTML=m.ax.map(k=>{
+      const a=axMap[k]; return `<span class="bf-ax"><b>${k}</b> ${a?a.name:''}</span>`; }).join('');
+    card.classList.add('on');
+    // 업종을 하단 진단 폼에도 미리 반영(재입력 방지)
+    if(src.value!==sel.value){ src.value=sel.value; try{saveDraft();}catch(e){} }
+  });
+  document.getElementById('bf_cta').addEventListener('click',()=>{
+    const q=document.getElementById('questions')||document.querySelector('#survey h2');
+    if(q) q.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+})();
 </script>
 </body>
 </html>
