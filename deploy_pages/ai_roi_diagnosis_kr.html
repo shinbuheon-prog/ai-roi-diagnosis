@@ -153,12 +153,9 @@
   .bf-card{margin-top:11px;padding:11px 13px;background:#fff;border:1px solid var(--mint-100);border-radius:10px;font-size:12.5px;color:var(--ink);display:none}
   .bf-card.on{display:block}
   .bf-card .bf-ctx{color:var(--sub);margin-bottom:8px;line-height:1.55}
-  .bf-axes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
-  .bf-ax{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:600;border:1px solid}
-  .bf-ax.hot{background:var(--goldL);border-color:var(--gold);color:#8a6d0e}
-  .bf-ax.hot b{color:var(--mint-700)}
-  .bf-ax.dim{background:#f4f6f6;border-color:var(--line);color:#9aa8a6}
-  .bf-ax.dim b{color:#8fa39f}
+  .bf-ins{list-style:none;margin:0 0 9px;padding:0;display:flex;flex-direction:column;gap:6px}
+  .bf-ins li{font-size:12.5px;color:var(--ink);line-height:1.6;padding:8px 11px;background:var(--mint-50);border-left:3px solid var(--mint-300);border-radius:7px}
+  .bf-tag{display:inline-block;background:var(--goldL);border:1px solid var(--gold);color:#8a6d0e;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:12px;margin-left:5px;white-space:nowrap;vertical-align:1px}
   .bf-you{font-size:11.5px;color:var(--mint-700);background:var(--mint-50);border-radius:7px;padding:7px 9px;margin-bottom:9px;line-height:1.5}
   .bf-samp{font-size:11px;color:var(--sub);background:#f4f6f6;border-radius:7px;padding:7px 9px;margin-bottom:10px;line-height:1.5}
   .bf-cta{display:inline-block;background:var(--mint-600);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:9px;cursor:pointer;border:none}
@@ -216,15 +213,15 @@
     <section class="intro">
       <div class="bfirst">
         <div class="bf-h">🔍 먼저, 우리 업종은 어디쯤?</div>
-        <div class="bf-sub">내 정보를 넣기 전에 — 업종을 고르면 <b>그 업종이 흔히 새는 지점</b>을 먼저 봅니다.</div>
+        <div class="bf-sub">내 정보를 넣기 전에 — 업종을 고르면 <b>그 업종의 AI 비용·활용 인사이트</b>를 먼저 봅니다.</div>
         <div class="bf-row">
           <select id="bf_ind" aria-label="업종 선택"></select>
         </div>
         <div class="bf-card" id="bf_card">
           <div class="bf-ctx" id="bf_ctx"></div>
-          <div class="bf-axes" id="bf_axes"></div>
-          <div class="bf-you">💡 <b>당신 회사는 다를 수 있습니다</b> — 강조는 방향성일 뿐, 8원칙 어느 축이든 열려 있습니다. <b>실제로 어디가 걸리는지는 30초 진단으로</b> 확인하세요.</div>
-          <div class="bf-samp">📐 강조 축 = <b>공개 리서치·업계 관찰 기반 방향성 가설</b>(우리 실측·고정 정답 아님). <b>표본이 쌓이면 8원칙 멀티에이전트가 실제 진단 데이터로 이 강조를 순환 보완</b>합니다(N≥5 익명 집계·현재 축적 중).</div>
+          <ul class="bf-ins" id="bf_ins"></ul>
+          <div class="bf-you">💡 <b>당신 회사는 다를 수 있습니다</b> — 위는 업종의 일반 경향일 뿐, 8원칙 어느 축이든 열려 있습니다. <b>실제로 어디가 걸리는지는 30초 진단으로</b> 확인하세요.</div>
+          <div class="bf-samp">📐 위 인사이트 = <b>공개 리서치·업계 관찰 기반 일반 경향</b>(우리 실측·고정 정답 아님). <b>표본이 쌓이면 8원칙 멀티에이전트가 실제 진단 데이터로 이 인사이트를 순환 보완</b>합니다(N≥5 익명 집계·현재 축적 중).</div>
           <button type="button" class="bf-cta" id="bf_cta">우리 회사는 실제로? 30초 진단 ↓</button>
         </div>
       </div>
@@ -619,21 +616,66 @@ renderQ(); refreshGov(); // 초안 자동복원 OFF(2026-07-05) — 첫 진입 �
 /* ── benchmark-first 진입(Phase 1·공개 리서치·업계 관찰 기반 방향성 가설) ──
    실 스캔 벤치(N≥5)는 표본 축적 후. 여기 축 배정은 📐가설(우리 실측 아님). */
 const BF_MAP = {
-  IT_NET:{ctx:"빠른 도입·다(多)모델 난립·부서별 산발 도입이 흔한 업종.", ax:["E","H","A"]},
-  AD:    {ctx:"생성 대량·품질 편차·단발 크리에이티브 비용이 커지기 쉬운 업종.", ax:["B","G","D"]},
-  GAME:  {ctx:"실험적 다용도 활용·프로토타입 반복이 많은 업종.", ax:["E","F","A"]},
-  FOOD:  {ctx:"도입 초기·현장/본사 분리·부서 산발이 흔한 업종.", ax:["H","A","C"]},
-  RETAIL:{ctx:"고객 응대 자동화·시즌 변동·대량 문의 처리가 핵심인 업종.", ax:["F","G","B"]},
-  ELEC:  {ctx:"기술 문서·검사/품질·정밀 작업 비중이 높은 업종.", ax:["C","D","B"]},
-  AUTO:  {ctx:"설계·품질·공급망 등 고정밀·고위험 작업이 많은 업종.", ax:["C","D","H"]},
-  ENERGY:{ctx:"규제·안전·보수적 운영으로 통제 요구가 큰 업종.", ax:["H","F","A"]},
-  LOGI:  {ctx:"대량 정형 업무·반복 처리가 핵심인 업종.", ax:["B","E","G"]},
-  TRAVEL:{ctx:"다국어 응대·수요 변동·성수기 폭주가 잦은 업종.", ax:["F","G","B"]},
-  FIN:   {ctx:"규제·리스크·감사 대응으로 통제/근거가 필수인 업종.", ax:["H","F","D"]},
-  CONST: {ctx:"도입 초기·현장 분산·프로젝트 단위 운영이 흔한 업종.", ax:["H","A","C"]},
-  MED:   {ctx:"규제·정확성·안전이 최우선인 고위험 업종.", ax:["H","F","D"]},
-  EDU:   {ctx:"예산 제약·실험적 활용·부서 자율 도입이 흔한 업종.", ax:["A","E","D"]},
-  PUBLIC:{ctx:"조달·거버넌스·설명책임 요구가 큰 업종.", ax:["H","A","D"]}
+  IT_NET:{ctx:"빠른 도입·다(多)모델 난립·부서별 산발 도입이 흔한 업종입니다.", ins:[
+    ["E","루틴 코딩·문서 작업까지 최고급 모델을 쓰면 비용이 배로 — 루틴은 검증된 경량 모델이 기본입니다"],
+    ["H","팀별로 제각각 도입한 구독·API가 겹쳐 중복 지출·통제 공백이 생기기 쉽습니다"],
+    ["A","어떤 팀·작업에 얼마 쓰는지 분해되지 않으면 최적화의 출발점이 없습니다"]]},
+  AD:{ctx:"생성 대량·품질 편차·단발 크리에이티브 비용이 커지기 쉬운 업종입니다.", ins:[
+    ["B","생성물 개수가 아니라 「채택된 결과물당 비용」으로 봐야 제작 ROI가 보입니다"],
+    ["G","신모델이 몇 달마다 등장 — 재검토 없이 쓰던 모델을 유지하면 같은 품질을 더 비싸게 삽니다"],
+    ["D","카피·이미지 품질을 감으로 고르면 고급 모델 남용으로 흐릅니다 — 정답셋 비교가 해법"]]},
+  GAME:{ctx:"실험적 다용도 활용·프로토타입 반복이 많은 업종입니다.", ins:[
+    ["E","에셋·프로토 실험이 많을수록 루틴 작업은 경량 디폴트로 지출 급증을 막아야 합니다"],
+    ["F","라이브 서비스 텍스트 등 리스크 큰 작업만 골라 고급+검증 경로로 승급합니다"],
+    ["A","스튜디오·파이프라인별 지출이 분해되지 않으면 어디서 새는지 보이지 않습니다"]]},
+  FOOD:{ctx:"도입 초기·현장/본사 분리·부서 산발이 흔한 업종입니다.", ins:[
+    ["H","현장·본사가 따로 도입하면 계정·구독이 흩어져 통제 공백이 생깁니다"],
+    ["A","AI 지출이 예산화되지 않은 채 부서 경비로 흩어지기 쉬운 단계입니다"],
+    ["C","수요예측·품질검사·문서 업무 중 부하가 가장 큰 곳부터 짚어야 효과가 큽니다"]]},
+  RETAIL:{ctx:"고객 응대 자동화·시즌 변동·대량 문의 처리가 핵심인 업종입니다.", ins:[
+    ["F","클레임·환불 같은 민감 응대는 고급 모델+사람 확인 경로 설계가 관건입니다"],
+    ["G","성수기·비수기 물량 변동에 맞춰 모델 구성을 재조정해야 낭비가 줄어듭니다"],
+    ["B","문의 건수가 아니라 「해결된 문의당 비용」으로 봐야 ROI가 보입니다"]]},
+  ELEC:{ctx:"기술 문서·검사/품질·정밀 작업 비중이 높은 업종입니다.", ins:[
+    ["C","가장 비싸고 빈번한 워크플로(기술문서·검사)부터 짚어야 효과가 큽니다"],
+    ["D","모델 성능·비용을 정답셋으로 비교해 과한 고급 모델을 걷어냅니다"],
+    ["B","가치를 「성공한 작업 건수」 단위로 봐야 투자 대비 효과가 보입니다"]]},
+  AUTO:{ctx:"설계·품질·공급망 등 고정밀·고위험 작업이 많은 업종입니다.", ins:[
+    ["C","설계·품질·공급망 중 부하가 가장 큰 공정부터 측정·최적화합니다"],
+    ["D","정밀 작업일수록 정답셋 검증이 품질과 비용을 동시에 좌우합니다"],
+    ["H","부문·협력사가 많아 조직 차원의 사용 통제가 없으면 관리가 무너집니다"]]},
+  ENERGY:{ctx:"규제·안전·보수적 운영으로 통제 요구가 큰 업종입니다.", ins:[
+    ["H","규제·안전 감사에 답하려면 조직 차원의 사용 통제·기록이 먼저입니다"],
+    ["F","설비·안전 관련 판단은 고급 모델+교차검증으로 의도적으로 승급합니다"],
+    ["A","보수적 예산 구조일수록 AI 지출의 가시화가 도입 확대의 열쇠입니다"]]},
+  LOGI:{ctx:"대량 정형 업무·반복 처리가 핵심인 업종입니다.", ins:[
+    ["B","처리 물량이 큰 만큼 「건당 비용」 관점이 작은 차이를 큰 금액으로 바꿉니다"],
+    ["E","대량 반복 작업일수록 경량 모델 디폴트의 절감 효과가 가장 큽니다"],
+    ["G","물량 변동·신모델 등장에 맞춰 모델 배정을 재조정해야 낭비가 줄어듭니다"]]},
+  TRAVEL:{ctx:"다국어 응대·수요 변동·성수기 폭주가 잦은 업종입니다.", ins:[
+    ["F","다국어·민감 응대(불만·안전)는 고급+확인 경로, 나머지는 경량으로 구분합니다"],
+    ["G","성수기 폭주·비수기 한산에 맞춘 모델 재조정이 연간 비용을 좌우합니다"],
+    ["B","응대 건수가 아니라 「해결·전환된 문의당 비용」으로 봐야 효과가 보입니다"]]},
+  FIN:{ctx:"규제·리스크·감사 대응으로 통제와 근거가 필수인 업종입니다.", ins:[
+    ["H","조직 차원의 사용 통제·기록 여부가 감사 대응을 가릅니다"],
+    ["F","여신·심사 같은 고위험 판단은 고급 모델+교차검증 경로가 관건입니다"],
+    ["D","모델을 정답셋으로 검증하지 않으면 규제 리스크와 과지출이 함께 커집니다"]]},
+  CONST:{ctx:"도입 초기·현장 분산·프로젝트 단위 운영이 흔한 업종입니다.", ins:[
+    ["H","현장마다 흩어진 도입은 계정·비용·품질 통제가 어렵습니다"],
+    ["A","프로젝트 단위로 지출을 분해해야 어느 현장·공정에서 새는지 보입니다"],
+    ["C","도면·견적·안전 문서 중 부하가 가장 큰 업무부터 짚습니다"]]},
+  MED:{ctx:"규제·정확성·안전이 최우선인 고위험 업종입니다.", ins:[
+    ["H","진단·문서 활용엔 조직 차원의 통제·감사 기록이 필수입니다"],
+    ["F","오진 리스크가 큰 작업일수록 고급 모델+교차검증 라우팅이 관건입니다"],
+    ["D","출력 정확도를 정답셋으로 정량 검증해야 신뢰와 비용을 함께 잡습니다"]]},
+  EDU:{ctx:"예산 제약·실험적 활용·부서 자율 도입이 흔한 업종입니다.", ins:[
+    ["A","제한된 예산일수록 지출 가시화가 우선 — 어디에 얼마 쓰는지부터입니다"],
+    ["E","채점·요약 같은 루틴은 경량 디폴트로 비용을 크게 낮출 수 있습니다"],
+    ["D","교육 품질은 감이 아니라 정답셋 검증으로 지켜야 합니다"]]},
+  PUBLIC:{ctx:"조달·거버넌스·설명책임 요구가 큰 업종입니다.", ins:[
+    ["H","설명책임·조달 기준에 답하려면 조직 차원의 사용 통제가 먼저입니다"],
+    ["A","예산 심사에 대응하려면 AI 지출의 항목별 분해가 필요합니다"],
+    ["D","공공 신뢰성은 정량 검증(정답셋)으로 뒷받침해야 합니다"]]}
 };
 (function initBenchFirst(){
   const src=document.getElementById('b_ind'), sel=document.getElementById('bf_ind');
@@ -644,10 +686,9 @@ const BF_MAP = {
   sel.addEventListener('change',()=>{
     const m=BF_MAP[sel.value], card=document.getElementById('bf_card');
     if(!m){ card.classList.remove('on'); return; }
-    document.getElementById('bf_ctx').textContent=m.ctx+' 자주 거론되는 관점(고정된 정답 아님·8원칙 전체 열림):';
-    const hot=new Set(m.ax);
-    document.getElementById('bf_axes').innerHTML=AXES.map(a=>
-      `<span class="bf-ax ${hot.has(a.k)?'hot':'dim'}"><b>${a.k}</b> ${a.name}</span>`).join('');
+    document.getElementById('bf_ctx').textContent=m.ctx+' 이 업종에서 자주 거론되는 이야기(📐일반 경향):';
+    document.getElementById('bf_ins').innerHTML=m.ins.map(([k,t])=>{
+      const a=axMap[k]; return `<li>${t} <span class="bf-tag">${a?a.name:k}</span></li>`; }).join('');
     card.classList.add('on');
     // 업종을 하단 진단 폼에도 미리 반영(재입력 방지)
     if(src.value!==sel.value){ src.value=sel.value; try{saveDraft();}catch(e){} }
