@@ -148,6 +148,19 @@
   .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .opt{align-items:center}
   @media(max-width:560px){.stat-cards{grid-template-columns:1fr} .opts{grid-template-columns:1fr}}
+  /* 시장 벤치 대비(진단 결과 즉시 통합·공개 리서치) */
+  .mbench{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px;box-shadow:0 1px 3px rgba(20,70,64,.05)}
+  .mbench h3{font-size:14px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .mb-tag{font-size:10px;font-weight:600;background:#eef4fb;color:#1d4e89;border:1px solid #dbe7f5;border-radius:12px;padding:2px 9px}
+  .mb-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .mb-card{background:#eef4fb;border:1px solid #dbe7f5;border-radius:10px;padding:10px;text-align:center}
+  .mb-card b{font-size:19px;color:#1d4e89;display:block;letter-spacing:-.02em}
+  .mb-card span{font-size:10px;color:var(--sub);line-height:1.4}
+  .mb-lens>div{font-size:12.5px;padding:4px 0;line-height:1.5}
+  .mb-my b{color:var(--warn)} .mb-mkt b{color:var(--mint-700)}
+  .mb-cmp{background:var(--mint-50);border-left:3px solid var(--mint-500);border-radius:8px;padding:8px 12px;margin-top:6px;font-weight:600;color:var(--mint-700)}
+  .mb-note{font-size:10.5px;color:var(--sub);margin-top:10px;line-height:1.5}
+  @media(max-width:560px){.mb-cards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -227,6 +240,17 @@
     <div class="radar-wrap">
       <svg class="radar" id="radar" viewBox="0 0 300 300" role="img" aria-label="8원칙 진단 레이더 차트"></svg>
       <div class="axis-list" id="axisList"></div>
+    </div>
+
+    <div class="mbench">
+      <h3>📊 시장 벤치 대비 <span class="mb-tag">공개 리서치 기준</span></h3>
+      <div class="mb-cards">
+        <div class="mb-card"><b>49.7%</b><span>일본 기업 생성AI 활용<br>[총무성 R7 백서]</span></div>
+        <div class="mb-card"><b>88% / 70%</b><span>조직 AI 도입 / 생성AI 활용<br>[Stanford AI Index 2026]</span></div>
+        <div class="mb-card"><b>+26%</b><span>SW개발 생산성 여지<br>[Stanford AI Index 2026]</span></div>
+      </div>
+      <div class="mb-lens" id="mbLens"></div>
+      <div class="mb-note">※ 위 수치는 <b>공개 리서치 원문 확인값</b>(우리 실측 아님)·개인 점수는 30초 자가진단 참고값. <b>업종×규모 순위·백분위는 표본 축적 후</b> 심화 리포트에서 환원합니다(현재 표본 축적 중).</div>
     </div>
 
     <div class="walls">
@@ -500,6 +524,17 @@ function diagnose(){
   const whenLabel=['즉시','단기','중기'];
   document.getElementById('impList').innerHTML = weakest.map((x,i)=>
     `<div class="imp-row"><span class="when">${whenLabel[i]}</span><span>${x.a.imp}</span></div>`).join('');
+
+  // 시장 벤치 대비 — 개인 약점축 vs 시장 공통 벽(공개 리서치 해석)
+  const MARKET_WALL=['B','C','H'];
+  const myWeak=weakest.map(x=>x.a.k);
+  const overlap=myWeak.filter(k=>MARKET_WALL.includes(k));
+  document.getElementById('mbLens').innerHTML =
+    `<div class="mb-my">당신의 약점축 Top3: <b>${myWeak.join(' · ')}</b></div>`+
+    `<div class="mb-mkt">시장 공통 벽(공개 리서치 해석): <b>B 작업단위 · C 집중점 · H 중앙게이트</b> — 「활용법·비용을 측정·통제 못 함」</div>`+
+    `<div class="mb-cmp">${overlap.length
+      ? '→ 시장 다수와 같은 벽('+overlap.join('·')+')이 약점 — 구조적 과제부터 착수하면 효과가 큽니다.'
+      : '→ 시장 공통 벽과 다른 약점 — 귀사 고유의 우선 개선점이 있습니다. 남들이 놓치는 지점.'}</div>`;
 
   const gap = 40-total;
   document.getElementById('roiNote').innerHTML =
