@@ -153,6 +153,15 @@
   .mb-cmp{background:var(--mint-50);border-left:3px solid var(--mint-500);border-radius:8px;padding:8px 12px;margin-top:6px;font-weight:600;color:var(--mint-700)}
   .mb-note{font-size:10.5px;color:var(--sub);margin-top:10px;line-height:1.5}
   @media(max-width:560px){.mb-cards{grid-template-columns:1fr}}
+  /* ドッグフーディング・8原則の詳細を折りたたみ(初期の情報ダイエット) */
+  .dogfold{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--mint-50);overflow:hidden}
+  .dogfold>summary{cursor:pointer;list-style:none;padding:9px 14px;font-size:12px;font-weight:700;color:var(--mint-700)}
+  .dogfold>summary::-webkit-details-marker{display:none}
+  .dogfold>summary::before{content:'▸ ';color:var(--mint-600)}
+  .dogfold[open]>summary::before{content:'▾ '}
+  .dogfold[open]{padding-bottom:11px}
+  .dogfold .govbar{margin:2px 14px 0}
+  .dogfold>.note-mini,.dogfold>.p8-legend{margin-left:14px;margin-right:14px}
 </style>
 </head>
 <body>
@@ -164,6 +173,8 @@
     <p class="note-mini">※ 本デモは<b>サンプル診断ロジック</b>(クライアント・自己回答の構造化)。実際の精密診断は<b>複数のAIエージェントによる多角クロス検証</b>で実行(Phase)。社内用・noindex。</p>
   </header>
 
+  <details class="dogfold">
+    <summary>🔍 この診断は8原則を自ら適用しています — 詳しく</summary>
   <div class="govbar" id="govbar">
     <span class="gb" id="gb_model">🪶 軽量モデル デフォルト (原則 E・D)</span>
     <span class="gb" id="gb_rate">🚦 無料 日次上限 <b id="gb_rateN">5</b>回 (原則 H)</span>
@@ -172,6 +183,7 @@
   </div>
   <p class="note-mini" style="margin-top:7px">🐶 本無料診断は<b>8原則(A〜H)</b>であなたのAI運用を診断し、<b>入口自体も8原則のうちD・E・F・G・Hを自己適用</b>(上のバッジ=軽量デフォルト・キャッシュ・日次上限で無料入口のコスト漏れを遮断・ドッグフーディング)。</p>
   <p class="p8-legend">📐 <b>8原則</b> = A 支出分解 · B 作業単位 · C 集中点 · D ベンチ · E デフォルト · F 例外ルーティング · G 再価格化 · H 中央ゲート</p>
+  </details>
 
   <section id="survey">
     <section class="intro">

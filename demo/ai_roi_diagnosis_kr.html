@@ -161,6 +161,15 @@
   .mb-cmp{background:var(--mint-50);border-left:3px solid var(--mint-500);border-radius:8px;padding:8px 12px;margin-top:6px;font-weight:600;color:var(--mint-700)}
   .mb-note{font-size:10.5px;color:var(--sub);margin-top:10px;line-height:1.5}
   @media(max-width:560px){.mb-cards{grid-template-columns:1fr}}
+  /* 도그푸딩·8원칙 상세 접기(첫 화면 정보 다이어트) */
+  .dogfold{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--mint-50);overflow:hidden}
+  .dogfold>summary{cursor:pointer;list-style:none;padding:9px 14px;font-size:12px;font-weight:700;color:var(--mint-700)}
+  .dogfold>summary::-webkit-details-marker{display:none}
+  .dogfold>summary::before{content:'▸ ';color:var(--mint-600)}
+  .dogfold[open]>summary::before{content:'▾ '}
+  .dogfold[open]{padding-bottom:11px}
+  .dogfold .govbar{margin:2px 14px 0}
+  .dogfold>.note-mini,.dogfold>.p8-legend{margin-left:14px;margin-right:14px}
 </style>
 </head>
 <body>
@@ -172,6 +181,8 @@
     <p class="note-mini">※ 본 데모는 <b>샘플 진단 로직</b>(클라이언트·자기응답 구조화). 실제 정밀 진단은 <b>여러 AI 에이전트의 다관점 교차검증</b>으로 수행(Phase). 내부용·noindex.</p>
   </header>
 
+  <details class="dogfold">
+    <summary>🔍 이 진단은 8원칙을 스스로 적용합니다 — 자세히</summary>
   <div class="govbar" id="govbar">
     <span class="gb" id="gb_model">🪶 경량 모델 디폴트 (원칙 E·D)</span>
     <span class="gb" id="gb_rate">🚦 무료 일일 한도 <b id="gb_rateN">5</b>회 (원칙 H)</span>
@@ -180,6 +191,7 @@
   </div>
   <p class="note-mini" style="margin-top:7px">🐶 이 무료 진단은 <b>8원칙(A~H)</b>으로 당신의 AI 운영을 진단하고, <b>입구 자체도 8원칙 중 D·E·F·G·H를 자기적용</b>(위 배지=경량 디폴트·캐시·일일 한도로 무료 입구 비용 누수 차단·도그푸딩).</p>
   <p class="p8-legend">📐 <b>8원칙</b> = A 지출분해 · B 작업단위 · C 집중점 · D 벤치 · E 기본값 · F 예외라우팅 · G 재가격화 · H 중앙게이트</p>
+  </details>
 
   <section id="survey">
     <section class="intro">
