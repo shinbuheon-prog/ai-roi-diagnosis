@@ -43,9 +43,10 @@
   .radar-wrap{display:flex; gap:18px; align-items:center; flex-wrap:wrap; margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px}
   svg.radar{width:300px; height:300px; flex:0 0 auto}
   .axis-list{flex:1; min-width:220px; display:grid; grid-template-columns:1fr 1fr; gap:5px 14px}
-  .axis-item{display:flex; justify-content:space-between; font-size:12px; padding:2px 0; border-bottom:1px dotted var(--line)}
+  .axis-item{display:flex; justify-content:space-between; flex-wrap:wrap; font-size:12px; padding:3px 0; border-bottom:1px dotted var(--line)}
   .axis-item b{color:var(--mint-700)}
   .axis-item .lo{color:var(--warn); font-weight:700}
+  .axis-item .axis-d{width:100%; font-size:10.5px; color:var(--sub); line-height:1.45; margin-top:1px}
   .leak, .improve{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-top:12px}
   .leak h3, .improve h3{font-size:14px; margin-bottom:8px}
   .leak ul{list-style:none}
@@ -280,12 +281,6 @@
     <div class="route none" id="routeBadge"></div>
 
     <div class="roi-note" id="roiNote"></div>
-    <div class="roi-note" id="refBox" style="margin-top:8px;font-size:13px"></div>
-    <div class="ankete-cta">
-      <div class="ac-h">📊 3분 설문 응답하고 「업종별 벤치 요약」 받기</div>
-      <div class="ac-d">응답해주시면 2가지를 환원합니다: ①<b>공개 리서치 기반 업종별 시장 벤치</b>(출처 명기) ②<b>응답 표본의 익명 벤치</b>(모이는 대로·k-익명 집계) — <b>우리 회사가 어디쯤인지</b> 비교해보세요. 위 <b>결과 코드</b>를 설문 마지막 문항에 붙여넣으면 익명으로 연계됩니다(개인정보 미수집).</div>
-      <a class="ac-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfK1izkw72VBWQQHh8yclwlHDdZZ3YGUxsnc7NxOnPHFN78ig/viewform" target="_blank" rel="noopener">설문 열기 →</a>
-    </div>
 
     <div class="radar-wrap">
       <svg class="radar" id="radar" viewBox="0 0 300 300" role="img" aria-label="8원칙 진단 레이더 차트"></svg>
@@ -300,8 +295,17 @@
         <div class="mb-card"><b>+26%</b><span>SW개발 생산성 여지<br>[Stanford AI Index 2026]</span></div>
       </div>
       <div class="mb-lens" id="mbLens"></div>
-      <div class="mb-note">※ 위 수치는 <b>공개 리서치 원문 확인값</b>(우리 실측 아님)·개인 점수는 30초 자가진단 참고값. <b>업종×규모 순위·백분위는 표본 축적 후</b> 심화 리포트에서 환원합니다(현재 표본 축적 중).</div>
+      <div class="mb-note">※ 위 수치는 <b>공개 리서치 원문 확인값</b>(우리 실측 아님)·개인 점수는 30초 자가진단 참고값입니다.</div>
     </div>
+
+    <details class="dogfold" style="margin-top:14px">
+      <summary>📮 (선택) 3분 설문 참여 — 업종 벤치를 함께 만들기</summary>
+      <div class="roi-note" id="refBox" style="margin:10px 14px;font-size:13px"></div>
+      <div class="ankete-cta" style="margin:0 14px 12px">
+        <div class="ac-d">3분 설문에 응답해주시면 <b>익명 업종 벤치</b>가 더 정확해집니다. 아래 <b>결과 코드</b>를 설문 마지막 문항에 붙여넣으면 익명으로 연계됩니다(연락처 등 개인정보 미수집).</div>
+        <a class="ac-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfK1izkw72VBWQQHh8yclwlHDdZZ3YGUxsnc7NxOnPHFN78ig/viewform" target="_blank" rel="noopener">설문 열기 →</a>
+      </div>
+    </details>
 
     <div class="walls">
       <h3>🧱 「AI 변혁 5개 벽」으로 보면</h3>
@@ -368,28 +372,28 @@
 <script>
 // 8축 = CG 8원칙. 각 질문 옵션에 점수(0,2,3.5,5)
 const AXES = [
-  {k:"A", name:"지출 분해", q:"AI 비용을 어떻게 파악하나요?",
+  {k:"A", name:"지출 분해", d:"AI 비용이 어디에 얼마 쓰이는지 보이나요?", q:"AI 비용을 어떻게 파악하나요?",
    o:[["전혀 측정 안 함",0],["월 총액만 봄",2],["작업/팀별 분해",3.5],["작업×성공률까지 분해",5]],
    leak:"어디서 새는지 모름 → 최적화 불가", imp:"지출을 공급자·제품·팀·워크플로 단위로 분해(구독/API 분리·비용 대장)"},
-  {k:"B", name:"작업 단위", q:"AI의 가치를 어떻게 보나요?",
+  {k:"B", name:"작업 단위", d:"성과를 「건당 비용」으로 재고 있나요?", q:"AI의 가치를 어떻게 보나요?",
    o:[["안 따짐",0],["호출 수만",2],["성공 작업 수",3.5],["성공당 비용(단위경제)",5]],
    leak:"ROI 측정 불가 → 투자 정당화 못 함", imp:"비용=시도×비용 / 가치=성공×가치로 단위경제화"},
-  {k:"C", name:"집중점", q:"가장 비싼 AI 워크플로를 아나요?",
+  {k:"C", name:"집중점", d:"효과가 큰 업무부터 쓰고 있나요?", q:"가장 비싼 AI 워크플로를 아나요?",
    o:[["모름",0],["대충 감",2],["Top 몇 개 인지",3.5],["상위 비용 정량 추적",5]],
    leak:"엉뚱한 데 최적화 → 노력 낭비", imp:"Top 비용 워크플로부터 측정·최적화"},
-  {k:"D", name:"벤치", q:"더 저렴한(경량) 모델과 성능·비용을 비교(벤치마크)하나요?",
+  {k:"D", name:"벤치", d:"모델의 품질·가격을 비교해보고 고르나요?", q:"더 저렴한(경량) 모델과 성능·비용을 비교(벤치마크)하나요?",
    o:[["안 함",0],["가끔 감으로",2],["일부만 비교",3.5],["정답 세트(골든셋)로 정량 비교",5]],
    leak:"비싼 모델 남용 → 과지출", imp:"정답 세트(골든셋)로 모델별 품질·비용 비교"},
-  {k:"E", name:"기본값", q:"루틴 작업의 기본 모델은?",
+  {k:"E", name:"기본값", d:"평소 작업은 저렴한 모델이 기본인가요?", q:"루틴 작업의 기본 모델은?",
    o:[["전부 최고급",0],["감으로 통일",2],["루틴=중급",3.5],["루틴=검증된 경량",5]],
    leak:"단순 작업에 고비용 모델", imp:"루틴은 경량 디폴트(품질 게이트 통과 시)"},
-  {k:"F", name:"예외 라우팅", q:"고위험 작업을 어떻게 다루나요?",
+  {k:"F", name:"예외 라우팅", d:"위험한 작업만 골라 신중하게 다루나요?", q:"고위험 작업을 어떻게 다루나요?",
    o:[["구분 없음",0],["감으로",2],["일부 고급",3.5],["고위험=고급+교차검증",5]],
    leak:"품질 누수 또는 과지출", imp:"모호·전략·고위험 태스크는 의도적 승급 경로(고급+교차검증)"},
-  {k:"G", name:"재가격화", q:"신모델 출시 때 모델 배정을 재검토(재가격화)하나요?",
+  {k:"G", name:"재가격화", d:"새 모델이 나오면 갈아탈지 재검토하나요?", q:"신모델 출시 때 모델 배정을 재검토(재가격화)하나요?",
    o:[["안 바꿈",0],["가끔",2],["검토는 함",3.5],["주기적 재배정",5]],
    leak:"구가격·구모델에 묶임", imp:"신모델 출시=자동 업그레이드가 아니라 비용 최적화 계기(배정표 재가격화)"},
-  {k:"H", name:"중앙 게이트", q:"AI 모델 호출을 조직 차원에서 통제하나요?",
+  {k:"H", name:"중앙 게이트", d:"회사 차원의 사용 규칙·기록이 있나요?", q:"AI 모델 호출을 조직 차원에서 통제하나요?",
    o:[["팀마다 제각각·통제 없음",0],["권고 수준만",2],["일부 팀·용도만 통제",3.5],["전원 단일 게이트로 중앙 통제",5]],
    leak:"분산 호출 → 통제·비용 불능", imp:"모델 호출을 단일 배정표로 중앙 통제"},
 ];
@@ -548,7 +552,7 @@ function diagnose(){
 
   document.getElementById('axisList').innerHTML = AXES.map((a,i)=>{
     const lo = answers[i]<=2;
-    return `<div class="axis-item"><span>${a.k}. ${a.name}</span><span class="${lo?'lo':''}"><b>${answers[i]}</b>/5</span></div>`;
+    return `<div class="axis-item"><span>${a.k}. ${a.name}</span><span class="${lo?'lo':''}"><b>${answers[i]}</b>/5</span><div class="axis-d">${a.d}</div></div>`;
   }).join('');
 
   // ③구조: 5개 벽 접기(경영 언어) — A·G→벽05 / B·C·F→벽02 / E·H→벽03 / D→벽04 (벽01 인재=진단 축 외)
@@ -579,12 +583,13 @@ function diagnose(){
   const MARKET_WALL=['B','C','H'];
   const myWeak=weakest.map(x=>x.a.k);
   const overlap=myWeak.filter(k=>MARKET_WALL.includes(k));
+  const axName=k=>{const a=AXES.find(x=>x.k===k);return a?a.name:k;};
   document.getElementById('mbLens').innerHTML =
-    `<div class="mb-my">당신의 약점축 Top3: <b>${myWeak.join(' · ')}</b></div>`+
-    `<div class="mb-mkt">시장 공통 벽(공개 리서치 해석): <b>B 작업단위 · C 집중점 · H 중앙게이트</b> — 「활용법·비용을 측정·통제 못 함」</div>`+
+    `<div class="mb-my">우리 회사가 약한 부분 Top3: <b>${myWeak.map(k=>axName(k)).join(' · ')}</b></div>`+
+    `<div class="mb-mkt">시장의 많은 기업이 막히는 곳: <b>작업 단위(성과를 건당 비용으로 재기) · 집중점(효과 큰 업무부터) · 중앙 게이트(회사 차원 사용 규칙)</b> — 요컨대 「AI에 어디에 얼마 쓰고 얼마 벌어오는지 아무도 측정하지 못하는 것」이 공통 벽입니다(공개 리서치 해석).</div>`+
     `<div class="mb-cmp">${overlap.length
-      ? '→ 시장 다수와 같은 벽('+overlap.join('·')+')이 약점 — 구조적 과제부터 착수하면 효과가 큽니다.'
-      : '→ 시장 공통 벽과 다른 약점 — 귀사 고유의 우선 개선점이 있습니다. 남들이 놓치는 지점.'}</div>`;
+      ? '→ 우리 회사도 시장의 많은 기업과 같은 곳('+overlap.map(k=>axName(k)).join('·')+')에서 막혀 있습니다. 흔한 벽인 만큼 해법도 정형화되어 있어, 구조부터 잡으면 개선이 빠릅니다.'
+      : '→ 우리 회사의 약점은 시장 공통 벽과는 다른 지점입니다. 남들이 놓치기 쉬운, 우리 회사 고유의 개선 기회입니다.'}</div>`;
 
   const gap = 40-total;
   document.getElementById('roiNote').innerHTML =

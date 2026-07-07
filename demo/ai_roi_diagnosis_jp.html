@@ -41,7 +41,8 @@
   .radar-wrap{display:flex; gap:18px; align-items:center; flex-wrap:wrap; margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px}
   svg.radar{width:300px; height:300px; flex:0 0 auto}
   .axis-list{flex:1; min-width:220px; display:grid; grid-template-columns:1fr 1fr; gap:5px 14px}
-  .axis-item{display:flex; justify-content:space-between; font-size:12px; padding:2px 0; border-bottom:1px dotted var(--line)}
+  .axis-item{display:flex; justify-content:space-between; flex-wrap:wrap; font-size:12px; padding:3px 0; border-bottom:1px dotted var(--line)}
+  .axis-item .axis-d{width:100%; font-size:10.5px; color:var(--sub); line-height:1.45; margin-top:1px}
   .axis-item b{color:var(--mint-700)}
   .axis-item .lo{color:var(--warn); font-weight:700}
   .leak, .improve{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-top:12px}
@@ -272,12 +273,6 @@
     <div class="route none" id="routeBadge"></div>
 
     <div class="roi-note" id="roiNote"></div>
-    <div class="roi-note" id="refBox" style="margin-top:8px;font-size:13px"></div>
-    <div class="ankete-cta">
-      <div class="ac-h">📊 3分アンケートに回答して「業種別ベンチサマリー」を受け取る</div>
-      <div class="ac-d">ご回答いただいた方には2つを還元します: ①<b>公開リサーチに基づく業種別市場ベンチ</b>(出典明記) ②<b>回答サンプルの匿名ベンチ</b>(集まり次第・k-匿名で集計) — <b>御社がどの位置か</b>を比較できます。上の<b>結果コード</b>をアンケート最後の設問に貼ると匿名で連携されます(個人情報は収集しません)。</div>
-      <a class="ac-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfvJBwJTNSOoh5Dxp_ieJWGd8MPUoohPSdhVtcMnUzCpF6DUA/viewform" target="_blank" rel="noopener">アンケートを開く →</a>
-    </div>
 
     <div class="radar-wrap">
       <svg class="radar" id="radar" viewBox="0 0 300 300" role="img" aria-label="8原則 診断レーダーチャート"></svg>
@@ -292,8 +287,17 @@
         <div class="mb-card"><b>+26%</b><span>SW開発の生産性余地<br>[Stanford AI Index 2026]</span></div>
       </div>
       <div class="mb-lens" id="mbLens"></div>
-      <div class="mb-note">※ 上記の数値は<b>公開リサーチの原文確認値</b>(当社の実測ではありません)・個人スコアは30秒セルフ診断の参考値。<b>業種×規模の順位・パーセンタイルは標本蓄積後</b>に詳細レポートで還元します(現在、標本蓄積中)。</div>
+      <div class="mb-note">※ 上記の数値は<b>公開リサーチの原文確認値</b>(当社の実測ではありません)・個人スコアは30秒セルフ診断の参考値です。</div>
     </div>
+
+    <details class="dogfold" style="margin-top:14px">
+      <summary>📮 (任意) 3分アンケートに参加 — 業種ベンチを一緒に作る</summary>
+      <div class="roi-note" id="refBox" style="margin:10px 14px;font-size:13px"></div>
+      <div class="ankete-cta" style="margin:0 14px 12px">
+        <div class="ac-d">3分アンケートにご回答いただくと、<b>匿名の業種ベンチ</b>がより正確になります。下の<b>結果コード</b>をアンケート最後の設問に貼ると匿名で連携されます(連絡先など個人情報は収集しません)。</div>
+        <a class="ac-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfvJBwJTNSOoh5Dxp_ieJWGd8MPUoohPSdhVtcMnUzCpF6DUA/viewform" target="_blank" rel="noopener">アンケートを開く →</a>
+      </div>
+    </details>
 
     <div class="walls">
       <h3>🧱 「AI変革を阻む5つの壁」で見ると</h3>
@@ -359,28 +363,28 @@
 
 <script>
 const AXES = [
-  {k:"A", name:"支出分解", q:"AIコストをどう把握していますか?",
+  {k:"A", name:"支出分解", d:"AIコストがどこにいくら使われているか見えていますか?", q:"AIコストをどう把握していますか?",
    o:[["全く測定していない",0],["月間総額のみ",2],["作業/チーム別に分解",3.5],["作業×成功率まで分解",5]],
    leak:"どこで漏れているか不明 → 最適化不可", imp:"支出をプロバイダー・製品・チーム・ワークフロー単位で分解(サブスク/API分離・コスト台帳)"},
-  {k:"B", name:"作業単位", q:"AIの価値をどう捉えていますか?",
+  {k:"B", name:"作業単位", d:"成果を「1件あたりコスト」で測っていますか?", q:"AIの価値をどう捉えていますか?",
    o:[["測っていない",0],["呼び出し回数のみ",2],["成功作業数",3.5],["成功あたりコスト(ユニットエコノミクス)",5]],
    leak:"ROI測定不可 → 投資正当化できない", imp:"コスト=試行×単価 / 価値=成功×価値 でユニット化"},
-  {k:"C", name:"集中点", q:"最もコストの高いAIワークフローを把握していますか?",
+  {k:"C", name:"集中点", d:"効果の大きい業務から使えていますか?", q:"最もコストの高いAIワークフローを把握していますか?",
    o:[["不明",0],["何となく",2],["上位いくつか把握",3.5],["上位コストを定量追跡",5]],
    leak:"見当違いの最適化 → 労力の無駄", imp:"上位コストのワークフローから測定・最適化"},
-  {k:"D", name:"ベンチ", q:"より安価な(軽量)モデルと性能・コストを比較(ベンチマーク)していますか?",
+  {k:"D", name:"ベンチ", d:"モデルの品質・価格を比べて選んでいますか?", q:"より安価な(軽量)モデルと性能・コストを比較(ベンチマーク)していますか?",
    o:[["していない",0],["たまに感覚で",2],["一部のみ比較",3.5],["正解セット(ゴールデンセット)で定量比較",5]],
    leak:"高価なモデルの乱用 → 過剰支出", imp:"正解セット(ゴールデンセット)でモデル別の品質・コストを比較"},
-  {k:"E", name:"デフォルト", q:"ルーティン作業のデフォルトモデルは?",
+  {k:"E", name:"デフォルト", d:"普段の作業は安価なモデルが基本ですか?", q:"ルーティン作業のデフォルトモデルは?",
    o:[["全て最上位",0],["感覚で統一",2],["ルーティン=中位",3.5],["ルーティン=検証済み軽量",5]],
    leak:"単純作業に高コストモデル", imp:"ルーティンは軽量デフォルト(品質ゲート通過時)"},
-  {k:"F", name:"例外ルーティング", q:"高リスク作業をどう扱いますか?",
+  {k:"F", name:"例外ルーティング", d:"リスクの大きい作業だけ選んで慎重に扱っていますか?", q:"高リスク作業をどう扱いますか?",
    o:[["区別なし",0],["感覚で",2],["一部高位",3.5],["高リスク=高位+クロス検証",5]],
    leak:"品質漏れ または 過剰支出", imp:"曖昧・戦略的・高リスクのタスクは意図的な昇格経路へ(高位+クロス検証)"},
-  {k:"G", name:"再価格化", q:"新モデル登場時にモデル配置を見直し(再価格化)していますか?",
+  {k:"G", name:"再価格化", d:"新モデルが出たら乗り換えを再検討していますか?", q:"新モデル登場時にモデル配置を見直し(再価格化)していますか?",
    o:[["変えない",0],["たまに",2],["検討はする",3.5],["定期的に再配置",5]],
    leak:"旧価格・旧モデルに固定", imp:"新モデル登場=自動アップグレードではなくコスト最適化の契機(配置表の再価格化)"},
-  {k:"H", name:"中央ゲート", q:"AIモデルの呼び出しを組織レベルで統制していますか?",
+  {k:"H", name:"中央ゲート", d:"会社レベルの利用ルール・記録がありますか?", q:"AIモデルの呼び出しを組織レベルで統制していますか?",
    o:[["チームごとにバラバラ・統制なし",0],["推奨レベルのみ",2],["一部チーム・用途のみ統制",3.5],["全員を単一ゲートで中央統制",5]],
    leak:"分散呼び出し → 統制・コスト不能", imp:"モデル呼び出しを単一配置表で中央統制"},
 ];
@@ -531,7 +535,7 @@ function diagnose(){
   drawRadar(answers);
   document.getElementById('axisList').innerHTML = AXES.map((a,i)=>{
     const lo = answers[i]<=2;
-    return `<div class="axis-item"><span>${a.k}. ${a.name}</span><span class="${lo?'lo':''}"><b>${answers[i]}</b>/5</span></div>`;
+    return `<div class="axis-item"><span>${a.k}. ${a.name}</span><span class="${lo?'lo':''}"><b>${answers[i]}</b>/5</span><div class="axis-d">${a.d}</div></div>`;
   }).join('');
   // ③構造: 5つの壁に畳む(経営の言葉) — A・G→壁05 / B・C・F→壁02 / E・H→壁03 / D→壁04 (壁01 人材=診断軸の範囲外)
   const WALLS=[
@@ -555,12 +559,13 @@ function diagnose(){
     const MARKET_WALL=['B','C','H'];
     const myWeak=weakest.map(x=>x.a.k);
     const overlap=myWeak.filter(k=>MARKET_WALL.includes(k));
+    const axName=k=>{const a=AXES.find(x=>x.k===k);return a?a.name:k;};
     document.getElementById('mbLens').innerHTML =
-      `<div class="mb-my">御社の弱点軸 Top3: <b>${myWeak.join(' · ')}</b></div>`+
-      `<div class="mb-mkt">市場の共通の壁(公開リサーチ解釈): <b>B 作業単位 · C 集中点 · H 中央ゲート</b> — 「活用法・コストを測定・統制できていない」</div>`+
+      `<div class="mb-my">御社の弱いところ Top3: <b>${myWeak.map(k=>axName(k)).join(' · ')}</b></div>`+
+      `<div class="mb-mkt">市場の多くの企業がつまずくところ: <b>作業単位(成果を1件あたりコストで測る) · 集中点(効果の大きい業務から) · 中央ゲート(会社レベルの利用ルール)</b> — 要するに「AIにどこにいくら使い、いくら稼げているのか、誰も測れていない」ことが共通の壁です(公開リサーチ解釈)。</div>`+
       `<div class="mb-cmp">${overlap.length
-        ? '→ 市場の多数と同じ壁('+overlap.join('·')+')が弱点 — 構造的な課題から着手すると効果が大きいです。'
-        : '→ 市場の共通の壁とは異なる弱点 — 御社固有の優先改善点があります。他社が見落とす点。'}</div>`;
+        ? '→ 御社も市場の多くの企業と同じところ('+overlap.map(k=>axName(k)).join('·')+')でつまずいています。よくある壁だからこそ解決策も定型化されており、構造から整えると改善が早いです。'
+        : '→ 御社の弱点は市場の共通の壁とは違うところにあります。他社が見落としがちな、御社固有の改善チャンスです。'}</div>`;
   })();
   document.getElementById('impList').innerHTML = weakest.map((x,i)=>
     `<div class="imp-row"><span class="when">${whenLabel[i]}</span><span>${x.a.imp}</span></div>`).join('');
