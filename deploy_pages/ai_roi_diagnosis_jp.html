@@ -41,6 +41,18 @@
   .radar-wrap{display:flex; gap:18px; align-items:center; flex-wrap:wrap; margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px}
   svg.radar{width:300px; height:300px; flex:0 0 auto}
   .axis-list{flex:1; min-width:220px; display:grid; grid-template-columns:1fr 1fr; gap:5px 14px}
+  .need-h{font-size:14px;font-weight:700;margin-top:14px}
+  .need-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+  .need-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px rgba(20,70,64,.05)}
+  .need-card .nc-h{font-size:13.5px;font-weight:700}
+  .need-card .nc-d{font-size:11px;color:var(--sub);margin:2px 0 6px}
+  .need-card .nc-score{font-size:22px;font-weight:800;color:var(--mint-700)}
+  .need-card .nc-score span{font-size:12px;color:var(--sub);font-weight:600}
+  .need-card .nc-score.low{color:var(--warn)}
+  .need-card .nc-verdict{font-size:12px;margin:2px 0 6px}
+  .need-card .nc-act{font-size:11px;color:var(--sub);line-height:1.5;border-top:1px dotted var(--line);padding-top:6px}
+  .need-more{font-size:12px;color:var(--sub);margin-top:8px}
+  @media(max-width:560px){.need-cards{grid-template-columns:1fr}}
   .axis-item{display:flex; justify-content:space-between; flex-wrap:wrap; font-size:12px; padding:3px 0; border-bottom:1px dotted var(--line)}
   .axis-item .axis-d{width:100%; font-size:10.5px; color:var(--sub); line-height:1.45; margin-top:1px}
   .axis-item b{color:var(--mint-700)}
@@ -274,20 +286,22 @@
 
     <div class="roi-note" id="roiNote"></div>
 
-    <div class="radar-wrap">
-      <svg class="radar" id="radar" viewBox="0 0 300 300" role="img" aria-label="8原則 診断レーダーチャート"></svg>
-      <div class="axis-list" id="axisList"></div>
-    </div>
+    <div class="need-h">🔎 関心事別に見ると — 御社の状態</div>
+    <div class="need-cards" id="needCards"></div>
+    <div class="need-more">📚 <b>導入事例</b>が気になる方は — <a href="#" onclick="reset();return false">最初の画面の業種ベンチ</a>で業種別の活用パターンをもう一度ご覧いただけます。</div>
+
+    <details class="dogfold" style="margin-top:14px">
+      <summary>📊 詳細データを見る — 8項目のスコア・レーダーチャート</summary>
+      <div class="radar-wrap" style="margin:10px 14px 12px">
+        <svg class="radar" id="radar" viewBox="0 0 300 300" role="img" aria-label="8原則 診断レーダーチャート"></svg>
+        <div class="axis-list" id="axisList"></div>
+      </div>
+    </details>
 
     <div class="mbench">
-      <h3>📊 市場ベンチ対比 <span class="mb-tag">公開リサーチ基準</span></h3>
-      <div class="mb-cards">
-        <div class="mb-card"><b>49.7%</b><span>日本企業の生成AI活用<br>[総務省 R7白書]</span></div>
-        <div class="mb-card"><b>88% / 70%</b><span>組織のAI導入 / 生成AI活用<br>[Stanford AI Index 2026]</span></div>
-        <div class="mb-card"><b>+26%</b><span>SW開発の生産性余地<br>[Stanford AI Index 2026]</span></div>
-      </div>
+      <h3>📊 市場と比べると <span class="mb-tag">公開リサーチ基準</span></h3>
       <div class="mb-lens" id="mbLens"></div>
-      <div class="mb-note">※ 上記の数値は<b>公開リサーチの原文確認値</b>(当社の実測ではありません)・個人スコアは30秒セルフ診断の参考値です。</div>
+      <div class="mb-note">※ 市場の記述は<b>公開リサーチの解釈</b>(参考: 日本企業の生成AI活用 49.7% [総務省 R7白書]・組織のAI導入 88% [Stanford AI Index 2026])・当社の実測ではありません。個人スコアは30秒セルフ診断の参考値です。</div>
     </div>
 
     <details class="dogfold" style="margin-top:14px">
@@ -536,6 +550,20 @@ function diagnose(){
   document.getElementById('axisList').innerHTML = AXES.map((a,i)=>{
     const lo = answers[i]<=2;
     return `<div class="axis-item"><span>${a.k}. ${a.name}</span><span class="${lo?'lo':''}"><b>${answers[i]}</b>/5</span><div class="axis-d">${a.d}</div></div>`;
+  }).join('');
+
+  // 顧客ニーズ言語への翻訳: ガバナンス・セキュリティ(H・F) / コスト(A・E・G) / 活用・成果(C・B・D)
+  const NEEDS=[
+    {icon:'🛡️',name:'ガバナンス・セキュリティ',desc:'会社レベルの利用ルール・リスク管理',ax:[7,5]},
+    {icon:'💰',name:'コスト',desc:'コストの可視化・削減の仕組み',ax:[0,4,6]},
+    {icon:'🎯',name:'活用・成果',desc:'どこに使い、成果を測れているか',ax:[2,1,3]}
+  ];
+  document.getElementById('needCards').innerHTML=NEEDS.map(n=>{
+    const s=n.ax.reduce((t,i)=>t+answers[i],0)/n.ax.length;
+    const w=n.ax.reduce((m,i)=>answers[i]<answers[m]?i:m,n.ax[0]);
+    const band=s>=4?['','よく整っています']:s>=3?['','基本はあるものの改善余地があります']:s>=2?['low','改善が必要です']:['low','脆弱です — 最優先の着手ポイント'];
+    const act=s>=4?'現状維持 — 新モデル・組織変化の際に再点検':'今やること: '+AXES[w].imp;
+    return `<div class="need-card"><div class="nc-h">${n.icon} ${n.name}</div><div class="nc-d">${n.desc}</div><div class="nc-score ${band[0]}">${Math.round(s*10)/10}<span>/5</span></div><div class="nc-verdict">${band[1]}</div><div class="nc-act">${act}</div></div>`;
   }).join('');
   // ③構造: 5つの壁に畳む(経営の言葉) — A・G→壁05 / B・C・F→壁02 / E・H→壁03 / D→壁04 (壁01 人材=診断軸の範囲外)
   const WALLS=[
