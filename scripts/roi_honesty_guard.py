@@ -79,6 +79,8 @@ def iter_files() -> list[Path]:
 def is_kr_doc(path: Path, text: str) -> bool:
     """¥ 검사 대상(KR 문서)인가. JP는 ¥ 정당→제외."""
     if path.suffix == ".md":
+        if path.stem.endswith("_jp"):                   # JP 본문 .md(Dev.io 기사 초안 등)=¥/円 정당
+            return False
         return path.name not in YEN_EXEMPT_FILES        # 규칙 서술 파일(AGENTS/CLAUDE)만 제외
     # .html: lang 속성/파일명으로 로케일 판정. JP(ja/_jp)=제외, 그 외(ko/_kr/불명)=엄격.
     head = text[:400]
