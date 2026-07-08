@@ -175,6 +175,19 @@
   .bf-samp{font-size:11px;color:var(--sub);background:#f4f6f6;border-radius:7px;padding:7px 9px;margin-bottom:10px;line-height:1.5}
   .bf-cta{display:inline-block;background:var(--mint-600);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:9px;cursor:pointer;border:none}
   .bf-cta:hover{background:var(--mint-700)}
+  .bf-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .bf-ghost{display:inline-block;background:#fff;color:var(--mint-700);font-size:12px;font-weight:700;padding:8px 13px;border-radius:9px;cursor:pointer;border:1.5px solid var(--mint-300)}
+  .bf-ghost:hover{background:var(--mint-50)}
+  .bf-taste{margin-top:10px;background:#fff;border:1.5px solid var(--gold);border-radius:10px;padding:11px 13px}
+  .bf-taste .tq{font-size:13px;font-weight:700;margin-bottom:8px}
+  .bf-taste .topts{display:flex;flex-direction:column;gap:6px}
+  .bf-taste .topt{font-size:12px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--mint-50)}
+  .bf-taste .topt:hover{border-color:var(--mint-500)}
+  .bf-taste .tfb{margin-top:9px;font-size:12.5px;line-height:1.6;background:var(--goldL);border-radius:8px;padding:9px 11px}
+  .bf-take{font-size:12.5px;line-height:1.8;padding:10px 14px}
+  .bf-take .tk-copy{margin-left:8px;font-size:11px;padding:3px 10px;border-radius:8px;border:1px solid var(--mint-300);background:#fff;color:var(--mint-700);cursor:pointer}
+  .bf-more{font-size:11.5px;color:var(--sub);margin-top:10px}
+  .bf-more a{color:var(--mint-700);font-weight:600}
   /* 回答 2×2 グリッド (余白圧縮・インパクト) */
   .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .opt{align-items:center}
@@ -240,7 +253,17 @@
           <ul class="bf-ins" id="bf_ins"></ul>
           <div class="bf-you">💡 <b>御社は違うかもしれません</b> — 上記は業種の一般的な傾向にすぎず、8原則どの軸も開かれています。<b>実際どこが引っかかるかは30秒診断で</b>ご確認ください。</div>
           <div class="bf-samp">📐 上記は<b>公開リサーチ・業界観察ベースの一般傾向</b>です(当社実測・固定の正解ではありません)。診断データが貯まるほど、<b>実際の企業の匿名比較ベンチへ発展</b>します。</div>
-          <button type="button" class="bf-cta" id="bf_cta">御社は実際どう? 30秒診断 ↓</button>
+          <div class="bf-actions">
+            <button type="button" class="bf-cta" id="bf_cta">御社は実際どう? 30秒診断 ↓</button>
+            <button type="button" class="bf-ghost" id="bf_taste_btn">🤏 まず1問だけ (3秒)</button>
+            <button type="button" class="bf-ghost" id="bf_share">🔗 この業種ベンチを共有</button>
+          </div>
+          <div class="bf-taste" id="bf_taste" style="display:none"></div>
+          <details class="dogfold" style="margin-top:10px">
+            <summary>📋 診断なしで持ち帰る — 業種の点検チェック3項</summary>
+            <div class="bf-take" id="bf_take"></div>
+          </details>
+          <div class="bf-more">🎓 さらに深く: <a href="https://classmethod.jp/seminar/" target="_blank" rel="noopener">クラスメソッド セミナー</a> · <a href="https://dev.classmethod.jp/" target="_blank" rel="noopener">DevelopersIO</a> — 連絡先が必要なご案内はこちらのチャネルでのみ行われます。</div>
         </div>
       </div>
       <div class="intro-hook">AIはもう使っている。では — <b>コストがどこに・いくら漏れているか</b>、見えていますか?</div>
@@ -766,6 +789,15 @@ const BF_MAP = {
     document.getElementById('bf_ins').innerHTML=m.ins.map(([k,t],i)=>{
       const a=axMap[k];
       return `<li${i===0?' class="top"':''}>${i===0?'<span class="bf-top-tag">最も語られる</span>':''}${t} <span class="bf-tag">${a?a.name:k}</span></li>`; }).join('');
+    // 診断なしで持ち帰る: 業種3軸の平易な質問(d) = 点検チェック(連絡先ゼロ・コピー可)
+    const tkItems=m.ins.map(([k])=>'☐ '+(axMap[k]?axMap[k].d:k));
+    document.getElementById('bf_take').innerHTML='この業種でよく語られる点検ポイント — 社内回覧用にコピーできます。<button type="button" class="tk-copy" id="tk_copy">コピー</button><div style="margin-top:6px">'+tkItems.join('<br>')+'</div>';
+    document.getElementById('tk_copy').onclick=function(){
+      const txt='[AIコスト点検チェック — '+sel.options[sel.selectedIndex].text+']\n'+tkItems.join('\n')+'\n(30秒セルフ診断: '+location.origin+location.pathname+'?ind='+sel.value+')';
+      const b=this;
+      (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent='コピーしました ✓';setTimeout(()=>b.textContent='コピー',1600);}).catch(()=>{prompt('以下の内容をコピーしてください',txt);});
+    };
+    const tz=document.getElementById('bf_taste'); tz.style.display='none'; tz.innerHTML='';
     card.classList.add('on');
     if(src.value!==sel.value){ src.value=sel.value; try{saveDraft();}catch(e){} }
   });
@@ -773,6 +805,37 @@ const BF_MAP = {
     const q=document.getElementById('questions')||document.querySelector('#survey h2');
     if(q) q.scrollIntoView({behavior:'smooth',block:'start'});
   });
+  // 共有ディープリンク: ネットワーキングで「御社の業種リンク」をそのまま渡せる拡散ループ
+  document.getElementById('bf_share').addEventListener('click',function(){
+    const v=new URLSearchParams(location.search).get('v');
+    const url=location.origin+location.pathname+'?ind='+sel.value+(v?'&v='+encodeURIComponent(v):'');
+    const b=this;
+    (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='コピーしました ✓';setTimeout(()=>b.textContent='🔗 この業種ベンチを共有',1600);}).catch(()=>{prompt('このURLをコピーしてください',url);});
+  });
+  // 1問だけ味見: 心理的ハードルを30秒→3秒に(フット・イン・ザ・ドア)・回答はQ1へ引き継ぎ
+  const TASTE_FB=[
+    '市場の多くの企業と同じ状態です — どこで漏れているか誰も分からない段階。残り7問で全体像が見えます。',
+    '総額は見えていても「どこで」漏れているかはまだ見えない段階です — 分解が次の一歩です。',
+    '上位圏です — 成功率まで繋げば単位経済(1件あたりコスト)が完成します。',
+    '最上位レベルです — 残り7つの軸も同じ水準か、30秒でご確認ください。'];
+  document.getElementById('bf_taste_btn').addEventListener('click',()=>{
+    const t=document.getElementById('bf_taste');
+    t.style.display='block';
+    t.innerHTML='<div class="tq">Q. '+AXES[0].q+'</div><div class="topts">'+AXES[0].o.map((o,j)=>'<div class="topt" data-j="'+j+'" data-s="'+o[1]+'">'+o[0]+'</div>').join('')+'</div><div id="tfb"></div>';
+    t.querySelectorAll('.topt').forEach(el=>el.addEventListener('click',()=>{
+      const j=+el.dataset.j, s=+el.dataset.s;
+      document.getElementById('tfb').innerHTML='<div class="tfb">'+TASTE_FB[j]+'<br><button type="button" class="bf-cta" style="margin-top:8px" id="tgo">続けて — 残り7問で全体像 ↓</button></div>';
+      document.getElementById('tgo').addEventListener('click',()=>{
+        const opt=document.querySelector('.opts[data-qi="0"]');
+        if(opt&&opt.children[j]) pick(0,j,s,opt.children[j]);
+        document.getElementById('bf_cta').click();
+      });
+    }));
+    t.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  // ディープリンク: ?ind=業種 → ベンチを自動表示(共有流入対応)
+  const dl=new URLSearchParams(location.search).get('ind');
+  if(dl&&BF_MAP[dl]){ sel.value=dl; sel.dispatchEvent(new Event('change')); }
 })();
 ['b_ind','b_size','b_aws'].forEach(id=>document.getElementById(id).addEventListener('change',saveDraft));
 </script>
