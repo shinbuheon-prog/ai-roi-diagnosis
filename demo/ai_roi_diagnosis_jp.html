@@ -41,6 +41,9 @@
   .radar-wrap{display:flex; gap:18px; align-items:center; flex-wrap:wrap; margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px}
   svg.radar{width:300px; height:300px; flex:0 0 auto}
   .axis-list{flex:1; min-width:220px; display:grid; grid-template-columns:1fr 1fr; gap:5px 14px}
+  .leak-hook{background:var(--goldL);border:1.5px solid var(--gold);border-radius:12px;padding:12px 15px;margin-top:14px;font-size:13px;line-height:1.6}
+  .leak-hook .lh-num{font-size:19px;font-weight:800;color:#8a6d0e}
+  .leak-hook.muted{background:#f4f6f6;border-color:var(--line);color:var(--sub);font-size:12px}
   .need-h{font-size:14px;font-weight:700;margin-top:14px}
   .need-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
   .need-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px rgba(20,70,64,.05)}
@@ -165,6 +168,8 @@
   .bf-lbl{font-size:11.5px;color:var(--sub);font-weight:700;margin-bottom:5px}
   .bf-ins{list-style:none;margin:0 0 9px;padding:0;display:flex;flex-direction:column;gap:6px}
   .bf-ins li{font-size:12.5px;color:var(--ink);line-height:1.6;padding:8px 11px;background:var(--mint-50);border-left:3px solid var(--mint-300);border-radius:7px}
+  .bf-ins li.top{background:var(--goldL);border-left:4px solid var(--gold);font-weight:600}
+  .bf-ins li.top .bf-top-tag{display:inline-block;background:var(--gold);color:#fff;font-size:10px;font-weight:800;padding:1px 8px;border-radius:10px;margin-right:6px;vertical-align:1px}
   .bf-tag{display:inline-block;background:var(--goldL);border:1px solid var(--gold);color:#8a6d0e;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:12px;margin-left:5px;white-space:nowrap;vertical-align:1px}
   .bf-you{font-size:11.5px;color:var(--mint-700);background:var(--mint-50);border-radius:7px;padding:7px 9px;margin-bottom:9px;line-height:1.5}
   .bf-samp{font-size:11px;color:var(--sub);background:#f4f6f6;border-radius:7px;padding:7px 9px;margin-bottom:10px;line-height:1.5}
@@ -266,6 +271,9 @@
         <label>AWS導入状況
           <select id="b_aws"><option value="">選択</option><option value="direct">導入済み(直接契約)</option><option value="agent">導入済み(代理店経由)</option><option value="m3">3か月以内</option><option value="m6">半年以内</option><option value="y1">1年以内</option><option value="y1p">1年後以降</option><option value="none_plan">予定していない</option><option value="other">AWS以外のパブリッククラウド利用中</option></select>
         </label>
+        <label>月のAI支出規模(任意・推定)
+          <select id="b_spend"><option value="">選択</option><option value="na">把握していない</option><option value="s1">月5万円未満</option><option value="s2">月5~20万円</option><option value="s3">月20~100万円</option><option value="s4">月100万円以上</option></select>
+        </label>
       </div>
       <div class="bant-note">※ 規模・業種・<b>AWS導入状況</b>(本社基準)をもとに、<b>ご相談が有益な段階の企業のみ専門チームへおつなぎ</b>し、それ以外には改善情報のみ提供します(無差別な営業連絡を遮断)。自己回答ベース(デモ)。</div>
     </div>
@@ -285,6 +293,8 @@
     <div class="route none" id="routeBadge"></div>
 
     <div class="roi-note" id="roiNote"></div>
+
+    <div class="leak-hook" id="leakHook" style="display:none"></div>
 
     <div class="need-h">🔎 関心事別に見ると — 御社の状態</div>
     <div class="need-cards" id="needCards"></div>
@@ -552,6 +562,24 @@ function diagnose(){
     return `<div class="axis-item"><span>${a.k}. ${a.name}</span><span class="${lo?'lo':''}"><b>${answers[i]}</b>/5</span><div class="axis-d">${a.d}</div></div>`;
   }).join('');
 
+  // 漏れ金額換算フック(📐・自己回答・表示専用 — 結果コードに含めない・断定禁止)
+  const lh=document.getElementById('leakHook');
+  const spendSel=document.getElementById('b_spend')?document.getElementById('b_spend').value:'';
+  const SPEND_MID={s1:2.5,s2:12.5,s3:60,s4:150}; // 万円/月(バンド中央値・s4=保守的仮定)
+  const fmt=v=>v>=10000?(Math.round(v/1000)/10)+'億':v.toLocaleString('ja-JP')+'万';
+  if(spendSel==='na'){
+    lh.className='leak-hook'; lh.style.display='block';
+    lh.innerHTML='💸 <b>AI支出がまだ把握されていません</b> — 「どこにいくら使っているか」の可視化が最初の改善です(支出分解)。支出が見えれば漏れの推定も可能になります。';
+  } else if(SPEND_MID[spendSel]){
+    const rr = pct>=85?[3,8] : pct>=70?[5,12] : pct>=40?[10,20] : [15,30]; // 📐 仮説レンジ(スコア帯別)
+    const yr=SPEND_MID[spendSel]*12;
+    lh.className='leak-hook'; lh.style.display='block';
+    lh.innerHTML='💸 年間の漏れ余地の推定(📐仮説): <span class="lh-num">約 '+fmt(Math.round(yr*rr[0]/100*10)/10)+'~'+fmt(Math.round(yr*rr[1]/100*10)/10)+'円</span> — ご入力の月支出バンド中央値×現在のスコア帯の仮説漏れ率('+rr[0]+'~'+rr[1]+'%)で計算した<b>参考レンジ</b>です(自己回答ベース・実測ではありません)。8原則の補完で減らせる余地のある金額帯です。';
+  } else {
+    lh.className='leak-hook muted'; lh.style.display='block';
+    lh.innerHTML='※ 上の企業コンテキストで<b>月のAI支出規模</b>を選ぶと、年間の漏れ余地の推定レンジ(📐)を併せて表示します。';
+  }
+
   // 顧客ニーズ言語への翻訳: ガバナンス・セキュリティ(H・F) / コスト(A・E・G) / 活用・成果(C・B・D)
   const NEEDS=[
     {icon:'🛡️',name:'ガバナンス・セキュリティ',desc:'会社レベルの利用ルール・リスク管理',ax:[7,5]},
@@ -735,8 +763,9 @@ const BF_MAP = {
     document.getElementById('bf_ctx').textContent=m.ctx;
     document.getElementById('bf_iss').innerHTML='🔥 <b>みんなの悩み</b> — '+m.iss;
     document.getElementById('bf_use').innerHTML='<span class="lbl">✅ よくある活用</span>'+m.use.map(u=>`<span class="bf-chip">${u}</span>`).join('');
-    document.getElementById('bf_ins').innerHTML=m.ins.map(([k,t])=>{
-      const a=axMap[k]; return `<li>${t} <span class="bf-tag">${a?a.name:k}</span></li>`; }).join('');
+    document.getElementById('bf_ins').innerHTML=m.ins.map(([k,t],i)=>{
+      const a=axMap[k];
+      return `<li${i===0?' class="top"':''}>${i===0?'<span class="bf-top-tag">最も語られる</span>':''}${t} <span class="bf-tag">${a?a.name:k}</span></li>`; }).join('');
     card.classList.add('on');
     if(src.value!==sel.value){ src.value=sel.value; try{saveDraft();}catch(e){} }
   });
