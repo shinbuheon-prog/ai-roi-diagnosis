@@ -41,6 +41,8 @@
   .radar-wrap{display:flex; gap:18px; align-items:center; flex-wrap:wrap; margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px}
   svg.radar{width:300px; height:300px; flex:0 0 auto}
   .axis-list{flex:1; min-width:220px; display:grid; grid-template-columns:1fr 1fr; gap:5px 14px}
+  .diff-badges{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+  .diff-badges span{font-size:11.5px;font-weight:700;color:var(--mint-700);background:var(--mint-50);border:1px solid var(--mint-300);border-radius:20px;padding:3px 10px}
   .leak-hook{background:var(--goldL);border:1.5px solid var(--gold);border-radius:12px;padding:12px 15px;margin-top:14px;font-size:13px;line-height:1.6}
   .leak-hook .lh-num{font-size:19px;font-weight:800;color:#8a6d0e}
   .leak-hook.muted{background:#f4f6f6;border-color:var(--line);color:var(--sub);font-size:12px}
@@ -221,7 +223,8 @@
   <header class="top">
     <div class="eyebrow">Classmethod Korea · AI運用ガバナンス &nbsp;·&nbsp; <a href="ai_roi_diagnosis_kr.html" style="color:var(--mint-700);text-decoration:underline">한국어판 →</a></div>
     <h1>AI-Scan <span style="font-weight:400;font-size:.62em;opacity:.7">· AI運用ROI診断</span></h1>
-    <p class="lead">「AIを使っているが、ROIは出ているか?」— 8原則でコスト漏れ・改善点・ROI余地を30秒で診断。</p>
+    <p class="lead">AIコスト、年間いくら漏れているか — <b>30秒で「金額レンジ」が見えます</b><span style="font-size:12px;color:var(--sub)">(📐 自己回答ベースの推定・支出バンド選択時)</span>。</p>
+    <div class="diff-badges"><span>✅ 点数ではなく金額で</span><span>✅ 連絡先ゼロ — 営業電話は来ません</span><span>✅ 入力前に業種インサイト</span></div>
     <p class="note-mini">※ 本デモは<b>サンプル診断ロジック</b>(クライアント・自己回答の構造化)。実際の精密診断は<b>複数のAIエージェントによる多角クロス検証</b>で実行(Phase)。社内用・noindex。</p>
   </header>
 
@@ -270,12 +273,12 @@
       <div class="stat-cards">
         <div class="stat-card"><div class="num">98%</div><div class="lbl">企業がAIコスト管理を課題に</div><div class="src">FinOps Foundation 2026</div></div>
         <div class="stat-card"><div class="num">$2.52T</div><div class="lbl">2026 世界のAI支出(急増)</div><div class="src">Gartner 2026</div></div>
-        <div class="stat-card hl"><div class="num">30秒</div><div class="lbl">無料・連絡先0で8原則診断</div><div class="src">今すぐ ↓</div></div>
+        <div class="stat-card hl"><div class="num">30秒</div><div class="lbl">無料・連絡先ゼロ — 営業電話は来ません</div><div class="src">今すぐ ↓</div></div>
       </div>
       <div class="intro-steps">
         <span class="step-chip">① 8問に回答 (30秒)</span><span class="step-arw">→</span>
         <span class="step-chip">② 8原則の弱点Top2を診断</span><span class="step-arw">→</span>
-        <span class="step-chip">③ 改善優先順位・業種ベンチ</span>
+        <span class="step-chip">③ 年間の漏れ余地を金額レンジで(📐)</span>
       </div>
       <div class="intro-cta">下の8問から始めてください — <b>正解はなく、現在の状態だけ</b>伺います。30秒で終わります。</div>
     </section>

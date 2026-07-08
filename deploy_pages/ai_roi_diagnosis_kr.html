@@ -43,6 +43,8 @@
   .radar-wrap{display:flex; gap:18px; align-items:center; flex-wrap:wrap; margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px}
   svg.radar{width:300px; height:300px; flex:0 0 auto}
   .axis-list{flex:1; min-width:220px; display:grid; grid-template-columns:1fr 1fr; gap:5px 14px}
+  .diff-badges{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+  .diff-badges span{font-size:11.5px;font-weight:700;color:var(--mint-700);background:var(--mint-50);border:1px solid var(--mint-300);border-radius:20px;padding:3px 10px}
   .leak-hook{background:var(--goldL);border:1.5px solid var(--gold);border-radius:12px;padding:12px 15px;margin-top:14px;font-size:13px;line-height:1.6}
   .leak-hook .lh-num{font-size:19px;font-weight:800;color:#8a6d0e}
   .leak-hook.muted{background:#f4f6f6;border-color:var(--line);color:var(--sub);font-size:12px}
@@ -229,7 +231,8 @@
   <header class="top">
     <div class="eyebrow">Classmethod Korea · AI 운영 거버넌스 &nbsp;·&nbsp; <a href="ai_roi_diagnosis_jp.html" style="color:var(--mint-700);text-decoration:underline">日本語版 →</a></div>
     <h1>AI-Scan <span style="font-weight:400;font-size:.62em;opacity:.7">· AI 운영 ROI 진단</span></h1>
-    <p class="lead">「AI를 쓰는데 ROI가 나고 있는가?」 — 8원칙으로 비용 누수·개선점·ROI 잠재를 30초에 진단.</p>
+    <p class="lead">AI 비용, 연간 얼마나 새고 있는가 — <b>30초면 「금액 범위」가 보입니다</b><span style="font-size:12px;color:var(--sub)">(📐 자기응답 기반 추정·지출 밴드 선택 시)</span>.</p>
+    <div class="diff-badges"><span>✅ 점수가 아니라 금액으로</span><span>✅ 연락처 0 — 영업 전화 안 옵니다</span><span>✅ 입력 전에 업종 인사이트 먼저</span></div>
     <p class="note-mini">※ 본 데모는 <b>샘플 진단 로직</b>(클라이언트·자기응답 구조화). 실제 정밀 진단은 <b>여러 AI 에이전트의 다관점 교차검증</b>으로 수행(Phase). 내부용·noindex.</p>
   </header>
 
@@ -278,12 +281,12 @@
       <div class="stat-cards">
         <div class="stat-card"><div class="num">98%</div><div class="lbl">기업이 AI 비용 관리를 과제로</div><div class="src">FinOps Foundation 2026</div></div>
         <div class="stat-card"><div class="num">$2.52T</div><div class="lbl">2026 세계 AI 지출(급증)</div><div class="src">Gartner 2026</div></div>
-        <div class="stat-card hl"><div class="num">30초</div><div class="lbl">무료·연락처 0으로 8원칙 진단</div><div class="src">지금 바로 ↓</div></div>
+        <div class="stat-card hl"><div class="num">30초</div><div class="lbl">무료·연락처 0 — 영업 전화 안 옵니다</div><div class="src">지금 바로 ↓</div></div>
       </div>
       <div class="intro-steps">
         <span class="step-chip">① 8문항 응답 (30초)</span><span class="step-arw">→</span>
         <span class="step-chip">② 8원칙 약점 Top2 진단</span><span class="step-arw">→</span>
-        <span class="step-chip">③ 개선 우선순위·업종 벤치</span>
+        <span class="step-chip">③ 연간 누수 여지를 금액 범위로(📐)</span>
       </div>
       <div class="intro-cta">아래 8문항으로 시작하세요 — <b>정답은 없고, 현재 상태만</b> 물어봅니다. 30초면 끝납니다.</div>
     </section>
