@@ -383,8 +383,8 @@
       <div class="mb-note">※ 시장 서술은 <b>공개 리서치 해석</b>(참고: 일본 기업 생성AI 활용 49.7% [총무성 R7 백서]·조직 AI 도입 88% [Stanford AI Index 2026])·우리 실측 아님. 개인 점수는 30초 자가진단 참고값입니다.</div>
     </div>
 
-    <details class="dogfold" style="margin-top:14px">
-      <summary>📮 (선택) 3분 설문 참여 — 업종 벤치를 함께 만들기</summary>
+    <details class="dogfold" id="ankFold" style="margin-top:14px">
+      <summary>📮 (선택) 3분 설문 참여 — 업종 벤치를 함께 만들기 · 결과 코드</summary>
       <div class="roi-note" id="refBox" style="margin:10px 14px;font-size:13px"></div>
       <div class="ankete-cta" style="margin:0 14px 12px">
         <div class="ac-d">3분 설문에 응답해주시면 <b>익명 업종 벤치</b>가 더 정확해집니다. 아래 <b>결과 코드</b>를 설문 마지막 문항에 붙여넣으면 익명으로 연계됩니다(연락처 등 개인정보 미수집).</div>
@@ -505,7 +505,7 @@ function sqlVerdict(){
 }
 function renderRoute(){
   const v=sqlVerdict(), el=document.getElementById('routeBadge');
-  if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>상담 연결 적합(SQL)</b> — AWS 도입 상황·규모로 볼 때 전문팀 상담이 유익한 단계입니다(희망 시 수일 내 연락). <span style="font-weight:400">자기응답 기반 자동 판정(데모).</span>'; }
+  if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>상담 연결 적합(SQL)</b> — AWS 도입 상황·규모로 볼 때 전문팀 상담이 유익한 단계입니다. <b>상담 경로 2가지</b>: ① 아래 <b>심층 분석 신청</b>(연락처는 신청 대응에만 사용) ② 명함 교환·안내받은 담당자가 있다면 <b>결과 코드</b>(하단 접이식)를 회신에 붙여 전달. <span style="font-weight:400">자기응답 기반 자동 판정(데모)·저희가 먼저 연락할 방법은 없습니다(연락처 비수집).</span>'; const af=document.getElementById('ankFold'); if(af) af.open=true; }
   else if(v.tier==='MQL'){ el.className='route mql'; el.innerHTML='🟡 <b>정보 제공 단계(MQL)</b> — 지금은 영업 연결 없이, 약점 개선 정보를 먼저 받아보시는 게 적합합니다(무차별 영업 연결 차단).'; }
   else { el.className='route none'; el.innerHTML='⚪ 기업 정보 미입력 — 위 항목(규모·업종·AWS 도입상황)을 입력하시면 상담 적합 여부를 자동 안내합니다.'; }
 }
