@@ -50,10 +50,12 @@
   .cmp .cmp-out{margin-top:8px;line-height:1.6}
   .cmp .up{color:var(--mint-700);font-weight:700}
   .cmp .dn{color:var(--warn);font-weight:700}
+  .print-only{display:none}
   @media print{
     #survey,.dogfold,.no-print,.nurture,#deepCta,.bar,.cmp{display:none!important}
     body{background:#fff;padding:10px}
     .score-hero,.mbench,.walls,.leak,.improve,.need-card,.leak-hook,.roi-note{box-shadow:none!important}
+    .print-only{display:block!important}
   }
   .diff-badges{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
   .diff-badges span{font-size:11.5px;font-weight:700;color:var(--mint-700);background:var(--mint-50);border:1px solid var(--mint-300);border-radius:20px;padding:3px 10px}
@@ -380,8 +382,9 @@
       <span style="font-size:11px;color:var(--sub)">브라우저 인쇄에서 「PDF로 저장」 선택 — 진단 화면은 빼고 결과만 담깁니다.</span>
     </div>
 
-    <div class="cmp no-print" id="cmpBlock">
-      <div class="cmp-h">📈 지난번과 비교 — 이전 결과 코드가 있다면</div>
+    <div class="no-print" id="cmpToggle" style="margin-top:6px;font-size:12px">📈 <a href="#" style="color:var(--mint-700);font-weight:700" onclick="document.getElementById('cmpBlock').style.display='block';document.getElementById('cmpToggle').style.display='none';return false;">이전에 진단한 적이 있다면 — 지난번과 비교(결과 코드)</a></div>
+    <div class="cmp no-print" id="cmpBlock" style="display:none">
+      <div class="cmp-h">📈 지난번과 비교</div>
       <div class="cmp-row"><input id="cmpIn" placeholder="이전 결과 코드 붙여넣기 (예: AIS2|rd-xxxx|…)"><button type="button" class="bf-ghost" onclick="compareCode()">비교</button></div>
       <div class="cmp-out" id="cmpOut"></div>
     </div>
@@ -458,8 +461,12 @@
       <div class="ac-h">🔬 실제 청구서 기준 심층 분석 — 프로젝트 상담의 첫 단계</div>
       <div class="ac-d">위 자가진단(자기응답)을 넘어, <b>실제 빌·사용 로그 기준</b>으로 <b>①에이전트 비용 시뮬레이션 ②인프라 비용 누수 감사 ③도입 통제 로드맵</b>을 분석합니다. 이 심층 분석은 단독 상품이 아니라 <b>맞춤 AI 에이전트 구축·거버넌스 정비 프로젝트의 범위·견적을 정하는 첫 단계</b>입니다(사전 신청·신청=결제 아님·선착 한정). ※ 성과 보장이 아닌 <b>가시성·통제·우선순위화</b>를 제공합니다. 이 30초 진단은 <b>계속 무료·연락처 비수집</b>입니다(신청 폼의 연락처는 신청 대응에만 사용·벤치 집계 미포함).</div>
       <a class="ac-btn" id="deepBtn" href="#" target="_blank" rel="noopener" style="background:var(--mint-700)">심층 분석 상담 신청 →</a>
+      <span id="deepAlt" style="display:none;font-size:12px;color:var(--mint-700);font-weight:700">신청 창구 준비 중 — 명함 교환·안내받은 담당자에게 <b>결과 코드</b>를 회신하시면 이어집니다.</span>
     </div>
 
+    <div class="print-only" style="margin-top:14px;border-top:1.5px solid var(--mint-700);padding-top:8px;font-size:11px;line-height:1.6">
+      본 리포트는 <b>AI-Scan 30초 자가진단</b> 결과입니다(자기응답 기반·실측 아님·연락처 비수집·📐 표기는 가설). <b>다음 단계</b>: ①심층 분석(실제 청구서 기준 — 구축·거버넌스 프로젝트 견적의 첫 단계) 신청 ②담당자에게 결과 코드 회신. 재진단·업종 인사이트: <b>ai-scan-402.pages.dev/ai_roi_diagnosis_kr</b> · Classmethod Korea
+    </div>
     <div class="nurture" style="margin-top:14px;background:var(--mint-700);color:#fff;border-radius:12px;padding:15px 17px">
       <div style="font-size:14px;font-weight:700;color:var(--gold)">🤝 다음 단계 — 개선을 클래스메소드 코리아와</div>
       <div style="font-size:12.5px;color:var(--mint-100);margin-top:5px">약한 축을 비용대책~기술 서포트로 함께 개선하고, AWS 인프라·생성AI 도입·클라우드 디지털 지원까지 — 애자일하게 운영·개선을 반복합니다.</div>
@@ -537,7 +544,9 @@ function renderRoute(){
 const GAS_URL = "";
 // 유료 심층진단 사전신청 Form URL. 빈 값이면 CTA 비표시(데드링크 0) — 오너가 Form 생성·승인 후 주입.
 const DEEP_URL = "";
-if(DEEP_URL){const dc=document.getElementById('deepCta');dc.style.display='block';document.getElementById('deepBtn').href=DEEP_URL;}
+{const dc=document.getElementById('deepCta');dc.style.display='block';const db=document.getElementById('deepBtn');
+ if(DEEP_URL){db.href=DEEP_URL;}
+ else{db.style.display='none';const da=document.getElementById('deepAlt');if(da)da.style.display='inline-block';}} // 매출 입구 상시 표시(v4·창구 미개설 시 대체 안내)
 function uid(){ return 'rd-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); }
 // pilot_id 비가역 불투명화(PII 차단·djb2). 오너는 동일 알고로 코호트 코드 해시해 매핑.
 function hashPilot(s){ if(!s) return ''; let h=5381; for(let i=0;i<s.length;i++){ h=((h<<5)+h+s.charCodeAt(i))>>>0; } return 'h'+h.toString(36); }

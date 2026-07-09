@@ -48,10 +48,12 @@
   .cmp .cmp-out{margin-top:8px;line-height:1.6}
   .cmp .up{color:var(--mint-700);font-weight:700}
   .cmp .dn{color:var(--warn);font-weight:700}
+  .print-only{display:none}
   @media print{
     #survey,.dogfold,.no-print,.nurture,#deepCta,.bar,.cmp{display:none!important}
     body{background:#fff;padding:10px}
     .score-hero,.mbench,.walls,.leak,.improve,.need-card,.leak-hook,.roi-note{box-shadow:none!important}
+    .print-only{display:block!important}
   }
   .diff-badges{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
   .diff-badges span{font-size:11.5px;font-weight:700;color:var(--mint-700);background:var(--mint-50);border:1px solid var(--mint-300);border-radius:20px;padding:3px 10px}
@@ -372,8 +374,9 @@
       <span style="font-size:11px;color:var(--sub)">ブラウザの印刷で「PDFに保存」を選択 — 診断画面は除き、結果だけが入ります。</span>
     </div>
 
-    <div class="cmp no-print" id="cmpBlock">
-      <div class="cmp-h">📈 前回と比較 — 以前の結果コードをお持ちなら</div>
+    <div class="no-print" id="cmpToggle" style="margin-top:6px;font-size:12px">📈 <a href="#" style="color:var(--mint-700);font-weight:700" onclick="document.getElementById('cmpBlock').style.display='block';document.getElementById('cmpToggle').style.display='none';return false;">以前に診断したことがあれば — 前回と比較(結果コード)</a></div>
+    <div class="cmp no-print" id="cmpBlock" style="display:none">
+      <div class="cmp-h">📈 前回と比較</div>
       <div class="cmp-row"><input id="cmpIn" placeholder="以前の結果コードを貼り付け (例: AIS2|rd-xxxx|…)"><button type="button" class="bf-ghost" onclick="compareCode()">比較</button></div>
       <div class="cmp-out" id="cmpOut"></div>
     </div>
@@ -450,8 +453,12 @@
       <div class="ac-h">🔬 実際の請求書ベースの深掘り分析 — プロジェクト相談の第一歩</div>
       <div class="ac-d">上のセルフ診断(自己回答)を超えて、<b>実際のビル・利用ログベース</b>で<b>①エージェントコスト・シミュレーション ②インフラコスト漏れ監査 ③導入統制ロードマップ</b>を分析します。この深掘り分析は単独商品ではなく、<b>カスタムAIエージェント構築・ガバナンス整備プロジェクトの範囲・見積を決める第一歩</b>です(事前申込・申込=決済ではありません・先着限定)。※ 成果保証ではなく<b>可視性・統制・優先順位づけ</b>を提供します。この30秒診断は<b>今後も無料・連絡先非収集</b>です(申込フォームの連絡先は申込対応のみに使用・ベンチ集計に含めません)。</div>
       <a class="ac-btn" id="deepBtn" href="#" target="_blank" rel="noopener" style="background:var(--mint-700)">深掘り分析の相談を申し込む →</a>
+      <span id="deepAlt" style="display:none;font-size:12px;color:var(--mint-700);font-weight:700">申込窓口は準備中 — 名刺交換・ご案内した担当者に<b>結果コード</b>を返信いただければ繋がります。</span>
     </div>
 
+    <div class="print-only" style="margin-top:14px;border-top:1.5px solid var(--mint-700);padding-top:8px;font-size:11px;line-height:1.6">
+      本レポートは<b>AI-Scan 30秒セルフ診断</b>の結果です(自己回答ベース・実測ではありません・連絡先非収集・📐は仮説表記)。<b>次のステップ</b>: ①深掘り分析(実際の請求書ベース — 構築・ガバナンス整備プロジェクトの見積の第一歩)のお申込み ②担当者に結果コードを返信。再診断・業種インサイト: <b>ai-scan-402.pages.dev/ai_roi_diagnosis_jp</b> · Classmethod Korea
+    </div>
     <div class="nurture" style="margin-top:14px;background:var(--mint-700);color:#fff;border-radius:12px;padding:15px 17px">
       <div style="font-size:14px;font-weight:700;color:var(--gold)">🤝 次のステップ — 改善をクラスメソッドコリアと</div>
       <div style="font-size:12.5px;color:var(--mint-100);margin-top:5px">弱い軸をコスト対策〜技術サポートで一緒に改善し、AWSインフラ・生成AI導入・クラウドのデジタル支援まで — アジャイルに運用・改善を繰り返します。</div>
@@ -528,7 +535,9 @@ function renderRoute(){
 const GAS_URL = "";
 // 有料深掘り診断の事前申込Form URL。空ならCTA非表示(デッドリンク0) — オーナーがForm作成・承認後に注入。
 const DEEP_URL = "";
-if(DEEP_URL){const dc=document.getElementById('deepCta');dc.style.display='block';document.getElementById('deepBtn').href=DEEP_URL;}
+{const dc=document.getElementById('deepCta');dc.style.display='block';const db=document.getElementById('deepBtn');
+ if(DEEP_URL){db.href=DEEP_URL;}
+ else{db.style.display='none';const da=document.getElementById('deepAlt');if(da)da.style.display='inline-block';}} // 売上入口の常時表示(v4・窓口未開設時は代替案内)
 function uid(){ return 'rd-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); }
 // pilot_id 비가역 불투명화(PII 차단·djb2). 오너는 동일 알고로 코호트 코드 해시해 매핑.
 function hashPilot(s){ if(!s) return ''; let h=5381; for(let i=0;i<s.length;i++){ h=((h<<5)+h+s.charCodeAt(i))>>>0; } return 'h'+h.toString(36); }
