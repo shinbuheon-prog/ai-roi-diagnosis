@@ -43,6 +43,24 @@
   .axis-list{flex:1; min-width:220px; display:grid; grid-template-columns:1fr 1fr; gap:5px 14px}
   .diff-badges{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
   .diff-badges span{font-size:11.5px;font-weight:700;color:var(--mint-700);background:var(--mint-50);border:1px solid var(--mint-300);border-radius:20px;padding:3px 10px}
+  .hero-eg{font-size:12px;color:var(--sub);margin:0 0 6px;line-height:1.6}
+  .rprev{background:#fff;border:1.5px dashed var(--mint-500);border-radius:12px;padding:12px 14px;margin:12px 0 4px}
+  .rprev .rp-h{font-size:13px;font-weight:700;color:var(--mint-700);margin-bottom:8px}
+  .rprev .rp-tag{font-size:10px;font-weight:800;background:var(--mint-100);color:var(--mint-700);border-radius:9px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+  .rprev .rp-leak{font-size:12px;background:var(--goldL);border-left:3px solid var(--gold);border-radius:7px;padding:7px 10px;margin-bottom:8px}
+  .rprev .rp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .rprev .rp-card{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:11px}
+  .rprev .rp-card span{display:block;font-weight:700}
+  .rprev .rp-card b{font-size:16px;color:var(--mint-700)}
+  .rprev .rp-card b.lo{color:var(--warn)}
+  .rprev .rp-card i{display:block;font-style:normal;color:var(--sub);font-size:10.5px}
+  .rprev .rp-note{font-size:10.5px;color:var(--sub);margin-top:8px}
+  @media(max-width:560px){.rprev .rp-cards{grid-template-columns:1fr}}
+  .bf-quick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:12px;color:var(--sub)}
+  .bf-quick .lbl{font-weight:700}
+  .bf-quick [data-i]{background:#fff;border:1px solid var(--mint-300);color:var(--mint-700);font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px;cursor:pointer}
+  .bf-quick [data-i]:hover{background:var(--mint-50)}
+  .bf-quick .tastelink{background:none;border:none;color:var(--mint-700);font-weight:700;cursor:pointer;text-decoration:underline;font-size:12px;padding:0}
   .leak-hook{background:var(--goldL);border:1.5px solid var(--gold);border-radius:12px;padding:12px 15px;margin-top:14px;font-size:13px;line-height:1.6}
   .leak-hook .lh-num{font-size:19px;font-weight:800;color:#8a6d0e}
   .leak-hook.muted{background:#f4f6f6;border-color:var(--line);color:var(--sub);font-size:12px}
@@ -225,6 +243,7 @@
     <h1>AI-Scan <span style="font-weight:400;font-size:.62em;opacity:.7">· AI運用ROI診断</span></h1>
     <p class="lead">AIコスト、年間いくら漏れているか — <b>30秒で「金額レンジ」が見えます</b><span style="font-size:12px;color:var(--sub)">(📐 自己回答ベースの推定・支出バンド選択時)</span>。</p>
     <div class="diff-badges"><span>✅ 点数ではなく金額で</span><span>✅ 連絡先ゼロ — 営業電話は来ません</span><span>✅ 入力前に業種インサイト</span></div>
+    <p class="hero-eg">例) 月20~100万円帯の支出・統制未整備 → <b>年108万~216万円の漏れ余地</b>(📐 仮説の例) · <b>無料の理由</b>: 私たちは構築・導入(実行)で稼ぐ会社です — 診断の入口は無料・営業電話なしで運用します。</p>
     <p class="note-mini">※ 本デモは<b>サンプル診断ロジック</b>(クライアント・自己回答の構造化)。実際の精密診断は<b>複数のAIエージェントによる多角クロス検証</b>で実行(Phase)。社内用・noindex。</p>
   </header>
 
@@ -248,6 +267,7 @@
         <div class="bf-row">
           <select id="bf_ind" aria-label="業種選択"></select>
         </div>
+        <div class="bf-quick"><span class="lbl">クイック選択</span><button type="button" data-i="IT_NET">IT・インターネット</button><button type="button" data-i="GAME">ゲーム・エンタメ</button><button type="button" data-i="RETAIL">小売</button><button type="button" data-i="FIN">金融</button><span>· 業種なしで <button type="button" class="tastelink" id="bf_taste_btn2">🤏 まず1問だけ(3秒)</button></span></div>
         <div class="bf-card" id="bf_card">
           <div class="bf-ctx" id="bf_ctx"></div>
           <div class="bf-iss" id="bf_iss"></div>
@@ -261,13 +281,13 @@
             <button type="button" class="bf-ghost" id="bf_taste_btn">🤏 まず1問だけ (3秒)</button>
             <button type="button" class="bf-ghost" id="bf_share">🔗 この業種ベンチを共有</button>
           </div>
-          <div class="bf-taste" id="bf_taste" style="display:none"></div>
           <details class="dogfold" style="margin-top:10px">
             <summary>📋 診断なしで持ち帰る — 業種の点検チェック3項</summary>
             <div class="bf-take" id="bf_take"></div>
           </details>
           <div class="bf-more">🎓 さらに深く: <a href="https://classmethod.jp/seminar/" target="_blank" rel="noopener">クラスメソッド セミナー</a> · <a href="https://dev.classmethod.jp/" target="_blank" rel="noopener">DevelopersIO</a> — 連絡先が必要なご案内はこちらのチャネルでのみ行われます。</div>
         </div>
+        <div class="bf-taste" id="bf_taste" style="display:none"></div>
       </div>
       <div class="intro-hook">AIはもう使っている。では — <b>コストがどこに・いくら漏れているか</b>、見えていますか?</div>
       <div class="stat-cards">
@@ -279,6 +299,16 @@
         <span class="step-chip">① 8問に回答 (30秒)</span><span class="step-arw">→</span>
         <span class="step-chip">② 8原則の弱点Top2を診断</span><span class="step-arw">→</span>
         <span class="step-chip">③ 年間の漏れ余地を金額レンジで(📐)</span>
+      </div>
+      <div class="rprev">
+        <div class="rp-h">🔮 診断するとこんな結果が出ます <span class="rp-tag">例示画面</span></div>
+        <div class="rp-leak">💸 年間の漏れ余地の推定(📐): <b>約108万~216万円</b> — 月支出バンド×スコア帯の仮説レンジ</div>
+        <div class="rp-cards">
+          <div class="rp-card"><span>🛡️ ガバナンス・セキュリティ</span><b class="lo">2/5</b><i>改善が必要です</i></div>
+          <div class="rp-card"><span>💰 コスト</span><b class="lo">1.7/5</b><i>脆弱 — 最優先の着手ポイント</i></div>
+          <div class="rp-card"><span>🎯 活用・成果</span><b>3.5/5</b><i>基本はあるものの改善余地</i></div>
+        </div>
+        <div class="rp-note">※ 上は例示値です — 実際の結果はご回答から計算されます(30秒・連絡先ゼロ)。</div>
       </div>
       <div class="intro-cta">下の8問から始めてください — <b>正解はなく、現在の状態だけ</b>伺います。30秒で終わります。</div>
     </section>
@@ -821,7 +851,7 @@ const BF_MAP = {
     '総額は見えていても「どこで」漏れているかはまだ見えない段階です — 分解が次の一歩です。',
     '上位圏です — 成功率まで繋げば単位経済(1件あたりコスト)が完成します。',
     '最上位レベルです — 残り7つの軸も同じ水準か、30秒でご確認ください。'];
-  document.getElementById('bf_taste_btn').addEventListener('click',()=>{
+  const showTaste=()=>{
     const t=document.getElementById('bf_taste');
     t.style.display='block';
     t.innerHTML='<div class="tq">Q. '+AXES[0].q+'</div><div class="topts">'+AXES[0].o.map((o,j)=>'<div class="topt" data-j="'+j+'" data-s="'+o[1]+'">'+o[0]+'</div>').join('')+'</div><div id="tfb"></div>';
@@ -835,7 +865,13 @@ const BF_MAP = {
       });
     }));
     t.scrollIntoView({behavior:'smooth',block:'nearest'});
-  });
+  };
+  document.getElementById('bf_taste_btn').addEventListener('click',showTaste);
+  document.getElementById('bf_taste_btn2').addEventListener('click',showTaste);
+  // クイック選択チップ: 最初の行動を「選ぶ」→「押す」に(コールド流入の摩擦最小化)
+  document.querySelectorAll('.bf-quick [data-i]').forEach(b=>b.addEventListener('click',()=>{
+    sel.value=b.dataset.i; sel.dispatchEvent(new Event('change'));
+  }));
   // ディープリンク: ?ind=業種 → ベンチを自動表示(共有流入対応)
   const dl=new URLSearchParams(location.search).get('ind');
   if(dl&&BF_MAP[dl]){ sel.value=dl; sel.dispatchEvent(new Event('change')); }
