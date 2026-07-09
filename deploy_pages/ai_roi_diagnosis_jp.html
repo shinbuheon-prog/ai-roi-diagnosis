@@ -41,6 +41,18 @@
   .radar-wrap{display:flex; gap:18px; align-items:center; flex-wrap:wrap; margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px}
   svg.radar{width:300px; height:300px; flex:0 0 auto}
   .axis-list{flex:1; min-width:220px; display:grid; grid-template-columns:1fr 1fr; gap:5px 14px}
+  .cmp{background:#fff;border:1.5px dashed var(--mint-500);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:12px}
+  .cmp .cmp-h{font-weight:700;color:var(--mint-700)}
+  .cmp .cmp-row{display:flex;gap:6px;margin-top:6px}
+  .cmp .cmp-row input{flex:1;font-size:11px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;font-family:ui-monospace,Consolas,monospace}
+  .cmp .cmp-out{margin-top:8px;line-height:1.6}
+  .cmp .up{color:var(--mint-700);font-weight:700}
+  .cmp .dn{color:var(--warn);font-weight:700}
+  @media print{
+    #survey,.dogfold,.no-print,.nurture,#deepCta,.bar,.cmp{display:none!important}
+    body{background:#fff;padding:10px}
+    .score-hero,.mbench,.walls,.leak,.improve,.need-card,.leak-hook,.roi-note{box-shadow:none!important}
+  }
   .diff-badges{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
   .diff-badges span{font-size:11.5px;font-weight:700;color:var(--mint-700);background:var(--mint-50);border:1px solid var(--mint-300);border-radius:20px;padding:3px 10px}
   .hero-eg{font-size:12px;color:var(--sub);margin:0 0 6px;line-height:1.6}
@@ -354,6 +366,17 @@
     <div class="route none" id="routeBadge"></div>
 
     <div class="roi-note" id="roiNote"></div>
+
+    <div class="no-print" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <button type="button" class="bf-ghost" onclick="window.print()">🖨 結果を1枚で保存・印刷(PDF) — 社内共有用</button>
+      <span style="font-size:11px;color:var(--sub)">ブラウザの印刷で「PDFに保存」を選択 — 診断画面は除き、結果だけが入ります。</span>
+    </div>
+
+    <div class="cmp no-print" id="cmpBlock">
+      <div class="cmp-h">📈 前回と比較 — 以前の結果コードをお持ちなら</div>
+      <div class="cmp-row"><input id="cmpIn" placeholder="以前の結果コードを貼り付け (例: AIS2|rd-xxxx|…)"><button type="button" class="bf-ghost" onclick="compareCode()">比較</button></div>
+      <div class="cmp-out" id="cmpOut"></div>
+    </div>
 
     <div class="leak-hook" id="leakHook" style="display:none"></div>
 
@@ -697,12 +720,36 @@ function diagnose(){
   const resCode=['AIS2',refCode,(c.ind||'-'),(c.size||'-'),(AWSC[c.aws]||'-'),
     answers.map(v=>IDX[v]).join(''),pct,sqlVerdict().tier,
     (new URLSearchParams(location.search).get('v')||'-')].join('|');
-  document.getElementById('refBox').innerHTML='🔖 <b>結果コード</b>(匿名・連絡先など個人情報は収集しません) — アンケート・ご相談の返信に貼り付けると結果が連携されます。'+
+  document.getElementById('refBox').innerHTML='🔖 <b>結果コード</b>(匿名・連絡先など個人情報は収集しません) — アンケート・ご相談の返信に貼り付けると結果が連携されます。<b>🔁 このコードは保管してください</b> — 四半期ごとに再診断し「前回と比較」に貼ると、<b>改善幅が数字で</b>見えます(定期セルフ健康診断)。'+
     '<div class="code-box"><code id="resCode">'+resCode+'</code><button class="btn-copy" id="btnCopy" onclick="copyCode()">コピー</button></div>';
   renderRoute();
   document.getElementById('survey').style.display='none';
   document.getElementById('report').style.display='block';
   window.scrollTo({top:0,behavior:'smooth'});
+}
+// 前回と比較(T-B): 以前のAIS2コード再入力 → Before/After (クライアント側復号・自己回答の参考比較)
+function compareCode(){
+  const out=document.getElementById('cmpOut');
+  const raw=(document.getElementById('cmpIn').value||'').trim();
+  const p=raw.split('|');
+  const IDXMAP={'0':0,'1':2,'2':3.5,'3':5};
+  if(p[0]!=='AIS2'||p.length<9||!/^[0-3]{8}$/.test(p[5])){
+    out.innerHTML='⚠️ コード形式を認識できませんでした — 「AIS2|…」全体をそのまま貼り付けてください。'; return;
+  }
+  if(answers.includes(null)){ out.innerHTML='⚠️ まず今回の診断(8問)を完了してください。'; return; }
+  const old=[...p[5]].map(c=>IDXMAP[c]);
+  const oldPct=parseInt(p[6],10);
+  const curTotal=answers.reduce((t,v)=>t+v,0);
+  const curPct=Math.round(curTotal/40*100);
+  const d=curPct-oldPct;
+  const diffs=AXES.map((a,i)=>({name:a.name,d:answers[i]-old[i]})).filter(x=>x.d!==0).sort((x,y)=>y.d-x.d);
+  const ups=diffs.filter(x=>x.d>0).slice(0,3).map(x=>x.name+' +'+x.d).join(' · ');
+  const dns=diffs.filter(x=>x.d<0).slice(0,3).map(x=>x.name+' '+x.d).join(' · ');
+  out.innerHTML='総合: '+oldPct+'点 → '+curPct+'点 <span class="'+(d>=0?'up':'dn')+'">('+(d>=0?'+':'')+d+')</span>'+
+    (ups?'<br>改善した軸: <span class="up">'+ups+'</span>':'')+
+    (dns?'<br>下がった軸: <span class="dn">'+dns+'</span>':'')+
+    (diffs.length===0?'<br>変化なし — 次の四半期にまた測ってみてください。':'')+
+    '<br><span style="font-size:10.5px;color:var(--sub)">※ 自己回答ベースの参考比較(実測ではありません)・コードはこのブラウザ内でのみ解釈され、送信されません。</span>';
 }
 function reset(){
   document.getElementById('report').style.display='none';
