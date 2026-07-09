@@ -460,17 +460,19 @@
     <div class="ankete-cta" id="deepCta" style="display:none;border-color:var(--gold)">
       <div class="ac-h">🔬 실제 청구서 기준 심층 분석 — 프로젝트 상담의 첫 단계</div>
       <div class="ac-d">위 자가진단(자기응답)을 넘어, <b>실제 빌·사용 로그 기준</b>으로 <b>①에이전트 비용 시뮬레이션 ②인프라 비용 누수 감사 ③도입 통제 로드맵</b>을 분석합니다. 이 심층 분석은 단독 상품이 아니라 <b>맞춤 AI 에이전트 구축·거버넌스 정비 프로젝트의 범위·견적을 정하는 첫 단계</b>입니다(사전 신청·신청=결제 아님·선착 한정). ※ 성과 보장이 아닌 <b>가시성·통제·우선순위화</b>를 제공합니다. 이 30초 진단은 <b>계속 무료·연락처 비수집</b>입니다(신청 폼의 연락처는 신청 대응에만 사용·벤치 집계 미포함).</div>
-      <a class="ac-btn" id="deepBtn" href="#" target="_blank" rel="noopener" style="background:var(--mint-700)">심층 분석 상담 신청 →</a>
+      <a class="ac-btn" id="deepBtn" href="#" target="_blank" rel="noopener" style="background:var(--mint-700)">✉️ 이메일로 상담 신청 (info@classmethod.kr) →</a>
       <span id="deepAlt" style="display:none;font-size:12px;color:var(--mint-700);font-weight:700">신청 창구 준비 중 — 명함 교환·안내받은 담당자에게 <b>결과 코드</b>를 회신하시면 이어집니다.</span>
+      <div style="font-size:11px;color:var(--sub);margin-top:6px">메일 본문에 위 <b>결과 코드</b>를 붙여넣어 주시면 상담이 빨라집니다(템플릿 자동 삽입).</div>
     </div>
 
     <div class="print-only" style="margin-top:14px;border-top:1.5px solid var(--mint-700);padding-top:8px;font-size:11px;line-height:1.6">
-      본 리포트는 <b>AI-Scan 30초 자가진단</b> 결과입니다(자기응답 기반·실측 아님·연락처 비수집·📐 표기는 가설). <b>다음 단계</b>: ①심층 분석(실제 청구서 기준 — 구축·거버넌스 프로젝트 견적의 첫 단계) 신청 ②담당자에게 결과 코드 회신. 재진단·업종 인사이트: <b>ai-scan-402.pages.dev/ai_roi_diagnosis_kr</b> · Classmethod Korea
+      본 리포트는 <b>AI-Scan 30초 자가진단</b> 결과입니다(자기응답 기반·실측 아님·연락처 비수집·📐 표기는 가설). <b>다음 단계</b>: ①심층 분석 상담 — <b>info@classmethod.kr</b>(결과 코드 동봉) ②담당자에게 결과 코드 회신. 재진단·업종 인사이트: <b>ai-scan-402.pages.dev/ai_roi_diagnosis_kr</b> · Classmethod Korea
     </div>
     <div class="nurture" style="margin-top:14px;background:var(--mint-700);color:#fff;border-radius:12px;padding:15px 17px">
       <div style="font-size:14px;font-weight:700;color:var(--gold)">🤝 다음 단계 — 개선을 클래스메소드 코리아와</div>
       <div style="font-size:12.5px;color:var(--mint-100);margin-top:5px">약한 축을 비용대책~기술 서포트로 함께 개선하고, AWS 인프라·생성AI 도입·클라우드 디지털 지원까지 — 애자일하게 운영·개선을 반복합니다.</div>
       <div style="font-size:11.5px;color:var(--gold);margin-top:6px">👥 <b>팀·부서·전사 단위</b> 집계 대시보드는 준비 중입니다 — 필요하시면 설문의 상담 문항에 표시해주세요.</div>
+      <div style="font-size:12px;color:#fff;margin-top:8px">📮 상담·문의: <a href="mailto:info@classmethod.kr" style="color:var(--gold);font-weight:700">info@classmethod.kr</a> <span style="color:var(--mint-300)">(결과 코드를 함께 보내주시면 빠릅니다)</span></div>
       <div style="font-size:11px;color:var(--mint-300);margin-top:6px">※ 본 진단은 본업(클라우드·AI 컨설팅) 연결의 입구입니다.</div>
     </div>
     <div class="bar" style="align-items:center">
@@ -543,7 +545,8 @@ function renderRoute(){
 // 데이터 엔진 적재(익명·band only·PII 0). GAS_URL 비면 네트워크 0(로컬만) — 데모 무비용 유지.
 const GAS_URL = "";
 // 유료 심층진단 사전신청 Form URL. 빈 값이면 CTA 비표시(데드링크 0) — 오너가 Form 생성·승인 후 주입.
-const DEEP_URL = "";
+// L2 진입 창구(2026-07-09 오너 확정): KR=이메일. 결과 코드 동봉을 본문 템플릿으로 유도.
+const DEEP_URL = "mailto:info@classmethod.kr?subject="+encodeURIComponent("[AI-Scan] 심층 분석 상담 신청")+"&body="+encodeURIComponent("결과 코드: (결과 화면의 AIS2|… 코드를 붙여넣어 주세요)\n회사명/업종: \n상담 희망 내용: ");
 {const dc=document.getElementById('deepCta');dc.style.display='block';const db=document.getElementById('deepBtn');
  if(DEEP_URL){db.href=DEEP_URL;}
  else{db.style.display='none';const da=document.getElementById('deepAlt');if(da)da.style.display='inline-block';}} // 매출 입구 상시 표시(v4·창구 미개설 시 대체 안내)
