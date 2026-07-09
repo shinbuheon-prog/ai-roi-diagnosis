@@ -178,6 +178,13 @@
   .stat-cards.s4{grid-template-columns:1fr 1fr;margin-bottom:10px}
   .stat-cards.s4 .lbl b{display:block;margin-bottom:2px}
   .go-strip{background:var(--goldL);border:1.5px solid var(--gold);border-radius:10px;padding:9px 13px;font-size:13px;margin-bottom:14px;text-align:center}
+  .todo-step{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dotted var(--line)}
+  .todo-step:last-child{border-bottom:none}
+  .todo-n{width:30px;height:30px;border-radius:50%;background:var(--mint-700);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px}
+  .todo-when{display:inline-block;background:var(--goldL);border:1px solid var(--gold);color:#8a6d0e;font-size:10px;font-weight:800;padding:1px 8px;border-radius:10px}
+  .todo-tag{font-size:10.5px;color:var(--sub);font-weight:600}
+  .todo-act{font-size:13.5px;font-weight:700;margin-top:3px;line-height:1.5}
+  .todo-why{font-size:11.5px;color:var(--sub);margin-top:2px;line-height:1.5}
   .stat-card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--mint-500);border-radius:12px;padding:14px;text-align:center;box-shadow:0 1px 3px rgba(20,70,64,.05);transition:box-shadow .15s,transform .15s}
   .stat-card:hover{box-shadow:0 4px 12px rgba(19,138,124,.12);transform:translateY(-1px)}
   .stat-card.hl{border-top-color:var(--gold);background:var(--goldL)}
@@ -374,13 +381,6 @@
       <span style="font-size:11px;color:var(--sub)">ブラウザの印刷で「PDFに保存」を選択 — 診断画面は除き、結果だけが入ります。</span>
     </div>
 
-    <div class="no-print" id="cmpToggle" style="margin-top:6px;font-size:12px">📈 <a href="#" style="color:var(--mint-700);font-weight:700" onclick="document.getElementById('cmpBlock').style.display='block';document.getElementById('cmpToggle').style.display='none';return false;">以前に診断したことがあれば — 前回と比較(結果コード)</a></div>
-    <div class="cmp no-print" id="cmpBlock" style="display:none">
-      <div class="cmp-h">📈 前回と比較</div>
-      <div class="cmp-row"><input id="cmpIn" placeholder="以前の結果コードを貼り付け (例: AIS2|rd-xxxx|…)"><button type="button" class="bf-ghost" onclick="compareCode()">比較</button></div>
-      <div class="cmp-out" id="cmpOut"></div>
-    </div>
-
     <div class="leak-hook" id="leakHook" style="display:none"></div>
 
     <div class="need-h">🔎 関心事別に見ると — 御社の状態</div>
@@ -401,30 +401,10 @@
       <div class="mb-note">※ 市場の記述は<b>公開リサーチの解釈</b>(参考: 日本企業の生成AI活用 49.7% [総務省 R7白書]・組織のAI導入 88% [Stanford AI Index 2026])・当社の実測ではありません。個人スコアは30秒セルフ診断の参考値です。</div>
     </div>
 
-    <details class="dogfold" id="ankFold" style="margin-top:14px">
-      <summary>📮 (任意) 3分アンケートに参加 — 業種ベンチを一緒に作る · 結果コード</summary>
-      <div class="roi-note" id="refBox" style="margin:10px 14px;font-size:13px"></div>
-      <div class="ankete-cta" style="margin:0 14px 12px">
-        <div class="ac-d">3分アンケートにご回答いただくと、<b>匿名の業種ベンチ</b>がより正確になります。下の<b>結果コード</b>をアンケート最後の設問に貼ると匿名で連携されます(連絡先など個人情報は収集しません)。</div>
-        <a class="ac-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfvJBwJTNSOoh5Dxp_ieJWGd8MPUoohPSdhVtcMnUzCpF6DUA/viewform" target="_blank" rel="noopener">アンケートを開く →</a>
-      </div>
-    </details>
-
-    <div class="walls">
-      <h3>🧱 「AI変革を阻む5つの壁」で見ると</h3>
-      <div id="wallList"></div>
-      <div class="walls-note">※ 壁01 人材確保は本8軸の範囲外(ご相談時に別途ヒアリング)。マッピング: A・G→壁05 財務 / B・C・F→壁02 オペレーション / E・H→壁03 基盤 / D→壁04 品質。</div>
-    </div>
-
-    <div class="leak">
-      <h3>💸 コスト・品質の漏れ Top 3</h3>
-      <div class="empathy">「どこで漏れているか分からない」という低解像度の不安を、下記3点の構造に変えます。</div>
-      <ul id="leakList"></ul>
-    </div>
-
     <div class="improve">
-      <h3>🛠 改善の優先順位</h3>
-      <div id="impList"></div>
+      <h3>🛠 今やること Top 3 — 弱いところから、やさしい言葉で</h3>
+      <div id="todoList"></div>
+      <div style="font-size:10.5px;color:var(--sub);margin-top:8px">※ 順序は今回の回答で弱かった軸の順(📐 参考)。8項目の詳細スコアは上の「詳細データを見る」から。</div>
     </div>
 
     <div class="dogfood">🐶 <b>ドッグフーディング</b>: 本診断ツールは、1人のオーナーが<b>複数のAIエージェントによる多角クロス検証</b>で新規事業BM 5案を数日で検証しながら作り上げた「AI運用OS」を製品化したものです。私たちがAIで多角検証を素早く運用した方法を、あなたのAI導入に。<b>※上記スコアは自己回答ベースのデモサンプル(実測・外部検証ではない)。</b></div>
@@ -453,18 +433,18 @@
       <div class="ac-h">🔬 実際の請求書ベースの深掘り分析 — プロジェクト相談の第一歩</div>
       <div class="ac-d">上のセルフ診断(自己回答)を超えて、<b>実際のビル・利用ログベース</b>で<b>①エージェントコスト・シミュレーション ②インフラコスト漏れ監査 ③導入統制ロードマップ</b>を分析します。この深掘り分析は単独商品ではなく、<b>カスタムAIエージェント構築・ガバナンス整備プロジェクトの範囲・見積を決める第一歩</b>です(事前申込・申込=決済ではありません・先着限定)。※ 成果保証ではなく<b>可視性・統制・優先順位づけ</b>を提供します。この30秒診断は<b>今後も無料・連絡先非収集</b>です(申込フォームの連絡先は申込対応のみに使用・ベンチ集計に含めません)。</div>
       <a class="ac-btn" id="deepBtn" href="#" target="_blank" rel="noopener" style="background:var(--mint-700)">📮 お問い合わせフォームから相談する (classmethod.jp/inquiry) →</a>
-      <span id="deepAlt" style="display:none;font-size:12px;color:var(--mint-700);font-weight:700">申込窓口は準備中 — 名刺交換・ご案内した担当者に<b>結果コード</b>を返信いただければ繋がります。</span>
-      <div style="font-size:11px;color:var(--sub);margin-top:6px">フォームの本文に「<b>AI-Scan 深掘り分析希望</b>」と上の<b>結果コード</b>をご記入いただくと、ご相談がスムーズです。</div>
+      <span id="deepAlt" style="display:none;font-size:12px;color:var(--mint-700);font-weight:700">申込窓口は準備中 — 名刺交換・ご案内した担当者に上の「結果を1枚で保存」<b>PDF</b>をお渡しいただければ繋がります。</span>
+      <div style="font-size:11px;color:var(--sub);margin-top:6px">フォームの本文に「<b>AI-Scan 深掘り分析希望</b>」と、診断結果(スコア・業種 — 上の「結果を1枚で保存」PDFの内容)をご記入いただくと、ご相談がスムーズです。</div>
     </div>
 
     <div class="print-only" style="margin-top:14px;border-top:1.5px solid var(--mint-700);padding-top:8px;font-size:11px;line-height:1.6">
-      本レポートは<b>AI-Scan 30秒セルフ診断</b>の結果です(自己回答ベース・実測ではありません・連絡先非収集・📐は仮説表記)。<b>次のステップ</b>: ①深掘り分析のご相談 — <b>classmethod.jp/inquiry</b>(「AI-Scan希望」+結果コード記入) ②担当者に結果コードを返信。再診断・業種インサイト: <b>ai-scan-402.pages.dev/ai_roi_diagnosis_jp</b> · Classmethod Korea
+      本レポートは<b>AI-Scan 30秒セルフ診断</b>の結果です(自己回答ベース・実測ではありません・連絡先非収集・📐は仮説表記)。<b>次のステップ</b>: ①深掘り分析のご相談 — <b>classmethod.jp/inquiry</b>(「AI-Scan希望」と記入) ②本PDFを担当者に共有。再診断・業種インサイト: <b>ai-scan-402.pages.dev/ai_roi_diagnosis_jp</b> · Classmethod Korea
     </div>
     <div class="nurture" style="margin-top:14px;background:var(--mint-700);color:#fff;border-radius:12px;padding:15px 17px">
       <div style="font-size:14px;font-weight:700;color:var(--gold)">🤝 次のステップ — 改善をクラスメソッドコリアと</div>
       <div style="font-size:12.5px;color:var(--mint-100);margin-top:5px">弱い軸をコスト対策〜技術サポートで一緒に改善し、AWSインフラ・生成AI導入・クラウドのデジタル支援まで — アジャイルに運用・改善を繰り返します。</div>
       <div style="font-size:11.5px;color:var(--gold);margin-top:6px">👥 <b>チーム・部署・全社単位</b>の集計ダッシュボードは準備中です — ご入用の場合はアンケートの相談設問でお知らせください。</div>
-      <div style="font-size:12px;color:#fff;margin-top:8px">📮 ご相談・お問い合わせ: <a href="https://classmethod.jp/inquiry/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">classmethod.jp/inquiry</a> <span style="color:var(--mint-300)">(結果コードをご記入いただくとスムーズです)</span></div>
+      <div style="font-size:12px;color:#fff;margin-top:8px">📮 ご相談・お問い合わせ: <a href="https://classmethod.jp/inquiry/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">classmethod.jp/inquiry</a> <span style="color:var(--mint-300)">(保存した結果PDFの内容をご記入いただくとスムーズです)</span></div>
       <div style="font-size:11px;color:var(--mint-300);margin-top:6px">※ 本診断は本業(クラウド・AIコンサルティング)へつなぐ入口です。</div>
     </div>
     <div class="bar" style="align-items:center">
@@ -528,7 +508,7 @@ function sqlVerdict(){
 }
 function renderRoute(){
   const v=sqlVerdict(), el=document.getElementById('routeBadge');
-  if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>ご相談に適した段階(SQL)</b> — AWS導入状況・規模から、専門チームへのご相談が有益な段階です。<b>ご相談の経路は2つ</b>: ① 下の<b>深掘り分析のお申込み</b>(連絡先は申込対応のみに使用) ② 名刺交換・ご案内した担当者がいれば、<b>結果コード</b>(下の折りたたみ)を返信に貼ってお渡しください。<span style="font-weight:400">自己回答ベースの自動判定(デモ)・当方から先にご連絡する手段はありません(連絡先非収集)。</span>'; const af=document.getElementById('ankFold'); if(af) af.open=true; }
+  if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>ご相談に適した段階(SQL)</b> — AWS導入状況・規模から、専門チームへのご相談が有益な段階です。<b>ご相談の経路は2つ</b>: ① 下の<b>お問い合わせフォームからのご相談</b>(連絡先は対応のみに使用) ② 名刺交換・ご案内した担当者がいれば、上の<b>「結果を1枚で保存」PDF</b>をお渡しください。<span style="font-weight:400">自己回答ベースの自動判定(デモ)・当方から先にご連絡する手段はありません(連絡先非収集)。</span>'; }
   else if(v.tier==='MQL'){ el.className='route mql'; el.innerHTML='🟡 <b>情報提供の段階(MQL)</b> — いまは営業連絡なしで、弱点改善の情報を先にお受け取りいただくのが適切です(無差別な営業連絡を遮断)。'; }
   else { el.className='route none'; el.innerHTML='⚪ 企業情報が未入力 — 上の項目(規模・業種・AWS導入状況)を入力すると、ご相談の適否を自動でご案内します。'; }
 }
@@ -690,23 +670,18 @@ function diagnose(){
     return `<div class="need-card"><div class="nc-h">${n.icon} ${n.name}</div><div class="nc-d">${n.desc}</div><div class="nc-score ${band[0]}">${Math.round(s*10)/10}<span>/5</span></div><div class="nc-verdict">${band[1]}</div><div class="nc-act">${act}</div></div>`;
   }).join('');
   // ③構造: 5つの壁に畳む(経営の言葉) — A・G→壁05 / B・C・F→壁02 / E・H→壁03 / D→壁04 (壁01 人材=診断軸の範囲外)
-  const WALLS=[
-    {k:'壁02',name:'オペレーションモデル',icon:'⚙️',ax:[1,2,5]},
-    {k:'壁03',name:'テクノロジー基盤',icon:'🏗️',ax:[4,7]},
-    {k:'壁04',name:'データとAIの品質',icon:'📊',ax:[3]},
-    {k:'壁05',name:'逆算ロードマップ(財務)',icon:'🧭',ax:[0,6]}];
-  const wallScores = WALLS.map(w=>({k:w.k,name:w.name,icon:w.icon,s:w.ax.reduce((t,i)=>t+answers[i],0)/w.ax.length}));
-  const bneck = wallScores.reduce((m,w)=>w.s<m.s?w:m, wallScores[0]);
-  document.getElementById('wallList').innerHTML =
-    `<div style="font-size:13px;margin-bottom:7px">経営の言葉に畳むと、いまのボトルネックは <b>${bneck.k} ${bneck.name}</b> です(${Math.round(bneck.s*10)/10}/5) — 変革の成否は「最も低い壁」に支配されます。</div>` +
-    wallScores.map(w=>`<div class="wall-row${w===bneck?' bneck':''}"><span>${w.icon} ${w.k} ${w.name}</span><span><b>${Math.round(w.s*10)/10}</b>/5</span></div>`).join('');
-
-  const weak = AXES.map((a,i)=>({a,s:answers[i]})).filter(x=>x.s<=2).sort((x,y)=>x.s-y.s).slice(0,3);
-  const leakHtml = (weak.length?weak:AXES.map((a,i)=>({a,s:answers[i]})).sort((x,y)=>x.s-y.s).slice(0,3))
-    .map(x=>`<li><b>${x.a.k}. ${x.a.name}</b> — ${x.a.leak}</li>`).join('');
-  document.getElementById('leakList').innerHTML = leakHtml;
+  // 今やること Top 3 — 弱い軸をやさしい言葉(行動+理由)に翻訳 (5壁・漏れ・優先順位の3ブロック統合・2026-07-09)
+  const PLAIN={
+    A:{act:'AIにどこへいくら使っているか、サブスク・API別のリストから作りましょう',why:'どこで漏れているか分からなければ、減らすこともできません'},
+    B:{act:'「何回使ったか」ではなく「成功1件にいくらかかったか」で数えてみましょう',why:'成果の単位で測ってこそ、投資判断ができるようになります'},
+    C:{act:'最もお金がかかっている業務を1つ選んで、そこから最適化しましょう',why:'効果の大きいところからやってこそ、削減が実感できます'},
+    D:{act:'同じ作業をより安いモデルにもやらせて、品質を比べてみましょう',why:'高いモデルが常に必要とは限りません'},
+    E:{act:'普段の繰り返し作業のデフォルトモデルを、安価なものに変えてみましょう',why:'単純作業に最上位モデルは使いすぎです'},
+    F:{act:'間違えると大きな影響が出る作業だけを選んで、上位モデル+人の確認を付けましょう',why:'全部慎重だと高くつき、全部放置だと危険です'},
+    G:{act:'新モデルが出たら「乗り換えるか?」の検討を定期予定にしましょう',why:'旧モデルを使い続けると、同じ品質を高く買うことになります'},
+    H:{act:'会社レベルのAI利用ルール(誰が・何を・どのモデルで)を1枚で決めましょう',why:'各自バラバラに使うと、コストもリスクも管理できません'}};
   const weakest = AXES.map((a,i)=>({a,s:answers[i]})).sort((x,y)=>x.s-y.s).slice(0,3);
-  const whenLabel=['即時','短期','中期'];
+  const whenLabel=['いま','次に','その次'];
   document.getElementById('mbLens') && (()=>{
     const MARKET_WALL=['B','C','H'];
     const myWeak=weakest.map(x=>x.a.k);
@@ -719,8 +694,8 @@ function diagnose(){
         ? '→ 御社も市場の多くの企業と同じところ('+overlap.map(k=>axName(k)).join('·')+')でつまずいています。よくある壁だからこそ解決策も定型化されており、構造から整えると改善が早いです。'
         : '→ 御社の弱点は市場の共通の壁とは違うところにあります。他社が見落としがちな、御社固有の改善チャンスです。'}</div>`;
   })();
-  document.getElementById('impList').innerHTML = weakest.map((x,i)=>
-    `<div class="imp-row"><span class="when">${whenLabel[i]}</span><span>${x.a.imp}</span></div>`).join('');
+  document.getElementById('todoList').innerHTML = weakest.map((x,i)=>
+    `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">なぜ: ${PLAIN[x.a.k].why}</div></div></div>`).join('');
   document.getElementById('roiNote').innerHTML =
     `📈 <b>ROI改善余地(📐仮説)</b>: 弱軸 ${weakest.length}個を8原則で補強すると、AIコスト効率・出力品質に改善余地(現 ${pct}点 → 目標 85点+)。※本結果は30秒の<b>構造化セルフ診断</b>(自己回答ベース・実コスト分析ではありません) — 実測はコスト台帳・正解セット検証後に確定。`;
   const refCode=uid();
@@ -732,48 +707,16 @@ function diagnose(){
   const resCode=['AIS2',refCode,(c.ind||'-'),(c.size||'-'),(AWSC[c.aws]||'-'),
     answers.map(v=>IDX[v]).join(''),pct,sqlVerdict().tier,
     (new URLSearchParams(location.search).get('v')||'-')].join('|');
-  document.getElementById('refBox').innerHTML='🔖 <b>結果コード</b>(匿名・連絡先など個人情報は収集しません) — アンケート・ご相談の返信に貼り付けると結果が連携されます。<b>🔁 このコードは保管してください</b> — 四半期ごとに再診断し「前回と比較」に貼ると、<b>改善幅が数字で</b>見えます(定期セルフ健康診断)。'+
-    '<div class="code-box"><code id="resCode">'+resCode+'</code><button class="btn-copy" id="btnCopy" onclick="copyCode()">コピー</button></div>';
+  // 結果コードUIは削除(2026-07-09) — コードは内部生成のみ(GAS積載・KR相談メール自動添付用)
   renderRoute();
   document.getElementById('survey').style.display='none';
   document.getElementById('report').style.display='block';
   window.scrollTo({top:0,behavior:'smooth'});
 }
-// 前回と比較(T-B): 以前のAIS2コード再入力 → Before/After (クライアント側復号・自己回答の参考比較)
-function compareCode(){
-  const out=document.getElementById('cmpOut');
-  const raw=(document.getElementById('cmpIn').value||'').trim();
-  const p=raw.split('|');
-  const IDXMAP={'0':0,'1':2,'2':3.5,'3':5};
-  if(p[0]!=='AIS2'||p.length<9||!/^[0-3]{8}$/.test(p[5])){
-    out.innerHTML='⚠️ コード形式を認識できませんでした — 「AIS2|…」全体をそのまま貼り付けてください。'; return;
-  }
-  if(answers.includes(null)){ out.innerHTML='⚠️ まず今回の診断(8問)を完了してください。'; return; }
-  const old=[...p[5]].map(c=>IDXMAP[c]);
-  const oldPct=parseInt(p[6],10);
-  const curTotal=answers.reduce((t,v)=>t+v,0);
-  const curPct=Math.round(curTotal/40*100);
-  const d=curPct-oldPct;
-  const diffs=AXES.map((a,i)=>({name:a.name,d:answers[i]-old[i]})).filter(x=>x.d!==0).sort((x,y)=>y.d-x.d);
-  const ups=diffs.filter(x=>x.d>0).slice(0,3).map(x=>x.name+' +'+x.d).join(' · ');
-  const dns=diffs.filter(x=>x.d<0).slice(0,3).map(x=>x.name+' '+x.d).join(' · ');
-  out.innerHTML='総合: '+oldPct+'点 → '+curPct+'点 <span class="'+(d>=0?'up':'dn')+'">('+(d>=0?'+':'')+d+')</span>'+
-    (ups?'<br>改善した軸: <span class="up">'+ups+'</span>':'')+
-    (dns?'<br>下がった軸: <span class="dn">'+dns+'</span>':'')+
-    (diffs.length===0?'<br>変化なし — 次の四半期にまた測ってみてください。':'')+
-    '<br><span style="font-size:10.5px;color:var(--sub)">※ 自己回答ベースの参考比較(実測ではありません)・コードはこのブラウザ内でのみ解釈され、送信されません。</span>';
-}
 function reset(){
   document.getElementById('report').style.display='none';
   document.getElementById('survey').style.display='block';
   window.scrollTo({top:0,behavior:'smooth'});
-}
-function copyCode(){
-  const t=document.getElementById('resCode').textContent, b=document.getElementById('btnCopy');
-  const done=()=>{ b.textContent='コピー済み ✓'; setTimeout(()=>{ b.textContent='コピー'; },1500); };
-  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,done); }
-  else{ try{ const r=document.createRange(); r.selectNodeContents(document.getElementById('resCode'));
-    const s=getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges(); }catch(e){} done(); }
 }
 renderQ(); refreshGov(); // 下書き自動復元OFF(2026-07-05) — 初回に選択済みに見える混乱を防止・常に空の状態で開始
 

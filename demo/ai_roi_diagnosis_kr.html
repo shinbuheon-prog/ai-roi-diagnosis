@@ -186,6 +186,13 @@
   .stat-cards.s4{grid-template-columns:1fr 1fr;margin-bottom:10px}
   .stat-cards.s4 .lbl b{display:block;margin-bottom:2px}
   .go-strip{background:var(--goldL);border:1.5px solid var(--gold);border-radius:10px;padding:9px 13px;font-size:13px;margin-bottom:14px;text-align:center}
+  .todo-step{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dotted var(--line)}
+  .todo-step:last-child{border-bottom:none}
+  .todo-n{width:30px;height:30px;border-radius:50%;background:var(--mint-700);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px}
+  .todo-when{display:inline-block;background:var(--goldL);border:1px solid var(--gold);color:#8a6d0e;font-size:10px;font-weight:800;padding:1px 8px;border-radius:10px}
+  .todo-tag{font-size:10.5px;color:var(--sub);font-weight:600}
+  .todo-act{font-size:13.5px;font-weight:700;margin-top:3px;line-height:1.5}
+  .todo-why{font-size:11.5px;color:var(--sub);margin-top:2px;line-height:1.5}
   .stat-card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--mint-500);border-radius:12px;padding:14px;text-align:center;box-shadow:0 1px 3px rgba(20,70,64,.05);transition:box-shadow .15s,transform .15s}
   .stat-card:hover{box-shadow:0 4px 12px rgba(19,138,124,.12);transform:translateY(-1px)}
   .stat-card.hl{border-top-color:var(--gold);background:var(--goldL)}
@@ -382,13 +389,6 @@
       <span style="font-size:11px;color:var(--sub)">브라우저 인쇄에서 「PDF로 저장」 선택 — 진단 화면은 빼고 결과만 담깁니다.</span>
     </div>
 
-    <div class="no-print" id="cmpToggle" style="margin-top:6px;font-size:12px">📈 <a href="#" style="color:var(--mint-700);font-weight:700" onclick="document.getElementById('cmpBlock').style.display='block';document.getElementById('cmpToggle').style.display='none';return false;">이전에 진단한 적이 있다면 — 지난번과 비교(결과 코드)</a></div>
-    <div class="cmp no-print" id="cmpBlock" style="display:none">
-      <div class="cmp-h">📈 지난번과 비교</div>
-      <div class="cmp-row"><input id="cmpIn" placeholder="이전 결과 코드 붙여넣기 (예: AIS2|rd-xxxx|…)"><button type="button" class="bf-ghost" onclick="compareCode()">비교</button></div>
-      <div class="cmp-out" id="cmpOut"></div>
-    </div>
-
     <div class="leak-hook" id="leakHook" style="display:none"></div>
 
     <div class="need-h">🔎 관심사별로 보면 — 우리 회사 상태</div>
@@ -409,30 +409,10 @@
       <div class="mb-note">※ 시장 서술은 <b>공개 리서치 해석</b>(참고: 일본 기업 생성AI 활용 49.7% [총무성 R7 백서]·조직 AI 도입 88% [Stanford AI Index 2026])·우리 실측 아님. 개인 점수는 30초 자가진단 참고값입니다.</div>
     </div>
 
-    <details class="dogfold" id="ankFold" style="margin-top:14px">
-      <summary>📮 (선택) 3분 설문 참여 — 업종 벤치를 함께 만들기 · 결과 코드</summary>
-      <div class="roi-note" id="refBox" style="margin:10px 14px;font-size:13px"></div>
-      <div class="ankete-cta" style="margin:0 14px 12px">
-        <div class="ac-d">3분 설문에 응답해주시면 <b>익명 업종 벤치</b>가 더 정확해집니다. 아래 <b>결과 코드</b>를 설문 마지막 문항에 붙여넣으면 익명으로 연계됩니다(연락처 등 개인정보 미수집).</div>
-        <a class="ac-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfK1izkw72VBWQQHh8yclwlHDdZZ3YGUxsnc7NxOnPHFN78ig/viewform" target="_blank" rel="noopener">설문 열기 →</a>
-      </div>
-    </details>
-
-    <div class="walls">
-      <h3>🧱 「AI 변혁 5개 벽」으로 보면</h3>
-      <div id="wallList"></div>
-      <div class="walls-note">※ 벽01 인재 확보는 본 8축 범위 밖(상담 시 별도 문진). 매핑: A·G→벽05 재무 / B·C·F→벽02 오퍼레이션 / E·H→벽03 기반 / D→벽04 품질.</div>
-    </div>
-
-    <div class="leak">
-      <h3>💸 비용·품질 누수 Top 3</h3>
-      <div class="empathy">「어디서 새는지 모르겠다」는 저해상도 불안을, 아래 3곳의 구조로 바꿉니다.</div>
-      <ul id="leakList"></ul>
-    </div>
-
     <div class="improve">
-      <h3>🛠 개선 우선순위</h3>
-      <div id="impList"></div>
+      <h3>🛠 지금 할 일 Top 3 — 약한 곳부터, 쉬운 말로</h3>
+      <div id="todoList"></div>
+      <div style="font-size:10.5px;color:var(--sub);margin-top:8px">※ 순서는 이번 응답에서 약한 축 순(📐 참고). 자세한 8개 항목 점수는 위 「상세 데이터 보기」에서.</div>
     </div>
 
     <div class="dogfood">🐶 <b>도그푸딩</b>: 이 진단 도구는 1인 오너가 <b>여러 AI 에이전트의 다관점 교차검증</b>으로 신규사업 BM 5안을 며칠에 검증하며 만든 「AI 운영 OS」를 제품화한 것입니다. 우리가 AI로 다각 검증을 빠르게 운영한 방법을, 당신의 AI 도입에. <b>※위 점수는 자기응답 기반 데모 샘플(실측·외부검증 아님).</b></div>
@@ -461,18 +441,18 @@
       <div class="ac-h">🔬 실제 청구서 기준 심층 분석 — 프로젝트 상담의 첫 단계</div>
       <div class="ac-d">위 자가진단(자기응답)을 넘어, <b>실제 빌·사용 로그 기준</b>으로 <b>①에이전트 비용 시뮬레이션 ②인프라 비용 누수 감사 ③도입 통제 로드맵</b>을 분석합니다. 이 심층 분석은 단독 상품이 아니라 <b>맞춤 AI 에이전트 구축·거버넌스 정비 프로젝트의 범위·견적을 정하는 첫 단계</b>입니다(사전 신청·신청=결제 아님·선착 한정). ※ 성과 보장이 아닌 <b>가시성·통제·우선순위화</b>를 제공합니다. 이 30초 진단은 <b>계속 무료·연락처 비수집</b>입니다(신청 폼의 연락처는 신청 대응에만 사용·벤치 집계 미포함).</div>
       <a class="ac-btn" id="deepBtn" href="#" target="_blank" rel="noopener" style="background:var(--mint-700)">✉️ 이메일로 상담 신청 (info@classmethod.kr) →</a>
-      <span id="deepAlt" style="display:none;font-size:12px;color:var(--mint-700);font-weight:700">신청 창구 준비 중 — 명함 교환·안내받은 담당자에게 <b>결과 코드</b>를 회신하시면 이어집니다.</span>
-      <div style="font-size:11px;color:var(--sub);margin-top:6px">메일 본문에 위 <b>결과 코드</b>를 붙여넣어 주시면 상담이 빨라집니다(템플릿 자동 삽입).</div>
+      <span id="deepAlt" style="display:none;font-size:12px;color:var(--mint-700);font-weight:700">신청 창구 준비 중 — 명함 교환·안내받은 담당자에게 위 「결과 1장 저장」 <b>PDF</b>를 전달하시면 이어집니다.</span>
+      <div style="font-size:11px;color:var(--sub);margin-top:6px">버튼을 누르면 <b>진단 요약(점수·익명 참조번호)이 자동으로 담긴 메일</b>이 열립니다 — 회사명과 희망 내용만 채워 보내세요.</div>
     </div>
 
     <div class="print-only" style="margin-top:14px;border-top:1.5px solid var(--mint-700);padding-top:8px;font-size:11px;line-height:1.6">
-      본 리포트는 <b>AI-Scan 30초 자가진단</b> 결과입니다(자기응답 기반·실측 아님·연락처 비수집·📐 표기는 가설). <b>다음 단계</b>: ①심층 분석 상담 — <b>info@classmethod.kr</b>(결과 코드 동봉) ②담당자에게 결과 코드 회신. 재진단·업종 인사이트: <b>ai-scan-402.pages.dev/ai_roi_diagnosis_kr</b> · Classmethod Korea
+      본 리포트는 <b>AI-Scan 30초 자가진단</b> 결과입니다(자기응답 기반·실측 아님·연락처 비수집·📐 표기는 가설). <b>다음 단계</b>: ①심층 분석 상담 — <b>info@classmethod.kr</b> ②이 PDF를 담당자에게 전달. 재진단·업종 인사이트: <b>ai-scan-402.pages.dev/ai_roi_diagnosis_kr</b> · Classmethod Korea
     </div>
     <div class="nurture" style="margin-top:14px;background:var(--mint-700);color:#fff;border-radius:12px;padding:15px 17px">
       <div style="font-size:14px;font-weight:700;color:var(--gold)">🤝 다음 단계 — 개선을 클래스메소드 코리아와</div>
       <div style="font-size:12.5px;color:var(--mint-100);margin-top:5px">약한 축을 비용대책~기술 서포트로 함께 개선하고, AWS 인프라·생성AI 도입·클라우드 디지털 지원까지 — 애자일하게 운영·개선을 반복합니다.</div>
       <div style="font-size:11.5px;color:var(--gold);margin-top:6px">👥 <b>팀·부서·전사 단위</b> 집계 대시보드는 준비 중입니다 — 필요하시면 설문의 상담 문항에 표시해주세요.</div>
-      <div style="font-size:12px;color:#fff;margin-top:8px">📮 상담·문의: <a href="mailto:info@classmethod.kr" style="color:var(--gold);font-weight:700">info@classmethod.kr</a> <span style="color:var(--mint-300)">(결과 코드를 함께 보내주시면 빠릅니다)</span></div>
+      <div style="font-size:12px;color:#fff;margin-top:8px">📮 상담·문의: <a href="mailto:info@classmethod.kr" style="color:var(--gold);font-weight:700">info@classmethod.kr</a> <span style="color:var(--mint-300)">(저장한 결과 PDF를 함께 보내주시면 빠릅니다)</span></div>
       <div style="font-size:11px;color:var(--mint-300);margin-top:6px">※ 본 진단은 본업(클라우드·AI 컨설팅) 연결의 입구입니다.</div>
     </div>
     <div class="bar" style="align-items:center">
@@ -537,7 +517,7 @@ function sqlVerdict(){
 }
 function renderRoute(){
   const v=sqlVerdict(), el=document.getElementById('routeBadge');
-  if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>상담 연결 적합(SQL)</b> — AWS 도입 상황·규모로 볼 때 전문팀 상담이 유익한 단계입니다. <b>상담 경로 2가지</b>: ① 아래 <b>심층 분석 신청</b>(연락처는 신청 대응에만 사용) ② 명함 교환·안내받은 담당자가 있다면 <b>결과 코드</b>(하단 접이식)를 회신에 붙여 전달. <span style="font-weight:400">자기응답 기반 자동 판정(데모)·저희가 먼저 연락할 방법은 없습니다(연락처 비수집).</span>'; const af=document.getElementById('ankFold'); if(af) af.open=true; }
+  if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>상담 연결 적합(SQL)</b> — AWS 도입 상황·규모로 볼 때 전문팀 상담이 유익한 단계입니다. <b>상담 경로 2가지</b>: ① 아래 <b>이메일 상담 신청</b>(진단 요약 자동 첨부·연락처는 신청 대응에만) ② 명함 교환·안내받은 담당자가 있다면 위 <b>「결과 1장 저장」 PDF</b>를 전달. <span style="font-weight:400">자기응답 기반 자동 판정(데모)·저희가 먼저 연락할 방법은 없습니다(연락처 비수집).</span>'; }
   else if(v.tier==='MQL'){ el.className='route mql'; el.innerHTML='🟡 <b>정보 제공 단계(MQL)</b> — 지금은 영업 연결 없이, 약점 개선 정보를 먼저 받아보시는 게 적합합니다(무차별 영업 연결 차단).'; }
   else { el.className='route none'; el.innerHTML='⚪ 기업 정보 미입력 — 위 항목(규모·업종·AWS 도입상황)을 입력하시면 상담 적합 여부를 자동 안내합니다.'; }
 }
@@ -707,29 +687,20 @@ function diagnose(){
     return `<div class="need-card"><div class="nc-h">${n.icon} ${n.name}</div><div class="nc-d">${n.desc}</div><div class="nc-score ${band[0]}">${Math.round(s*10)/10}<span>/5</span></div><div class="nc-verdict">${band[1]}</div><div class="nc-act">${act}</div></div>`;
   }).join('');
 
-  // ③구조: 5개 벽 접기(경영 언어) — A·G→벽05 / B·C·F→벽02 / E·H→벽03 / D→벽04 (벽01 인재=진단 축 외)
-  const WALLS=[
-    {k:'벽02',name:'오퍼레이션 모델',icon:'⚙️',ax:[1,2,5]},
-    {k:'벽03',name:'기술 기반',icon:'🏗️',ax:[4,7]},
-    {k:'벽04',name:'데이터·AI 품질',icon:'📊',ax:[3]},
-    {k:'벽05',name:'역산 로드맵(재무)',icon:'🧭',ax:[0,6]}];
-  const wallScores = WALLS.map(w=>({k:w.k,name:w.name,icon:w.icon,s:w.ax.reduce((t,i)=>t+answers[i],0)/w.ax.length}));
-  const bneck = wallScores.reduce((m,w)=>w.s<m.s?w:m, wallScores[0]);
-  document.getElementById('wallList').innerHTML =
-    `<div style="font-size:13px;margin-bottom:7px">경영 언어로 접으면, 지금의 병목은 <b>${bneck.k} ${bneck.name}</b>입니다(${Math.round(bneck.s*10)/10}/5) — 변혁의 성패는 「가장 낮은 벽」이 지배합니다.</div>` +
-    wallScores.map(w=>`<div class="wall-row${w===bneck?' bneck':''}"><span>${w.icon} ${w.k} ${w.name}</span><span><b>${Math.round(w.s*10)/10}</b>/5</span></div>`).join('');
-
-  // 약축(<=2) Top 3 누수
-  const weak = AXES.map((a,i)=>({a,s:answers[i]})).filter(x=>x.s<=2).sort((x,y)=>x.s-y.s).slice(0,3);
-  const leakHtml = (weak.length?weak:AXES.map((a,i)=>({a,s:answers[i]})).sort((x,y)=>x.s-y.s).slice(0,3))
-    .map(x=>`<li><b>${x.a.k}. ${x.a.name}</b> — ${x.a.leak}</li>`).join('');
-  document.getElementById('leakList').innerHTML = leakHtml;
-
-  // 개선 우선순위 = 가장 약한 3축
+  // 지금 할 일 Top 3 — 약한 축을 쉬운 말(행동+이유)로 번역 (5벽·누수·우선순위 3블록 통합·2026-07-09)
+  const PLAIN={
+    A:{act:'AI에 어디에 얼마 쓰는지, 구독·API별 목록부터 만드세요',why:'어디서 새는지 모르면 줄일 수도 없습니다'},
+    B:{act:'「몇 번 썼나」가 아니라 「성공 1건에 얼마 들었나」로 세어보세요',why:'성과 단위로 재야 투자 판단이 가능해집니다'},
+    C:{act:'가장 돈이 많이 드는 업무 1개부터 골라 최적화하세요',why:'효과가 큰 곳부터 해야 절감이 체감됩니다'},
+    D:{act:'같은 작업을 더 저렴한 모델에도 시켜보고 품질을 비교하세요',why:'비싼 모델이 항상 필요한 건 아닙니다'},
+    E:{act:'평소 반복 작업의 기본 모델을 저렴한 것으로 바꿔보세요',why:'단순 작업에 최고급 모델은 과소비입니다'},
+    F:{act:'실수하면 큰일 나는 작업만 골라 고급 모델+사람 확인을 붙이세요',why:'전부 조심하면 비싸고, 전부 방치하면 위험합니다'},
+    G:{act:'새 모델이 나오면 「갈아탈까?」 검토를 정기 일정으로 만드세요',why:'구형 모델을 계속 쓰면 같은 품질을 비싸게 삽니다'},
+    H:{act:'회사 차원의 AI 사용 규칙(누가·무엇을·어떤 모델로)을 한 장으로 정하세요',why:'각자 따로 쓰면 비용도 위험도 관리가 안 됩니다'}};
   const weakest = AXES.map((a,i)=>({a,s:answers[i]})).sort((x,y)=>x.s-y.s).slice(0,3);
-  const whenLabel=['즉시','단기','중기'];
-  document.getElementById('impList').innerHTML = weakest.map((x,i)=>
-    `<div class="imp-row"><span class="when">${whenLabel[i]}</span><span>${x.a.imp}</span></div>`).join('');
+  const whenLabel=['지금','다음','그다음'];
+  document.getElementById('todoList').innerHTML = weakest.map((x,i)=>
+    `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">왜: ${PLAIN[x.a.k].why}</div></div></div>`).join('');
 
   // 시장 벤치 대비 — 개인 약점축 vs 시장 공통 벽(공개 리서치 해석)
   const MARKET_WALL=['B','C','H'];
@@ -756,48 +727,18 @@ function diagnose(){
   const resCode=['AIS2',refCode,(c.ind||'-'),(c.size||'-'),(AWSC[c.aws]||'-'),
     answers.map(v=>IDX[v]).join(''),pct,sqlVerdict().tier,
     (new URLSearchParams(location.search).get('v')||'-')].join('|');
-  document.getElementById('refBox').innerHTML='🔖 <b>결과 코드</b>(익명·연락처 등 개인정보 미수집) — 설문·상담 회신에 붙여넣으면 결과가 연계됩니다. <b>🔁 이 코드를 보관하세요</b> — 분기마다 다시 진단하고 「지난번과 비교」에 붙여넣으면 <b>개선 폭이 숫자로</b> 보입니다(정기 셀프 건강검진).'+
-    '<div class="code-box"><code id="resCode">'+resCode+'</code><button class="btn-copy" id="btnCopy" onclick="copyCode()">복사</button></div>';
+  // 결과 코드 UI 삭제(2026-07-09 오너 지시) — 코드는 KR 상담 메일 본문에 자동 내장(보이지 않게 운반·복호로 상담 컨텍스트 복원)
+  {const db2=document.getElementById('deepBtn');
+   if(db2) db2.href="mailto:info@classmethod.kr?subject="+encodeURIComponent("[AI-Scan] 심층 분석 상담 신청")+"&body="+encodeURIComponent("AI-Scan 진단 요약 — 점수: "+pct+"점\n진단 참조 코드(자동 첨부·익명): "+resCode+"\n회사명/업종: \n상담 희망 내용: ");}
   renderRoute();
   document.getElementById('survey').style.display='none';
   document.getElementById('report').style.display='block';
   window.scrollTo({top:0,behavior:'smooth'});
 }
-// 지난번과 비교(T-B): 이전 AIS2 코드 재입력 → Before/After (클라이언트 복호·자기응답 참고 비교)
-function compareCode(){
-  const out=document.getElementById('cmpOut');
-  const raw=(document.getElementById('cmpIn').value||'').trim();
-  const p=raw.split('|');
-  const IDXMAP={'0':0,'1':2,'2':3.5,'3':5};
-  if(p[0]!=='AIS2'||p.length<9||!/^[0-3]{8}$/.test(p[5])){
-    out.innerHTML='⚠️ 코드 형식을 인식하지 못했습니다 — 「AIS2|…」 전체를 그대로 붙여넣어 주세요.'; return;
-  }
-  if(answers.includes(null)){ out.innerHTML='⚠️ 먼저 이번 진단(8문항)을 완료해주세요.'; return; }
-  const old=[...p[5]].map(c=>IDXMAP[c]);
-  const oldPct=parseInt(p[6],10);
-  const curTotal=answers.reduce((t,v)=>t+v,0);
-  const curPct=Math.round(curTotal/40*100);
-  const d=curPct-oldPct;
-  const diffs=AXES.map((a,i)=>({name:a.name,d:answers[i]-old[i]})).filter(x=>x.d!==0).sort((x,y)=>y.d-x.d);
-  const ups=diffs.filter(x=>x.d>0).slice(0,3).map(x=>x.name+' +'+x.d).join(' · ');
-  const dns=diffs.filter(x=>x.d<0).slice(0,3).map(x=>x.name+' '+x.d).join(' · ');
-  out.innerHTML='종합: '+oldPct+'점 → '+curPct+'점 <span class="'+(d>=0?'up':'dn')+'">('+(d>=0?'+':'')+d+')</span>'+
-    (ups?'<br>개선된 축: <span class="up">'+ups+'</span>':'')+
-    (dns?'<br>내려간 축: <span class="dn">'+dns+'</span>':'')+
-    (diffs.length===0?'<br>변화 없음 — 다음 분기에 다시 재보세요.':'')+
-    '<br><span style="font-size:10.5px;color:var(--sub)">※ 자기응답 기반 참고 비교(실측 아님)·코드는 이 브라우저 안에서만 해석되고 전송되지 않습니다.</span>';
-}
 function reset(){
   document.getElementById('report').style.display='none';
   document.getElementById('survey').style.display='block';
   window.scrollTo({top:0,behavior:'smooth'});
-}
-function copyCode(){
-  const t=document.getElementById('resCode').textContent, b=document.getElementById('btnCopy');
-  const done=()=>{ b.textContent='복사됨 ✓'; setTimeout(()=>{ b.textContent='복사'; },1500); };
-  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,done); }
-  else{ try{ const r=document.createRange(); r.selectNodeContents(document.getElementById('resCode'));
-    const s=getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges(); }catch(e){} done(); }
 }
 renderQ(); refreshGov(); // 초안 자동복원 OFF(2026-07-05) — 첫 진입 시 미리 선택된 것처럼 보이는 혼란 방지·항상 빈 상태로 시작
 ['b_ind','b_size','b_aws'].forEach(id=>document.getElementById(id).addEventListener('change',saveDraft));
