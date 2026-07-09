@@ -6,7 +6,7 @@
 코드 형식(demo kr/jp 공통·2026-07-03 본사 기준 통일 = AIS2):
   AIS2|{id}|{industry|-}|{size 1-6|-}|{aws 1자|-}|{8축 idx}|{pct}|{sql_flag}|{lp_variant|-}
   축 idx: 0→0점, 1→2점, 2→3.5점, 3→5점
-  aws 1자: D 직접계약 · A 대리점경유 · 3 3개월 · 6 반년 · Y 1년 · P 1년후 · N 예정없음 · O AWS외
+  aws 1자: D 직접계약 · A 대리점경유 · 3 3개월 · 6 반년 · Y 1년 · P 1년후 · R 검토중(시기미정) · N 예정없음 · O AWS외
 
 사용:
   python scripts/roi_result_code.py "AIS2|rd-x|AUTO|3|A|20123012|49|SQL|A" [코드2 ...]
@@ -27,7 +27,7 @@ IDX = {"0": 0, "1": 2, "2": 3.5, "3": 5}
 IND = {"IT_NET", "AD", "GAME", "FOOD", "RETAIL", "ELEC", "AUTO", "ENERGY",
        "LOGI", "TRAVEL", "FIN", "CONST", "MED", "EDU", "PUBLIC", "-"}
 AWS = {"D": "direct", "A": "agent", "3": "m3", "6": "m6",
-       "Y": "y1", "P": "y1p", "N": "none_plan", "O": "other", "-": ""}
+       "Y": "y1", "P": "y1p", "R": "review", "N": "none_plan", "O": "other", "-": ""}
 HEADER = ["id", "industry", "size_band", "aws_status",
           "axis_A", "axis_B", "axis_C", "axis_D", "axis_E", "axis_F", "axis_G", "axis_H",
           "total_pct", "sql_flag", "lp_variant"]

@@ -161,6 +161,9 @@
   .intro-hook{font-size:17px;font-weight:700;line-height:1.5;color:var(--ink);margin-bottom:14px}
   .intro-hook b{color:var(--mint-700)}
   .stat-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .stat-cards.s4{grid-template-columns:1fr 1fr;margin-bottom:10px}
+  .stat-cards.s4 .lbl b{display:block;margin-bottom:2px}
+  .go-strip{background:var(--goldL);border:1.5px solid var(--gold);border-radius:10px;padding:9px 13px;font-size:13px;margin-bottom:14px;text-align:center}
   .stat-card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--mint-500);border-radius:12px;padding:14px;text-align:center;box-shadow:0 1px 3px rgba(20,70,64,.05);transition:box-shadow .15s,transform .15s}
   .stat-card:hover{box-shadow:0 4px 12px rgba(19,138,124,.12);transform:translateY(-1px)}
   .stat-card.hl{border-top-color:var(--gold);background:var(--goldL)}
@@ -290,11 +293,13 @@
         <div class="bf-taste" id="bf_taste" style="display:none"></div>
       </div>
       <div class="intro-hook">AIはもう使っている。では — <b>コストがどこに・いくら漏れているか</b>、見えていますか?</div>
-      <div class="stat-cards">
-        <div class="stat-card"><div class="num">98%</div><div class="lbl">企業がAIコスト管理を課題に</div><div class="src">FinOps Foundation 2026</div></div>
-        <div class="stat-card"><div class="num">$2.52T</div><div class="lbl">2026 世界のAI支出(急増)</div><div class="src">Gartner 2026</div></div>
-        <div class="stat-card hl"><div class="num">30秒</div><div class="lbl">無料・連絡先ゼロ — 営業電話は来ません</div><div class="src">今すぐ ↓</div></div>
+      <div class="stat-cards s4">
+        <div class="stat-card"><div class="num">98%</div><div class="lbl"><b>ほぼすべての企業がAIコスト管理を課題に</b>使うのは簡単になったのに、管理はまだ誰もできていません</div><div class="src">FinOps Foundation 2026</div></div>
+        <div class="stat-card"><div class="num">$2.52T</div><div class="lbl"><b>2026 世界のAI支出 — 急増</b>支出が大きくなるほど、漏れる金額も大きくなります</div><div class="src">Gartner 2026</div></div>
+        <div class="stat-card"><div class="num">49.7%</div><div class="lbl"><b>日本企業の生成AI活用はまだ半分</b>導入の有無より「うまく使えているか」が次の勝負どころです</div><div class="src">総務省 R7白書</div></div>
+        <div class="stat-card"><div class="num">+26%</div><div class="lbl"><b>SW開発の生産性向上の余地</b>うまく使えばこれだけ — 問題はコスト対効果の証明です</div><div class="src">Stanford AI Index 2026</div></div>
       </div>
+      <div class="go-strip">⏱ <b>30秒・無料・連絡先ゼロ</b> — 営業電話なしで、下の8問からすぐ確認できます ↓</div>
       <div class="intro-steps">
         <span class="step-chip">① 8問に回答 (30秒)</span><span class="step-arw">→</span>
         <span class="step-chip">② 8原則の弱点Top2を診断</span><span class="step-arw">→</span>
@@ -325,7 +330,7 @@
           <select id="b_size"><option value="">選択</option><option value="1">1-19名</option><option value="2">20-99名</option><option value="3">100-499名</option><option value="4">500-999名</option><option value="5">1000-9999名</option><option value="6">10,000名-</option></select>
         </label>
         <label>AWS導入状況
-          <select id="b_aws"><option value="">選択</option><option value="direct">導入済み(直接契約)</option><option value="agent">導入済み(代理店経由)</option><option value="m3">3か月以内</option><option value="m6">半年以内</option><option value="y1">1年以内</option><option value="y1p">1年後以降</option><option value="none_plan">予定していない</option><option value="other">AWS以外のパブリッククラウド利用中</option></select>
+          <select id="b_aws"><option value="">選択</option><option value="direct">導入済み(直接契約)</option><option value="agent">導入済み(代理店経由)</option><option value="m3">3か月以内</option><option value="m6">半年以内</option><option value="y1">1年以内</option><option value="y1p">1年後以降</option><option value="review">導入検討中(時期未定)</option><option value="none_plan">予定していない</option><option value="other">AWS以外のパブリッククラウド利用中</option></select>
         </label>
         <label>月のAI支出規模(任意・推定)
           <select id="b_spend"><option value="">選択</option><option value="na">把握していない</option><option value="s1">月5万円未満</option><option value="s2">月5~20万円</option><option value="s3">月20~100万円</option><option value="s4">月100万円以上</option></select>
@@ -481,7 +486,7 @@ function refreshGov(){ const el=document.getElementById('gb_rateN'); if(el) el.t
 // 本社基準コンテキスト(2026-07-03): 規模(1-6)・業種(15)・AWS導入状況(8)
 function ctx(){ return {ind:document.getElementById('b_ind').value, size:+document.getElementById('b_size').value||0, aws:document.getElementById('b_aws').value}; }
 const AWS_HOT=['direct','agent','m3','m6'];
-const AWS_WARM=['y1','y1p','other'];
+const AWS_WARM=['y1','y1p','review','other'];
 function sqlVerdict(){
   const c=ctx();
   if(!c.size||!c.aws) return {tier:'none'};
@@ -687,7 +692,7 @@ function diagnose(){
   if(!wasCached) recordDiagnosis(pct, refCode);
   // ⑤結果コード(サーバーレス蓄積): アンケート・ご相談の返信に貼り付けで匿名連携(PII 0・復号=scripts/roi_result_code.py)
   const IDX={0:'0',2:'1',3.5:'2',5:'3'};
-  const AWSC={direct:'D',agent:'A',m3:'3',m6:'6',y1:'Y',y1p:'P',none_plan:'N',other:'O'};
+  const AWSC={direct:'D',agent:'A',m3:'3',m6:'6',y1:'Y',y1p:'P',review:'R',none_plan:'N',other:'O'};
   const c=ctx();
   const resCode=['AIS2',refCode,(c.ind||'-'),(c.size||'-'),(AWSC[c.aws]||'-'),
     answers.map(v=>IDX[v]).join(''),pct,sqlVerdict().tier,

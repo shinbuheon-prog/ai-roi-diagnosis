@@ -169,6 +169,9 @@
   .intro-hook{font-size:17px;font-weight:700;line-height:1.5;color:var(--ink);margin-bottom:14px}
   .intro-hook b{color:var(--mint-700)}
   .stat-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .stat-cards.s4{grid-template-columns:1fr 1fr;margin-bottom:10px}
+  .stat-cards.s4 .lbl b{display:block;margin-bottom:2px}
+  .go-strip{background:var(--goldL);border:1.5px solid var(--gold);border-radius:10px;padding:9px 13px;font-size:13px;margin-bottom:14px;text-align:center}
   .stat-card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--mint-500);border-radius:12px;padding:14px;text-align:center;box-shadow:0 1px 3px rgba(20,70,64,.05);transition:box-shadow .15s,transform .15s}
   .stat-card:hover{box-shadow:0 4px 12px rgba(19,138,124,.12);transform:translateY(-1px)}
   .stat-card.hl{border-top-color:var(--gold);background:var(--goldL)}
@@ -298,11 +301,13 @@
         <div class="bf-taste" id="bf_taste" style="display:none"></div>
       </div>
       <div class="intro-hook">AI는 이미 쓰고 있다. 그런데 — <b>비용이 어디에·얼마나 새는지</b> 보이시나요?</div>
-      <div class="stat-cards">
-        <div class="stat-card"><div class="num">98%</div><div class="lbl">기업이 AI 비용 관리를 과제로</div><div class="src">FinOps Foundation 2026</div></div>
-        <div class="stat-card"><div class="num">$2.52T</div><div class="lbl">2026 세계 AI 지출(급증)</div><div class="src">Gartner 2026</div></div>
-        <div class="stat-card hl"><div class="num">30초</div><div class="lbl">무료·연락처 0 — 영업 전화 안 옵니다</div><div class="src">지금 바로 ↓</div></div>
+      <div class="stat-cards s4">
+        <div class="stat-card"><div class="num">98%</div><div class="lbl"><b>거의 모든 기업이 AI 비용 관리를 과제로</b>쓰기는 쉬워졌지만, 관리는 아직 아무도 못 하고 있습니다</div><div class="src">FinOps Foundation 2026</div></div>
+        <div class="stat-card"><div class="num">$2.52T</div><div class="lbl"><b>2026 세계 AI 지출 — 급증</b>지출이 커질수록, 새는 금액도 함께 커집니다</div><div class="src">Gartner 2026</div></div>
+        <div class="stat-card"><div class="num">49.7%</div><div class="lbl"><b>일본 기업 생성AI 활용은 아직 절반</b>도입 여부보다 「제대로 쓰는가」가 다음 승부처입니다</div><div class="src">총무성 R7 백서</div></div>
+        <div class="stat-card"><div class="num">+26%</div><div class="lbl"><b>SW개발 생산성 향상 여지</b>잘 쓰면 이만큼 — 문제는 비용 대비 효과의 증명입니다</div><div class="src">Stanford AI Index 2026</div></div>
       </div>
+      <div class="go-strip">⏱ <b>30초·무료·연락처 0</b> — 영업 전화 없이, 아래 8문항으로 바로 확인하세요 ↓</div>
       <div class="intro-steps">
         <span class="step-chip">① 8문항 응답 (30초)</span><span class="step-arw">→</span>
         <span class="step-chip">② 8원칙 약점 Top2 진단</span><span class="step-arw">→</span>
@@ -333,7 +338,7 @@
           <select id="b_size"><option value="">선택</option><option value="1">1-19명</option><option value="2">20-99명</option><option value="3">100-499명</option><option value="4">500-999명</option><option value="5">1000-9999명</option><option value="6">10,000명+</option></select>
         </label>
         <label>AWS 도입 상황
-          <select id="b_aws"><option value="">선택</option><option value="direct">도입완료(직접계약)</option><option value="agent">도입완료(대리점 경유)</option><option value="m3">3개월 내</option><option value="m6">반년 내</option><option value="y1">1년 내</option><option value="y1p">1년 후</option><option value="none_plan">예정 없음</option><option value="other">AWS 외 퍼블릭클라우드 이용</option></select>
+          <select id="b_aws"><option value="">선택</option><option value="direct">도입완료(직접계약)</option><option value="agent">도입완료(대리점 경유)</option><option value="m3">3개월 내</option><option value="m6">반년 내</option><option value="y1">1년 내</option><option value="y1p">1년 후</option><option value="review">도입 검토 중(시기 미정)</option><option value="none_plan">예정 없음</option><option value="other">AWS 외 퍼블릭클라우드 이용</option></select>
         </label>
         <label>월 AI 지출 규모(선택·추정)
           <select id="b_spend"><option value="">선택</option><option value="na">파악 안 됨</option><option value="s1">월 50만원 미만</option><option value="s2">월 50~200만원</option><option value="s3">월 200~1,000만원</option><option value="s4">월 1,000만원 이상</option></select>
@@ -490,7 +495,7 @@ function refreshGov(){ const el=document.getElementById('gb_rateN'); if(el) el.t
 // 본사 기준 컨텍스트(2026-07-03): 규모(1-6)·업종(15)·AWS도입상황(8)
 function ctx(){ return {ind:document.getElementById('b_ind').value, size:+document.getElementById('b_size').value||0, aws:document.getElementById('b_aws').value}; }
 const AWS_HOT=['direct','agent','m3','m6'];   // 도입완료 or 반년 내 = 핫
-const AWS_WARM=['y1','y1p','other'];          // 1년+ or AWS外(TAM) = 너처링
+const AWS_WARM=['y1','y1p','review','other']; // 1년+·검토 중(시기 미정) or AWS外(TAM) = 너처링
 function sqlVerdict(){
   const c=ctx();
   if(!c.size||!c.aws) return {tier:'none'};
@@ -711,7 +716,7 @@ function diagnose(){
   if(!wasCached) recordDiagnosis(pct, refCode);
   // ⑤결과 코드(서버리스 축적): 설문·상담 회신에 붙여넣으면 익명 연계(PII 0·복호=scripts/roi_result_code.py)
   const IDX={0:'0',2:'1',3.5:'2',5:'3'};
-  const AWSC={direct:'D',agent:'A',m3:'3',m6:'6',y1:'Y',y1p:'P',none_plan:'N',other:'O'};
+  const AWSC={direct:'D',agent:'A',m3:'3',m6:'6',y1:'Y',y1p:'P',review:'R',none_plan:'N',other:'O'};
   const c=ctx();
   const resCode=['AIS2',refCode,(c.ind||'-'),(c.size||'-'),(AWSC[c.aws]||'-'),
     answers.map(v=>IDX[v]).join(''),pct,sqlVerdict().tier,
