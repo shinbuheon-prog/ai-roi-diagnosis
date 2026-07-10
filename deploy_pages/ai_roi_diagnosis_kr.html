@@ -410,6 +410,9 @@
         <div class="axis-list" id="axisList"></div>
       </div>
     </details>
+    <!-- 인쇄(PDF)에서만 보이는 사내 공유용 구성: 화면의 접이식(레이더)·첫 화면 업종 벤치는 인쇄 제외라 별도 합성 -->
+    <div class="print-only" id="printAxes" style="margin-top:12px;border:1px solid #ddd;border-radius:8px;padding:8px 12px;page-break-inside:avoid"></div>
+    <div class="print-only" id="printBench" style="margin-top:8px;border:1px solid #ddd;border-radius:8px;padding:8px 12px;page-break-inside:avoid"></div>
 
     <div class="mbench">
       <h3>📊 시장과 비교하면 <span class="mb-tag">공개 리서치 기준</span></h3>
@@ -477,6 +480,8 @@
 
 <script>
 // 8축 = CG 8원칙. 각 질문 옵션에 점수(0,2,3.5,5)
+// 진입 화면용 평이 렌즈 라벨(고객 언어) — 정식 축 명칭은 결과 상세(레이더)에 유지
+const LENS_PLAIN={A:'비용 가시화',B:'건당 비용',C:'우선순위',D:'모델 비교',E:'경량 기본',F:'위험 분리',G:'모델 교체',H:'회사 규칙'};
 const AXES = [
   {k:"A", name:"지출 분해", d:"AI 비용이 어디에 얼마 쓰이는지 보이나요?", q:"AI 비용을 어떻게 파악하나요?",
    o:[["전혀 측정 안 함",0],["월 총액만 봄",2],["작업/팀별 분해",3.5],["작업×성공률까지 분해",5]],
@@ -663,6 +668,25 @@ function diagnose(){
     const lo = answers[i]<=2;
     return `<div class="axis-item"><span>${a.k}. ${a.name}</span><span class="${lo?'lo':''}"><b>${answers[i]}</b>/5</span><div class="axis-d">${a.d}</div></div>`;
   }).join('');
+
+  // 인쇄(PDF) 1장 사내 공유용: 8개 항목 점수 + 업종 활용 패턴을 인쇄 전용으로 합성(화면 접이식·첫 화면 벤치는 인쇄 제외)
+  const paEl=document.getElementById('printAxes');
+  if(paEl){
+    paEl.innerHTML='<div style="font-size:12.5px;font-weight:800;margin-bottom:5px">📊 8개 항목 점수 — 상세 데이터</div>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 16px">'+AXES.map((a,i)=>
+        `<div style="font-size:10px;line-height:1.45;display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #ddd;padding:3px 0"><span><b>${a.k}. ${a.name}</b> — ${a.d}</span><b style="white-space:nowrap">${answers[i]}/5</b></div>`).join('')+'</div>';
+  }
+  const pbEl=document.getElementById('printBench');
+  if(pbEl){
+    const bi=document.getElementById('b_ind');
+    const bm=(typeof BF_MAP!=='undefined'&&bi)?BF_MAP[bi.value]:null;
+    if(bm){
+      pbEl.style.removeProperty('display');
+      pbEl.innerHTML='<div style="font-size:12.5px;font-weight:800;margin-bottom:5px">🏭 업종 활용 패턴 — '+bi.options[bi.selectedIndex].text+' <span style="font-weight:400;font-size:9.5px;color:#777">(공개 리서치 기반 일반 경향·📐)</span></div>'+
+        '<div style="font-size:10px;line-height:1.5;margin-bottom:4px"><b>많이 쓰는 활용</b>: '+bm.use.join(' · ')+'</div>'+
+        bm.ins.map(([k,t],i)=>`<div style="font-size:10px;line-height:1.5;padding:2px 0">${i===0?'★':'·'} ${t} <span style="font-size:9px;color:#8a6d0e">[${LENS_PLAIN[k]||k}]</span></div>`).join('');
+    } else { pbEl.innerHTML=''; pbEl.style.display='none'; }
+  }
 
   // 누수 금액 환산 훅(📐·자기응답·표시 전용 — 결과 코드에 미포함·단정 금지)
   const lh=document.getElementById('leakHook');
@@ -860,9 +884,9 @@ const BF_MAP = {
     document.getElementById('bf_use').innerHTML='<span class="lbl">✅ 많이 쓰는 활용</span>'+m.use.map(u=>`<span class="bf-chip">${u}</span>`).join('');
     document.getElementById('bf_ins').innerHTML=m.ins.map(([k,t],i)=>{
       const a=axMap[k];
-      return `<li${i===0?' class="top"':''}><span class="bf-ins-h">${i===0?'<span class="bf-top-tag">가장 자주 거론</span>':''}<span class="bf-tag">${a?a.name:k}</span></span><span>${t}</span></li>`; }).join('');
-    // 진단 없이 가져가기(상시 펼침): 체크 3항 ↔ 위 렌즈 1:1 매핑(연락처 0·복사 가능)
-    const tkRows=m.ins.map(([k])=>{const a=axMap[k];return {q:(a?a.d:k),lens:(a?a.name:k)};});
+      return `<li${i===0?' class="top"':''}><span class="bf-ins-h">${i===0?'<span class="bf-top-tag">가장 자주 거론</span>':''}<span class="bf-tag">${LENS_PLAIN[k]||(a?a.name:k)}</span></span><span>${t}</span></li>`; }).join('');
+    // 진단 없이 가져가기(상시 펼침): 체크 3항 ↔ 위 렌즈 1:1 매핑(연락처 0·복사 가능·칩=평이 라벨)
+    const tkRows=m.ins.map(([k])=>{const a=axMap[k];return {q:(a?a.d:k),lens:(LENS_PLAIN[k]||(a?a.name:k))};});
     document.getElementById('bf_check').innerHTML=
       '<div class="bc-h">📋 진단 없이 가져가기 — 업종 점검 체크 3항<button type="button" class="tk-copy" id="tk_copy">복사</button></div>'+
       '<div class="bc-sub">이 업종에서 자주 거론되는 점검 포인트 — 각 체크는 위 렌즈와 1:1 대응합니다. 사내 회람용으로 복사하세요.</div>'+
