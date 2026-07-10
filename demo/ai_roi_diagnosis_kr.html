@@ -434,15 +434,15 @@
         <div class="arch-warn">⚠️ <b>현 무료 데모 = Tier-0 경량 룰(자기응답 기반)</b>입니다. 아래는 <b>실 진단(Tier-1)의 8팀 아키텍처 설계</b> — 게이트 통과 후 순차 제공되며, <b>이 데모에서 8팀이 실행되지는 않습니다</b>(과장 방지).</div>
         <div class="arch-flow">
           <span class="step">입력(30초·PII 0)</span><span class="arw">→</span>
-          <span class="step">F 예외라우팅: 저위험 1콜 / 고위험 8팀 승급</span><span class="arw">→</span>
+          <span class="step">F 위험 분리: 저위험 1콜 / 고위험 8팀 승급</span><span class="arw">→</span>
           <span class="step">8팀 병렬(A~H)</span><span class="arw">→</span>
           <span class="step">부대표 취합·교차검증</span><span class="arw">→</span>
           <span class="step">H 런타임 예산 게이트</span><span class="arw">→</span>
           <span class="step">리포트</span>
         </div>
         <div class="arch-teams">
-          <div class="tm">A 지출분해</div><div class="tm">B 작업단위</div><div class="tm">C 집중점</div><div class="tm">D 벤치</div>
-          <div class="tm">E 기본값</div><div class="tm">F 예외라우팅</div><div class="tm">G 재가격화</div><div class="tm">H 중앙게이트</div>
+          <div class="tm">A 비용 가시화</div><div class="tm">B 건당 비용</div><div class="tm">C 우선순위</div><div class="tm">D 모델 비교</div>
+          <div class="tm">E 경량 기본</div><div class="tm">F 위험 분리</div><div class="tm">G 모델 교체</div><div class="tm">H 회사 규칙</div>
         </div>
         <div class="arch-adv"><b>왜 8팀(멀티에이전트)인가</b> — ① <b>축별 전문성</b>: 각 팀이 자기 축만 깊게 · ② <b>메타 패턴 수렴</b>: 서로 모르고 채점해도 「실행 인프라 高·실측 低」로 일치(단 축별 독립 검증은 <b>적대적 검증자 추가 후</b>·게이트) · ③ <b>교차 이슈 자동 발견</b>: 병렬 팀이 축 경계 충돌을 드러냄 · ④ <b>경제성</b>: 저위험은 1콜, 고위험만 8팀 승급(비용 통제). 단가·정확도는 실 진단(게이트) 후 실측.</div>
         <div class="arch-adv" style="margin-top:6px">🏛 이 구조(인간 조향 → 오케스트레이션 → 에이전트 실행)는 <b>글로벌 컨설팅이 제시하는 AI-native 운영 모델</b>과 동형입니다 — 인간 개입 수준 3단계(인간 주도/Human-in-the-loop/완전 에이전틱)로 위험도에 맞춰 라우팅. 수백 에이전트 시대의 <b>거버넌스(책임·권한·감사)</b>가 8원칙 H·F가 겨냥하는 지점입니다.</div>
@@ -474,13 +474,13 @@
   </section>
 
   <footer>
-    8원칙 = AI 비용 거버넌스(지출분해·작업단위·집중점·벤치·기본값·예외라우팅·재가격화·중앙게이트). 무료 입구는 경량 디폴트·캐시(원칙 G)·일일 한도(원칙 H)·진성 게이트(SQL)를 클라이언트에서 시연 — 비용 누수·무차별 핸드오프 차단. 진단 정확도·ROI 추정치·수요는 데모 샘플(📐), 실 진단(Tier-1)은 <b>8원칙 각 축(A~H) 전문 AI 에이전트 8팀 + 교차벤더(Codex) 검증</b>으로 수행하는 <b>설계</b>입니다(게이트 통과 후 순차 제공·현 데모는 Tier-0 룰 기반). 본 진단은 의사결정 보조(추정치)입니다 — 실행 전 실제 청구서·사용 로그 검증, 고위험 결정은 인간 검토를 권장합니다. — 2026-06-29 PoC v1.1(내부용)
+    8원칙 = AI 비용 거버넌스 A~H(정식 명칭은 상단 「8원칙을 스스로 적용합니다」 접이식 참조). 무료 입구는 경량 디폴트·캐시(원칙 G)·일일 한도(원칙 H)·진성 게이트(SQL)를 클라이언트에서 시연 — 비용 누수·무차별 핸드오프 차단. 진단 정확도·ROI 추정치·수요는 데모 샘플(📐), 실 진단(Tier-1)은 <b>8원칙 각 축(A~H) 전문 AI 에이전트 8팀 + 교차벤더(Codex) 검증</b>으로 수행하는 <b>설계</b>입니다(게이트 통과 후 순차 제공·현 데모는 Tier-0 룰 기반). 본 진단은 의사결정 보조(추정치)입니다 — 실행 전 실제 청구서·사용 로그 검증, 고위험 결정은 인간 검토를 권장합니다. — 2026-06-29 PoC v1.1(내부용)
   </footer>
 </div>
 
 <script>
 // 8축 = CG 8원칙. 각 질문 옵션에 점수(0,2,3.5,5)
-// 진입 화면용 평이 렌즈 라벨(고객 언어) — 정식 축 명칭은 결과 상세(레이더)에 유지
+// 평이 렌즈 라벨(고객 언어) — 정식 축 명칭 노출은 8원칙 legend(접이식) 한 곳만 허용(계약·Codex v7-7)
 const LENS_PLAIN={A:'비용 가시화',B:'건당 비용',C:'우선순위',D:'모델 비교',E:'경량 기본',F:'위험 분리',G:'모델 교체',H:'회사 규칙'};
 const AXES = [
   {k:"A", name:"지출 분해", d:"AI 비용이 어디에 얼마 쓰이는지 보이나요?", q:"AI 비용을 어떻게 파악하나요?",
