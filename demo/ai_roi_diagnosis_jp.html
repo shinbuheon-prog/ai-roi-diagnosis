@@ -554,7 +554,7 @@ function renderQ(){
   const c = document.getElementById('questions');
   c.innerHTML = AXES.map((a,i)=>`
     <div class="q">
-      <div class="axis">${a.k}. ${a.name}</div>
+      <div class="axis">${a.k}. ${LENS_PLAIN[a.k]||a.name}</div>
       <div class="qt">${a.q}</div>
       <div class="opts" data-qi="${i}">
         ${a.o.map((o,j)=>`<label class="opt" onclick="pick(${i},${j},${o[1]},this)"><input type="radio" name="q${i}">${o[0]}</label>`).join('')}
@@ -649,7 +649,7 @@ function diagnose(){
   drawRadar(answers);
   document.getElementById('axisList').innerHTML = AXES.map((a,i)=>{
     const lo = answers[i]<=2;
-    return `<div class="axis-item"><span>${a.k}. ${a.name}</span><span class="${lo?'lo':''}"><b>${answers[i]}</b>/5</span><div class="axis-d">${a.d}</div></div>`;
+    return `<div class="axis-item"><span>${a.k}. ${LENS_PLAIN[a.k]||a.name}</span><span class="${lo?'lo':''}"><b>${answers[i]}</b>/5</span><div class="axis-d">${a.d}</div></div>`;
   }).join('');
 
   // 印刷(PDF)1枚 社内共有用: 8項目スコア + 業種の活用パターンを印刷専用に合成(画面の折りたたみ・入口ベンチは印刷対象外)
@@ -657,7 +657,7 @@ function diagnose(){
   if(paEl){
     paEl.innerHTML='<div style="font-size:12.5px;font-weight:800;margin-bottom:5px">📊 8項目スコア — 詳細データ</div>'+
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 16px">'+AXES.map((a,i)=>
-        `<div style="font-size:10px;line-height:1.45;display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #ddd;padding:3px 0"><span><b>${a.k}. ${a.name}</b> — ${a.d}</span><b style="white-space:nowrap">${answers[i]}/5</b></div>`).join('')+'</div>';
+        `<div style="font-size:10px;line-height:1.45;display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #ddd;padding:3px 0"><span><b>${a.k}. ${LENS_PLAIN[a.k]||a.name}</b> — ${a.d}</span><b style="white-space:nowrap">${answers[i]}/5</b></div>`).join('')+'</div>';
   }
   const pbEl=document.getElementById('printBench');
   if(pbEl){
@@ -719,16 +719,16 @@ function diagnose(){
     const MARKET_WALL=['B','C','H'];
     const myWeak=weakest.map(x=>x.a.k);
     const overlap=myWeak.filter(k=>MARKET_WALL.includes(k));
-    const axName=k=>{const a=AXES.find(x=>x.k===k);return a?a.name:k;};
+    const axName=k=>{if(LENS_PLAIN[k])return LENS_PLAIN[k];const a=AXES.find(x=>x.k===k);return a?a.name:k;};
     document.getElementById('mbLens').innerHTML =
       `<div class="mb-my">御社の弱いところ Top3: <b>${myWeak.map(k=>axName(k)).join(' · ')}</b></div>`+
-      `<div class="mb-mkt">市場の多くの企業がつまずくところ: <b>作業単位(成果を1件あたりコストで測る) · 集中点(効果の大きい業務から) · 中央ゲート(会社レベルの利用ルール)</b> — 要するに「AIにどこにいくら使い、いくら稼げているのか、誰も測れていない」ことが共通の壁です(公開リサーチ解釈)。</div>`+
+      `<div class="mb-mkt">市場の多くの企業がつまずくところ: <b>1件あたりコスト(成果を1件単位で測る) · 優先順位(効果の大きい業務から使う) · 全社ルール(会社レベルの利用ルール)</b> — 要するに「AIにどこにいくら使い、いくら稼げているのか、誰も測れていない」ことが共通の壁です(公開リサーチ解釈)。</div>`+
       `<div class="mb-cmp">${overlap.length
         ? '→ 御社も市場の多くの企業と同じところ('+overlap.map(k=>axName(k)).join('·')+')でつまずいています。よくある壁だからこそ解決策も定型化されており、構造から整えると改善が早いです。'
         : '→ 御社の弱点は市場の共通の壁とは違うところにあります。他社が見落としがちな、御社固有の改善チャンスです。'}</div>`;
   })();
   document.getElementById('todoList').innerHTML = weakest.map((x,i)=>
-    `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">なぜ: ${PLAIN[x.a.k].why}</div></div></div>`).join('');
+    `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${LENS_PLAIN[x.a.k]||x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">なぜ: ${PLAIN[x.a.k].why}</div></div></div>`).join('');
   document.getElementById('roiNote').innerHTML =
     `📈 <b>ROI改善余地(📐仮説)</b>: 弱軸 ${weakest.length}個を8原則で補強すると、AIコスト効率・出力品質に改善余地(現 ${pct}点 → 目標 85点+)。※本結果は30秒の<b>構造化セルフ診断</b>(自己回答ベース・実コスト分析ではありません) — 実測はコスト台帳・正解セット検証後に確定。`;
   const refCode=uid();

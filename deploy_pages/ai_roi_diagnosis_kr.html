@@ -563,7 +563,7 @@ function renderQ(){
   const c = document.getElementById('questions');
   c.innerHTML = AXES.map((a,i)=>`
     <div class="q">
-      <div class="axis">${a.k}. ${a.name}</div>
+      <div class="axis">${a.k}. ${LENS_PLAIN[a.k]||a.name}</div>
       <div class="qt">${a.q}</div>
       <div class="opts" data-qi="${i}">
         ${a.o.map((o,j)=>`<label class="opt" onclick="pick(${i},${j},${o[1]},this)"><input type="radio" name="q${i}">${o[0]}</label>`).join('')}
@@ -666,7 +666,7 @@ function diagnose(){
 
   document.getElementById('axisList').innerHTML = AXES.map((a,i)=>{
     const lo = answers[i]<=2;
-    return `<div class="axis-item"><span>${a.k}. ${a.name}</span><span class="${lo?'lo':''}"><b>${answers[i]}</b>/5</span><div class="axis-d">${a.d}</div></div>`;
+    return `<div class="axis-item"><span>${a.k}. ${LENS_PLAIN[a.k]||a.name}</span><span class="${lo?'lo':''}"><b>${answers[i]}</b>/5</span><div class="axis-d">${a.d}</div></div>`;
   }).join('');
 
   // 인쇄(PDF) 1장 사내 공유용: 8개 항목 점수 + 업종 활용 패턴을 인쇄 전용으로 합성(화면 접이식·첫 화면 벤치는 인쇄 제외)
@@ -674,7 +674,7 @@ function diagnose(){
   if(paEl){
     paEl.innerHTML='<div style="font-size:12.5px;font-weight:800;margin-bottom:5px">📊 8개 항목 점수 — 상세 데이터</div>'+
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 16px">'+AXES.map((a,i)=>
-        `<div style="font-size:10px;line-height:1.45;display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #ddd;padding:3px 0"><span><b>${a.k}. ${a.name}</b> — ${a.d}</span><b style="white-space:nowrap">${answers[i]}/5</b></div>`).join('')+'</div>';
+        `<div style="font-size:10px;line-height:1.45;display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #ddd;padding:3px 0"><span><b>${a.k}. ${LENS_PLAIN[a.k]||a.name}</b> — ${a.d}</span><b style="white-space:nowrap">${answers[i]}/5</b></div>`).join('')+'</div>';
   }
   const pbEl=document.getElementById('printBench');
   if(pbEl){
@@ -733,16 +733,16 @@ function diagnose(){
   const weakest = AXES.map((a,i)=>({a,s:answers[i]})).sort((x,y)=>x.s-y.s).slice(0,3);
   const whenLabel=['지금','다음','그다음'];
   document.getElementById('todoList').innerHTML = weakest.map((x,i)=>
-    `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">왜: ${PLAIN[x.a.k].why}</div></div></div>`).join('');
+    `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${LENS_PLAIN[x.a.k]||x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">왜: ${PLAIN[x.a.k].why}</div></div></div>`).join('');
 
   // 시장 벤치 대비 — 개인 약점축 vs 시장 공통 벽(공개 리서치 해석)
   const MARKET_WALL=['B','C','H'];
   const myWeak=weakest.map(x=>x.a.k);
   const overlap=myWeak.filter(k=>MARKET_WALL.includes(k));
-  const axName=k=>{const a=AXES.find(x=>x.k===k);return a?a.name:k;};
+  const axName=k=>{if(LENS_PLAIN[k])return LENS_PLAIN[k];const a=AXES.find(x=>x.k===k);return a?a.name:k;};
   document.getElementById('mbLens').innerHTML =
     `<div class="mb-my">우리 회사가 약한 부분 Top3: <b>${myWeak.map(k=>axName(k)).join(' · ')}</b></div>`+
-    `<div class="mb-mkt">시장의 많은 기업이 막히는 곳: <b>작업 단위(성과를 건당 비용으로 재기) · 집중점(효과 큰 업무부터) · 중앙 게이트(회사 차원 사용 규칙)</b> — 요컨대 「AI에 어디에 얼마 쓰고 얼마 벌어오는지 아무도 측정하지 못하는 것」이 공통 벽입니다(공개 리서치 해석).</div>`+
+    `<div class="mb-mkt">시장의 많은 기업이 막히는 곳: <b>건당 비용(성과를 1건당 비용으로 재는 것) · 우선순위(효과 큰 업무부터 쓰는 것) · 회사 규칙(회사 차원의 사용 규칙)</b> — 요컨대 「AI에 어디에 얼마 쓰고 얼마 벌어오는지 아무도 측정하지 못하는 것」이 공통 벽입니다(공개 리서치 해석).</div>`+
     `<div class="mb-cmp">${overlap.length
       ? '→ 우리 회사도 시장의 많은 기업과 같은 곳('+overlap.map(k=>axName(k)).join('·')+')에서 막혀 있습니다. 흔한 벽인 만큼 해법도 정형화되어 있어, 구조부터 잡으면 개선이 빠릅니다.'
       : '→ 우리 회사의 약점은 시장 공통 벽과는 다른 지점입니다. 남들이 놓치기 쉬운, 우리 회사 고유의 개선 기회입니다.'}</div>`;
