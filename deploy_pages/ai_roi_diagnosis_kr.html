@@ -218,11 +218,21 @@
   .bf-use .lbl{font-size:11.5px;color:var(--sub);font-weight:700}
   .bf-chip{background:#fff;border:1px solid var(--mint-300);color:var(--mint-700);font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:20px}
   .bf-lbl{font-size:11.5px;color:var(--sub);font-weight:700;margin-bottom:5px}
-  .bf-ins{list-style:none;margin:0 0 9px;padding:0;display:flex;flex-direction:column;gap:6px}
-  .bf-ins li{font-size:12.5px;color:var(--ink);line-height:1.6;padding:8px 11px;background:var(--mint-50);border-left:3px solid var(--mint-300);border-radius:7px}
-  .bf-ins li.top{background:var(--goldL);border-left:4px solid var(--gold);font-weight:600}
-  .bf-ins li.top .bf-top-tag{display:inline-block;background:var(--gold);color:#fff;font-size:10px;font-weight:800;padding:1px 8px;border-radius:10px;margin-right:6px;vertical-align:1px}
+  .bf-ins{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .bf-ins li{font-size:12px;color:var(--ink);line-height:1.6;padding:10px 12px;background:#fff;border:1px solid var(--mint-100);border-top:3px solid var(--mint-300);border-radius:10px;display:flex;flex-direction:column;gap:7px}
+  .bf-ins li.top{background:var(--goldL);border-color:var(--gold);font-weight:600}
+  .bf-ins .bf-ins-h{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .bf-ins .bf-top-tag{display:inline-block;background:var(--gold);color:#fff;font-size:10px;font-weight:800;padding:1px 8px;border-radius:10px}
   .bf-tag{display:inline-block;background:var(--goldL);border:1px solid var(--gold);color:#8a6d0e;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:12px;margin-left:5px;white-space:nowrap;vertical-align:1px}
+  .bf-ins-h .bf-tag,.bc-row .bf-tag{margin-left:0;vertical-align:0}
+  @media(max-width:640px){.bf-ins{grid-template-columns:1fr}}
+  /* 진단 없이 가져가기 — 상시 펼침·체크↔렌즈 1:1 매핑 */
+  .bf-check{background:#fff;border:1px solid var(--mint-100);border-radius:10px;padding:10px 13px;margin-bottom:10px}
+  .bf-check .bc-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--ink)}
+  .bf-check .bc-h .tk-copy{margin-left:auto}
+  .bf-check .bc-sub{font-size:10.5px;color:var(--sub);margin:3px 0 5px}
+  .bf-check .bc-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:12.5px;line-height:1.5}
+  .bf-check .bc-row:last-child{border-bottom:none;padding-bottom:2px}
   .bf-you{font-size:11.5px;color:var(--mint-700);background:var(--mint-50);border-radius:7px;padding:7px 9px;margin-bottom:9px;line-height:1.5}
   .bf-samp{font-size:11px;color:var(--sub);background:#f4f6f6;border-radius:7px;padding:7px 9px;margin-bottom:10px;line-height:1.5}
   .bf-cta{display:inline-block;background:var(--mint-600);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:9px;cursor:pointer;border:none}
@@ -236,8 +246,8 @@
   .bf-taste .topt{font-size:12px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--mint-50)}
   .bf-taste .topt:hover{border-color:var(--mint-500)}
   .bf-taste .tfb{margin-top:9px;font-size:12.5px;line-height:1.6;background:var(--goldL);border-radius:8px;padding:9px 11px}
-  .bf-take{font-size:12.5px;line-height:1.8;padding:10px 14px}
-  .bf-take .tk-copy{margin-left:8px;font-size:11px;padding:3px 10px;border-radius:8px;border:1px solid var(--mint-300);background:#fff;color:var(--mint-700);cursor:pointer}
+  .tk-copy{font-size:11px;padding:3px 10px;border-radius:8px;border:1px solid var(--mint-300);background:#fff;color:var(--mint-700);cursor:pointer}
+  .tk-copy:hover{background:var(--mint-50)}
   .bf-more{font-size:11.5px;color:var(--sub);margin-top:10px}
   .bf-more a{color:var(--mint-700);font-weight:600}
   /* 답변 2×2 그리드 (여백 축소·임팩트) */
@@ -306,17 +316,14 @@
           <div class="bf-use" id="bf_use"></div>
           <div class="bf-lbl">💸 비용 관점 — 30초 진단이 보는 렌즈</div>
           <ul class="bf-ins" id="bf_ins"></ul>
+          <div class="bf-check" id="bf_check"></div>
           <div class="bf-you">💡 <b>당신 회사는 다를 수 있습니다</b> — 위는 업종의 일반 경향일 뿐, 8원칙 어느 축이든 열려 있습니다. <b>실제로 어디가 걸리는지는 30초 진단으로</b> 확인하세요.</div>
           <div class="bf-samp">📐 위 내용은 <b>공개 리서치·업계 관찰 기반의 일반 경향</b>입니다(우리 실측·고정 정답 아님). 진단 데이터가 쌓일수록 <b>실제 기업들의 익명 비교 벤치로 발전</b>합니다.</div>
           <div class="bf-actions">
             <button type="button" class="bf-cta" id="bf_cta">우리 회사는 실제로? 30초 진단 ↓</button>
             <button type="button" class="bf-ghost" id="bf_taste_btn">🤏 일단 1문항만 (3초)</button>
-            <button type="button" class="bf-ghost" id="bf_share">🔗 이 업종 벤치 공유</button>
+            <button type="button" class="bf-ghost" id="bf_share">🔗 이 업종 벤치마크 공유</button>
           </div>
-          <details class="dogfold" style="margin-top:10px">
-            <summary>📋 진단 없이 가져가기 — 우리 업종 점검 체크 3항</summary>
-            <div class="bf-take" id="bf_take"></div>
-          </details>
           <div class="bf-more">🎓 더 깊게 보려면: <a href="https://classmethod.jp/seminar/" target="_blank" rel="noopener">클래스메소드 세미나(일본어)</a> · <a href="https://dev.classmethod.jp/" target="_blank" rel="noopener">DevIO 기술블로그(일본어)</a> — 연락처가 필요한 안내는 이쪽 채널에서만 이뤄집니다.</div>
         </div>
         <div class="bf-taste" id="bf_taste" style="display:none"></div>
@@ -853,12 +860,15 @@ const BF_MAP = {
     document.getElementById('bf_use').innerHTML='<span class="lbl">✅ 많이 쓰는 활용</span>'+m.use.map(u=>`<span class="bf-chip">${u}</span>`).join('');
     document.getElementById('bf_ins').innerHTML=m.ins.map(([k,t],i)=>{
       const a=axMap[k];
-      return `<li${i===0?' class="top"':''}>${i===0?'<span class="bf-top-tag">가장 자주 거론</span>':''}${t} <span class="bf-tag">${a?a.name:k}</span></li>`; }).join('');
-    // 진단 없이 가져가기: 업종 3축의 평이 질문(d) = 점검 체크(연락처 0·복사 가능)
-    const tkItems=m.ins.map(([k])=>'☐ '+(axMap[k]?axMap[k].d:k));
-    document.getElementById('bf_take').innerHTML='이 업종에서 자주 거론되는 점검 포인트 — 사내 회람용으로 복사하세요.<button type="button" class="tk-copy" id="tk_copy">복사</button><div style="margin-top:6px">'+tkItems.join('<br>')+'</div>';
+      return `<li${i===0?' class="top"':''}><span class="bf-ins-h">${i===0?'<span class="bf-top-tag">가장 자주 거론</span>':''}<span class="bf-tag">${a?a.name:k}</span></span><span>${t}</span></li>`; }).join('');
+    // 진단 없이 가져가기(상시 펼침): 체크 3항 ↔ 위 렌즈 1:1 매핑(연락처 0·복사 가능)
+    const tkRows=m.ins.map(([k])=>{const a=axMap[k];return {q:(a?a.d:k),lens:(a?a.name:k)};});
+    document.getElementById('bf_check').innerHTML=
+      '<div class="bc-h">📋 진단 없이 가져가기 — 업종 점검 체크 3항<button type="button" class="tk-copy" id="tk_copy">복사</button></div>'+
+      '<div class="bc-sub">이 업종에서 자주 거론되는 점검 포인트 — 각 체크는 위 렌즈와 1:1 대응합니다. 사내 회람용으로 복사하세요.</div>'+
+      tkRows.map(r=>`<div class="bc-row"><span>☐ ${r.q}</span><span class="bf-tag">${r.lens}</span></div>`).join('');
     document.getElementById('tk_copy').onclick=function(){
-      const txt='[AI 비용 점검 체크 — '+sel.options[sel.selectedIndex].text+']\n'+tkItems.join('\n')+'\n(30초 자가진단: '+location.origin+location.pathname+'?ind='+sel.value+')';
+      const txt='[AI 비용 점검 체크 — '+sel.options[sel.selectedIndex].text+']\n'+tkRows.map(r=>'☐ '+r.q+'  (렌즈: '+r.lens+')').join('\n')+'\n(30초 자가진단: '+location.origin+location.pathname+'?ind='+sel.value+')';
       const b=this;
       (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1600);}).catch(()=>{prompt('아래 내용을 복사하세요',txt);});
     };
@@ -876,7 +886,7 @@ const BF_MAP = {
     const v=new URLSearchParams(location.search).get('v');
     const url=location.origin+location.pathname+'?ind='+sel.value+(v?'&v='+encodeURIComponent(v):'');
     const b=this;
-    (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='🔗 이 업종 벤치 공유',1600);}).catch(()=>{prompt('아래 URL을 복사하세요',url);});
+    (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='🔗 이 업종 벤치마크 공유',1600);}).catch(()=>{prompt('아래 URL을 복사하세요',url);});
   });
   // 1문항 맛보기: 심리 장벽 30초→3초(문간에 발 들이기)·답은 Q1에 이월
   const TASTE_FB=[

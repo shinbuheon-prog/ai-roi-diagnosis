@@ -210,11 +210,21 @@
   .bf-use .lbl{font-size:11.5px;color:var(--sub);font-weight:700}
   .bf-chip{background:#fff;border:1px solid var(--mint-300);color:var(--mint-700);font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:20px}
   .bf-lbl{font-size:11.5px;color:var(--sub);font-weight:700;margin-bottom:5px}
-  .bf-ins{list-style:none;margin:0 0 9px;padding:0;display:flex;flex-direction:column;gap:6px}
-  .bf-ins li{font-size:12.5px;color:var(--ink);line-height:1.6;padding:8px 11px;background:var(--mint-50);border-left:3px solid var(--mint-300);border-radius:7px}
-  .bf-ins li.top{background:var(--goldL);border-left:4px solid var(--gold);font-weight:600}
-  .bf-ins li.top .bf-top-tag{display:inline-block;background:var(--gold);color:#fff;font-size:10px;font-weight:800;padding:1px 8px;border-radius:10px;margin-right:6px;vertical-align:1px}
+  .bf-ins{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .bf-ins li{font-size:12px;color:var(--ink);line-height:1.6;padding:10px 12px;background:#fff;border:1px solid var(--mint-100);border-top:3px solid var(--mint-300);border-radius:10px;display:flex;flex-direction:column;gap:7px}
+  .bf-ins li.top{background:var(--goldL);border-color:var(--gold);font-weight:600}
+  .bf-ins .bf-ins-h{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .bf-ins .bf-top-tag{display:inline-block;background:var(--gold);color:#fff;font-size:10px;font-weight:800;padding:1px 8px;border-radius:10px}
   .bf-tag{display:inline-block;background:var(--goldL);border:1px solid var(--gold);color:#8a6d0e;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:12px;margin-left:5px;white-space:nowrap;vertical-align:1px}
+  .bf-ins-h .bf-tag,.bc-row .bf-tag{margin-left:0;vertical-align:0}
+  @media(max-width:640px){.bf-ins{grid-template-columns:1fr}}
+  /* 診断なしで持ち帰る — 常時展開・チェック↔レンズ 1:1 マッピング */
+  .bf-check{background:#fff;border:1px solid var(--mint-100);border-radius:10px;padding:10px 13px;margin-bottom:10px}
+  .bf-check .bc-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--ink)}
+  .bf-check .bc-h .tk-copy{margin-left:auto}
+  .bf-check .bc-sub{font-size:10.5px;color:var(--sub);margin:3px 0 5px}
+  .bf-check .bc-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:12.5px;line-height:1.5}
+  .bf-check .bc-row:last-child{border-bottom:none;padding-bottom:2px}
   .bf-you{font-size:11.5px;color:var(--mint-700);background:var(--mint-50);border-radius:7px;padding:7px 9px;margin-bottom:9px;line-height:1.5}
   .bf-samp{font-size:11px;color:var(--sub);background:#f4f6f6;border-radius:7px;padding:7px 9px;margin-bottom:10px;line-height:1.5}
   .bf-cta{display:inline-block;background:var(--mint-600);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:9px;cursor:pointer;border:none}
@@ -228,8 +238,8 @@
   .bf-taste .topt{font-size:12px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--mint-50)}
   .bf-taste .topt:hover{border-color:var(--mint-500)}
   .bf-taste .tfb{margin-top:9px;font-size:12.5px;line-height:1.6;background:var(--goldL);border-radius:8px;padding:9px 11px}
-  .bf-take{font-size:12.5px;line-height:1.8;padding:10px 14px}
-  .bf-take .tk-copy{margin-left:8px;font-size:11px;padding:3px 10px;border-radius:8px;border:1px solid var(--mint-300);background:#fff;color:var(--mint-700);cursor:pointer}
+  .tk-copy{font-size:11px;padding:3px 10px;border-radius:8px;border:1px solid var(--mint-300);background:#fff;color:var(--mint-700);cursor:pointer}
+  .tk-copy:hover{background:var(--mint-50)}
   .bf-more{font-size:11.5px;color:var(--sub);margin-top:10px}
   .bf-more a{color:var(--mint-700);font-weight:600}
   /* 回答 2×2 グリッド (余白圧縮・インパクト) */
@@ -298,17 +308,14 @@
           <div class="bf-use" id="bf_use"></div>
           <div class="bf-lbl">💸 コスト視点 — 30秒診断が見るレンズ</div>
           <ul class="bf-ins" id="bf_ins"></ul>
+          <div class="bf-check" id="bf_check"></div>
           <div class="bf-you">💡 <b>御社は違うかもしれません</b> — 上記は業種の一般的な傾向にすぎず、8原則どの軸も開かれています。<b>実際どこが引っかかるかは30秒診断で</b>ご確認ください。</div>
           <div class="bf-samp">📐 上記は<b>公開リサーチ・業界観察ベースの一般傾向</b>です(当社実測・固定の正解ではありません)。診断データが貯まるほど、<b>実際の企業の匿名比較ベンチへ発展</b>します。</div>
           <div class="bf-actions">
             <button type="button" class="bf-cta" id="bf_cta">御社は実際どう? 30秒診断 ↓</button>
             <button type="button" class="bf-ghost" id="bf_taste_btn">🤏 まず1問だけ (3秒)</button>
-            <button type="button" class="bf-ghost" id="bf_share">🔗 この業種ベンチを共有</button>
+            <button type="button" class="bf-ghost" id="bf_share">🔗 この業種ベンチマークを共有</button>
           </div>
-          <details class="dogfold" style="margin-top:10px">
-            <summary>📋 診断なしで持ち帰る — 業種の点検チェック3項</summary>
-            <div class="bf-take" id="bf_take"></div>
-          </details>
           <div class="bf-more">🎓 さらに深く: <a href="https://classmethod.jp/seminar/" target="_blank" rel="noopener">クラスメソッド セミナー</a> · <a href="https://dev.classmethod.jp/" target="_blank" rel="noopener">DevelopersIO</a> — 連絡先が必要なご案内はこちらのチャネルでのみ行われます。</div>
         </div>
         <div class="bf-taste" id="bf_taste" style="display:none"></div>
@@ -830,12 +837,15 @@ const BF_MAP = {
     document.getElementById('bf_use').innerHTML='<span class="lbl">✅ よくある活用</span>'+m.use.map(u=>`<span class="bf-chip">${u}</span>`).join('');
     document.getElementById('bf_ins').innerHTML=m.ins.map(([k,t],i)=>{
       const a=axMap[k];
-      return `<li${i===0?' class="top"':''}>${i===0?'<span class="bf-top-tag">最も語られる</span>':''}${t} <span class="bf-tag">${a?a.name:k}</span></li>`; }).join('');
-    // 診断なしで持ち帰る: 業種3軸の平易な質問(d) = 点検チェック(連絡先ゼロ・コピー可)
-    const tkItems=m.ins.map(([k])=>'☐ '+(axMap[k]?axMap[k].d:k));
-    document.getElementById('bf_take').innerHTML='この業種でよく語られる点検ポイント — 社内回覧用にコピーできます。<button type="button" class="tk-copy" id="tk_copy">コピー</button><div style="margin-top:6px">'+tkItems.join('<br>')+'</div>';
+      return `<li${i===0?' class="top"':''}><span class="bf-ins-h">${i===0?'<span class="bf-top-tag">最も語られる</span>':''}<span class="bf-tag">${a?a.name:k}</span></span><span>${t}</span></li>`; }).join('');
+    // 診断なしで持ち帰る(常時展開): チェック3項 ↔ 上のレンズ 1:1 マッピング(連絡先ゼロ・コピー可)
+    const tkRows=m.ins.map(([k])=>{const a=axMap[k];return {q:(a?a.d:k),lens:(a?a.name:k)};});
+    document.getElementById('bf_check').innerHTML=
+      '<div class="bc-h">📋 診断なしで持ち帰る — 業種の点検チェック3項<button type="button" class="tk-copy" id="tk_copy">コピー</button></div>'+
+      '<div class="bc-sub">この業種でよく語られる点検ポイント — 各チェックは上のレンズと1:1対応。社内回覧用にコピーできます。</div>'+
+      tkRows.map(r=>`<div class="bc-row"><span>☐ ${r.q}</span><span class="bf-tag">${r.lens}</span></div>`).join('');
     document.getElementById('tk_copy').onclick=function(){
-      const txt='[AIコスト点検チェック — '+sel.options[sel.selectedIndex].text+']\n'+tkItems.join('\n')+'\n(30秒セルフ診断: '+location.origin+location.pathname+'?ind='+sel.value+')';
+      const txt='[AIコスト点検チェック — '+sel.options[sel.selectedIndex].text+']\n'+tkRows.map(r=>'☐ '+r.q+'  (レンズ: '+r.lens+')').join('\n')+'\n(30秒セルフ診断: '+location.origin+location.pathname+'?ind='+sel.value+')';
       const b=this;
       (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent='コピーしました ✓';setTimeout(()=>b.textContent='コピー',1600);}).catch(()=>{prompt('以下の内容をコピーしてください',txt);});
     };
@@ -852,7 +862,7 @@ const BF_MAP = {
     const v=new URLSearchParams(location.search).get('v');
     const url=location.origin+location.pathname+'?ind='+sel.value+(v?'&v='+encodeURIComponent(v):'');
     const b=this;
-    (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='コピーしました ✓';setTimeout(()=>b.textContent='🔗 この業種ベンチを共有',1600);}).catch(()=>{prompt('このURLをコピーしてください',url);});
+    (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='コピーしました ✓';setTimeout(()=>b.textContent='🔗 この業種ベンチマークを共有',1600);}).catch(()=>{prompt('このURLをコピーしてください',url);});
   });
   // 1問だけ味見: 心理的ハードルを30秒→3秒に(フット・イン・ザ・ドア)・回答はQ1へ引き継ぎ
   const TASTE_FB=[
