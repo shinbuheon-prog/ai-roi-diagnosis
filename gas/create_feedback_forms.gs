@@ -69,6 +69,18 @@ function createKrForm_(ssId) {
     .setChoiceValues(['관심 있다', '조건에 따라', '없다'])
     .setRequired(false);
 
+  f.addMultipleChoiceItem()
+    .setTitle('관심 있으시다면, 이 리포트에 지불이 합당하다고 느끼는 월 금액대는?')
+    .setHelpText('※ 가격 감각 참고용 조사입니다(지금 판매 아님). 관심 있으신 경우에만.')
+    .setChoiceValues(['무료만', '~30만원', '30~80만원', '80~150만원', '150만원 이상'])
+    .setRequired(false);
+
+  f.addMultipleChoiceItem()
+    .setTitle('괜찮으시면, 다음 중 어디에 가까우신가요?')
+    .setHelpText('※ 더 이야기 원하시면 받으신 메일에 회신 주세요(폼은 익명이라 따로 연락드릴 수 없습니다).')
+    .setChoiceValues(['더 자세히 이야기 나누고 싶다', '고도화되면 다시 보고 싶다', '의견만 남긴다'])
+    .setRequired(false);
+
   f.addParagraphTextItem()
     .setTitle('개선 아이디어나 하고 싶은 말이 있으면 자유롭게.')
     .setRequired(false);
@@ -104,6 +116,18 @@ function createJpForm_(ssId) {
     .setTitle('このレポートが有償なら関心はありますか？')
     .setHelpText('※ 関心のヒアリング目的です（今の販売/契約ではありません）。詳細は個別に。')
     .setChoiceValues(['関心あり', '条件次第', 'なし'])
+    .setRequired(false);
+
+  f.addMultipleChoiceItem()
+    .setTitle('ご関心がある場合、このレポートに妥当と感じる月額帯は？')
+    .setHelpText('※ 価格感覚の参考調査です（今の販売ではありません）。ご関心のある場合のみ。')
+    .setChoiceValues(['無料のみ', '～3万円', '3～8万円', '8～15万円', '15万円以上'])
+    .setRequired(false);
+
+  f.addMultipleChoiceItem()
+    .setTitle('よろしければ、次のどれに近いですか？')
+    .setHelpText('※ さらにお話しをご希望の場合は受信メールにご返信ください（フォームは匿名のため個別にご連絡できません）。')
+    .setChoiceValues(['もっと詳しく話したい', '高度化されたら再度見たい', '意見のみ'])
     .setRequired(false);
 
   f.addParagraphTextItem()
