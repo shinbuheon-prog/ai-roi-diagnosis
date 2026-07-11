@@ -36,4 +36,18 @@
 | 생성AI 회사 차원 도입 38.0%·대기업 49.2% vs 중소 4.2% | — | ⚠️2차요약 | [대한상의 조사](https://www.korcham.net/nCham/Service/Economy/appl/KcciReportDetail.asp?SEQ_NO_C010=20120938915&CHAM_CD=B001) |
 | 제조 활용 23.8% vs 서비스 53% | — | ⚠️2차요약 | [KISDI Perspectives 2025-11](https://kisdi.re.kr/report/fileView.do?key=m2102058837181&arrMasterId=4334696&id=1880176)·[NIA 제조 분석](https://www.nia.or.kr/common/board/Download.do?bcIdx=28141&cbIdx=25932&fileNo=1) |
 
+## 확정 앵커 공개 URL (Gemini 교차확인 2026-07-11·인용문헌 하베스트)
+> §3 응모서 앵커의 추적 가능 공개 URL. Gemini 딥리서치 인용문헌에서 확정분만 회수(미확인=제외). B-2 검증 흔적 보강.
+
+| 앵커 | 값(재확인) | 공개 URL | 비고 |
+|------|-----------|----------|------|
+| A5 METR 시계열 | Claude Opus 4.6 = 50% 719분(~12h)·80% 70분 | [ai2027-tracker](https://ai2027-tracker.com/predictions/metr-doubling/) · [metr.org](https://metr.org/blog/2025-07-14-how-does-time-horizon-vary-across-domains/) | 우리=보수적 12h(5월 파일럿 16~20h는 미채용) |
+| A8 arXiv 자기보고 부정확 | 「How Do AI Agents Spend Your Money?」·체계적 과소추정(상관 0.05~0.39) | [arxiv.org/abs/2604.22750](https://arxiv.org/abs/2604.22750) | 제목·결론이 measure-not-self-report 논지 직접 뒷받침 |
+| B1 総務省 AI보안 가이드라인(案) | 2025년도말(2026-03) 策定·公表 | [soumu.go.jp PDF](https://www.soumu.go.jp/main_content/001028034.pdf) | 1차(政府)·案 라벨 유지 |
+| B2 経産省 SCS 평가제도 | 공급망 보안(Supply Chain Security)·2026-03-27 방침 공표·2026년도말 ★3/★4 운용·NIST CSF 6통제+공급망 격자 | [fujifilm](https://www.fujifilm.com/fb/ja/solutions/columns/it-security-13266) · [trendmicro](https://www.trendmicro.com/ja_jp/jp-security/26/b/securitytrend-20260205-01.html) | 명칭·상태 응모서 정정 반영됨(2026-07-11) |
+| C3 Palantir(방어선 팩트) | Foundry/온톨로지·FDE 상주·수백만$ 계약 = 통합 딜리버리 프리미엄 | [a16z](https://a16z.com/the-palantirization-of-everything/) · [ethicrithm](https://ethicrithm.com/advisory/forward-deployed-engineering/) | 우리 층위 차이(경량 셀프) 방어선의 1차 팩트 근거 |
+| ⚠️ A4 Gartner $2.52T | 1월 공식 $2.52T·**5월 상향 $2.59T** | 1차 URL 미확보(Gemini도 2차 gaiforum·tistory만) | **보수적으로 $2.52T 유지**(TAM 과대 반론 방어)·1차 확보 시 승격 |
+
+- **소스 우열 메모**: A6 총무성은 우리가 **1차(soumu 백서 원문)** 보유 → Gemini 2차(yominowa)보다 우위. C1/C2/A9/A10/E1~E4는 Gemini 미확인이나 응모서 무헷지 인용 **없음**(외부 키노트 게이트로 프레임만) → 대체 문장 불요.
+
 — 갱신 주기: 분기. 다음 갱신 시 ⚠️ 항목 원문 재확인→✅ 승격 또는 폐기.
