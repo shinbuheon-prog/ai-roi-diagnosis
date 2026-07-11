@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>応募付録A — エビデンス・パック(AI-Scan)</title>
+<!--
+  CAC2 B部門(事業創出) 応募の付録A。マスキング準拠: 応募者の氏名・部署・連絡先は一切含まない。
+  役割: 応募書(本文)が「主張」なら、本書は「証拠」— 動く実物・検証の痕跡・正直性システムを審査者が5分で確認できる1枚。
+  正直性: 未実測は📐表記。需要N=0・転換未実測は隠さず明記(ゲート前宣言)。JP文書=¥使用可。
+-->
+<style>
+  :root{--mint:#0c7b6e;--mint-l:#e6f4f2;--gold:#b88d00;--gold-l:#fef9e6;--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--red:#b3423a;--red-l:#fdecec}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Segoe UI","Noto Sans JP",sans-serif;color:var(--ink);background:#f8fafc;line-height:1.6;padding:18px;font-size:13px}
+  .pack{max-width:860px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 30px}
+  .top{border-bottom:3px solid var(--mint);padding-bottom:10px;margin-bottom:14px}
+  .top h1{font-size:19px;letter-spacing:-.01em}
+  .top .sub{font-size:11.5px;color:var(--sub);margin-top:3px}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+  .badges span{font-size:10.5px;font-weight:700;background:var(--mint-l);color:var(--mint);border-radius:14px;padding:2px 10px}
+  h2{font-size:14px;font-weight:800;margin:16px 0 7px;display:flex;align-items:center;gap:7px}
+  h2::before{content:"";width:4px;height:14px;background:var(--mint);border-radius:2px}
+  table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:3px}
+  th,td{text-align:left;padding:6px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--mint-l);color:var(--mint);font-weight:700;white-space:nowrap}
+  .num{font-weight:800;color:var(--mint);white-space:nowrap}
+  .note{font-size:10.5px;color:var(--sub);margin-top:4px;line-height:1.55}
+  .honest{background:var(--gold-l);border:1px solid #eadfae;border-radius:9px;padding:10px 13px;font-size:11.5px;margin-top:5px}
+  .honest b{color:#8a6d0e}
+  .gate{background:var(--red-l);border:1px solid #f2c9c5;border-radius:9px;padding:10px 13px;font-size:11.5px;margin-top:6px}
+  .gate b{color:var(--red)}
+  .mono{font-family:Consolas,Menlo,monospace;font-size:10.5px;background:#f4f6f6;border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-top:5px;white-space:pre-wrap;line-height:1.5}
+  .url{font-weight:700;color:var(--mint)}
+  .foot{margin-top:16px;border-top:1px solid var(--line);padding-top:9px;font-size:10px;color:var(--sub);line-height:1.55}
+  @media print{body{background:#fff;padding:0;font-size:12px}.pack{border:none;padding:8mm 6mm}h2{page-break-after:avoid}table,.honest,.gate,.mono{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="pack">
+  <div class="top">
+    <h1>応募付録A — エビデンス・パック</h1>
+    <div class="sub">AI-Scan(AI運用ROI診断) · CAC2 B部門(事業創出) — 本文が「主張」なら、本書は「証拠」。すべて再現可能な実物のみ。</div>
+    <div class="badges"><span>マスキング準拠(応募者特定情報なし)</span><span>未実測は📐表記</span><span>公開URLで再現可</span></div>
+  </div>
+
+  <h2>① 動く実物 — 5分で確認(公開URL・登録不要)</h2>
+  <table>
+    <tr><th>エディション</th><th>URL</th><th>設計</th></tr>
+    <tr><td><b>日本語版</b>(本社活用を念頭)</td><td class="url">ai-scan-402.pages.dev/ai_roi_diagnosis_jp</td><td>Classmethodブランディング・¥表記・classmethod.jp/inquiry 受付</td></tr>
+    <tr><td><b>韓国語版</b>(韓国法人専用)</td><td class="url">ai-scan-402.pages.dev/ai_roi_diagnosis_kr</td><td>Classmethod Korea・ウォン表記・info@classmethod.kr 受付</td></tr>
+  </table>
+  <div class="note">単純翻訳の2言語版ではなく<b>2エディション</b>(問い合わせ経路・通貨・業種文言を分離設計)。フロー: 業種を選ぶ→その業種のコスト・活用インサイト(入力前に価値提供)→30秒・8問→<b>金額レンジ+今やることTop3+印刷1枚(社内回覧用)</b>。<b>連絡先収集ゼロ(PII 0)</b>・noindex・診断はルールベース=<b>トークン費0円で無限スケール</b>する入口(原則の自己適用)。</div>
+
+  <h2>② 検証の痕跡 — 数字で(B-2)</h2>
+  <table>
+    <tr><th>項目</th><th>実績</th><th>意味</th></tr>
+    <tr><td>開発・検証コミット</td><td class="num">310+</td><td>全変更が追跡可能(単一リポジトリ)</td></tr>
+    <tr><td>コミット前 自動ゲート</td><td class="num">3種</td><td>①正直性ガード(誇張・通貨・stale検出) ②構造契約22件(KR/JP同期・エンコーダ↔デコーダ・noindex・PII 0) ③機密実名スイープ — <b>違反はコミット自体を物理的に遮断</b></td></tr>
+    <tr><td>クロスベンダー監査</td><td class="num">7ラウンド</td><td>別ベンダーAI(Codex)によるREFUTE-first監査 v1〜v7。<b>v7ではREFUTED 6件→全件修正</b> — 反証が実際に機能している証拠(自己検証のSPOF回避)</td></tr>
+    <tr><td>トークン費 実測</td><td class="num">$0.02087</td><td>実測1件(2026-07-01)— 残り変数は📐と明示</td></tr>
+    <tr><td>結果コード復号</td><td class="num">3/3 実証</td><td>AIS2エンコーダ↔復号器 selftest PASS(KR/JP一致・改ざん検出・旧版拒否)</td></tr>
+    <tr><td>パイロット回答</td><td class="num">N=3</td><td>内部回答(外部チャネルは開通前=正直に明記)</td></tr>
+    <tr><td>外部データの裏取り</td><td class="num">原文再確認</td><td>引用統計(FinOps 98%・Flexera 29%・IDC $1.3T・METR 12h等)を原文照合。照合で誤りを発見した際は応募書側を訂正(n=753→750+)</td></tr>
+  </table>
+
+  <h2>③ 正直性システム — それ自体が差別化</h2>
+  <div class="honest"><b>📐ラベル原則</b>: 未実測・仮説はすべて📐表記(本文・デモ画面・印刷レポートまで貫通)。市場ベンチは「①公開リサーチ(出典明記)/②実回答の匿名集計」の<b>2軸を混在させない</b>。実回答ベンチは<b>k-匿名(5件未満マスキング・15件から相対比較・100件からパーセンタイル)</b>で再識別を二重防止。</div>
+  <div class="gate"><b>ゲート前宣言(隠さない)</b>: 外部需要 <b>N=0</b>・転換率/WTP <b>未実測</b>・診断精度の外部検証 <b>未実施</b>。本応募は「検証ゲートに入るための出発線」であり、GO/NO-GO判定可能な段階ではない — この宣言込みで審査いただくのが本案の設計。</div>
+  <div class="mono">=== 正直性ガード(自動・コミット毎に実行される実出力) ===
+スキャン: 110+ .md + 29 .html(KRロケールのみ¥検査) · チェック4種
+✅ 違反0 — CANONICAL FACTSと衝突する stale・誇張・通貨ドリフトなし
+=== AIS2 selftest ===
+✅ PASS — KR/JP 実測復号一致・pct偽装検出・旧AIS1拒否</div>
+
+  <h2>④ コンテンツ資産 — 業種の言葉で</h2>
+  <table>
+    <tr><th>資産</th><th>規模</th><th>例</th></tr>
+    <tr><td>業種別インサイト(オーナー監修)</td><td class="num">15業種</td><td>金融:「内部データが1バイトでも外に出たら懲戒」/ 食品:「本社がツールを作っても現場は使わない」— 現場語で監修済み</td></tr>
+    <tr><td>8原則 × 平易ラベル</td><td class="num">8軸×2層</td><td>入口=顧客語(コスト見える化・1件あたりコスト・リスク分離…)/ 体系=A〜H(凡例1箇所で対応表)</td></tr>
+    <tr><td>業種ベンチレポート v0</td><td class="num">1業種(IT)</td><td>Confidence(Low/Medium/High)を正直表示・回答が貯まるほど更新される「living report」設計</td></tr>
+  </table>
+
+  <h2>⑤ 収益構造 — 1枚図(付録B)</h2>
+  <div class="note">診断は売らない(トリガー)。収益は実行の3層 — <b>L1</b> Members転売+ガバナンス継続(背骨・既存エンジンにattach)/<b>L2</b> 構築・導入・教育プロジェクト/<b>L3</b> オフショアIS実行代行(成果連動・法務ゲート)。全体図=<b>付録B(ARK型パイプライン図・正直ラベル付き)</b>参照。転換率・金額は📐(下限提示・運営費≈0の非対称性が核)。</div>
+
+  <h2>⑥ 付録一覧・再現手順</h2>
+  <table>
+    <tr><th>付録</th><th>内容</th><th>形式</th></tr>
+    <tr><td><b>A</b>(本書)</td><td>エビデンス・パック(実物・痕跡・正直性)</td><td>HTML/印刷1〜2枚</td></tr>
+    <tr><td><b>B</b></td><td>収益パイプライン図(ARK型・1枚・正直ラベル)</td><td>HTML/印刷1枚</td></tr>
+    <tr><td><b>C</b></td><td>証拠スナップショット(実行ログ・検証記録の台帳)</td><td>Markdown</td></tr>
+    <tr><td><b>D</b></td><td>デモ動画(75秒・6シーン) ※収録後に添付</td><td>動画</td></tr>
+    <tr><td><b>E</b></td><td>フィードバック3名(他部門×他職種・公式フォーマット)</td><td>公式書式</td></tr>
+  </table>
+  <div class="note"><b>再現3レベル</b> — ①5分: 上記URLで診断を体験(業種→30秒→金額レンジ→印刷) ②15分: 付録B(収益図)+業種ベンチレポートで事業構造を確認 ③詳細: リポジトリ(社内)でガード・selftest・監査ログを実行再現。</div>
+
+  <div class="foot">本書は応募付録(社内・noindex)。応募者の氏名・部署・連絡先は含まない(マスキング準拠)。生成AIマルチエージェントで構築・検証した過程自体が本案の方法論(8原則)の自己適用(ドッグフーディング)。すべての数値は上記の通り実測/📐を区別して表記 — 2026-07-11 時点。</div>
+</div>
+</body>
+</html>
