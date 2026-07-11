@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>応募付録F — サービス・アーキテクチャ設計図(AI-Scan)</title>
+<!-- マスキング準拠(応募者特定情報なし)。正直性: Tier-1(8チーム)=設計(未稼働)を明記。JP文書。 -->
+<style>
+  :root{--mint:#0c7b6e;--mint-l:#e6f4f2;--mint-b:#b6e0d9;--gold:#b88d00;--gold-l:#fef9e6;--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--blue:#1d4e89;--blue-l:#eef4fb}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Segoe UI","Noto Sans JP",sans-serif;color:var(--ink);background:#f8fafc;line-height:1.55;padding:18px;font-size:12.5px}
+  .sheet{max-width:880px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 28px}
+  h1{font-size:18px;border-bottom:3px solid var(--mint);padding-bottom:9px;margin-bottom:4px}
+  .sub{font-size:11px;color:var(--sub);margin-bottom:12px}
+  h2{font-size:13.5px;font-weight:800;margin:15px 0 7px;display:flex;align-items:center;gap:7px}
+  h2::before{content:"";width:4px;height:14px;background:var(--mint);border-radius:2px}
+  .flow{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;margin:4px 0}
+  .nd{background:var(--mint-l);border:1px solid var(--mint-b);border-radius:9px;padding:8px 11px;font-size:11.5px;min-width:118px}
+  .nd b{display:block;font-size:12px;color:var(--mint)}
+  .nd.gold{background:var(--gold-l);border-color:#eadfae} .nd.gold b{color:#8a6d0e}
+  .nd.blue{background:var(--blue-l);border-color:#dbe7f5} .nd.blue b{color:var(--blue)}
+  .arw{align-self:center;color:var(--sub);font-weight:800}
+  .lane{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:7px}
+  .lane .lt{font-size:10.5px;font-weight:800;color:var(--sub);letter-spacing:.06em;margin-bottom:6px}
+  .tag{display:inline-block;font-size:9.5px;font-weight:800;border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+  .tag.on{background:var(--mint-l);color:var(--mint)} .tag.design{background:var(--gold-l);color:#8a6d0e}
+  .note{font-size:10.5px;color:var(--sub);margin-top:5px;line-height:1.5}
+  table{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}
+  th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
+  th{background:var(--mint-l);color:var(--mint);font-weight:700;white-space:nowrap}
+  .foot{margin-top:14px;border-top:1px solid var(--line);padding-top:8px;font-size:10px;color:var(--sub)}
+  @media print{body{background:#fff;padding:0;font-size:11.5px}.sheet{border:none;padding:8mm 6mm}.lane,.flow,table{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>付録F — サービス・アーキテクチャ設計図</h1>
+  <div class="sub">AI-Scan(AI運用ROI診断) · 製品/データ/検証の3レーン — <b>稼働中</b>と<b>設計(ゲート後)</b>を正直に区別して表記。</div>
+
+  <h2>製品レーン — 入口から実行接続まで<span class="tag on">稼働中</span></h2>
+  <div class="flow">
+    <div class="nd"><b>入口(2エディション)</b>業種を選ぶ→業種インサイト先出し(入力前に価値)</div><span class="arw">→</span>
+    <div class="nd"><b>30秒診断(8問)</b>Tier-0ルールベース=<b>トークン費0円</b>・PII 0・日次無料上限(原則の自己適用)</div><span class="arw">→</span>
+    <div class="nd"><b>結果</b>金額レンジ(公開統計アンカー)・今やることTop3・平易ラベル8軸</div><span class="arw">→</span>
+    <div class="nd"><b>印刷1枚(PDF)</b>社内回覧用=リーダー説得の「数字」・業種パターン+8項目を印刷専用合成</div><span class="arw">→</span>
+    <div class="nd gold"><b>実行接続</b>JP: classmethod.jp/inquiry / KR: info@classmethod.kr → 収益3層(付録B)</div>
+  </div>
+
+  <h2>診断エンジン — Tier構造<span class="tag design">Tier-1=設計(未稼働)</span></h2>
+  <div class="flow">
+    <div class="nd"><b>Tier-0(現行)</b>軽量ルール・自己回答の構造化・0コール(誇張なし=デモで8チームは動かない旨を画面に明記)</div><span class="arw">→</span>
+    <div class="nd gold"><b>Tier-1(設計)</b>リスク分離ルーティング: 低リスク=1コール / 高リスク=8チーム並列(A〜H各軸の専門エージェント)→副代表とりまとめ・クロス検証→ランタイム予算ゲート</div>
+  </div>
+  <div class="note">Tier-1はゲート(実データ・ゴールデンセット検証)通過後に段階提供 — 「作れる」ではなく「作る順序」を設計として提示。</div>
+
+  <h2>データ・レーン — 複利の配管<span class="tag on">配管=稼働・ベンチ公開=標本ゲート</span></h2>
+  <div class="flow">
+    <div class="nd"><b>匿名積載</b>band・スコアのみ(連絡先・企業名・自由記述は非収集)</div><span class="arw">→</span>
+    <div class="nd"><b>k-匿名集計</b>5件未満マスキング→5件で業種×規模の集計公開→15件で相対比較→100件でパーセンタイル</div><span class="arw">→</span>
+    <div class="nd"><b>living report</b>業種ベンチレポート(Confidence正直表示)を回答が貯まるほど更新版で還元</div><span class="arw">→</span>
+    <div class="nd blue"><b>再診断ループ</b>改善→再診断→差分 — データが貯まるほど診断が賢くなる複利(競合が複製できない資産)</div>
+  </div>
+
+  <h2>検証レーン — 開発ガバナンス(この案自体の作り方)<span class="tag on">稼働中</span></h2>
+  <table>
+    <tr><th>ゲート</th><th>内容</th><th>効果</th></tr>
+    <tr><td>①正直性ガード(自動)</td><td>誇張・stale・通貨ドリフトをコミット毎に全文書スキャン</td><td>違反はコミット遮断(本付録の作成中も実際に2回遮断→訂正)</td></tr>
+    <tr><td>②構造契約 22件(自動)</td><td>KR/JP同期・エンコーダ↔復号器・noindex・PII 0</td><td>2エディションの整合を機械保証</td></tr>
+    <tr><td>③機密スイープ(自動)</td><td>実名・機密パターンをステージング全ファイルに照合</td><td>人的ミスの再発防止(運用中に実際の流出を検出→機械化)</td></tr>
+    <tr><td>④クロスベンダー監査(半自動)</td><td>別ベンダーAIによるREFUTE-first監査(7ラウンド)</td><td>自己検証の単一障害点を回避 — v7でREFUTED 6件→全件修正</td></tr>
+  </table>
+  <div class="note">この検証レーンは製品の主張(8原則ガバナンス)を<b>自分たちの開発にまず適用</b>したもの — ドッグフーディングの実物。</div>
+
+  <div class="foot">応募付録(社内・noindex)・応募者特定情報なし。稼働中/設計の区別・未実測(需要N=0等)は付録A参照 — 2026-07-11。</div>
+</div>
+</body>
+</html>
