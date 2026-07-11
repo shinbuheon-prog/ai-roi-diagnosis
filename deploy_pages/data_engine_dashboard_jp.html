@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>データエンジン — AI導入動向ダッシュボード</title>
+<style>
+  :root{
+    --mint-700:#0c7b6e; --mint-600:#138a7c; --mint-500:#16a394; --mint-300:#7fd3c7; --mint-100:#d6efea; --mint-50:#e8f7f4;
+    --gold:#E8C547; --goldL:#fbf6e3; --ink:#1d2b2a; --sub:#5a6b69; --line:#d8e6e3; --warn:#c0563a; --bg:#f4faf9;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Meiryo",sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px; margin:0 auto; padding:30px 20px 56px}
+  header.top{border-bottom:3px solid var(--mint-500); padding-bottom:15px; margin-bottom:18px}
+  .eyebrow{font-size:12px; letter-spacing:.1em; color:var(--mint-700); font-weight:700}
+  h1{font-size:22px; margin:6px 0 8px}
+  .lead{font-size:14px; color:var(--sub)}
+  .sample-warn{font-size:11px; color:var(--warn); font-weight:700; margin-top:7px; background:#fdeee9; border:1px solid #f0c4b6; border-radius:8px; padding:6px 11px; display:inline-block}
+  h2{font-size:16px; margin:24px 0 11px; display:flex; align-items:center; gap:8px}
+  h2 .n{display:inline-grid; place-items:center; width:22px; height:22px; border-radius:7px; background:var(--mint-500); color:#fff; font-size:12px; font-weight:700}
+  .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+  .kpi{background:#fff; border:1px solid var(--line); border-radius:12px; padding:13px 14px; text-align:center}
+  .kpi .v{font-size:24px; font-weight:800; color:var(--mint-700)}
+  .kpi .l{font-size:11px; color:var(--sub); margin-top:2px}
+  .kpi .s{font-size:9.5px; color:var(--warn); margin-top:3px}
+  .panel{background:#fff; border:1px solid var(--line); border-radius:12px; padding:15px 16px}
+  .barrow{display:flex; align-items:center; gap:10px; margin-bottom:8px}
+  .barrow .name{flex:0 0 140px; font-size:12px; color:var(--ink)}
+  .barrow .track{flex:1; height:18px; background:var(--mint-50); border-radius:5px; overflow:hidden}
+  .barrow .fill{height:100%; background:var(--mint-500); border-radius:5px; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; color:#fff; font-size:10px; font-weight:700}
+  .barrow .fill.weak{background:var(--warn)}
+  .barrow .fill.mid{background:var(--gold); color:#5a4a00}
+  .insight{background:var(--goldL); border:1px solid #e8d99a; border-radius:9px; padding:10px 13px; font-size:12px; color:#7a6410; margin-top:11px}
+  .insight b{color:#9a7d12}
+  .conv{display:flex; gap:8px; flex-wrap:wrap; margin-top:4px}
+  .conv .step{flex:1; min-width:120px; background:var(--mint-50); border-radius:10px; padding:11px; text-align:center}
+  .conv .step .pct{font-size:20px; font-weight:800; color:var(--mint-700)}
+  .conv .step .lb{font-size:11px; color:var(--sub)}
+  .conv .step.gold{background:var(--goldL)} .conv .step.gold .pct{color:#9a7d12}
+  .loop{margin-top:16px; background:var(--mint-700); color:#fff; border-radius:12px; padding:14px 17px; font-size:13px}
+  .loop b{color:var(--gold)}
+  .usage{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px}
+  .uc{background:#fff; border:1px solid var(--line); border-radius:11px; padding:12px; border-top:3px solid var(--mint-500)}
+  .uc .t{font-size:12.5px; font-weight:700; color:var(--mint-700)}
+  .uc .d{font-size:11.5px; color:var(--sub); margin-top:3px}
+  footer{margin-top:22px; font-size:11px; color:var(--sub); border-top:1px solid var(--line); padding-top:13px}
+  @media(max-width:620px){ .kpis{grid-template-columns:1fr 1fr} .usage{grid-template-columns:1fr} .barrow .name{flex:0 0 104px} }
+
+  /* ===== 視覚リファインレイヤー (2026-07-05 · 内容不変 · 可読性/階層/余白) ===== */
+  body{line-height:1.62; background:linear-gradient(180deg,#f4faf9 0%,#eef7f5 460px,#f4faf9 820px); background-attachment:fixed}
+  h2{letter-spacing:-0.01em}
+  .kpi,.panel,.insight,.uc{box-shadow:0 1px 3px rgba(20,70,64,.05)}
+  .kpi{transition:box-shadow .15s,transform .15s}
+  .kpi:hover{box-shadow:0 4px 12px rgba(19,138,124,.12); transform:translateY(-1px)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Classmethod · データエンジン (エッジ③ データ複利) &nbsp;·&nbsp; <a href="data_engine_dashboard_kr.html" style="color:var(--mint-700);text-decoration:underline">韓国語版(Classmethod Korea) →</a></div>
+    <h1>AI導入動向ダッシュボード</h1>
+    <p class="lead">診断が蓄積されると「誰がどこで詰まっているか」が見える — ナーチャリング提案・本業の営業ターゲティング・インサイトの源泉。</p>
+    <div class="sample-warn">⚠ 本画面はすべて<b>サンプル・例示データ</b>(実測ではない)。実データは診断の蓄積後に可視化。「集めたデータをビジネスに」のコンセプト試演。</div>
+  </header>
+
+  <section>
+    <h2><span class="n">1</span> 主要指標 (サンプル)</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="v">1,240</div><div class="l">累計診断企業</div><div class="s">サンプル</div></div>
+      <div class="kpi"><div class="v">52</div><div class="l">平均ROIスコア /100</div><div class="s">サンプル</div></div>
+      <div class="kpi"><div class="v">8.1%</div><div class="l">本業転換率</div><div class="s">サンプル</div></div>
+      <div class="kpi"><div class="v">D·B</div><div class="l">共通の最弱軸</div><div class="s">サンプル</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span> 業種別AI導入成熟度 (サンプル)</h2>
+    <div class="panel">
+      <div class="barrow"><span class="name">IT・ソフトウェア</span><div class="track"><div class="fill" style="width:72%">72</div></div></div>
+      <div class="barrow"><span class="name">金融</span><div class="track"><div class="fill" style="width:65%">65</div></div></div>
+      <div class="barrow"><span class="name">製造</span><div class="track"><div class="fill mid" style="width:54%">54</div></div></div>
+      <div class="barrow"><span class="name">流通・コマース</span><div class="track"><div class="fill mid" style="width:48%">48</div></div></div>
+      <div class="barrow"><span class="name">医療・ヘルスケア</span><div class="track"><div class="fill weak" style="width:43%">43</div></div></div>
+      <div class="barrow"><span class="name">公共</span><div class="track"><div class="fill weak" style="width:38%">38</div></div></div>
+      <div class="insight">💡 <b>営業ターゲティング</b>: 成熟度の低い業種(医療・公共・流通)はナーチャリング・本業転換の余地が大 → クラスメソッドコリア営業の優先順位。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span> 8原則の共通弱点 (全企業平均 /5, サンプル)</h2>
+    <div class="panel">
+      <div class="barrow"><span class="name">A 支出分解</span><div class="track"><div class="fill mid" style="width:42%">2.1</div></div></div>
+      <div class="barrow"><span class="name">B 作業単位</span><div class="track"><div class="fill weak" style="width:36%">1.8</div></div></div>
+      <div class="barrow"><span class="name">C 集中点</span><div class="track"><div class="fill mid" style="width:48%">2.4</div></div></div>
+      <div class="barrow"><span class="name">D ベンチ</span><div class="track"><div class="fill weak" style="width:30%">1.5</div></div></div>
+      <div class="barrow"><span class="name">E デフォルト</span><div class="track"><div class="fill" style="width:52%">2.6</div></div></div>
+      <div class="barrow"><span class="name">F 例外ルーティング</span><div class="track"><div class="fill mid" style="width:40%">2.0</div></div></div>
+      <div class="barrow"><span class="name">G 再価格化</span><div class="track"><div class="fill mid" style="width:44%">2.2</div></div></div>
+      <div class="barrow"><span class="name">H 中央ゲート</span><div class="track"><div class="fill weak" style="width:38%">1.9</div></div></div>
+      <div class="insight">💡 <b>提案の精緻化</b>: 多くの企業が<b>D(ベンチ)・B(作業単位)</b>で弱い = 「コスト・成功を測定せずにAI導入」。ナーチャリング提案をこの弱点に集中 → 転換率↑。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span> ナーチャリング転換ファネル (サンプル)</h2>
+    <div class="conv">
+      <div class="step"><div class="pct">100%</div><div class="lb">① 診断完了</div></div>
+      <div class="step"><div class="pct">42%</div><div class="lb">② ナーチャリング進入</div></div>
+      <div class="step gold"><div class="pct">8.1%</div><div class="lb">③ 本業転換</div></div>
+    </div>
+    <div class="insight" style="margin-top:11px">💡 <b>ボトルネック</b>: ①→②の離脱58%(<b>サンプル・楽観前提</b> — 無料診断の典型移行率は一桁〜10%台、保守シナリオでは離脱80%+も)が最大の漏れ → ナーチャリングフック強化点。<b>需要・移行率はFake-door LPで先検証(未検証P0)</b>。</div>
+  </section>
+
+  <div class="loop">↻ <b>データ複利(エッジ③)</b>: 診断N↑ → 業種・弱点ベンチマーク精度↑ → ナーチャリング提案・営業ターゲティング精度↑ → 転換率↑ → 本業リード↑ → (再投入) 診断↑。<b>競合は同じデータ量・検証ガバナンスを積む必要(模倣困難)。</b></div>
+
+  <section>
+    <h2><span class="n">5</span> データのビジネス活用</h2>
+    <div class="usage">
+      <div class="uc"><div class="t">ナーチャリング提案の精緻化</div><div class="d">共通弱点(D・B)に基づく個別改善提案 → 転換率↑</div></div>
+      <div class="uc"><div class="t">本業の営業ターゲティング</div><div class="d">成熟度の低い業種・企業を優先 → クラスメソッドコリア営業の効率</div></div>
+      <div class="uc"><div class="t">インサイトレポート(2次収益)</div><div class="d">「業種別AI導入動向」を匿名・集計 → メディア・リサーチへライセンス</div></div>
+    </div>
+  </section>
+
+  <footer>
+    データエンジン = リードナーチャリングファネルの④段(エッジ③ データ複利)。全数値サンプル・実測ではない(個人情報最小・匿名集計前提)。診断入口=ai_roi_diagnosis。 — 2026-06-29 v1(社内用・noindex)
+  </footer>
+</div>
+</body>
+</html>

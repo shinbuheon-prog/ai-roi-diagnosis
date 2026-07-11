@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>데이터 엔진 — AI 도입 동향 대시보드</title>
+<style>
+  :root{
+    --mint-700:#0c7b6e; --mint-600:#138a7c; --mint-500:#16a394; --mint-300:#7fd3c7; --mint-100:#d6efea; --mint-50:#e8f7f4;
+    --gold:#E8C547; --goldL:#fbf6e3; --ink:#1d2b2a; --sub:#5a6b69; --line:#d8e6e3; --warn:#c0563a; --bg:#f4faf9;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:"Noto Sans KR","Malgun Gothic",sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px; margin:0 auto; padding:30px 20px 56px}
+  header.top{border-bottom:3px solid var(--mint-500); padding-bottom:15px; margin-bottom:18px}
+  .eyebrow{font-size:12px; letter-spacing:.1em; color:var(--mint-700); font-weight:700}
+  h1{font-size:23px; margin:6px 0 8px}
+  .lead{font-size:14px; color:var(--sub)}
+  .sample-warn{font-size:11px; color:var(--warn); font-weight:700; margin-top:7px; background:#fdeee9; border:1px solid #f0c4b6; border-radius:8px; padding:6px 11px; display:inline-block}
+  h2{font-size:16px; margin:24px 0 11px; display:flex; align-items:center; gap:8px}
+  h2 .n{display:inline-grid; place-items:center; width:22px; height:22px; border-radius:7px; background:var(--mint-500); color:#fff; font-size:12px; font-weight:700}
+  /* KPI */
+  .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+  .kpi{background:#fff; border:1px solid var(--line); border-radius:12px; padding:13px 14px; text-align:center}
+  .kpi .v{font-size:24px; font-weight:800; color:var(--mint-700)}
+  .kpi .l{font-size:11px; color:var(--sub); margin-top:2px}
+  .kpi .s{font-size:9.5px; color:var(--warn); margin-top:3px}
+  /* bars */
+  .panel{background:#fff; border:1px solid var(--line); border-radius:12px; padding:15px 16px}
+  .barrow{display:flex; align-items:center; gap:10px; margin-bottom:8px}
+  .barrow .name{flex:0 0 130px; font-size:12px; color:var(--ink)}
+  .barrow .track{flex:1; height:18px; background:var(--mint-50); border-radius:5px; overflow:hidden}
+  .barrow .fill{height:100%; background:var(--mint-500); border-radius:5px; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; color:#fff; font-size:10px; font-weight:700}
+  .barrow .fill.weak{background:var(--warn)}
+  .barrow .fill.mid{background:var(--gold); color:#5a4a00}
+  .insight{background:var(--goldL); border:1px solid #e8d99a; border-radius:9px; padding:10px 13px; font-size:12px; color:#7a6410; margin-top:11px}
+  .insight b{color:#9a7d12}
+  /* funnel conv */
+  .conv{display:flex; gap:8px; flex-wrap:wrap; margin-top:4px}
+  .conv .step{flex:1; min-width:120px; background:var(--mint-50); border-radius:10px; padding:11px; text-align:center}
+  .conv .step .pct{font-size:20px; font-weight:800; color:var(--mint-700)}
+  .conv .step .lb{font-size:11px; color:var(--sub)}
+  .conv .step.gold{background:var(--goldL)} .conv .step.gold .pct{color:#9a7d12}
+  .loop{margin-top:16px; background:var(--mint-700); color:#fff; border-radius:12px; padding:14px 17px; font-size:13px}
+  .loop b{color:var(--gold)}
+  .usage{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px}
+  .uc{background:#fff; border:1px solid var(--line); border-radius:11px; padding:12px; border-top:3px solid var(--mint-500)}
+  .uc .t{font-size:12.5px; font-weight:700; color:var(--mint-700)}
+  .uc .d{font-size:11.5px; color:var(--sub); margin-top:3px}
+  footer{margin-top:22px; font-size:11px; color:var(--sub); border-top:1px solid var(--line); padding-top:13px}
+  @media(max-width:620px){ .kpis{grid-template-columns:1fr 1fr} .usage{grid-template-columns:1fr} .barrow .name{flex:0 0 96px} }
+
+  /* ===== 시각 정제 레이어 (2026-07-05 · 내용 불변 · 가독성/위계/여백) ===== */
+  body{line-height:1.62; background:linear-gradient(180deg,#f4faf9 0%,#eef7f5 460px,#f4faf9 820px); background-attachment:fixed}
+  h2{letter-spacing:-0.01em}
+  .kpi,.panel,.insight,.uc{box-shadow:0 1px 3px rgba(20,70,64,.05)}
+  .kpi{transition:box-shadow .15s,transform .15s}
+  .kpi:hover{box-shadow:0 4px 12px rgba(19,138,124,.12); transform:translateY(-1px)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Classmethod Korea · 데이터 엔진 (엣지 ③ 데이터 복리) &nbsp;·&nbsp; <a href="data_engine_dashboard_jp.html" style="color:var(--mint-700);text-decoration:underline">일본어판(Classmethod 일본 본사) →</a></div>
+    <h1>AI 도입 동향 대시보드</h1>
+    <p class="lead">진단이 쌓이면 「누가 어디서 막히나」가 보인다 — 너처링 제안·본업 영업 타기팅·인사이트의 원천.</p>
+    <div class="sample-warn">⚠ 본 화면은 전부 <b>샘플·예시 데이터</b>(실측 아님). 실 데이터는 진단 누적 후 가시화. 「수집 데이터를 비즈니스에」의 컨셉 시연.</div>
+  </header>
+
+  <section>
+    <h2><span class="n">1</span> 핵심 지표 (샘플)</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="v">1,240</div><div class="l">누적 진단 기업</div><div class="s">샘플</div></div>
+      <div class="kpi"><div class="v">52</div><div class="l">평균 ROI 점수 /100</div><div class="s">샘플</div></div>
+      <div class="kpi"><div class="v">8.1%</div><div class="l">본업 전환율</div><div class="s">샘플</div></div>
+      <div class="kpi"><div class="v">D·B</div><div class="l">공통 최약축</div><div class="s">샘플</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span> 업종별 AI 도입 성숙도 (샘플)</h2>
+    <div class="panel">
+      <div class="barrow"><span class="name">IT·소프트웨어</span><div class="track"><div class="fill" style="width:72%">72</div></div></div>
+      <div class="barrow"><span class="name">금융</span><div class="track"><div class="fill" style="width:65%">65</div></div></div>
+      <div class="barrow"><span class="name">제조</span><div class="track"><div class="fill mid" style="width:54%">54</div></div></div>
+      <div class="barrow"><span class="name">유통·커머스</span><div class="track"><div class="fill mid" style="width:48%">48</div></div></div>
+      <div class="barrow"><span class="name">의료·헬스케어</span><div class="track"><div class="fill weak" style="width:43%">43</div></div></div>
+      <div class="barrow"><span class="name">공공</span><div class="track"><div class="fill weak" style="width:38%">38</div></div></div>
+      <div class="insight">💡 <b>영업 타기팅</b>: 성숙도 낮은 업종(의료·공공·유통)이 너처링·본업 전환 여지 큼 → 클래스메소드 코리아 영업 우선순위.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span> 8원칙 공통 약점 (전 기업 평균 /5, 샘플)</h2>
+    <div class="panel">
+      <div class="barrow"><span class="name">A 지출분해</span><div class="track"><div class="fill mid" style="width:42%">2.1</div></div></div>
+      <div class="barrow"><span class="name">B 작업단위</span><div class="track"><div class="fill weak" style="width:36%">1.8</div></div></div>
+      <div class="barrow"><span class="name">C 집중점</span><div class="track"><div class="fill mid" style="width:48%">2.4</div></div></div>
+      <div class="barrow"><span class="name">D 벤치</span><div class="track"><div class="fill weak" style="width:30%">1.5</div></div></div>
+      <div class="barrow"><span class="name">E 기본값</span><div class="track"><div class="fill" style="width:52%">2.6</div></div></div>
+      <div class="barrow"><span class="name">F 예외라우팅</span><div class="track"><div class="fill mid" style="width:40%">2.0</div></div></div>
+      <div class="barrow"><span class="name">G 재가격화</span><div class="track"><div class="fill mid" style="width:44%">2.2</div></div></div>
+      <div class="barrow"><span class="name">H 중앙게이트</span><div class="track"><div class="fill weak" style="width:38%">1.9</div></div></div>
+      <div class="insight">💡 <b>제안 정밀화</b>: 대부분 기업이 <b>D(벤치)·B(작업단위)</b>에서 약함 = 「비용·성공 측정 없이 AI 도입」. 너처링 제안을 이 약점에 집중 → 전환율↑.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span> 너처링 전환 퍼널 (샘플)</h2>
+    <div class="conv">
+      <div class="step"><div class="pct">100%</div><div class="lb">① 진단 완료</div></div>
+      <div class="step"><div class="pct">42%</div><div class="lb">② 너처링 진입</div></div>
+      <div class="step gold"><div class="pct">8.1%</div><div class="lb">③ 본업 전환</div></div>
+    </div>
+    <div class="insight" style="margin-top:11px">💡 <b>병목</b>: ①→② 이탈 58%(<b>샘플·낙관 가정</b> — 무료 진단 전형 이행률은 한 자릿수~10%대, 보수 시나리오 이탈 80%+ 가능)가 최대 누수 → 너처링 훅 강화 지점. <b>수요·이행률은 Fake-door LP로 선검증(미검증 P0)</b>.</div>
+  </section>
+
+  <div class="loop">↻ <b>데이터 복리(엣지 ③)</b>: 진단 N↑ → 업종·약점 벤치마크 정밀↑ → 너처링 제안·영업 타기팅 정밀↑ → 전환율↑ → 본업 리드↑ → (재투입) 진단↑. <b>경쟁은 같은 데이터량·검증 거버넌스를 쌓아야 따라온다(모방난).</b></div>
+
+  <section>
+    <h2><span class="n">5</span> 데이터의 비즈니스 활용</h2>
+    <div class="usage">
+      <div class="uc"><div class="t">너처링 제안 정밀화</div><div class="d">공통 약점(D·B) 기반 맞춤 개선 제안 → 전환율↑</div></div>
+      <div class="uc"><div class="t">본업 영업 타기팅</div><div class="d">성숙도 낮은 업종·기업을 우선 → 클래스메소드 코리아 영업 효율</div></div>
+      <div class="uc"><div class="t">인사이트 리포트(2차 수익)</div><div class="d">「업종별 AI 도입 동향」 익명·집계 → 미디어·리서치 라이선스</div></div>
+    </div>
+  </section>
+
+  <footer>
+    데이터 엔진 = 리드 너처링 깔때기의 ④단(엣지 ③ 데이터 복리). 전 수치 샘플·실측 아님(개인정보 최소·익명 집계 전제). 진단 입구=ai_roi_diagnosis. — 2026-06-29 v1(내부용·noindex)
+  </footer>
+</div>
+</body>
+</html>
