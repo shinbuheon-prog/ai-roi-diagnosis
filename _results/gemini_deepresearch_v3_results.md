@@ -38,4 +38,18 @@
 | ⚠️ **데모 봇 미접속 → 정적 증거(부록 A) 중요성↑** | 부록 A 이미 대응(URL+재현 3레벨) |
 | ⚠️ **Gemini E절($492M SAM·MS Advisor·West Monroe·Korea Desk) 미실행** — 오너가 E절 추가 전 프롬프트로 실행 | 🔲 **오너 Gemini 재실행**(E절 포함본) |
 
-— 2026-07-11 (Gemini 사실검증: 4앵커 확정·A5/A6 부분·A7/A8 미확인→WebSearch 확정=Gemini retrieval 한계 규명·데모 사람 정상/봇 불가·E절 미실행→재실행 필요·통계 견고·취약점=논리)
+## 4. 소스 마이닝 — Gemini 참조 목록에서 나온 후속 단서 (2026-07-11·오너 소스 스크린샷)
+
+> Gemini가 참조한 소스 제목에서, 본문에 안 녹은 **후속 단서**. ⚠️ **제목만 본 것 — 검증 전 응모서 인용 금지·후보로만.** ChatGPT 반론을 되받는 재료 위주.
+
+| 소스(제목) | 왜 값진가 | 대응 |
+|---|---|---|
+| **superkind.ai** — "AI Agents vs Microsoft Copilot: When Custom Is Worth the Premium for the **Mittelstand**" | ★ ChatGPT #5(무료 진단 커머디티·MS Copilot 경쟁) **되받기**: 「커스텀 AI가 Copilot 프리미엄 값을 하는가」는 정확히 **SME(Mittelstand)의 구매 딜레마** = C레벨 갭(「왜 200만원?」). 우리 차별을 「무료 진단」이 아니라 **「custom vs Copilot 구매 의사결정 지원」**으로 리프레임하는 근거 | T18(차별 축 이동)에 편입 후보·검증 후 |
+| **smehorizon.com** — "Agentic AI and **platform consolidation** shift market to scaled deployment" | ChatGPT #2(벤더/시장 통합이 거버넌스 진입) **확인**(양날): 통합은 위협이나 「scaled deployment엔 거버넌스가 필수」 = 우리 수요 논거. T17(좁은 楔)에서 통합 위협 정면 대응 근거 | T17 리스크 항 |
+| **biztechreports/helpnetsecurity** — "European AI Spending to Reach **$290B by 2029**, Driven by **Banking**" | ChatGPT #4(TAM 잡음) 대응: $2.52T 전세계보다 **지역·업종 특정 규모**($290B 유럽·금융 주도) = 더 현실적 SAM 프레이밍 후보(단 유럽·우리는 일한). 금융=FIN 버티컬 정합 | T16(SAM 교체) 참고 |
+| **openreview** — "AGENTIC UNCERTAINTY REVEALS **AGENTIC OVER-CONFIDENCE**" + **arxiv "Beyond pass@1: Reliability Science for Long-Horizon LLM Agents"** | A8(자기보고 과소추정)·A5(장시간 신뢰도)의 **학술 보강**: 에이전트가 자기 행동을 과신·과소추정 = 「measure-not-self-report」 논지 2차 근거 | §3-2 측정 기반 근거(T13) 보강 후보 |
+
+- **노이즈 확인**: arxiv "Human vs Machine…Project Euler" = Gemini가 A8에 잘못 매칭한 논문(우리 A8=2604.22750 "How Do AI Agents Spend Your Money?"가 정답·WebSearch 확정). startus $439.85B=NLP 시장(우리 SAM 아님·스킵).
+- **가장 값진 단서 = superkind.ai**: ChatGPT가 「무료 진단은 커머디티」로 친 지점을, 「SME의 custom vs Copilot 판단을 돕는 도구」로 재정의하면 **차별이 무료 여부가 아니라 의사결정 지원**으로 이동 = 반론 #5·#1 동시 완화.
+
+— 2026-07-11 (Gemini 사실검증: 4앵커 확정·A5/A6 부분·A7/A8 미확인→WebSearch 확정=Gemini retrieval 한계 규명·데모 사람 정상/봇 불가·E절 미실행→재실행 필요·통계 견고·취약점=논리 / §4 소스 마이닝: superkind.ai=차별 리프레임·smehorizon=통합 위협·$290B 유럽·과신 학술 보강)
