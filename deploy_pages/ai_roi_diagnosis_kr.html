@@ -104,6 +104,14 @@
   .need-card .nc-verdict{font-size:12px;margin:2px 0 6px}
   .need-card .nc-act{font-size:11px;color:var(--sub);line-height:1.5;border-top:1px dotted var(--line);padding-top:6px}
   .need-more{font-size:12px;color:var(--sub);margin-top:8px}
+  /* 벤치 신뢰 장치(E1·E2 이식·2026-07-11): Confidence 배지·표본 진행 게이지 — 상수는 발행 시 수동 갱신 */
+  .bf-conf{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:10.5px;color:var(--sub);line-height:1.55}
+  .conf-badge{display:inline-block;font-size:10px;font-weight:800;border-radius:10px;padding:1px 9px;margin-right:5px;vertical-align:1px}
+  .conf-badge.cLow{background:#fdecec;color:#b3423a;border:1px solid #f2c9c5}
+  .bf-gauge{height:7px;background:#eef2f1;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:6px 0 3px;max-width:340px}
+  .bf-gfill{height:100%;background:var(--mint-500);border-radius:6px}
+  .bf-gtxt{font-size:10.5px;color:var(--mint-700);font-weight:600}
+  .stat-src-note{font-size:10px;color:var(--sub);margin:-8px 0 12px;text-align:right}
   @media(max-width:560px){.need-cards{grid-template-columns:1fr}}
   .axis-item{display:flex; justify-content:space-between; flex-wrap:wrap; font-size:12px; padding:3px 0; border-bottom:1px dotted var(--line)}
   .axis-item b{color:var(--mint-700)}
@@ -333,7 +341,7 @@
           <ul class="bf-ins" id="bf_ins"></ul>
           <div class="bf-check" id="bf_check"></div>
           <div class="bf-you">💡 <b>당신 회사는 다를 수 있습니다</b> — 위는 업종의 일반 경향일 뿐, 8원칙 어느 축이든 열려 있습니다. <b>실제로 어디가 걸리는지는 30초 진단으로</b> 확인하세요.</div>
-          <div class="bf-samp">📐 위 내용은 <b>공개 리서치·업계 관찰 기반의 일반 경향</b>입니다(우리 실측·고정 정답 아님). 진단 데이터가 쌓일수록 <b>실제 기업들의 익명 비교 벤치로 발전</b>합니다.</div>
+          <div class="bf-samp">📐 위 내용은 <b>공개 리서치·업계 관찰 기반의 일반 경향</b>입니다(우리 실측·고정 정답 아님). 진단 데이터가 쌓일수록 <b>실제 기업들의 익명 비교 벤치로 발전</b>합니다.<div class="bf-conf"><span class="conf-badge cLow">Confidence: Low</span>표본 N=<b>3</b>(2026-07-11 기준·발행 시 갱신) — <b>5건</b>부터 업종×규모 집계 공개 · <b>15건</b>부터 상대 비교 · <b>100건</b>부터 퍼센타일(산식 전부 공개·k-익명·재식별 방지).<div class="bf-gauge"><div class="bf-gfill" style="width:60%"></div></div><span class="bf-gtxt">그룹 공개까지 3 / 5건 — 당신의 응답이 이 벤치를 키웁니다</span></div></div>
           <div class="bf-actions">
             <button type="button" class="bf-cta" id="bf_cta">우리 회사는 실제로? 30초 진단 ↓</button>
             <button type="button" class="bf-ghost" id="bf_taste_btn">🤏 일단 1문항만 (3초)</button>
@@ -351,6 +359,7 @@
         <div class="stat-card"><div class="num">+26%</div><div class="lbl"><b>SW개발 생산성 향상 여지</b>잘 쓰면 이만큼 — 문제는 비용 대비 효과의 증명입니다</div><div class="src">Stanford AI Index 2026</div></div>
       </div>
       <div style="font-size:13px;color:var(--ink);margin-bottom:10px;text-align:center">AI 전환은 되돌릴 수 없습니다. <b>ROI는 도입(PoC)이 아니라 운영에서 갈립니다</b> — 도입은 했는데 운영에서 멈추는 곳이 많습니다. <b>먼저 재는 쪽이 빠릅니다.</b></div>
+      <div class="stat-src-note">※ 위 수치는 공개 출처의 공개값을 원문 확인 후 인용.</div>
       <div class="go-strip">⏱ <b>30초·무료·연락처 0</b> — 영업 전화 없이, 아래 8문항으로 바로 확인하세요 ↓</div>
       <div class="intro-steps">
         <span class="step-chip">① 8문항 응답 (30초)</span><span class="step-arw">→</span>
@@ -416,7 +425,7 @@
 
     <div class="need-h">🔎 관심사별로 보면 — 우리 회사 상태</div>
     <div class="need-cards" id="needCards"></div>
-    <div class="need-more">📚 <b>도입사례</b>가 궁금하시면 — <a href="#" onclick="reset();return false">첫 화면의 업종 벤치</a>에서 업종별 활용 패턴을 다시 볼 수 있습니다.</div>
+    <div class="need-more">📚 <b>도입사례</b>가 궁금하시면 — <a href="#" onclick="reset();return false">첫 화면의 업종 벤치</a>에서 업종별 활용 패턴을 다시 볼 수 있습니다. · 업종 풀 리포트 샘플(IT·일본어): <a href="bench_report_IT_jp.html" style="color:var(--mint-700);font-weight:600">보기 →</a></div>
 
     <details class="dogfold" style="margin-top:14px">
       <summary>📊 상세 데이터 보기 — 8개 항목 점수·레이더 차트</summary>
@@ -430,7 +439,7 @@
     <div class="print-only" id="printBench" style="margin-top:8px;border:1px solid #ddd;border-radius:8px;padding:8px 12px;page-break-inside:avoid"></div>
 
     <div class="mbench">
-      <h3>📊 시장과 비교하면 <span class="mb-tag">공개 리서치 기준</span></h3>
+      <h3>📊 시장과 비교하면 <span class="mb-tag">① 공개 리서치 기준(출처 명기)</span> <span class="mb-tag">② 실회답 익명 벤치=집계 중(5건부터 공개·Confidence: Low)</span></h3>
       <div class="mb-lens" id="mbLens"></div>
       <div class="mb-note">※ 시장 서술은 <b>공개 리서치 해석</b>(참고: 일본 기업 생성AI 활용 49.7% [총무성 R7 백서]·조직 AI 도입 88% [Stanford AI Index 2026])·우리 실측 아님. 개인 점수는 30초 자가진단 참고값입니다.</div>
     </div>
