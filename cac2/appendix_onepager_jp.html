@@ -16,7 +16,8 @@
   .tag-ed{font-size:10px;font-weight:800;color:var(--mint);background:var(--mint-l);border:1px solid var(--mint-b);border-radius:20px;padding:2px 10px;vertical-align:3px;margin-left:6px}
   .sub{font-size:11.5px;color:var(--sub);margin:4px 0 12px;border-bottom:3px solid var(--mint);padding-bottom:10px}
   .key{background:linear-gradient(180deg,#fffdf5,#fef9e6);border:1.5px solid var(--gold-b);border-radius:11px;padding:13px 16px;margin:0 0 15px}
-  .key .kt{font-size:12px;font-weight:800;color:#8a6d0e;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+  .key .kt{font-size:12px;font-weight:800;color:#8a6d0e;margin-bottom:4px;display:flex;align-items:baseline;gap:10px;justify-content:space-between;flex-wrap:wrap}
+  .key .kt-side{font-size:10.5px;font-weight:700;color:#a8842e}
   .key p{font-size:12px;line-height:1.6}
   .key b{color:var(--ink)}
   h2{font-size:13.5px;font-weight:800;margin:16px 0 8px;display:flex;align-items:center;gap:7px}
@@ -47,6 +48,7 @@
   .cta .ch{font-size:13px;font-weight:800;margin-bottom:7px}
   .cta a{color:#fff;font-weight:700;text-decoration:underline;word-break:break-all}
   .cta .row{font-size:12px;margin:3px 0;display:flex;gap:7px;align-items:baseline}
+  .cta .row2{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;margin:4px 0}
   .cta .mk{font-size:14px}
   .foot{margin-top:12px;border-top:1px solid var(--line);padding-top:8px;font-size:10px;color:var(--sub)}
   @media print{body{background:#fff;padding:0;font-size:11.5px}.sheet{border:none;padding:8mm 7mm;max-width:none}.cards,.flow,.two,.lane,.cta,.key{page-break-inside:avoid}.cta{background:#0c7b6e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
@@ -58,8 +60,8 @@
   <div class="sub">韓国語版=Classmethod Korea · AI導入<b>後</b>の「どこでコストが漏れ、統制されているか」を8原則で計測 · <b>PII 0 · 運用費 ≈ 0円</b></div>
 
   <div class="key">
-    <div class="kt">📩 本資料をご覧の方へ — フィードバックのお願い</div>
-    <p>私たちはこの診断を<b>新規事業として検証</b>しています。「今このやり方で進める方向が正しいか」について、<b>皆様の率直な（特に批判的な）フィードバックが方向を決めます。</b>デモを30秒ご体験のうえ、<b>インタビュー資料（フィードバック）をご確認・ご返信</b>いただけますと幸いです。完成品ではなく<b>検証中の仮説（プリプロダクト）</b>のため、ご指摘ほど大きな助けになります。<b>ご関心をお持ちいただけましたら、ソリューションをさらに高度化した上で協業の余地</b>も視野に入れております。</p>
+    <div class="kt"><span>📩 本資料をご覧の方へ — フィードバックのお願い</span><span class="kt-side">ご関心があれば、高度化後の協業の余地も</span></div>
+    <p>私たちはこの診断を<b>新規事業として検証</b>しています。「今このやり方で進める方向が正しいか」について、<b>皆様の率直な（特に批判的な）フィードバックが方向を決めます。</b>デモを30秒ご体験のうえ、<b>短いフィードバック</b>をお願いいたします。完成品ではなく<b>検証中の仮説（プリプロダクト）</b>のため、ご指摘ほど大きな助けになります。</p>
   </div>
 
   <h2>なぜ今 — 課題</h2>
@@ -95,8 +97,10 @@
 
   <div class="cta">
     <div class="ch">デモ30秒 → フィードバック5分 · 特に「最も弱い点」一言で十分です</div>
-    <div class="row"><span class="mk">▶</span><span>デモ（日本語版）: <a href="https://ai-scan-402.pages.dev/ai_roi_diagnosis_jp">ai-scan-402.pages.dev/ai_roi_diagnosis_jp</a></span></div>
-    <div class="row"><span class="mk">📝</span><span>フィードバック（5分・匿名可）: <a href="https://docs.google.com/forms/d/e/1FAIpQLScMYGl6urKCqL1aCOtXojnfHDjEJv7vIGbXKJUYW8h8u4m85Q/viewform">回答フォームを開く</a></span></div>
+    <div class="row2">
+      <span><span class="mk">▶</span> デモ（日本語版）: <a href="https://ai-scan-402.pages.dev/ai_roi_diagnosis_jp">ai-scan-402.pages.dev/ai_roi_diagnosis_jp</a></span>
+      <span><span class="mk">📝</span> フィードバック（5分・匿名）: <a href="https://docs.google.com/forms/d/e/1FAIpQLScMYGl6urKCqL1aCOtXojnfHDjEJv7vIGbXKJUYW8h8u4m85Q/viewform">回答フォームを開く</a></span>
+    </div>
   </div>
 
   <div class="foot">AI-Scan · Classmethod（日本語版）/ Classmethod Korea（韓国語版・2エディション） · 金額レンジ=公開統計の引用（当社実測ではない） · 2026-07</div>
