@@ -35,6 +35,13 @@
 - **PII 0**: 이메일 미수집·익명·중복 허용(코드로 강제).
 - ⚠️ **도메인 정책 게이트(§4-2 필수)**: classmethod.jp Workspace는 §4처럼 **외부 익명 접근을 차단**할 수 있음 → 생성 후 **시크릿 창(로그아웃)에서 공개 URL 열어 「로그인 요구 없이 응답 가능」 확인**. 로그인 요구 시 대안: ①폼 공유 설정에서 「조직 외 응답 허용」 ②개인 Google 계정으로 재생성 ③관리자 신청. **이 확인 전엔 외부 업체에 배포 금지**(응답 못 받음).
 - **적재 백엔드(§1~4)와 무관**: 이 폼은 자체 Google Sheet에 수집(GAS collector 불요). 진단 적재와 혼동 금지.
+- **폼 생성 완료(2026-07-12·개인 Gmail 우회)**: KR·JP 공개 URL + 응답 시트 발급됨(런북 프리플라이트 기재).
+
+## 4-3. 1:1 인터뷰 기록 카드 Doc — `create_interview_card_doc.gs`
+- **실행**: script.google.com에 [`create_interview_card_doc.gs`](create_interview_card_doc.gs) 붙여넣기 → `createInterviewCardDoc` → 로그에 Doc URL.
+- **산출**: 항목별 Q/A/코드 테이블 Google Doc(템플릿). 인터뷰마다 **[사본 만들기]**로 복제해 화면 보며 기입.
+- **운용**: Doc(정성 1인 1장) + 응답 시트(코드 집계) 듀얼. 코드만 시트로 옮겨 게이트 카운트.
+- **PII 0**: 기업명/개인명 미기재·직무/업종/규모밴드만.
 
 ## 5. 분리 운영 옵션 (향후)
 - K-Beauty와 GAS를 분리하려면: 본 폴더에 독립 `Code.gs`(roi_diagnosis만) + 별도 Spreadsheet/clasp 프로젝트로 포크. 현재는 공유가 린(추가 인프라 0).
