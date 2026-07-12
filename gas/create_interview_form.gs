@@ -80,7 +80,7 @@ function createKrInterviewForm_(ssId) {
 
   f.addMultipleChoiceItem()
     .setTitle('다음 단계 — 이 인터뷰의 결과 (하나)')
-    .setChoiceValues(['관심 없음(종료)', '추가 자료·재접촉 희망(고도화 후)', '유상 PoC 논의 의향', 'LOI(의향서) 진행 의향']).setRequired(false);
+    .setChoiceValues(['관심 없음(종료)', '고도화되면 재접촉 희망', '무상 베타·파일럿 참여 의향', '유상 PoC 논의 의향']).setRequired(false);
   f.addMultipleChoiceItem().setTitle('고도화 후 협업 의향').setChoiceValues(['있음', '없음', '미정']).setRequired(false);
   f.addMultipleChoiceItem().setTitle('익명 인용 동의 (응모서에 익명 집계로)').setChoiceValues(['동의', '비동의']).setRequired(false);
   f.addParagraphTextItem().setTitle('약점·핵심 인용 — 가장 약한 점·기억에 남는 말 (주관식)');
@@ -150,7 +150,7 @@ function createJpInterviewForm_(ssId) {
 
   f.addMultipleChoiceItem()
     .setTitle('次のステップ — 本インタビューの結果 (一つ)')
-    .setChoiceValues(['関心なし(終了)', '追加資料・再接触希望(高度化後)', '有償PoC協議の意向', 'LOI(意向書)を進める意向']).setRequired(false);
+    .setChoiceValues(['関心なし(終了)', '高度化後に再接触希望', '無償ベータ・パイロット参加の意向', '有償PoC協議の意向']).setRequired(false);
   f.addMultipleChoiceItem().setTitle('高度化後の協業意向').setChoiceValues(['あり', 'なし', '未定']).setRequired(false);
   f.addMultipleChoiceItem().setTitle('匿名引用の同意 (応募書に匿名集計で)').setChoiceValues(['同意', '非同意']).setRequired(false);
   f.addParagraphTextItem().setTitle('弱点・キー引用 — 最も弱い点・印象的な発言 (自由記述)');
