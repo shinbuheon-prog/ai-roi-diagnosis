@@ -37,11 +37,12 @@
 - **적재 백엔드(§1~4)와 무관**: 이 폼은 자체 Google Sheet에 수집(GAS collector 불요). 진단 적재와 혼동 금지.
 - **폼 생성 완료(2026-07-12·개인 Gmail 우회)**: KR·JP 공개 URL + 응답 시트 발급됨(런북 프리플라이트 기재).
 
-## 4-3. 1:1 인터뷰 기록 카드 Doc — `create_interview_card_doc.gs`
-- **실행**: script.google.com에 [`create_interview_card_doc.gs`](create_interview_card_doc.gs) 붙여넣기 → `createInterviewCardDoc` → 로그에 Doc URL.
-- **산출**: 항목별 Q/A/코드 테이블 Google Doc(템플릿). 인터뷰마다 **[사본 만들기]**로 복제해 화면 보며 기입.
-- **운용**: Doc(정성 1인 1장) + 응답 시트(코드 집계) 듀얼. 코드만 시트로 옮겨 게이트 카운트.
-- **PII 0**: 기업명/개인명 미기재·직무/업종/규모밴드만.
+## 4-3. 1:1 인터뷰 기록 폼 — `create_interview_form.gs` (인터뷰어용·자동 반영)
+- **실행**: script.google.com에 [`create_interview_form.gs`](create_interview_form.gs) 붙여넣기 → `createInterviewForm` → 로그에 응답 시트·편집·응답 URL.
+- **산출**: 인터뷰어용 Google Form(객관식=라디오). **선택 시 응답 시트에 자동 반영**·시트에서 필터/정렬.
+- **필터(분기)**: B1 「그런 고민 없음(대상 아님)」 → 즉시 종료(비대상 조기 필터). 그 외 → B2~클로징.
+- **운용**: 인터뷰마다 응답 URL로 선택·기입→제출(1인 1응답). 「유효 창출 신호=Y」로 시트 필터=게이트 카운트.
+- **PII 0**: 기업명/개인명 미수집·직무/업종/규모밴드만. (구 Doc 수동판=폐기·Form으로 대체)
 
 ## 5. 분리 운영 옵션 (향후)
 - K-Beauty와 GAS를 분리하려면: 본 폴더에 독립 `Code.gs`(roi_diagnosis만) + 별도 Spreadsheet/clasp 프로젝트로 포크. 현재는 공유가 린(추가 인프라 0).

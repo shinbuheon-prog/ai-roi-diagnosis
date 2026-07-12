@@ -72,7 +72,7 @@
 > 정성 답변을 **코드(숫자/YN)로 환산**해 집계 가능하게. 원문은 「핵심 인용 1줄」칸만(PII 0·기업명·개인명은 로컬 관리·미커밋).
 
 ### 4-A. 응답자 카드 (1인 1장·객관식 ○표시 + 주관식·코드 해독 불필요)
-> 화면용 정식 카드 = GAS 생성 Google Doc([`gas/create_interview_card_doc.gs`](../gas/create_interview_card_doc.gs)). 아래는 텍스트 축약판.
+> 화면용 정식 기록 = 인터뷰어용 Form([`gas/create_interview_form.gs`](../gas/create_interview_form.gs)·객관식 선택→시트 자동 반영·B1 「대상 아님」 필터). 아래는 종이 백업용 축약판.
 ```
 [식별]   #___ · 날짜____ · 채널 ○콜드 ○웜 · 기록동의 ○Y ○N
 [속성]   업종______ · 규모밴드______ · 직무______
