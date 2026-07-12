@@ -20,8 +20,9 @@
   .key .kt-side{font-size:10.5px;font-weight:700;color:#a8842e}
   .key p{font-size:12px;line-height:1.6}
   .key b{color:var(--ink)}
-  h2{font-size:13.5px;font-weight:800;margin:16px 0 8px;display:flex;align-items:center;gap:7px}
+  h2{font-size:13.5px;font-weight:800;margin:16px 0 8px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
   h2::before{content:"";width:4px;height:14px;background:var(--mint);border-radius:2px}
+  .h2-note{margin-left:auto;font-size:10px;font-weight:600;color:var(--sub)}
   .cards{display:flex;gap:9px;flex-wrap:wrap}
   .card{flex:1 1 175px;background:var(--blue-l);border:1px solid #dbe7f5;border-radius:10px;padding:10px 12px}
   .card .big{font-size:20px;font-weight:800;color:var(--blue)}
@@ -86,9 +87,9 @@
     <div class="col cre"><div class="ct">有償 · 高度化後に目指す (検証中)</div>
       <ul><li><b>「同業比で自社はどの辺?」</b> 業種ベンチ (データが貯まるほど更新)</li><li>勘ではなく<b>実際の請求書・ログで交差検証</b></li><li>常時モニタリング・処方・契約見直し (ガバナンス購読)</li></ul></div>
   </div>
-  <div class="honest">★ 一言 = 「無料 = ざっくりどこが漏れるか / <b>有償 = 同業比の精緻 + 毎月の処方まで</b>」。新規事業の本体 = 診断が蓄積する<b>業種ベンチ・データ</b>(実行は本業=再販・構築・導入・ISが下支え)。⚠️ 有償機能は<b>現在販売していません</b> — ゲート前・検証中の方向。</div>
+  <div class="honest">★ 一言 = 「無料 = ざっくりどこが漏れるか / <b>有償 = 同業比の精緻 + 毎月の処方まで</b>」。新規事業の本体 = 診断が蓄積する<b>業種ベンチ・データ</b>(実行は本業=再販・構築・導入・ISが下支え)。</div>
 
-  <h2>ソリューション・アーキテクチャ — 3レーン</h2>
+  <h2>ソリューション・アーキテクチャ — 3レーン <span class="h2-note">⚠️ 有償機能は現在販売していません (ゲート前・検証中)</span></h2>
   <div class="flow">
     <div class="lane"><div class="lt">製品レーン<span class="badge on">稼働</span></div>入口（2エディション）→30秒診断（Tier-0ルール・トークン費0円）→結果・印刷→実行接続</div>
     <div class="lane"><div class="lt">データ複利の配管<span class="badge gate">配管=稼働・ベンチ=標本ゲート</span></div>匿名積載（band・スコアのみ）→k-匿名集計（5/15/100）→業種ベンチ（living report）</div>

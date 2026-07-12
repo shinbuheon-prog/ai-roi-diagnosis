@@ -20,8 +20,9 @@
   .key .kt-side{font-size:10.5px;font-weight:700;color:#a8842e}
   .key p{font-size:12px;line-height:1.6}
   .key b{color:var(--ink)}
-  h2{font-size:13.5px;font-weight:800;margin:16px 0 8px;display:flex;align-items:center;gap:7px}
+  h2{font-size:13.5px;font-weight:800;margin:16px 0 8px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
   h2::before{content:"";width:4px;height:14px;background:var(--mint);border-radius:2px}
+  .h2-note{margin-left:auto;font-size:10px;font-weight:600;color:var(--sub)}
   .cards{display:flex;gap:9px;flex-wrap:wrap}
   .card{flex:1 1 175px;background:var(--blue-l);border:1px solid #dbe7f5;border-radius:10px;padding:10px 12px}
   .card .big{font-size:20px;font-weight:800;color:var(--blue)}
@@ -86,9 +87,9 @@
     <div class="col cre"><div class="ct">유료 · 고도화 후 지향 (검증 중)</div>
       <ul><li><b>「동종 대비 우리는 어디쯤?」</b> 업종 벤치 (데이터 쌓일수록 갱신)</li><li>감이 아니라 <b>실제 청구서·로그로 교차검증</b></li><li>상시 모니터링·처방·재계약 조정 (거버넌스 구독)</li></ul></div>
   </div>
-  <div class="honest">★ 한 줄 = 「무료 = 대략 어디가 새는지 / <b>유료 = 동종 대비 정밀 + 매달 처방까지</b>」. 신규 사업의 본체 = 진단이 쌓는 <b>업종 벤치 데이터</b>(실행은 본업=리셀·구축·도입·IS가 뒷받침). ⚠️ 유료 기능은 <b>현재 판매하지 않습니다</b> — 게이트 전·검증 중인 방향.</div>
+  <div class="honest">★ 한 줄 = 「무료 = 대략 어디가 새는지 / <b>유료 = 동종 대비 정밀 + 매달 처방까지</b>」. 신규 사업의 본체 = 진단이 쌓는 <b>업종 벤치 데이터</b>(실행은 본업=리셀·구축·도입·IS가 뒷받침).</div>
 
-  <h2>솔루션 아키텍처 — 3레인</h2>
+  <h2>솔루션 아키텍처 — 3레인 <span class="h2-note">⚠️ 유료 기능은 현재 판매하지 않습니다 (게이트 전·검증 중)</span></h2>
   <div class="flow">
     <div class="lane"><div class="lt">제품 레인<span class="badge on">가동</span></div>입구(2에디션)→30초 진단(Tier-0 룰·토큰비 0원)→결과·인쇄→실행 접속</div>
     <div class="lane"><div class="lt">데이터 복리 배관<span class="badge gate">배관 가동·벤치=표본 게이트</span></div>익명 적재(band·점수만)→k-익명 집계(5/15/100)→업종 벤치(living report)</div>
