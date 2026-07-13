@@ -500,7 +500,7 @@
     </details>
 
     <div class="ankete-cta" id="secPanel" style="display:none;border-color:#b88d00;background:#fffdf5">
-      <div class="ac-h" style="color:#8a6d0e">🛡 AI 취약점 진단 — AI 보안 전문 파트너 연동 예정 (샘플)</div>
+      <div class="ac-h" style="color:#8a6d0e">🛡 AI 취약점 진단 — <span class="pname">AI 보안 전문 파트너</span> 연동 예정 (샘플)</div>
       <div id="secBody"></div>
       <!-- 모의 스캔 시뮬레이션 (S1=있음일 때·전부 샘플·미연동) -->
       <div id="secSim" style="display:none;margin-top:9px">
@@ -510,8 +510,12 @@
         </div>
         <div id="simOut"></div>
       </div>
-      <a class="ac-btn" href="mailto:info@classmethod.kr?subject=%5BAI-Scan%5D%20AI%20%EC%B7%A8%EC%95%BD%EC%A0%90%20%EC%8A%A4%EC%BA%94%20%EB%AC%B8%EC%9D%98" target="_blank" rel="noopener" style="background:#8a6d0e">✉️ 취약점 스캔 문의 (info@classmethod.kr) →</a>
-      <div style="font-size:11px;color:var(--sub);margin-top:6px">※ 본 섹션 = <b>협업 논의 중인 기능의 샘플 표시</b>(미연동·실제 스캔은 파트너 연동 후 제공). 문의 시 니즈 확인 후 전문 파트너에 연결합니다.</div>
+      <!-- 파트너 자료 슬롯(자료 회수 후 채움·config 주입) -->
+      <div id="pSample"></div>
+      <!-- 유료 전환 구조(1회 무료 → 유료 티어) -->
+      <div id="pTiers"></div>
+      <a class="ac-btn" id="secCta" href="#" target="_blank" rel="noopener" style="background:#8a6d0e">✉️ 취약점 스캔 상담 신청 →</a>
+      <div id="secCtaNote" style="font-size:11px;color:var(--sub);margin-top:6px"></div>
     </div>
     <div class="ankete-cta" id="deepCta" style="display:none;border-color:var(--gold)">
       <div class="ac-h">🔬 실제 청구서 기준 심층 분석 — 프로젝트 상담의 첫 단계</div>
@@ -641,6 +645,56 @@ function renderSec(){
   const sim=document.getElementById('secSim'); if(sim) sim.style.display = (s1==='y') ? 'block' : 'none';
 }
 // 모의 취약점 스캔 리포트(전부 샘플·실제 스캔 아님·미연동)
+// ===== 파트너 협업 config (자료 회수 후 값만 채우면 반영·빈값=graceful fallback) =====
+// ⚠️ name = 파트너 동의 후에만 실명 기입(빈값이면 「AI 보안 전문 파트너」 익명 표기 유지·현 공개판은 익명).
+const PARTNER = {
+  name:        "",   // 파트너 동의 후 실명 기입(예: 회사명)
+  reportSampleImg: "", // 실제 진단 리포트 샘플 이미지 URL(대외 공개본·자료 회수 후)
+  demoVideoUrl:    "", // 데모 영상 URL(자료 회수 후)
+  intakeUrl:       "", // 파트너 인바운드 접수 URL(CTO 확인 후)·빈값이면 CMK 메일 경유(명분·attribution)
+  tiers: [           // 유료 전환 구조(1회 무료 → 유료)·자료 회수 후 조정·가격 미기입
+    {n:"1회 무료 스캔",  d:"공개 서비스 링크만으로 취약점 리포트 1회", free:true},
+    {n:"SaaS",          d:"상시 진단·가드레일(차단·마스킹·감사) 구독"},
+    {n:"On-premise",    d:"내부망 설치형 — 데이터 미유출 요건"},
+    {n:"Professional",  d:"전문 컨설팅·정밀 진단(POC~프로젝트)"}
+  ]
+};
+const PNAME = PARTNER.name || "AI 보안 전문 파트너";
+const ATTR = "AI-Scan-KR-SEC"; // 리드 출처 표식(수익 쉐어 attribution)
+// 스캔 URL을 담은 상담 신청 링크(파트너 접수 URL 있으면 그쪽·없으면 CMK 메일 경유=명분/attribution)
+function intakeHref(scanUrl){
+  const u = (scanUrl||"").replace(/[<>"]/g,"").slice(0,300);
+  if(PARTNER.intakeUrl){
+    const sep = PARTNER.intakeUrl.includes("?") ? "&" : "?";
+    return PARTNER.intakeUrl + sep + "src=" + encodeURIComponent(ATTR) + (u?("&target="+encodeURIComponent(u)):"");
+  }
+  const body = "▶ 진단 대상 URL: " + (u||"(입력해 주세요)") + "\n▶ 회사명/업종: \n▶ 희망 내용: \n\n[출처: " + ATTR + " · 클래스메소드코리아 채널 유입]";
+  return "mailto:info@classmethod.kr?subject=" + encodeURIComponent("[AI-Scan] AI 취약점 스캔 상담 신청") + "&body=" + encodeURIComponent(body);
+}
+// 패널 정적 슬롯 채우기(로드 1회) — 파트너 이름·샘플·티어·CTA
+function applyPartner(){
+  document.querySelectorAll(".pname").forEach(el=>{ el.textContent = PNAME; });
+  // 리포트 샘플(이미지/영상 있으면·없으면 placeholder)
+  const ps=document.getElementById("pSample");
+  if(ps){
+    let h="";
+    if(PARTNER.reportSampleImg) h+='<div style="margin-top:8px"><div style="font-size:11px;font-weight:700;color:#8a6d0e;margin-bottom:3px">실제 진단 리포트 샘플</div><img src="'+PARTNER.reportSampleImg+'" alt="리포트 샘플" style="max-width:100%;border:1px solid #eadfae;border-radius:8px"></div>';
+    if(PARTNER.demoVideoUrl) h+='<div style="margin-top:6px"><a href="'+PARTNER.demoVideoUrl+'" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;color:#8a6d0e">▶ 진단 데모 영상 보기</a></div>';
+    ps.innerHTML=h; // 빈값이면 아무것도 안 보임(모의 스캔 카드가 대체)
+  }
+  // 유료 전환 구조(무료 1회 → 유료 티어)
+  const pt=document.getElementById("pTiers");
+  if(pt && PARTNER.tiers && PARTNER.tiers.length){
+    pt.innerHTML='<div style="margin-top:9px;font-size:11px;font-weight:800;color:#8a6d0e">전환 구조 — 1회 무료 진단 → 유료('+PNAME+' 제공)</div>'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:5px">'+
+      PARTNER.tiers.map(t=>'<div style="flex:1;min-width:120px;border:1px solid '+(t.free?'#0c7b6e':'#eadfae')+';border-radius:8px;padding:7px 9px;background:'+(t.free?'#e6f4f2':'#fff')+'"><div style="font-size:11.5px;font-weight:800;color:'+(t.free?'#0c7b6e':'#8a6d0e')+'">'+t.n+(t.free?' (무료)':'')+'</div><div style="font-size:10.5px;color:#64748b;line-height:1.45;margin-top:2px">'+t.d+'</div></div>').join('')+
+      '</div><div style="font-size:10px;color:var(--sub);margin-top:4px">※ 유료 티어·가격은 '+PNAME+'와 협의 후 확정(현재 미확정)·후속 클로징은 '+PNAME+' 전문팀이 직접 상담.</div>';
+  }
+  // 기본 CTA(스캔 전) + 안내
+  const cta=document.getElementById("secCta"); if(cta) cta.href=intakeHref("");
+  const note=document.getElementById("secCtaNote");
+  if(note) note.innerHTML='※ 본 섹션 = <b>협업 논의 중인 기능의 샘플 표시</b>(미연동·실제 스캔은 '+PNAME+' 연동 후). 상담 신청은 <b>클래스메소드코리아 채널로 접수</b>되어 '+PNAME+' 전문팀에 연결됩니다(유입 출처 관리).';
+}
 const SIM_FINDINGS=[
   {sev:'High', c:'#b91c1c', bg:'#fef2f2', cat:'프롬프트 주입 (Prompt Injection)', d:'시스템 프롬프트를 우회해 의도치 않은 지시를 실행시키는 입력을 다수 확인(샘플).'},
   {sev:'High', c:'#b91c1c', bg:'#fef2f2', cat:'탈옥 (Jailbreak)', d:'역할극·인코딩 우회로 안전 가드를 무력화하는 시나리오 재현(샘플).'},
@@ -669,8 +723,13 @@ function runSim(){
         SIM_FINDINGS.map(f=>'<div style="display:flex;gap:8px;padding:5px 0;border-bottom:1px dashed #eadfae;align-items:flex-start">'+
           '<span style="flex:0 0 auto;font-size:9.5px;font-weight:800;color:'+f.c+';background:'+f.bg+';border:1px solid '+f.c+'33;border-radius:6px;padding:1px 6px;margin-top:1px">'+f.sev+'</span>'+
           '<span style="font-size:11.5px;line-height:1.5"><b>'+f.cat+'</b><br><span style="color:#64748b">'+f.d+'</span></span></div>').join('')+
-        '<div style="font-size:10.5px;color:#8a6d0e;margin-top:8px">※ 위 결과는 <b>기능 시연용 샘플</b>입니다 — 실제 스캔·수십 페이지 상세 리포트는 <b>AI 보안 전문 파트너 연동 후</b> 제공됩니다(현재 미연동). 실제 값·재현 코드·완화 가이드가 포함됩니다.</div>'+
-      '</div></div>';
+        '<div style="font-size:10.5px;color:#8a6d0e;margin-top:8px">※ 위 결과는 <b>기능 시연용 샘플</b>입니다 — 실제 스캔·수십 페이지 상세 리포트는 <b>'+PNAME+' 연동 후</b> 제공됩니다(현재 미연동). 실제 값·재현 코드·완화 가이드가 포함됩니다.</div>'+
+      '</div>'+
+      '<a href="'+intakeHref(url)+'" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:9px;font-size:12.5px;font-weight:800;color:#fff;background:#8a6d0e;border-radius:9px;padding:10px;text-decoration:none">✅ 이 대상 실제 진단 신청 (전문팀 연결) →</a>'+
+      '<div style="font-size:10px;color:var(--sub);margin-top:4px;text-align:center">입력하신 대상 URL이 담긴 상담 신청이 <b>클래스메소드코리아 채널로 접수</b>되어 '+PNAME+' 전문팀에 연결됩니다(유입 출처 관리).</div>'+
+      '</div>';
+    // 상단 CTA도 스캔 대상으로 갱신
+    const cta=document.getElementById('secCta'); if(cta) cta.href=intakeHref(url);
   }, 420);
 }
 function renderQ(){
@@ -888,7 +947,7 @@ function reset(){
   document.getElementById('survey').style.display='block';
   window.scrollTo({top:0,behavior:'smooth'});
 }
-renderQ(); refreshGov(); // 초안 자동복원 OFF(2026-07-05) — 첫 진입 시 미리 선택된 것처럼 보이는 혼란 방지·항상 빈 상태로 시작
+renderQ(); refreshGov(); applyPartner(); // 초안 자동복원 OFF(2026-07-05) — 첫 진입 시 미리 선택된 것처럼 보이는 혼란 방지·항상 빈 상태로 시작 / applyPartner=파트너 config 슬롯 주입(자료 회수 후 값만 채움)
 ['b_ind','b_size','b_aws'].forEach(id=>document.getElementById(id).addEventListener('change',saveDraft));
 
 /* ── benchmark-first 진입(Phase 1·공개 리서치·업계 관찰 기반 방향성 가설) ──
