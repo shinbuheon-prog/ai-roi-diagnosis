@@ -82,7 +82,7 @@ function createKrInterviewForm_(ssId) {
     .setTitle('다음 단계 — 이 인터뷰의 결과 (하나)')
     .setChoiceValues(['관심 없음(종료)', '고도화되면 재접촉 희망', '무상 베타·파일럿 참여 의향', '유상 PoC 논의 의향']).setRequired(false);
   f.addMultipleChoiceItem().setTitle('고도화 후 협업 의향').setChoiceValues(['있음', '없음', '미정']).setRequired(false);
-  f.addMultipleChoiceItem().setTitle('익명 인용 동의 (응모서에 익명 집계로)').setChoiceValues(['동의', '비동의']).setRequired(false);
+  f.addMultipleChoiceItem().setTitle('발언 인용 동의 (익명 처리 후 문구 인용 시·집계 통계는 동의 불요)').setChoiceValues(['동의', '비동의']).setRequired(false);
   f.addParagraphTextItem().setTitle('약점·핵심 인용 — 가장 약한 점·기억에 남는 말 (주관식)');
 
   f.addMultipleChoiceItem()
@@ -152,7 +152,7 @@ function createJpInterviewForm_(ssId) {
     .setTitle('次のステップ — 本インタビューの結果 (一つ)')
     .setChoiceValues(['関心なし(終了)', '高度化後に再接触希望', '無償ベータ・パイロット参加の意向', '有償PoC協議の意向']).setRequired(false);
   f.addMultipleChoiceItem().setTitle('高度化後の協業意向').setChoiceValues(['あり', 'なし', '未定']).setRequired(false);
-  f.addMultipleChoiceItem().setTitle('匿名引用の同意 (応募書に匿名集計で)').setChoiceValues(['同意', '非同意']).setRequired(false);
+  f.addMultipleChoiceItem().setTitle('発言引用の同意 (匿名化のうえ文言引用する場合・集計統計は同意不要)').setChoiceValues(['同意', '非同意']).setRequired(false);
   f.addParagraphTextItem().setTitle('弱点・キー引用 — 最も弱い点・印象的な発言 (自由記述)');
 
   f.addMultipleChoiceItem()
