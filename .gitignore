@@ -3,6 +3,12 @@ _artifacts/
 *.pdf
 *.pptx
 
+# 예외: 매거진 요약본(배포 자산·데모 매거진 블록 다운로드 대상·*.pdf 규칙에서 제외)
+!demo/claude_magazine_2026-05_highlight_kr.pdf
+!demo/claude_magazine_2026-05_highlight_jp.pdf
+!deploy_pages/claude_magazine_2026-05_highlight_kr.pdf
+!deploy_pages/claude_magazine_2026-05_highlight_jp.pdf
+
 # 의존·캐시
 node_modules/
 __pycache__/

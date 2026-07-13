@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Claude Magazine — 아키텍처 한눈에</title>
+<style>
+  :root{
+    --bg:#f6f1e8; --paper:#ffffff; --ink:#111111; --muted:#5b5b5b; --line:#d9d3c5;
+    --accent:#d6f24a; --accent-deep:#b9d83c; --dark:#111418; --highlight:#ff5a2c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#e6e1d7;color:var(--ink);
+    font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+    -webkit-font-smoothing:antialiased;word-break:keep-all;letter-spacing:-.01em;line-height:1.6}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px 80px}
+  .sheet{background:var(--bg);margin-top:28px;border-radius:14px;padding:44px 48px;box-shadow:0 1px 0 var(--line),0 18px 40px rgba(0,0,0,.06)}
+  /* hero */
+  .topbar{display:flex;align-items:center;justify-content:space-between}
+  .mast{display:flex;align-items:center;gap:10px;font-weight:900;font-size:15px;letter-spacing:.02em}
+  .mast .mark{background:var(--ink);color:var(--accent);width:30px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+  .lang{font-size:11.5px;font-weight:800;letter-spacing:.04em}
+  .lang a{color:var(--muted);text-decoration:none}
+  .lang a:hover{color:var(--ink)}
+  .lang .cur{color:var(--ink);border-bottom:2px solid var(--accent)}
+  h1{font-size:46px;line-height:1.12;margin:18px 0 6px;letter-spacing:-.02em}
+  h1 .hl{color:var(--accent-deep)}
+  .lede{font-size:15.5px;color:var(--muted);max-width:760px}
+  .tagstrip{margin-top:18px;display:flex;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tagstrip>div{flex:1;padding:12px 16px}
+  .tagstrip>div+div{border-left:1px solid var(--line)}
+  .tagstrip .k{font-size:11px;font-weight:900;color:var(--highlight);letter-spacing:.12em;margin-bottom:4px}
+  .tagstrip .v{font-size:13px;font-weight:700}
+  /* section */
+  section{margin-top:38px}
+  .ey{font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--accent-deep);text-transform:uppercase}
+  h2{font-size:25px;margin:6px 0 4px;letter-spacing:-.01em}
+  .sub{font-size:13px;color:var(--muted);margin-bottom:16px}
+  /* diagram */
+  .diagram{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .diagram svg{display:block;width:100%;height:auto}
+  /* stage cards */
+  .stages{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .stage{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 14px 16px;position:relative;overflow:hidden}
+  .stage .no{font-size:30px;font-weight:900;color:var(--accent-deep);line-height:1}
+  .stage .agent{position:absolute;top:12px;right:12px;font-size:9.5px;font-weight:900;letter-spacing:.06em;background:var(--ink);color:var(--accent);padding:3px 7px;border-radius:999px}
+  .stage h3{font-size:15px;margin:8px 0 8px}
+  .stage .row{font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:6px}
+  .stage .row b{color:var(--ink)}
+  .stage code,.kv code,.layer code,.principle code{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:11px;background:#efe9dc;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3a3a3a}
+  /* reproducibility grid */
+  .repro{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .kv{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+  .kv .t{font-size:13.5px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:7px}
+  .kv .dot{width:8px;height:8px;border-radius:999px;background:var(--accent);flex:0 0 8px}
+  .kv .d{font-size:11.5px;color:var(--muted);line-height:1.5}
+  /* layer map */
+  .layers{display:grid;grid-template-columns:150px 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+  .layer{display:contents}
+  .layer .lname{padding:13px 15px;border-top:1px solid var(--line);font-weight:900;font-size:12.5px;background:#efe9dc;display:flex;align-items:center}
+  .layer .lbody{padding:13px 15px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.6}
+  .layer:first-child .lname,.layer:first-child .lbody{border-top:none}
+  .layer .lbody b{color:var(--ink)}
+  /* dispatch table */
+  table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px}
+  th,td{text-align:left;padding:9px 12px;border-top:1px solid var(--line)}
+  thead th{background:var(--dark);color:#f4efe4;font-size:11px;letter-spacing:.04em;border:none}
+  td code{font-size:11px}
+  td.k{font-weight:800;color:var(--ink);white-space:nowrap}
+  /* principle */
+  .principle{background:var(--dark);color:#e9e4d8;border-radius:12px;padding:20px 22px}
+  .principle h2{color:#fff}
+  .principle .ey{color:var(--accent)}
+  .principle .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+  .principle .b{font-size:12.5px;line-height:1.6}
+  .principle .b b{color:var(--accent)}
+  .principle code{background:#23262b;border-color:#33373d;color:#cfe58f}
+  /* footer links */
+  .docs{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+  .docs a{font-size:12px;font-weight:700;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+  .docs a:hover{border-color:var(--accent-deep)}
+  .foot{margin-top:24px;font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  @media(max-width:820px){.stages{grid-template-columns:repeat(2,1fr)}.repro,.principle .grid{grid-template-columns:1fr}.layers{grid-template-columns:1fr}.layer .lname{background:var(--paper)} h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="sheet">
+
+  <!-- ===== HERO ===== -->
+  <div class="topbar">
+    <div class="mast"><span class="mark">cm</span> claude magazine · architecture</div>
+    <div class="lang"><span class="cur">한국어</span> · <a href="magazine_architecture.ja.html">日本語</a> · <a href="magazine_architecture.en.html">English</a></div>
+  </div>
+  <h1>지시 한 번이면,<br/><span class="hl">매거진이 스스로 조립</span>된다.</h1>
+  <p class="lede">
+    <b>"이번 달 매거진 만들어줘"</b> 한 마디면 → ①정보수집 → ②보강 → ③조립 → ④렌더 → ⑤검증의
+    순차 자동 루트를 거쳐, <b>다른 PC에서 작업해도 똑같은 ~66면 PDF</b>가 나오도록 재현성을 우선해 설계됐습니다.
+  </p>
+  <div class="tagstrip">
+    <div><div class="k">ONE INSTRUCTION</div><div class="v">키워드/월 하나로 시작</div></div>
+    <div><div class="k">SEQUENTIAL ROUTE</div><div class="v">수집·보강·수정·렌더 자동</div></div>
+    <div><div class="k">DETERMINISTIC</div><div class="v">다른 PC·CI 동일 결과</div></div>
+    <div><div class="k">ZERO-COST</div><div class="v">유료 API 호출 0회</div></div>
+  </div>
+
+  <!-- ===== FIRST INSTRUCTION ===== -->
+  <section>
+    <div class="ey">First instruction</div>
+    <h2>첫 지시 양식 — 월·모드·언어를 확정</h2>
+    <div class="sub">"이번 달"처럼 비우면 현재 월(오늘=6월)로 잡힐 수 있어, 첫 지시에 3요소를 함께 준다 · 빠진 항목만 되묻는다</div>
+    <div class="repro">
+      <div class="kv"><div class="t"><span class="dot"></span>① 월 (YYYY-MM)</div><div class="d">절대 표기. "이번 달"·미지정은 되묻기. 오늘이 6월이어도 5월 재현이면 <code>2026-05</code>.</div></div>
+      <div class="kv"><div class="t"><span class="dot"></span>② 모드</div><div class="d"><b>재현</b> = 골든 회귀(<code>2026-05</code>) · <b>신규</b> = <code>2026-06+</code>. 미지정이면 월 기준 자동 제안.</div></div>
+      <div class="kv"><div class="t"><span class="dot"></span>③ 언어</div><div class="d"><code>ko</code>(기본) / <code>ja</code> / <code>en</code> / <code>전체</code>. ja·en은 ko 완성 후 i18n 파생.</div></div>
+    </div>
+    <div style="margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.7">
+      자연어 예시 — 재현: <code>"2026-05 매거진 재현 (ko)"</code> · 신규: <code>"2026-06 신규 발행, 언어 ko+ja"</code>
+    </div>
+    <div class="principle" style="margin-top:14px">
+      <div class="ey">Invoke</div>
+      <h2>권장 호출 — <code>/magazine-builder</code> 로 스킬을 명시 발동</h2>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <div class="b"><b>재현 테스트</b><br/><code>/magazine-builder 2026-05 재현 ko</code></div>
+        <div class="b"><b>신규 발행</b><br/><code>/magazine-builder 2026-06 신규 ko+ja</code></div>
+      </div>
+      <div class="b" style="margin-top:12px;color:#cfc9bb;line-height:1.7">
+        <b style="color:var(--accent)">동작</b> — 스킬 발동 → <b>§0-A</b> 월·모드·언어 확정(빠진 것만 되묻기, "이번 달"은 절대 월로 되묻기) →
+        분기(재현 <b>§0-B</b> · 신규 <b>§0-C/0-D</b>) → 수집·보강·조립·렌더 → 검증 게이트(<code>check_repro</code>·<code>check_layout</code>) → 면수·산출 경로 보고.
+      </div>
+      <div class="b" style="margin-top:8px;color:#8f897b;font-size:11.5px;line-height:1.7">
+        ※ <b style="color:#cfc9bb">진입 3경로</b> — ① <code>/magazine-builder</code> 슬래시(<code>.claude/commands/</code> 등록 시) · ② 자연어 <code>"2026-05 매거진 재현 ko"</code>(커맨드 없어도 스킬 트리거) · ③ 스킬 직접 발동.<br/>
+        <b style="color:#cfc9bb">온보딩(새 팀원·PC)</b> — 레포 클론 → <code>claude</code> 실행이면 커맨드·스킬이 함께 받아진다. 커맨드가 아직 인식 안 돼도(클론 직후·세션 중 추가) <b>자연어가 폴백</b>으로 §0-A를 발동하고, <code>claude</code> 재시작 시 커맨드가 자동 등록된다. → 슬래시는 편의일 뿐 <b>없이도 동일하게 진행</b>된다.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AT A GLANCE DIAGRAM ===== -->
+  <section>
+    <div class="ey">At a glance</div>
+    <h2>한눈에 — 한 줄 지시에서 동일한 PDF까지</h2>
+    <div class="sub">스크립트(무비용·결정적)와 에이전트(in-session 지능)가 역할을 나눠 순차 실행 · 재현성 레이어가 전 단계를 가로지름</div>
+    <div class="diagram">
+      <svg viewBox="0 0 1120 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Claude Magazine pipeline diagram">
+        <defs>
+          <marker id="arr" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#111111"/>
+          </marker>
+        </defs>
+        <!-- lane labels -->
+        <text x="14" y="78" font-size="11" font-weight="900" fill="#5b5b5b" letter-spacing="1">SCRIPT</text>
+        <text x="14" y="92" font-size="9" fill="#9a9384">무비용·결정적</text>
+        <text x="14" y="246" font-size="11" font-weight="900" fill="#5b5b5b" letter-spacing="1">AGENT</text>
+        <text x="14" y="260" font-size="9" fill="#9a9384">in-session 지능</text>
+        <!-- lane separators -->
+        <line x1="92" y1="44" x2="1106" y2="44" stroke="#e2dccd"/>
+        <line x1="92" y1="190" x2="1106" y2="190" stroke="#e2dccd"/>
+        <line x1="92" y1="300" x2="1106" y2="300" stroke="#e2dccd"/>
+
+        <!-- instruction pill -->
+        <rect x="100" y="92" width="150" height="58" rx="10" fill="#111418"/>
+        <text x="175" y="116" text-anchor="middle" font-size="12.5" font-weight="900" fill="#d6f24a">지시</text>
+        <text x="175" y="134" text-anchor="middle" font-size="10.5" fill="#e9e4d8">"이번 달 매거진"</text>
+
+        <!-- Stage helper boxes (script lane y=92..150) -->
+        <!-- 1 수집 -->
+        <rect x="290" y="92" width="150" height="58" rx="10" fill="#ffffff" stroke="#d9d3c5"/>
+        <text x="302" y="112" font-size="15" font-weight="900" fill="#b9d83c">1</text>
+        <text x="326" y="112" font-size="12.5" font-weight="800" fill="#111">정보수집</text>
+        <text x="302" y="130" font-size="9.5" fill="#5b5b5b">cardnews_to_timeline</text>
+        <text x="302" y="142" font-size="9.5" fill="#5b5b5b">clusters_to_focus</text>
+
+        <!-- 2 보강 (AGENT lane y=210..268) -->
+        <rect x="480" y="210" width="150" height="58" rx="10" fill="#111418" stroke="#111418"/>
+        <text x="492" y="230" font-size="15" font-weight="900" fill="#d6f24a">2</text>
+        <text x="516" y="230" font-size="12.5" font-weight="800" fill="#fff">보강·수정</text>
+        <text x="492" y="248" font-size="9.5" fill="#d6f24a">WebSearch (무비용)</text>
+        <text x="492" y="260" font-size="9.5" fill="#cfc9bb">FOCUS/INSIGHT 작성</text>
+
+        <!-- 3 조립 (script) -->
+        <rect x="480" y="92" width="150" height="58" rx="10" fill="#ffffff" stroke="#d9d3c5"/>
+        <text x="492" y="112" font-size="15" font-weight="900" fill="#b9d83c">3</text>
+        <text x="516" y="112" font-size="12.5" font-weight="800" fill="#111">조립</text>
+        <text x="492" y="130" font-size="9.5" fill="#5b5b5b">scaffold_issue</text>
+        <text x="492" y="142" font-size="9.5" fill="#5b5b5b">v17-static · folio/TOC 자동</text>
+
+        <!-- 4 렌더 -->
+        <rect x="670" y="92" width="150" height="58" rx="10" fill="#ffffff" stroke="#d9d3c5"/>
+        <text x="682" y="112" font-size="15" font-weight="900" fill="#b9d83c">4</text>
+        <text x="706" y="112" font-size="12.5" font-weight="800" fill="#111">렌더</text>
+        <text x="682" y="130" font-size="9.5" fill="#5b5b5b">make magazine</text>
+        <text x="682" y="142" font-size="9.5" fill="#5b5b5b">Vite + Puppeteer</text>
+
+        <!-- 5 검증 -->
+        <rect x="860" y="92" width="150" height="58" rx="10" fill="#ffffff" stroke="#d9d3c5"/>
+        <text x="872" y="112" font-size="15" font-weight="900" fill="#b9d83c">5</text>
+        <text x="896" y="112" font-size="12.5" font-weight="800" fill="#111">검증 게이트</text>
+        <text x="872" y="130" font-size="9.5" fill="#5b5b5b">validate · check_repro</text>
+        <text x="872" y="142" font-size="9.5" fill="#5b5b5b">pdf_visual_lint</text>
+
+        <!-- output -->
+        <rect x="1018" y="92" width="78" height="58" rx="10" fill="#d6f24a"/>
+        <text x="1057" y="116" text-anchor="middle" font-size="12" font-weight="900" fill="#111">PDF</text>
+        <text x="1057" y="134" text-anchor="middle" font-size="9.5" fill="#3a3a3a">~66면</text>
+
+        <!-- arrows -->
+        <line x1="250" y1="121" x2="288" y2="121" stroke="#111" stroke-width="1.6" marker-end="url(#arr)"/>
+        <line x1="440" y1="121" x2="478" y2="121" stroke="#111" stroke-width="1.6" marker-end="url(#arr)"/>
+        <!-- 1 → 2 (down into agent) and 2 → 3 (up) -->
+        <path d="M415,150 L415,239 L478,239" fill="none" stroke="#111" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+        <path d="M555,210 L555,152" fill="none" stroke="#111" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+        <line x1="630" y1="121" x2="668" y2="121" stroke="#111" stroke-width="1.6" marker-end="url(#arr)"/>
+        <line x1="820" y1="121" x2="858" y2="121" stroke="#111" stroke-width="1.6" marker-end="url(#arr)"/>
+        <line x1="1010" y1="121" x2="1016" y2="121" stroke="#111" stroke-width="1.6" marker-end="url(#arr)"/>
+
+        <!-- reproducibility band -->
+        <rect x="100" y="330" width="996" height="118" rx="12" fill="#fbf7ee" stroke="#b9d83c" stroke-dasharray="6 4"/>
+        <text x="118" y="356" font-size="12" font-weight="900" fill="#111" letter-spacing=".06em">재현성 레이어 — 전 단계를 가로지름</text>
+        <text x="118" y="380" font-size="10.5" fill="#3a3a3a">· 폰트 self-host (CDN 0)   · document.fonts.ready 대기   · temperature = 0   · requirements 핀(==)</text>
+        <text x="118" y="402" font-size="10.5" fill="#3a3a3a">· 골든 2026-05.json (render_mode: v17-static · 67면)   · 면별 텍스트 SHA1 + 이미지 aHash 베이스라인</text>
+        <text x="118" y="430" font-size="11" font-weight="800" fill="#b9533a">→ 다른 PC · CI에서 빌드해도 면수·텍스트·픽셀까지 동일한 PDF가 결정적으로 재현됨</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===== 5 STAGE CARDS ===== -->
+  <section>
+    <div class="ey">Sequential route</div>
+    <h2>순차 루트 — 5단계 (입력 → 도구 → 출력)</h2>
+    <div class="sub">실제 파일명 기준 · ②보강만 에이전트가 수행(나머지는 스크립트가 무비용·결정적으로 처리)</div>
+    <div class="stages">
+      <div class="stage">
+        <div class="no">01</div>
+        <h3>정보수집</h3>
+        <div class="row"><b>수집</b> · Drive 폴더ID → <code>drive_pull.py</code>(rclone 무인) 또는 Drive Desktop 동기화 → <code>data/_drive_sync/{month}</code></div>
+        <div class="row"><b>원천</b> · 일자폴더(<code>01_cardnews/</code>+<code>02_blog/</code>) → <code>drive_to_cardnews.py</code> → <code>data/cardnews_{month}.json</code> <span style="color:#b9533a">(신규 발행은 이 입력이 전제)</span></div>
+        <div class="row"><b>도구</b> · <code>cardnews_to_timeline.py</code> → 타임라인 manifest<br/><code>cardnews_ingest.py</code> → <code>cardnews_cluster.py</code>(<code>--since</code>) → <code>clusters_to_focus.py</code> → FOCUS·키워드 클러스터 자동</div>
+        <div class="row"><b>출력</b> · <code>news_timeline_{month}.json</code> · <code>focus_{month}.json</code></div>
+      </div>
+      <div class="stage">
+        <div class="agent">AGENT</div>
+        <div class="no">02</div>
+        <h3>보강·수정</h3>
+        <div class="row"><b>입력</b> · 골격 + <code>_needs_enrichment</code> 면</div>
+        <div class="row"><b>도구</b> · 에이전트가 <code>WebSearch</code>로 공식 출처 보강 + FOCUS/INSIGHT/SPECIAL 구조화 작성</div>
+        <div class="row"><b>원칙</b> · 유료 API 0회 · 출처 <code>[src:*]</code> 부착 · 가짜수치 금지</div>
+      </div>
+      <div class="stage">
+        <div class="no">03</div>
+        <h3>조립</h3>
+        <div class="row"><b>도구</b> · <code>scaffold_issue.py</code></div>
+        <div class="row"><b>출력</b> · <code>web/public/issue/{month}.json</code> (<code>render_mode: v17-static</code>)</div>
+        <div class="row"><b>자동</b> · folio 페이지번호(면 삽입 시 재계산) · CONTENTS(TOC) 실제 면번호·generic page는 folio로 식별</div>
+      </div>
+      <div class="stage">
+        <div class="no">04</div>
+        <h3>렌더</h3>
+        <div class="row"><b>도구</b> · <code>make magazine</code> → <code>compile_monthly_pdf.py</code></div>
+        <div class="row"><b>가드</b> · v17-static 감지 시 골든/스켈레톤 JSON 보존(클로버 방지)</div>
+        <div class="row"><b>출력</b> · Vite build → <code>generate_pdf.js</code>(Puppeteer) → <code>output/*.pdf</code></div>
+      </div>
+      <div class="stage">
+        <div class="no">05</div>
+        <h3>검증 게이트</h3>
+        <div class="row"><b>정합</b> · <code>validate_content.py</code> C6(월) · C7(출처)</div>
+        <div class="row"><b>재현</b> · <code>check_repro.py --visual</code> (텍스트+이미지 해시)</div>
+        <div class="row"><b>품질</b> · <code>pdf_visual_lint.py</code> · <code>validate_skills.py</code></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REPRODUCIBILITY ===== -->
+  <section>
+    <div class="ey">Reproducibility by design</div>
+    <h2>재현성 설계 — "다른 PC에서도 동일 결과"의 6가지 장치</h2>
+    <div class="sub">결과물의 차이를 만드는 변수(폰트·시점·버전·콘텐츠)를 전부 고정 → 빌드는 순수 함수처럼 동작</div>
+    <div class="repro">
+      <div class="kv"><div class="t"><span class="dot"></span>폰트 self-host</div><div class="d">Pretendard·Inter·JetBrains Mono woff2를 레포에 동봉. CDN 의존 0 → 오프라인·CI에서도 동일 글리프.</div></div>
+      <div class="kv"><div class="t"><span class="dot"></span>document.fonts.ready 대기</div><div class="d">Puppeteer가 폰트 로딩 완료를 명시 확인한 뒤 캡처 → 폰트 레이스(폴백 드리프트) 차단.</div></div>
+      <div class="kv"><div class="t"><span class="dot"></span>temperature = 0</div><div class="d">일러스트·생성 단계의 무작위성 제거. v17-static 모드는 LLM 무작위성 자체가 0.</div></div>
+      <div class="kv"><div class="t"><span class="dot"></span>requirements 핀(==)</div><div class="d">pdfplumber·pypdfium2 등 16종 정확 버전 고정 → 협업자 간 라이브러리 드리프트 방지.</div></div>
+      <div class="kv"><div class="t"><span class="dot"></span>골든 기준 JSON</div><div class="d"><code>2026-05.json</code>(<code>v17-static</code>·67면)을 회귀 기준으로 커밋. 빌더 변경이 골든을 깨면 즉시 탐지.</div></div>
+      <div class="kv"><div class="t"><span class="dot"></span>면별 해시 베이스라인</div><div class="d"><code>repro_baseline_2026-05.json</code>: <code>page_text_sha1[]</code> + <code>page_image_ahash[]</code>로 텍스트·픽셀 회귀 게이트.</div></div>
+    </div>
+  </section>
+
+  <!-- ===== DATA ROOTS / GIT BOUNDARY ===== -->
+  <section>
+    <div class="ey">Data roots &amp; git boundary</div>
+    <h2>데이터 루트 — 무엇이 커밋되고 무엇이 재생성되나</h2>
+    <div class="sub">렌더 소스(issue json)만 GitHub에 커밋, 입력·중간·산출은 gitignore → 재현은 "같은 입력 + 파이프"로 성립(레포 비대화 0)</div>
+    <table>
+      <thead><tr><th>경로</th><th>git</th><th>내용</th><th>재현</th></tr></thead>
+      <tbody>
+        <tr><td class="k">data/</td><td>✗ ignore</td><td><code>cardnews</code>·<code>keywords</code>·<code>focus</code>·<code>news_timeline</code>·<code>source_registry.db</code></td><td>같은 입력 → 파이프 재실행</td></tr>
+        <tr><td class="k">drafts/issues/</td><td>✗ ignore</td><td><code>{month}.clusters.yml</code> · 이슈 yml(편집자 영역)</td><td><code>cardnews_cluster</code>로 재생성</td></tr>
+        <tr><td class="k">web/public/issue/{month}.json</td><td>✓ <b>커밋</b></td><td>렌더 소스 = 최종 콘텐츠(<code>pages</code>·<code>data</code>)</td><td>PR 포함 — 결정적</td></tr>
+        <tr><td class="k">reports/</td><td>✓ <b>커밋</b></td><td>빌드 리포트 · <code>repro_baseline</code> · 편집표준 문서</td><td>PR 포함</td></tr>
+        <tr><td class="k">output/ · out/preview/</td><td>✗ ignore</td><td>PDF · 미리보기 PNG</td><td><code>make magazine</code>로 재생성</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== SKILL STRUCTURE (engineering) ===== -->
+  <section>
+    <div class="ey">Skill structure</div>
+    <h2>스킬 구조 한눈에 (엔지니어링)</h2>
+    <div class="sub">진입 스킬 하나(magazine-builder) 아래로 변환·자동화 → 렌더 → 게이트 → 문서가 레이어로 정렬</div>
+    <div class="layers">
+      <div class="layer"><div class="lname">진입(Skill)</div><div class="lbody"><b>magazine-builder</b> SKILL.md — §0-D 오토커맨드 <b>A</b>입력확정 → <b>B</b>타임라인 → <b>C</b>스켈레톤 → <b>D</b>FOCUS/INSIGHT/SPECIAL → <b>E</b>렌더+검증 → <b>F</b>보고</div></div>
+      <div class="layer"><div class="lname">변환·자동화</div><div class="lbody"><code>cardnews_to_timeline.py</code> · <code>cardnews_ingest.py</code> · <code>cardnews_cluster.py</code> · <code>clusters_to_focus.py</code> · <code>scaffold_issue.py</code> · (골든 역산) <code>extract_v17_to_issue_json.py</code></div></div>
+      <div class="layer"><div class="lname">렌더(React)</div><div class="lbody"><code>V17Magazine.jsx</code>가 <b>kind→컴포넌트</b> 디스패치 · <code>compile_monthly_pdf.py</code> + <code>generate_pdf.js</code>가 Vite+Puppeteer로 PDF</div></div>
+      <div class="layer"><div class="lname">게이트</div><div class="lbody"><code>validate_content.py</code>(C6·C7) · <code>check_repro.py --visual</code> · <code>pdf_visual_lint.py</code> · <code>validate_skills.py</code> · pytest(매거진 24케이스) · CI</div></div>
+      <div class="layer"><div class="lname">문서</div><div class="lbody">북극성 <b>magazine_structure_spec.md</b> · 운영 <b>manual</b> · 저작 <b>recipe</b> · 입력계약 <b>manifest_format</b></div></div>
+    </div>
+  </section>
+
+  <!-- ===== HYBRID RENDER ===== -->
+  <section>
+    <div class="ey">Hybrid render</div>
+    <h2>kind 디스패치 — 구조화 데이터 + html 폴백</h2>
+    <div class="sub">대량·반복 면은 구조화 컴포넌트(신규 월 일반화), 고유 면은 v17 inner HTML 충실 재현(골든 픽셀 드리프트 0)</div>
+    <table>
+      <thead><tr><th>kind</th><th>컴포넌트</th><th>용도(면)</th><th>데이터 소스</th></tr></thead>
+      <tbody>
+        <tr><td class="k">highlight</td><td><code>HighlightPage</code></td><td>Front — 이번 호 한눈에</td><td>clusters_to_focus (자동)</td></tr>
+        <tr><td class="k">letter</td><td><code>LetterPage</code></td><td>Front — 편집장의 글</td><td>템플릿(에이전트 작성)</td></tr>
+        <tr><td class="k">toc</td><td><code>TocPage</code></td><td>Front — 목차</td><td>scaffold (실제 면번호 자동)</td></tr>
+        <tr><td class="k">keyword_cluster</td><td><code>KeywordClusterPage</code></td><td>FOCUS — 키워드 클라우드·빈도</td><td>clusters_to_focus (자동)</td></tr>
+        <tr><td class="k">cluster_digest</td><td><code>ClusterDigestPage</code></td><td>FOCUS — 4클러스터 심층</td><td>clusters_to_focus (자동)</td></tr>
+        <tr><td class="k">oped / takeaway</td><td><code>OpedPage · TakeawayPage</code></td><td>INSIGHT — 회고·테이크어웨이</td><td>에이전트 구조화</td></tr>
+        <tr><td class="k">antipattern / matrix</td><td><code>AntipatternPage · MatrixPage</code></td><td>안티패턴 · 6축 비교</td><td>에이전트 구조화</td></tr>
+        <tr><td class="k">news-page</td><td><code>NewsTimelinePage</code></td><td>TIMELINE — 데일리 45면</td><td>cardnews_to_timeline</td></tr>
+        <tr><td class="k">ad-page-img</td><td><code>AdvertisementPage</code></td><td>광고 — Sponsored(brown/navy)</td><td>data(영업·AD 배지·disclosure)</td></tr>
+        <tr><td class="k">그 외 / 무데이터</td><td><code>StaticPage</code> (폴백)</td><td>cover·partdiv·colophon 등</td><td>inner HTML (v17 충실)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== TRILINGUAL LOCALE ===== -->
+  <section>
+    <div class="ey">Trilingual output</div>
+    <h2>언어별 출력 — 하나의 골든에서 ko·ja·en 파생</h2>
+    <div class="sub">언어 중립 구조(issue) + locale 프로파일 4레이어로, 각 언어에 최적화된 포맷을 결정적으로 출력 · 한국어 골든은 바이트 불변</div>
+    <div class="diagram">
+      <svg viewBox="0 0 1120 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="trilingual locale derivation">
+        <!-- golden issue -->
+        <rect x="40" y="118" width="190" height="64" rx="12" fill="#111418"/>
+        <text x="135" y="144" text-anchor="middle" font-size="13" font-weight="900" fill="#d6f24a">issue (언어 중립)</text>
+        <text x="135" y="164" text-anchor="middle" font-size="10" fill="#e9e4d8">pages · data · source_ids</text>
+        <!-- profile layers stack -->
+        <rect x="300" y="64" width="250" height="172" rx="12" fill="#fbf7ee" stroke="#b9d83c" stroke-dasharray="6 4"/>
+        <text x="318" y="86" font-size="11" font-weight="900" fill="#111" letter-spacing=".04em">locale profile</text>
+        <text x="318" y="110" font-size="10.5" fill="#3a3a3a">· copy — data/i18n/{m}.{loc}.json</text>
+        <text x="318" y="132" font-size="10.5" fill="#3a3a3a">· content — 면별 예산(en 요약)</text>
+        <text x="318" y="154" font-size="10.5" fill="#3a3a3a">· typography — 자간·줄길이·폰트</text>
+        <text x="318" y="176" font-size="10.5" fill="#3a3a3a">· layout — 박스 압축/확대</text>
+        <text x="318" y="206" font-size="10" font-weight="800" fill="#b9533a">검증: check_layout.js</text>
+        <text x="318" y="222" font-size="9.5" fill="#5b5b5b">오버플로·파트디바이더·임팩트 + 가독 하한</text>
+        <!-- three outputs -->
+        <rect x="640" y="58" width="150" height="48" rx="10" fill="#ffffff" stroke="#d9d3c5"/>
+        <text x="654" y="78" font-size="12" font-weight="900" fill="#111">KO · 골든</text>
+        <text x="654" y="95" font-size="9.5" fill="#5b5b5b">불변 · baseline</text>
+        <rect x="640" y="126" width="150" height="48" rx="10" fill="#ffffff" stroke="#d9d3c5"/>
+        <text x="654" y="146" font-size="12" font-weight="900" fill="#111">JA · 가독 확대</text>
+        <text x="654" y="163" font-size="9.5" fill="#5b5b5b">본문 11.5→12.5px</text>
+        <rect x="640" y="194" width="150" height="48" rx="10" fill="#ffffff" stroke="#d9d3c5"/>
+        <text x="654" y="214" font-size="12" font-weight="900" fill="#111">EN · 조판+요약</text>
+        <text x="654" y="231" font-size="9.5" fill="#5b5b5b">hyphens·줄길이·스캐너블</text>
+        <!-- output pills -->
+        <rect x="858" y="58" width="78" height="184" rx="10" fill="#d6f24a"/>
+        <text x="897" y="142" text-anchor="middle" font-size="12" font-weight="900" fill="#111">3× PDF</text>
+        <text x="897" y="160" text-anchor="middle" font-size="9" fill="#3a3a3a">67면</text>
+        <!-- arrows -->
+        <line x1="230" y1="150" x2="298" y2="150" stroke="#111" stroke-width="1.6" marker-end="url(#arr)"/>
+        <line x1="550" y1="82"  x2="638" y2="82"  stroke="#111" stroke-width="1.4" marker-end="url(#arr)"/>
+        <line x1="550" y1="150" x2="638" y2="150" stroke="#111" stroke-width="1.4" marker-end="url(#arr)"/>
+        <line x1="550" y1="218" x2="638" y2="218" stroke="#111" stroke-width="1.4" marker-end="url(#arr)"/>
+        <line x1="790" y1="82"  x2="856" y2="100" stroke="#111" stroke-width="1.4" marker-end="url(#arr)"/>
+        <line x1="790" y1="150" x2="856" y2="150" stroke="#111" stroke-width="1.4" marker-end="url(#arr)"/>
+        <line x1="790" y1="218" x2="856" y2="200" stroke="#111" stroke-width="1.4" marker-end="url(#arr)"/>
+      </svg>
+    </div>
+    <div class="layers" style="margin-top:14px">
+      <div class="layer"><div class="lname">copy</div><div class="lbody">번역/편집 맵 <code>data/i18n/{month}.{loc}.json</code> — <code>i18n_strings.py</code>가 한국어 텍스트 노드를 추출·치환. <code>[src:*]</code>·코드·숫자는 보존(미번역).</div></div>
+      <div class="layer"><div class="lname">content</div><div class="lbody">면별 글자수 <b>예산</b> · <b>en=스캐너블</b>(긴 항목 ~40% 요약 = 직역 나열→핵심+요약). 「폰트 하한 지키고 넘치면 콘텐츠 단축」 원칙.</div></div>
+      <div class="layer"><div class="lname">typography · layout</div><div class="lbody"><code>locale_typography.css</code> — <code>V17Magazine</code>이 <code>locale∈{ja,en}</code>일 때만 <code>[data-loc]</code>+<code>lang</code> 래퍼로 주입. 자간·줄바꿈·폰트 스케일·줄길이·박스 압축/확대. <b>ko는 미주입 → 골든 불변</b>.</div></div>
+      <div class="layer"><div class="lname">검증</div><div class="lbody"><code>check_layout.js</code> — 오버플로·파트디바이더 줄바꿈·임팩트 텍스트 넘침(<b>ko/ja strict</b>) + 가독 하한(폰트·줄길이, <b>warn</b>). <code>publish_magazine.py</code> S3.5 + <code>make layout</code>.</div></div>
+    </div>
+    <div class="principle" style="margin-top:14px">
+      <div class="ey">Per-language profile</div>
+      <h2>언어별 방향</h2>
+      <div class="grid">
+        <div class="b"><b>KO · 골든(불변)</b><br/>한국어 canonical. <code>check_repro</code> 바이트 불변 기준. 레이아웃 개선은 원천(<code>templates</code>)에서 전체 적용 후 baseline 재기준.</div>
+        <div class="b"><b>JA · 가독 확대</b><br/>한자/かな가 11.5px엔 작아 여백 충분한 면(news·qa·takeaway) 본문 12.5px. 빡빡한 oped/highlight는 제외(넘침 방지).</div>
+        <div class="b"><b>EN · 조판+압축+요약</b><br/>hyphens·줄길이 64ch·줄간격. 박스 압축 + 긴 항목 요약. <code>:lang(en)</code> 자간 버그 제거로 오버플로 근본 해소.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DOC LINKS ===== -->
+  <div class="foot">
+    Claude Magazine · classmethod KOREA — 재현 기준: <code>2026-05.json</code> (v17-static · 67면) ·
+    무비용(Tier 3) · 한국어 canonical → ko·ja·en 3종 출력(locale 프로파일). 본 문서는 설명용 단일 HTML(파이프라인 비편입).
+  </div>
+
+</div>
+</div>
+</body>
+</html>
