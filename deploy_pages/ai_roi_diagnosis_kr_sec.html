@@ -437,6 +437,8 @@
       <div class="desc" id="heroDesc"></div>
     </div>
 
+    <div id="keyMsg" style="display:none;margin-top:10px;border:2px solid var(--gold);background:#fffdf5;border-radius:12px;padding:12px 14px"></div>
+
     <div class="route none" id="routeBadge"></div>
 
     <div class="roi-note" id="roiNote"></div>
@@ -913,14 +915,18 @@ function diagnose(){
   const spendSel=document.getElementById('b_spend')?document.getElementById('b_spend').value:'';
   const SPEND_MID={s1:25,s2:125,s3:600,s4:1500}; // 만원/월(밴드 중앙값·s4=보수적 가정)
   const fmt=v=>v>=10000?(Math.round(v/1000)/10)+'억':v.toLocaleString('ko-KR')+'만';
+  let leakLine=''; // 📌 한눈 요약(F2)용 1줄
   if(spendSel==='na'){
     lh.className='leak-hook'; lh.style.display='block';
     lh.innerHTML='💸 <b>AI 지출이 아직 파악되지 않고 있습니다</b> — 「어디에 얼마 쓰는지」의 가시화가 첫 개선입니다(지출 분해). 지출이 보이면 누수 추정도 가능해집니다.';
+    leakLine='지출 자체가 미파악 — 금액 추정 이전에 <b>지출 가시화</b>부터';
   } else if(SPEND_MID[spendSel]){
     const rr = pct>=85?[3,8] : pct>=70?[5,12] : pct>=40?[10,20] : [15,30]; // 📐 가설 범위(점수 밴드별)
     const yr=SPEND_MID[spendSel]*12;
+    const lo=fmt(Math.round(yr*rr[0]/100)), hi=fmt(Math.round(yr*rr[1]/100));
     lh.className='leak-hook'; lh.style.display='block';
-    lh.innerHTML='💸 연간 누수 여지 추정(📐가설): <span class="lh-num">약 '+fmt(Math.round(yr*rr[0]/100))+'~'+fmt(Math.round(yr*rr[1]/100))+'원</span> — 입력하신 월 지출 밴드 중앙값×현재 점수대의 가설 누수율('+rr[0]+'~'+rr[1]+'%)로 계산한 <b>참고 범위</b>입니다(자기응답 기반·실측 아님). 8원칙 보완으로 줄일 여지가 있는 금액대입니다.';
+    lh.innerHTML='💸 연간 누수 여지 추정(📐가설): <span class="lh-num">약 '+lo+'~'+hi+'원</span> — 입력하신 월 지출 밴드 중앙값×현재 점수대의 가설 누수율('+rr[0]+'~'+rr[1]+'%)로 계산한 <b>참고 범위</b>입니다(자기응답 기반·실측 아님). 8원칙 보완으로 줄일 여지가 있는 금액대입니다. <b>실제 청구서·사용 로그 기준 확정은 실측 진단에서.</b>';
+    leakLine='연간 약 '+lo+'~'+hi+'원 범위(📐 가설·자기응답 기반·실측 아님)';
   } else {
     lh.className='leak-hook muted'; lh.style.display='block';
     lh.innerHTML='※ 위 기업 컨텍스트에서 <b>월 AI 지출 규모</b>를 선택하면, 연간 누수 여지의 추정 범위(📐)를 함께 보여드립니다.';
@@ -954,6 +960,18 @@ function diagnose(){
   const whenLabel=['지금','다음','그다음'];
   document.getElementById('todoList').innerHTML = weakest.map((x,i)=>
     `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${LENS_PLAIN[x.a.k]||x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">왜: ${PLAIN[x.a.k].why}</div></div></div>`).join('');
+
+  // 📌 한눈 요약(외부 FB F2 반영 2026-07-13): 결론·첫 행동·누수 범위를 결과 최상단 1블록으로
+  const km=document.getElementById('keyMsg');
+  if(km){
+    const w0=weakest[0];
+    km.style.display='block';
+    km.innerHTML='<div style="font-size:12px;font-weight:800;color:#8a6d0e;margin-bottom:6px">📌 한눈 요약 — 결론과 첫 행동 <span style="font-weight:600">(자기응답 기반 추정·📐)</span></div>'
+      +'<div style="font-size:13px;line-height:1.7"><b>결론</b>: '+grade+' — '+desc+'</div>'
+      +'<div style="font-size:13px;line-height:1.7"><b>지금 첫 행동</b>: '+PLAIN[w0.a.k].act+' <span style="color:var(--sub);font-size:11px">('+(LENS_PLAIN[w0.a.k]||w0.a.name)+' '+w0.s+'/5 — 가장 약한 축)</span></div>'
+      +(leakLine?'<div style="font-size:13px;line-height:1.7"><b>누수 여지</b>: '+leakLine+'</div>':'')
+      +'<div style="font-size:11px;color:var(--sub);margin-top:4px">근거·나머지 할 일(Top 3)·시장 비교는 아래 리포트에서 ↓</div>';
+  }
 
   // 시장 벤치 대비 — 개인 약점축 vs 시장 공통 벽(공개 리서치 해석)
   const MARKET_WALL=['B','C','H'];

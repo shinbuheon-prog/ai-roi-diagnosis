@@ -402,6 +402,8 @@
       <div class="desc" id="heroDesc"></div>
     </div>
 
+    <div id="keyMsg" style="display:none;margin-top:10px;border:2px solid var(--gold);background:#fffdf5;border-radius:12px;padding:12px 14px"></div>
+
     <div class="route none" id="routeBadge"></div>
 
     <div class="roi-note" id="roiNote"></div>
@@ -699,14 +701,18 @@ function diagnose(){
   const spendSel=document.getElementById('b_spend')?document.getElementById('b_spend').value:'';
   const SPEND_MID={s1:2.5,s2:12.5,s3:60,s4:150}; // 万円/月(バンド中央値・s4=保守的仮定)
   const fmt=v=>v>=10000?(Math.round(v/1000)/10)+'億':v.toLocaleString('ja-JP')+'万';
+  let leakLine=''; // 📌 ひと目要約(F2)用の1行
   if(spendSel==='na'){
     lh.className='leak-hook'; lh.style.display='block';
     lh.innerHTML='💸 <b>AI支出がまだ把握されていません</b> — 「どこにいくら使っているか」の可視化が最初の改善です(支出分解)。支出が見えれば漏れの推定も可能になります。';
+    leakLine='支出自体が未把握 — 金額推定の前に<b>支出の可視化</b>から';
   } else if(SPEND_MID[spendSel]){
     const rr = pct>=85?[3,8] : pct>=70?[5,12] : pct>=40?[10,20] : [15,30]; // 📐 仮説レンジ(スコア帯別)
     const yr=SPEND_MID[spendSel]*12;
+    const lo=fmt(Math.round(yr*rr[0]/100*10)/10), hi=fmt(Math.round(yr*rr[1]/100*10)/10);
     lh.className='leak-hook'; lh.style.display='block';
-    lh.innerHTML='💸 年間の漏れ余地の推定(📐仮説): <span class="lh-num">約 '+fmt(Math.round(yr*rr[0]/100*10)/10)+'~'+fmt(Math.round(yr*rr[1]/100*10)/10)+'円</span> — ご入力の月支出バンド中央値×現在のスコア帯の仮説漏れ率('+rr[0]+'~'+rr[1]+'%)で計算した<b>参考レンジ</b>です(自己回答ベース・実測ではありません)。8原則の補完で減らせる余地のある金額帯です。';
+    lh.innerHTML='💸 年間の漏れ余地の推定(📐仮説): <span class="lh-num">約 '+lo+'~'+hi+'円</span> — ご入力の月支出バンド中央値×現在のスコア帯の仮説漏れ率('+rr[0]+'~'+rr[1]+'%)で計算した<b>参考レンジ</b>です(自己回答ベース・実測ではありません)。8原則の補完で減らせる余地のある金額帯です。<b>実際の請求書・利用ログ基準の確定は実測診断で。</b>';
+    leakLine='年間 約 '+lo+'~'+hi+'円のレンジ(📐仮説・自己回答ベース・実測ではありません)';
   } else {
     lh.className='leak-hook muted'; lh.style.display='block';
     lh.innerHTML='※ 上の企業コンテキストで<b>月のAI支出規模</b>を選ぶと、年間の漏れ余地の推定レンジ(📐)を併せて表示します。';
@@ -752,6 +758,18 @@ function diagnose(){
   })();
   document.getElementById('todoList').innerHTML = weakest.map((x,i)=>
     `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${LENS_PLAIN[x.a.k]||x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">なぜ: ${PLAIN[x.a.k].why}</div></div></div>`).join('');
+
+  // 📌 ひと目要約(外部FB F2反映 2026-07-13): 結論・最初の行動・漏れレンジを結果最上段の1ブロックに
+  const km=document.getElementById('keyMsg');
+  if(km){
+    const w0=weakest[0];
+    km.style.display='block';
+    km.innerHTML='<div style="font-size:12px;font-weight:800;color:#8a6d0e;margin-bottom:6px">📌 ひと目要約 — 結論と最初の行動 <span style="font-weight:600">(自己回答ベースの推定・📐)</span></div>'
+      +'<div style="font-size:13px;line-height:1.7"><b>結論</b>: '+grade+' — '+desc+'</div>'
+      +'<div style="font-size:13px;line-height:1.7"><b>今すぐの最初の行動</b>: '+PLAIN[w0.a.k].act+' <span style="color:var(--sub);font-size:11px">('+(LENS_PLAIN[w0.a.k]||w0.a.name)+' '+w0.s+'/5 — 最も弱い軸)</span></div>'
+      +(leakLine?'<div style="font-size:13px;line-height:1.7"><b>漏れ余地</b>: '+leakLine+'</div>':'')
+      +'<div style="font-size:11px;color:var(--sub);margin-top:4px">根拠・残りのTo Do(Top 3)・市場比較は下のレポートで ↓</div>';
+  }
   document.getElementById('roiNote').innerHTML =
     `📈 <b>ROI改善余地(📐仮説)</b>: 弱軸 ${weakest.length}個を8原則で補強すると、AIコスト効率・出力品質に改善余地(現 ${pct}点 → 目標 85点+)。※本結果は30秒の<b>構造化セルフ診断</b>(自己回答ベース・実コスト分析ではありません) — 実測はコスト台帳・正解セット検証後に確定。`;
   const refCode=uid();
