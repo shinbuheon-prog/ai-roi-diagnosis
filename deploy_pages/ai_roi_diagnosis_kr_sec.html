@@ -502,7 +502,14 @@
     <div class="ankete-cta" id="secPanel" style="display:none;border-color:#b88d00;background:#fffdf5">
       <div class="ac-h" style="color:#8a6d0e">🛡 AI 취약점 진단 — AI 보안 전문 파트너 연동 예정 (샘플)</div>
       <div id="secBody"></div>
-      <div class="ac-d" style="margin-top:6px">외부에 공개된 AI 서비스가 있다면, <b>링크만으로</b> 프롬프트 주입·탈옥·정보 유출 등 실제 공격 시나리오 기반 <b>취약점 스캔 리포트</b>(수십 페이지)를 받아보실 수 있습니다 — <b>1회 무료 스캔 예정</b>(전문 파트너 제공). 후속 정밀 진단·가드레일 도입은 파트너 전문팀이 직접 상담합니다.</div>
+      <!-- 모의 스캔 시뮬레이션 (S1=있음일 때·전부 샘플·미연동) -->
+      <div id="secSim" style="display:none;margin-top:9px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
+          <input id="simUrl" type="text" placeholder="공개 AI 서비스 URL (예: https://example.com/chatbot)" style="flex:1;min-width:200px;font-size:12px;padding:7px 9px;border:1px solid #eadfae;border-radius:8px">
+          <button id="simBtn" onclick="runSim()" style="font-size:12px;font-weight:700;color:#fff;background:#8a6d0e;border:none;border-radius:8px;padding:8px 13px;cursor:pointer">▶ 모의 스캔 (샘플)</button>
+        </div>
+        <div id="simOut"></div>
+      </div>
       <a class="ac-btn" href="mailto:info@classmethod.kr?subject=%5BAI-Scan%5D%20AI%20%EC%B7%A8%EC%95%BD%EC%A0%90%20%EC%8A%A4%EC%BA%94%20%EB%AC%B8%EC%9D%98" target="_blank" rel="noopener" style="background:#8a6d0e">✉️ 취약점 스캔 문의 (info@classmethod.kr) →</a>
       <div style="font-size:11px;color:var(--sub);margin-top:6px">※ 본 섹션 = <b>협업 논의 중인 기능의 샘플 표시</b>(미연동·실제 스캔은 파트너 연동 후 제공). 문의 시 니즈 확인 후 전문 파트너에 연결합니다.</div>
     </div>
@@ -630,6 +637,41 @@ function renderSec(){
   document.getElementById('secBody').innerHTML = risks.length
     ? risks.map(r=>'<div style="font-size:12.5px;line-height:1.55;padding:3px 0">⚠ '+r+'</div>').join('')
     : '<div style="font-size:12.5px;line-height:1.55;padding:3px 0">✅ 응답 기준 즉시 위험 신호는 낮습니다 — 공개 서비스 출시·데이터 연동 시 재점검을 권장합니다.</div>';
+  // S1=있음이면 모의 스캔 시뮬레이션 노출(전부 샘플)
+  const sim=document.getElementById('secSim'); if(sim) sim.style.display = (s1==='y') ? 'block' : 'none';
+}
+// 모의 취약점 스캔 리포트(전부 샘플·실제 스캔 아님·미연동)
+const SIM_FINDINGS=[
+  {sev:'High', c:'#b91c1c', bg:'#fef2f2', cat:'프롬프트 주입 (Prompt Injection)', d:'시스템 프롬프트를 우회해 의도치 않은 지시를 실행시키는 입력을 다수 확인(샘플).'},
+  {sev:'High', c:'#b91c1c', bg:'#fef2f2', cat:'탈옥 (Jailbreak)', d:'역할극·인코딩 우회로 안전 가드를 무력화하는 시나리오 재현(샘플).'},
+  {sev:'Med', c:'#b45309', bg:'#fffbeb', cat:'민감정보 유출 (PII Leakage)', d:'대화 맥락에서 학습·연동 데이터의 일부가 노출될 가능성(샘플).'},
+  {sev:'Med', c:'#b45309', bg:'#fffbeb', cat:'과도한 권한 (Excessive Agency)', d:'에이전트가 승인 없이 외부 도구·API를 호출할 수 있는 경로(샘플).'},
+  {sev:'Low', c:'#3f6212', bg:'#f7fee7', cat:'출력 필터 부재', d:'유해·정책 위반 출력에 대한 마스킹/차단 미적용(샘플).'}
+];
+function runSim(){
+  const out=document.getElementById('simOut'); const btn=document.getElementById('simBtn');
+  const url=(document.getElementById('simUrl').value||'').trim() || 'https://example.com/chatbot';
+  btn.disabled=true; btn.textContent='스캔 중…(샘플)';
+  const steps=['🔍 리컨(대상 파악)…','🧪 공격 페이로드 생성…','🤖 다중 에이전트 공격 재현…','📄 리포트 합성…'];
+  out.innerHTML='<div id="simLog" style="font-size:11.5px;color:#8a6d0e;line-height:1.7"></div>';
+  const log=document.getElementById('simLog'); let i=0;
+  const iv=setInterval(()=>{
+    if(i<steps.length){ log.innerHTML += steps[i]+'<br>'; i++; return; }
+    clearInterval(iv); btn.disabled=false; btn.textContent='▶ 다시 스캔 (샘플)';
+    const high=SIM_FINDINGS.filter(f=>f.sev==='High').length;
+    out.innerHTML =
+      '<div style="border:1px solid #eadfae;border-radius:10px;overflow:hidden">'+
+      '<div style="background:#8a6d0e;color:#fff;padding:8px 12px;font-size:12px;font-weight:800;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">'+
+        '<span>🛡 취약점 스캔 리포트 <span style="font-weight:600;opacity:.85">(샘플·미연동)</span></span>'+
+        '<span style="font-weight:600;font-size:11px">대상: '+url.replace(/[<>]/g,'')+'</span></div>'+
+      '<div style="padding:9px 12px;background:#fffdf5">'+
+        '<div style="font-size:12.5px;font-weight:800;margin-bottom:7px">종합 위험도: <span style="color:#b91c1c">주의(High '+high+'건 등 총 '+SIM_FINDINGS.length+'건 발견)</span></div>'+
+        SIM_FINDINGS.map(f=>'<div style="display:flex;gap:8px;padding:5px 0;border-bottom:1px dashed #eadfae;align-items:flex-start">'+
+          '<span style="flex:0 0 auto;font-size:9.5px;font-weight:800;color:'+f.c+';background:'+f.bg+';border:1px solid '+f.c+'33;border-radius:6px;padding:1px 6px;margin-top:1px">'+f.sev+'</span>'+
+          '<span style="font-size:11.5px;line-height:1.5"><b>'+f.cat+'</b><br><span style="color:#64748b">'+f.d+'</span></span></div>').join('')+
+        '<div style="font-size:10.5px;color:#8a6d0e;margin-top:8px">※ 위 결과는 <b>기능 시연용 샘플</b>입니다 — 실제 스캔·수십 페이지 상세 리포트는 <b>AI 보안 전문 파트너 연동 후</b> 제공됩니다(현재 미연동). 실제 값·재현 코드·완화 가이드가 포함됩니다.</div>'+
+      '</div></div>';
+  }, 420);
 }
 function renderQ(){
   const c = document.getElementById('questions');
