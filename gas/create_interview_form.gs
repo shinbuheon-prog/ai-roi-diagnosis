@@ -64,7 +64,10 @@ function createKrInterviewForm_(ssId) {
     .setTitle('B4. 「이 벤치 리포트를 유상으로 쓰실 의향이 있나요?」')
     .setChoiceValues(['무료면 쓴다(유상 X)', '조건에 따라', '유상이라도 쓸 의향']).setRequired(false);
   f.addMultipleChoiceItem()
-    .setTitle('B4. 수용 상한(월) — 「얼마까지가 합당한가요?」')
+    .setTitle('B4-1. 업종 벤치 리포트(분기 1회) — 「분기 회당 얼마까지 합당한가요?」')
+    .setChoiceValues(['무료만', '~30만원', '30~80만원', '80~150만원', '150만원 이상']).setRequired(false);
+  f.addMultipleChoiceItem()
+    .setTitle('B4-2. 상시 거버넌스(월 구독) — 「월 얼마까지 합당한가요?」')
     .setChoiceValues(['무료만', '~30만원', '30~80만원', '80~150만원', '150만원 이상']).setRequired(false);
   f.addMultipleChoiceItem()
     .setTitle('B4. 예산 출처 — 「어느 예산에서 집행되나요?」')
@@ -134,7 +137,10 @@ function createJpInterviewForm_(ssId) {
     .setTitle('B4. 「このベンチレポートを有償で使う意向はありますか?」')
     .setChoiceValues(['無料なら使う(有償×)', '条件次第', '有償でも使う意向']).setRequired(false);
   f.addMultipleChoiceItem()
-    .setTitle('B4. 受容上限(月) — 「いくらまで妥当ですか?」')
+    .setTitle('B4-1. 業種ベンチレポート(四半期1回) — 「1回あたりいくらまで妥当ですか?」')
+    .setChoiceValues(['無料のみ', '～3万円', '3～8万円', '8～15万円', '15万円以上']).setRequired(false);
+  f.addMultipleChoiceItem()
+    .setTitle('B4-2. 常時ガバナンス(月額) — 「月いくらまで妥当ですか?」')
     .setChoiceValues(['無料のみ', '～3万円', '3～8万円', '8～15万円', '15万円以上']).setRequired(false);
   f.addMultipleChoiceItem()
     .setTitle('B4. 予算の出所 — 「どの予算から執行されますか?」')
