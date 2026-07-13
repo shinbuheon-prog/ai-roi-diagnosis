@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI-Scan — AI 운영 ROI 진단(8원칙) · 보안 확장판(콜라보 데모·샘플)</title>
+<style>
+  :root{
+    --mint-700:#0c7b6e; --mint-600:#138a7c; --mint-500:#16a394; --mint-300:#7fd3c7; --mint-100:#d6efea; --mint-50:#e8f7f4;
+    --gold:#E8C547; --goldL:#fbf6e3; --ink:#1d2b2a; --sub:#5a6b69; --line:#d8e6e3; --warn:#c0563a; --bg:#f4faf9;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:"Noto Sans KR","Malgun Gothic",sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px; margin:0 auto; padding:30px 20px 60px}
+  header.top{border-bottom:3px solid var(--mint-500); padding-bottom:15px; margin-bottom:22px}
+  .eyebrow{font-size:12px; letter-spacing:.1em; color:var(--mint-700); font-weight:700}
+  h1{font-size:24px; margin:6px 0 7px}
+  .lead{font-size:14px; color:var(--sub)}
+  .note-mini{font-size:11px; color:var(--sub); margin-top:6px}
+  h2{font-size:17px; margin:26px 0 12px; display:flex; align-items:center; gap:8px}
+  h2 .n{display:inline-grid; place-items:center; width:23px; height:23px; border-radius:7px; background:var(--mint-500); color:#fff; font-size:13px; font-weight:700}
+  /* 문진 */
+  .q{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:11px}
+  .q .axis{font-size:11px; font-weight:700; color:var(--mint-700); margin-bottom:3px}
+  .q .qt{font-size:14px; font-weight:600; margin-bottom:9px}
+  .opts{display:flex; flex-direction:column; gap:6px}
+  .opt{display:flex; align-items:center; gap:9px; font-size:13px; color:var(--ink); padding:8px 11px; border:1px solid var(--line); border-radius:8px; cursor:pointer; transition:.15s}
+  .opt:hover{border-color:var(--mint-300); background:var(--mint-50)}
+  .opt input{accent-color:var(--mint-600); width:15px; height:15px}
+  .opt.sel{border-color:var(--mint-500); background:var(--mint-50); font-weight:600}
+  .bar{display:flex; gap:10px; margin-top:18px; flex-wrap:wrap}
+  button{font-family:inherit; font-size:14px; font-weight:700; border:none; border-radius:9px; padding:12px 22px; cursor:pointer}
+  .btn-go{background:var(--mint-600); color:#fff}
+  .btn-go:hover{background:var(--mint-700)}
+  .btn-ghost{background:#fff; color:var(--mint-700); border:1px solid var(--mint-300)}
+  /* 리포트 */
+  #report{display:none; margin-top:8px}
+  .score-hero{display:flex; align-items:center; gap:20px; background:var(--mint-700); color:#fff; border-radius:14px; padding:18px 22px; flex-wrap:wrap}
+  .score-hero .big{font-size:40px; font-weight:800; line-height:1}
+  .score-hero .grade{font-size:15px; font-weight:700; color:var(--gold)}
+  .score-hero .desc{font-size:12.5px; color:var(--mint-100); flex:1; min-width:200px}
+  .radar-wrap{display:flex; gap:18px; align-items:center; flex-wrap:wrap; margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px}
+  svg.radar{width:300px; height:300px; flex:0 0 auto}
+  .axis-list{flex:1; min-width:220px; display:grid; grid-template-columns:1fr 1fr; gap:5px 14px}
+  .cmp{background:#fff;border:1.5px dashed var(--mint-500);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:12px}
+  .cmp .cmp-h{font-weight:700;color:var(--mint-700)}
+  .cmp .cmp-row{display:flex;gap:6px;margin-top:6px}
+  .cmp .cmp-row input{flex:1;font-size:11px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;font-family:ui-monospace,Consolas,monospace}
+  .cmp .cmp-out{margin-top:8px;line-height:1.6}
+  .cmp .up{color:var(--mint-700);font-weight:700}
+  .cmp .dn{color:var(--warn);font-weight:700}
+  .print-only{display:none}
+  @media print{
+    #survey,.dogfold,.no-print,.nurture,#deepCta,.bar,.cmp{display:none!important}
+    body{background:#fff;padding:10px}
+    .score-hero,.mbench,.walls,.leak,.improve,.need-card,.leak-hook,.roi-note{box-shadow:none!important}
+    .print-only{display:block!important}
+  }
+  .diff-badges{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+  .diff-badges span{font-size:11.5px;font-weight:700;color:var(--mint-700);background:var(--mint-50);border:1px solid var(--mint-300);border-radius:20px;padding:3px 10px}
+  .hero-eg{font-size:12px;color:var(--sub);margin:0 0 6px;line-height:1.6}
+  /* 히어로 예시 스트립(산문→시각·첫 3초 부하 절감) */
+  .eg-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 7px;font-size:12px;color:var(--sub)}
+  .eg-strip .eg-pill{background:var(--mint-50);border:1px solid var(--mint-300);border-radius:20px;padding:3px 11px;font-weight:600;color:var(--ink);white-space:nowrap}
+  .eg-strip .eg-pill.hot{background:var(--goldL);border-color:var(--gold);color:#8a6d0e;font-weight:800}
+  .eg-strip .eg-op{color:var(--mint-500);font-weight:700}
+  .eg-strip .eg-note{font-size:10.5px;color:var(--sub)}
+  .eg-src{font-size:10.5px;color:var(--sub);margin:-2px 0 7px;line-height:1.5}
+  .eg-why{margin:0 0 6px;font-size:12px}
+  .eg-why>summary{cursor:pointer;list-style:none;display:inline-block;color:var(--mint-700);font-weight:600}
+  .eg-why>summary::-webkit-details-marker{display:none}
+  .eg-why>summary::before{content:'▸ '}
+  .eg-why[open]>summary::before{content:'▾ '}
+  .eg-why>div{margin-top:4px;background:var(--mint-50);border-left:3px solid var(--mint-500);border-radius:8px;padding:7px 11px;color:var(--sub);line-height:1.55}
+  .rprev{background:#fff;border:1.5px dashed var(--mint-500);border-radius:12px;padding:12px 14px;margin:12px 0 4px}
+  .rprev .rp-h{font-size:13px;font-weight:700;color:var(--mint-700);margin-bottom:8px}
+  .rprev .rp-tag{font-size:10px;font-weight:800;background:var(--mint-100);color:var(--mint-700);border-radius:9px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+  .rprev .rp-leak{font-size:12px;background:var(--goldL);border-left:3px solid var(--gold);border-radius:7px;padding:7px 10px;margin-bottom:8px}
+  .rprev .rp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .rprev .rp-card{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:11px}
+  .rprev .rp-card span{display:block;font-weight:700}
+  .rprev .rp-card b{font-size:16px;color:var(--mint-700)}
+  .rprev .rp-card b.lo{color:var(--warn)}
+  .rprev .rp-card i{display:block;font-style:normal;color:var(--sub);font-size:10.5px}
+  .rprev .rp-note{font-size:10.5px;color:var(--sub);margin-top:8px}
+  @media(max-width:560px){.rprev .rp-cards{grid-template-columns:1fr}}
+  .bf-quick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:12px;color:var(--sub)}
+  .bf-quick .lbl{font-weight:700}
+  .bf-quick [data-i]{background:#fff;border:1px solid var(--mint-300);color:var(--mint-700);font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px;cursor:pointer}
+  .bf-quick [data-i]:hover{background:var(--mint-50)}
+  .bf-quick .tastelink{background:none;border:none;color:var(--mint-700);font-weight:700;cursor:pointer;text-decoration:underline;font-size:12px;padding:0}
+  .leak-hook{background:var(--goldL);border:1.5px solid var(--gold);border-radius:12px;padding:12px 15px;margin-top:14px;font-size:13px;line-height:1.6}
+  .leak-hook .lh-num{font-size:19px;font-weight:800;color:#8a6d0e}
+  .leak-hook.muted{background:#f4f6f6;border-color:var(--line);color:var(--sub);font-size:12px}
+  .need-h{font-size:14px;font-weight:700;margin-top:14px}
+  .need-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+  .need-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px rgba(20,70,64,.05)}
+  .need-card .nc-h{font-size:13.5px;font-weight:700}
+  .need-card .nc-d{font-size:11px;color:var(--sub);margin:2px 0 6px}
+  .need-card .nc-score{font-size:22px;font-weight:800;color:var(--mint-700)}
+  .need-card .nc-score span{font-size:12px;color:var(--sub);font-weight:600}
+  .need-card .nc-score.low{color:var(--warn)}
+  .need-card .nc-verdict{font-size:12px;margin:2px 0 6px}
+  .need-card .nc-act{font-size:11px;color:var(--sub);line-height:1.5;border-top:1px dotted var(--line);padding-top:6px}
+  .need-more{font-size:12px;color:var(--sub);margin-top:8px}
+  /* 표본 진행 게이지(결과 화면 전용·진입에선 미표시 — 표본 적음의 역효과 방지·2026-07-11): 상수=발행 시 수동 갱신 */
+  .bf-gauge{height:7px;background:#eef2f1;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:6px 0 3px;max-width:340px}
+  .bf-gfill{height:100%;background:var(--mint-500);border-radius:6px}
+  .bf-gtxt{font-size:10.5px;color:var(--mint-700);font-weight:600}
+  .mb-part{background:var(--mint-50);border-radius:8px;padding:9px 12px;margin-top:8px;font-size:11.5px;color:var(--sub);line-height:1.55}
+  .stat-src-note{font-size:10px;color:var(--sub);margin:-8px 0 12px;text-align:right}
+  @media(max-width:560px){.need-cards{grid-template-columns:1fr}}
+  .axis-item{display:flex; justify-content:space-between; flex-wrap:wrap; font-size:12px; padding:3px 0; border-bottom:1px dotted var(--line)}
+  .axis-item b{color:var(--mint-700)}
+  .axis-item .lo{color:var(--warn); font-weight:700}
+  .axis-item .axis-d{width:100%; font-size:10.5px; color:var(--sub); line-height:1.45; margin-top:1px}
+  .leak, .improve{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-top:12px}
+  .leak h3, .improve h3{font-size:14px; margin-bottom:8px}
+  .leak ul{list-style:none}
+  .leak li{font-size:12.5px; color:var(--sub); padding:5px 0; border-bottom:1px dotted var(--line); display:flex; gap:8px}
+  .leak li b{color:var(--warn)}
+  .imp-row{display:flex; gap:10px; font-size:12.5px; padding:6px 0; border-bottom:1px dotted var(--line)}
+  .imp-row .when{flex:0 0 70px; font-weight:700; color:var(--mint-700)}
+  .roi-note{background:var(--goldL); border:1px solid #e8d99a; border-radius:10px; padding:11px 14px; font-size:12.5px; color:#7a6410; margin-top:12px}
+  .dogfood{background:var(--mint-50); border:1px solid var(--mint-300); border-radius:10px; padding:11px 14px; font-size:12px; color:var(--mint-700); margin-top:12px}
+  .arch{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+  .arch>summary{cursor:pointer;list-style:none;padding:11px 14px;font-size:13px;font-weight:700;color:var(--mint-700);background:var(--mint-50)}
+  .arch>summary::-webkit-details-marker{display:none}
+  .arch>summary::before{content:'▸ ';color:var(--mint-600)}
+  .arch[open]>summary::before{content:'▾ '}
+  .arch-body{padding:13px 15px;font-size:12px;color:var(--ink,#333)}
+  .arch-warn{background:#fff8e6;border:1px solid var(--gold);border-radius:8px;padding:8px 11px;font-size:11.5px;color:#7a5b00;margin-bottom:11px}
+  .arch-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;margin-bottom:11px}
+  .arch-flow .step{background:var(--mint-50);border:1px solid var(--mint-300);border-radius:7px;padding:5px 9px;color:var(--mint-700);font-weight:600}
+  .arch-flow .arw{color:var(--mint-500);font-weight:700}
+  .arch-teams{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+  .arch-teams .tm{background:var(--mint-600);color:#fff;border-radius:7px;padding:6px 4px;text-align:center;font-size:10.5px;font-weight:600}
+  .arch-adv{font-size:11.5px;color:var(--sub);line-height:1.75}
+  @media(max-width:560px){ .arch-teams{grid-template-columns:repeat(2,1fr)} }
+  footer{margin-top:26px; font-size:11px; color:var(--sub); border-top:1px solid var(--line); padding-top:13px}
+  /* 거버넌스 바 + BANT 진성 게이트 */
+  .govbar{display:flex; gap:7px; flex-wrap:wrap; margin:12px 0 0}
+  .gb{font-size:11px; font-weight:700; background:var(--mint-50); color:var(--mint-700); border:1px solid var(--mint-300); border-radius:20px; padding:4px 11px}
+  .gb.hit{background:var(--goldL); color:#9a7d12; border-color:#e8d99a}
+  .bant{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:11px}
+  .bant-h{font-size:13px; font-weight:700; color:var(--mint-700); margin-bottom:9px}
+  .bant-grid{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+  .bant label{display:flex; flex-direction:column; font-size:11.5px; color:var(--sub); gap:3px; font-weight:600}
+  .bant select{font-family:inherit; font-size:13px; padding:7px 9px; border:1px solid var(--line); border-radius:8px; color:var(--ink); background:#fff}
+  .bant-note{font-size:11px; color:var(--sub); margin-top:9px}
+  .route{border-radius:10px; padding:11px 14px; margin-top:12px; font-size:12.5px; font-weight:600}
+  .route.sql{background:#e7f6ef; border:1px solid #9bd9bf; color:#0c7b6e}
+  .route.mql{background:var(--goldL); border:1px solid #e8d99a; color:#9a7d12}
+  .route.none{background:#f1f4f3; border:1px solid var(--line); color:var(--sub)}
+  /* ── 스토리텔링 5비트(2026-07-02): 등급 색·5벽 접기·공감·결과 코드 ── */
+  .grade.lv1{color:#ffb3a8} .grade.lv2{color:#ffd98f} .grade.lv3{color:#b9ecc6} .grade.lv4{color:#8dffd6}
+  .empathy{font-size:12.5px;color:var(--sub);margin:-2px 0 8px}
+  .walls{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px}
+  .walls h3{margin:0 0 8px;font-size:14.5px}
+  .wall-row{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 8px;border-radius:8px}
+  .wall-row.bneck{background:var(--goldL);border:1px solid #e8d99a;font-weight:700}
+  .walls-note{font-size:11px;color:var(--sub);margin-top:7px}
+  .code-box{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+  .code-box code{background:#f1f4f3;border:1px solid var(--line);border-radius:7px;padding:4px 8px;font-size:11.5px;word-break:break-all}
+  .btn-copy{border:1px solid var(--mint-300);background:#fff;color:var(--mint-700);border-radius:7px;padding:4px 10px;font-size:12px;cursor:pointer}
+  .ankete-cta{background:var(--mint-50);border:1.5px solid var(--mint-500);border-radius:12px;padding:14px 16px;margin-top:12px}
+  .ankete-cta .ac-h{font-size:14.5px;font-weight:700;color:var(--mint-700)}
+  .ankete-cta .ac-d{font-size:12px;color:var(--sub);margin:4px 0 10px}
+  .ac-btn{display:inline-block;background:var(--mint-600);color:#fff;font-weight:700;font-size:13.5px;padding:10px 20px;border-radius:9px;text-decoration:none}
+  .ac-btn:hover{background:var(--mint-700)}
+  .p8-legend{font-size:11px;color:var(--sub);margin-top:5px;line-height:1.5}
+  @media(max-width:560px){ .axis-list{grid-template-columns:1fr} svg.radar{width:260px;height:260px} .bant-grid{grid-template-columns:1fr} }
+
+  /* ===== 시각 정제 레이어 (2026-07-05 · 내용 불변 · 가독성/위계/여백 통일) ===== */
+  body{line-height:1.62; background:linear-gradient(180deg,#f4faf9 0%,#eef7f5 520px,#f4faf9 900px); background-attachment:fixed}
+  h1{letter-spacing:-0.02em}
+  h2{letter-spacing:-0.01em; margin-top:26px}
+  /* 카드류: 부드러운 그림자 + radius 통일로 부상감·경계 명확 */
+  .q,.leak,.improve,.walls,.radar-wrap,.arch,.nurture,.ankete-cta{border-radius:14px; box-shadow:0 1px 3px rgba(20,70,64,.05)}
+  .q{padding:15px 17px; transition:box-shadow .15s}
+  .q:hover{box-shadow:0 2px 8px rgba(20,70,64,.07)}
+  /* 8원칙 라벨 = 배경 음영 배지(질문과 구분) */
+  .q .axis{display:inline-block; background:var(--mint-100); color:var(--mint-700); padding:3px 11px; border-radius:6px; font-size:11.5px; font-weight:700; letter-spacing:.02em; text-transform:none; margin-bottom:10px}
+  /* 옵션: 터치 여백·가독성 */
+  .opt{padding:10px 13px; font-size:13.5px}
+  .opt:hover{box-shadow:0 1px 5px rgba(19,138,124,.10)}
+  .opt.sel{box-shadow:0 1px 6px rgba(19,138,124,.16)}
+  /* 결과 히어로: 강조 위계 */
+  .score-hero{border-radius:16px; box-shadow:0 4px 16px rgba(12,123,110,.20); padding:20px 24px}
+  .score-hero .big{font-size:46px; letter-spacing:-0.02em}
+  /* 안내 박스 위계: 좌측 accent로 종류 구분 */
+  .roi-note{border-left:3px solid var(--gold); line-height:1.6}
+  .note-mini,.p8-legend{line-height:1.62}
+  /* 섹션 간 여백 통일 */
+  .leak,.improve,.walls,.arch,.nurture,.ankete-cta,.radar-wrap{margin-top:14px}
+  button{border-radius:10px; letter-spacing:.01em}
+  /* 배지 정렬 여백 */
+  .badges,.p8{margin-top:14px}
+  /* 온보딩 인트로 (진단 진입 명분·단계적) */
+  .intro{margin:22px 0 8px}
+  .intro-hook{font-size:17px;font-weight:700;line-height:1.5;color:var(--ink);margin-bottom:14px}
+  .intro-hook b{color:var(--mint-700)}
+  .stat-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .stat-cards.s4{grid-template-columns:1fr 1fr;margin-bottom:10px}
+  .stat-cards.s4 .lbl b{display:block;margin-bottom:2px}
+  .go-strip{background:var(--goldL);border:1.5px solid var(--gold);border-radius:10px;padding:9px 13px;font-size:13px;margin-bottom:14px;text-align:center}
+  .todo-step{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dotted var(--line)}
+  .todo-step:last-child{border-bottom:none}
+  .todo-n{width:30px;height:30px;border-radius:50%;background:var(--mint-700);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px}
+  .todo-when{display:inline-block;background:var(--goldL);border:1px solid var(--gold);color:#8a6d0e;font-size:10px;font-weight:800;padding:1px 8px;border-radius:10px}
+  .todo-tag{font-size:10.5px;color:var(--sub);font-weight:600}
+  .todo-act{font-size:13.5px;font-weight:700;margin-top:3px;line-height:1.5}
+  .todo-why{font-size:11.5px;color:var(--sub);margin-top:2px;line-height:1.5}
+  .stat-card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--mint-500);border-radius:12px;padding:14px;text-align:center;box-shadow:0 1px 3px rgba(20,70,64,.05);transition:box-shadow .15s,transform .15s}
+  .stat-card:hover{box-shadow:0 4px 12px rgba(19,138,124,.12);transform:translateY(-1px)}
+  .stat-card.hl{border-top-color:var(--gold);background:var(--goldL)}
+  .stat-card .num{font-size:30px;font-weight:800;color:var(--mint-700);line-height:1;letter-spacing:-0.02em}
+  .stat-card.hl .num{color:#9a7d12}
+  .stat-card .lbl{font-size:12px;color:var(--sub);margin-top:6px;line-height:1.45}
+  .stat-card .src{font-size:9.5px;color:var(--mint-500);margin-top:6px}
+  .intro-steps{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:12px}
+  .intro-steps .step-chip{background:var(--mint-50);border:1px solid var(--mint-300);border-radius:20px;padding:5px 12px;font-size:11.5px;font-weight:600;color:var(--mint-700)}
+  .intro-steps .step-arw{color:var(--mint-500);font-weight:700}
+  .intro-cta{font-size:12.5px;color:var(--sub);background:var(--mint-50);border-left:3px solid var(--mint-500);border-radius:8px;padding:9px 13px}
+  /* benchmark-first 진입(Phase 1·공개 리서치 시드) */
+  .bfirst{border:1.5px solid var(--mint-300);background:linear-gradient(180deg,var(--mint-50),#fff);border-radius:13px;padding:14px 16px;margin-bottom:15px}
+  .bfirst .bf-h{font-size:14.5px;font-weight:800;color:var(--mint-700);margin-bottom:3px}
+  .bfirst .bf-sub{font-size:11.5px;color:var(--sub);margin-bottom:10px}
+  .bfirst .bf-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .bfirst select{flex:1;min-width:150px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff;color:var(--ink)}
+  .bf-card{margin-top:11px;padding:11px 13px;background:#fff;border:1px solid var(--mint-100);border-radius:10px;font-size:12.5px;color:var(--ink);display:none}
+  .bf-card.on{display:block}
+  .bf-card .bf-ctx{color:var(--sub);margin-bottom:8px;line-height:1.55}
+  .bf-iss{font-size:12.5px;color:var(--ink);background:var(--goldL);border-left:3px solid var(--gold);border-radius:7px;padding:8px 11px;margin-bottom:8px;line-height:1.6}
+  .bf-use{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
+  .bf-use .lbl{font-size:11.5px;color:var(--sub);font-weight:700}
+  .bf-chip{background:#fff;border:1px solid var(--mint-300);color:var(--mint-700);font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:20px}
+  .bf-lbl{font-size:11.5px;color:var(--sub);font-weight:700;margin-bottom:5px}
+  .bf-ins{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .bf-ins li{font-size:12px;color:var(--ink);line-height:1.6;padding:10px 12px;background:#fff;border:1px solid var(--mint-100);border-top:3px solid var(--mint-300);border-radius:10px;display:flex;flex-direction:column;gap:7px}
+  .bf-ins li.top{background:var(--goldL);border-color:var(--gold);font-weight:600}
+  .bf-ins .bf-ins-h{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .bf-ins .bf-top-tag{display:inline-block;background:var(--gold);color:#fff;font-size:10px;font-weight:800;padding:1px 8px;border-radius:10px}
+  .bf-tag{display:inline-block;background:var(--goldL);border:1px solid var(--gold);color:#8a6d0e;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:12px;margin-left:5px;white-space:nowrap;vertical-align:1px}
+  .bf-ins-h .bf-tag,.bc-row .bf-tag{margin-left:0;vertical-align:0}
+  @media(max-width:640px){.bf-ins{grid-template-columns:1fr}}
+  /* 진단 없이 가져가기 — 상시 펼침·체크↔렌즈 1:1 매핑 */
+  .bf-check{background:#fff;border:1px solid var(--mint-100);border-radius:10px;padding:10px 13px;margin-bottom:10px}
+  .bf-check .bc-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--ink)}
+  .bf-check .bc-h .tk-copy{margin-left:auto}
+  .bf-check .bc-sub{font-size:10.5px;color:var(--sub);margin:3px 0 5px}
+  .bf-check .bc-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:12.5px;line-height:1.5}
+  .bf-check .bc-row:last-child{border-bottom:none;padding-bottom:2px}
+  .bf-you{font-size:11.5px;color:var(--mint-700);background:var(--mint-50);border-radius:7px;padding:7px 9px;margin-bottom:9px;line-height:1.5}
+  .bf-samp{font-size:11px;color:var(--sub);background:#f4f6f6;border-radius:7px;padding:7px 9px;margin-bottom:10px;line-height:1.5}
+  .bf-cta{display:inline-block;background:var(--mint-600);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:9px;cursor:pointer;border:none}
+  .bf-cta:hover{background:var(--mint-700)}
+  .bf-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .bf-ghost{display:inline-block;background:#fff;color:var(--mint-700);font-size:12px;font-weight:700;padding:8px 13px;border-radius:9px;cursor:pointer;border:1.5px solid var(--mint-300)}
+  .bf-ghost:hover{background:var(--mint-50)}
+  .bf-taste{margin-top:10px;background:#fff;border:1.5px solid var(--gold);border-radius:10px;padding:11px 13px}
+  .bf-taste .tq{font-size:13px;font-weight:700;margin-bottom:8px}
+  .bf-taste .topts{display:flex;flex-direction:column;gap:6px}
+  .bf-taste .topt{font-size:12px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--mint-50)}
+  .bf-taste .topt:hover{border-color:var(--mint-500)}
+  .bf-taste .tfb{margin-top:9px;font-size:12.5px;line-height:1.6;background:var(--goldL);border-radius:8px;padding:9px 11px}
+  .tk-copy{font-size:11px;padding:3px 10px;border-radius:8px;border:1px solid var(--mint-300);background:#fff;color:var(--mint-700);cursor:pointer}
+  .tk-copy:hover{background:var(--mint-50)}
+  .bf-more{font-size:11.5px;color:var(--sub);margin-top:10px}
+  .bf-more a{color:var(--mint-700);font-weight:600}
+  /* 답변 2×2 그리드 (여백 축소·임팩트) */
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .opt{align-items:center}
+  @media(max-width:560px){.stat-cards{grid-template-columns:1fr} .opts{grid-template-columns:1fr}}
+  /* 시장 벤치 대비(진단 결과 즉시 통합·공개 리서치) */
+  .mbench{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px;box-shadow:0 1px 3px rgba(20,70,64,.05)}
+  .mbench h3{font-size:14px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .mb-tag{font-size:10px;font-weight:600;background:#eef4fb;color:#1d4e89;border:1px solid #dbe7f5;border-radius:12px;padding:2px 9px}
+  .mb-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .mb-card{background:#eef4fb;border:1px solid #dbe7f5;border-radius:10px;padding:10px;text-align:center}
+  .mb-card b{font-size:19px;color:#1d4e89;display:block;letter-spacing:-.02em}
+  .mb-card span{font-size:10px;color:var(--sub);line-height:1.4}
+  .mb-lens>div{font-size:12.5px;padding:4px 0;line-height:1.5}
+  .mb-my b{color:var(--warn)} .mb-mkt b{color:var(--mint-700)}
+  .mb-cmp{background:var(--mint-50);border-left:3px solid var(--mint-500);border-radius:8px;padding:8px 12px;margin-top:6px;font-weight:600;color:var(--mint-700)}
+  .mb-note{font-size:10.5px;color:var(--sub);margin-top:10px;line-height:1.5}
+  @media(max-width:560px){.mb-cards{grid-template-columns:1fr}}
+  /* 도그푸딩·8원칙 상세 접기(첫 화면 정보 다이어트) */
+  .dogfold{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--mint-50);overflow:hidden}
+  .dogfold>summary{cursor:pointer;list-style:none;padding:9px 14px;font-size:12px;font-weight:700;color:var(--mint-700)}
+  .dogfold>summary::-webkit-details-marker{display:none}
+  .dogfold>summary::before{content:'▸ ';color:var(--mint-600)}
+  .dogfold[open]>summary::before{content:'▾ '}
+  .dogfold[open]{padding-bottom:11px}
+  .dogfold .govbar{margin:2px 14px 0}
+  .dogfold>.note-mini,.dogfold>.p8-legend{margin-left:14px;margin-right:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow"><a href="https://classmethod.kr/" target="_blank" rel="noopener" style="color:var(--mint-700);text-decoration:none">Classmethod Korea</a> · AI 운영 거버넌스 &nbsp;·&nbsp; <a href="ai_roi_diagnosis_jp.html" style="color:var(--mint-700);text-decoration:underline">일본어판(Classmethod 일본 본사) →</a></div>
+    <h1>AI-Scan <span style="font-weight:400;font-size:.62em;opacity:.7">· AI 운영 ROI 진단</span></h1>
+    <p class="lead">AI 비용, 연간 얼마나 새고 있는가 — <b>30초면 「금액 범위」가 보입니다</b><span style="font-size:12px;color:var(--sub)">(📐 자기응답 기반 추정·지출 밴드 선택 시)</span>.</p>
+    <div class="diff-badges"><span>✅ 점수가 아니라 금액으로</span><span>✅ 연락처 0 — 영업 전화 안 옵니다</span><span>✅ 입력 전에 업종 인사이트 먼저</span></div>
+    <div class="eg-strip"><span>예)</span><span class="eg-pill">AI에 월 600만원 쓰는 회사</span><span class="eg-op">×</span><span class="eg-pill">규칙이 아직 없음</span><span class="eg-op">→</span><span class="eg-pill hot">연 1,080만~2,160만원이 샐 여지</span><span class="eg-note">📐 가설 예시</span></div>
+    <div class="eg-src">근거: 업계 조사에서 「클라우드 지출의 <b>29%는 낭비</b>·AI 워크로드가 주요인」으로 보고(<a href="https://www.flexera.com/about-us/press-center/flexera-finds-cloud-value-is-rising-while-ai-waste-grows" target="_blank" rel="noopener" style="color:var(--mint-700)">Flexera 2026</a>) — 본 예시는 그 폭을 감안해 지출의 <b>15~30%</b>를 가정한 시산입니다(📐 실측 아님).</div>
+    <details class="eg-why"><summary>💡 왜 무료인가요?</summary><div>저희는 구축·도입(실행)에서 버는 회사입니다 — 진단 입구는 <b>무료·연락처 입력 없음·영업 전화 없음</b>으로 운영합니다.</div></details>
+    <p class="note-mini">※ 데모=<b>샘플 진단 로직</b>(자기응답 구조화·내부용·noindex). 정밀 진단=<b>여러 AI 에이전트의 다관점 교차검증</b> 설계(Phase).</p>
+  </header>
+
+  <details class="dogfold">
+    <summary>🔍 이 진단은 8원칙을 스스로 적용합니다 — 자세히</summary>
+  <div class="govbar" id="govbar">
+    <span class="gb" id="gb_model">🪶 경량 모델 디폴트 (원칙 E·D)</span>
+    <span class="gb" id="gb_rate">🚦 무료 일일 한도 <b id="gb_rateN">5</b>회 (원칙 H)</span>
+    <span class="gb" id="gb_cache">♻ 캐시 대기 (원칙 G)</span>
+    <span class="gb" id="gb_route">🛡 고위험 축만 고급 승급 (원칙 F)</span>
+  </div>
+  <p class="note-mini" style="margin-top:7px">🐶 이 무료 진단은 <b>8원칙(A~H)</b>으로 당신의 AI 운영을 진단합니다. 그리고 <b>이 진단 입구 자체도 같은 원칙으로 돌아갑니다</b> — 평소엔 저렴한 모델, 같은 요청은 캐시 재사용, 무료는 일일 한도까지(위 배지). <b>우리가 권하는 원칙을 우리 입구에 먼저 적용</b>했습니다.</p>
+  <p class="p8-legend">📐 <b>8원칙 ↔ 화면의 쉬운 말</b>: A 지출분해=<b>비용 가시화</b> · B 작업단위=<b>건당 비용</b> · C 집중점=<b>우선순위</b> · D 벤치=<b>모델 비교</b> · E 기본값=<b>경량 기본</b> · F 예외라우팅=<b>위험 분리</b> · G 재가격화=<b>모델 교체</b> · H 중앙게이트=<b>회사 규칙</b></p>
+  </details>
+
+  <section id="survey">
+    <section class="intro">
+      <div class="bfirst">
+        <div class="bf-h">🔍 먼저, 우리 업종은 어디쯤?</div>
+        <div class="bf-sub">내 정보를 넣기 전에 — 업종을 고르면 <b>그 업종의 AI 비용·활용 인사이트</b>를 먼저 봅니다.</div>
+        <div class="bf-row">
+          <select id="bf_ind" aria-label="업종 선택"></select>
+        </div>
+        <div class="bf-quick"><span class="lbl">빠른 선택</span><button type="button" data-i="IT_NET">IT·인터넷</button><button type="button" data-i="GAME">게임·엔터</button><button type="button" data-i="RETAIL">소매</button><button type="button" data-i="FIN">금융</button><span>· 업종 없이 <button type="button" class="tastelink" id="bf_taste_btn2">🤏 일단 1문항만(3초)</button></span></div>
+        <div class="bf-card" id="bf_card">
+          <div class="bf-ctx" id="bf_ctx"></div>
+          <div class="bf-iss" id="bf_iss"></div>
+          <div class="bf-use" id="bf_use"></div>
+          <div class="bf-lbl">💸 비용 관점 — 30초 진단이 보는 렌즈</div>
+          <ul class="bf-ins" id="bf_ins"></ul>
+          <div class="bf-check" id="bf_check"></div>
+          <div class="bf-you">💡 <b>당신 회사는 다를 수 있습니다</b> — 위는 업종의 일반 경향일 뿐, 8원칙 어느 축이든 열려 있습니다. <b>실제로 어디가 걸리는지는 30초 진단으로</b> 확인하세요.</div>
+          <div class="bf-samp">📐 위 내용은 <b>공개 리서치·업계 관찰 기반의 일반 경향</b>입니다(우리 실측·고정 정답 아님). 진단 데이터가 쌓일수록 <b>실제 기업들의 익명 비교 벤치로 발전</b>합니다.</div>
+          <div class="bf-actions">
+            <button type="button" class="bf-cta" id="bf_cta">우리 회사는 실제로? 30초 진단 ↓</button>
+            <button type="button" class="bf-ghost" id="bf_taste_btn">🤏 일단 1문항만 (3초)</button>
+            <button type="button" class="bf-ghost" id="bf_share">🔗 이 업종 벤치마크 공유</button>
+          </div>
+          <div class="bf-more">🎓 더 깊게 보려면: <a href="https://classmethod.jp/seminar/" target="_blank" rel="noopener">클래스메소드 세미나(일본어)</a> · <a href="https://dev.classmethod.jp/" target="_blank" rel="noopener">DevIO 기술블로그(일본어)</a> — 연락처가 필요한 안내는 이쪽 채널에서만 이뤄집니다.</div>
+        </div>
+        <div class="bf-taste" id="bf_taste" style="display:none"></div>
+      </div>
+      <div class="intro-hook">AI는 이미 쓰고 있다. 그런데 — <b>비용이 어디에·얼마나 새는지</b> 보이시나요?</div>
+      <div class="stat-cards s4">
+        <div class="stat-card"><div class="num">98%</div><div class="lbl"><b>거의 모든 기업이 AI 비용 관리를 과제로</b>쓰기는 쉬워졌지만, 관리는 아직 아무도 못 하고 있습니다</div><div class="src">FinOps Foundation 2026</div></div>
+        <div class="stat-card"><div class="num">$2.52T</div><div class="lbl"><b>2026 세계 AI 지출 — 급증</b>지출이 커질수록, 새는 금액도 함께 커집니다</div><div class="src">Gartner 2026</div></div>
+        <div class="stat-card"><div class="num">49.7%</div><div class="lbl"><b>일본 기업 생성AI 활용은 아직 절반</b>도입 여부보다 「제대로 쓰는가」가 다음 승부처입니다</div><div class="src">총무성 R7 백서</div></div>
+        <div class="stat-card"><div class="num">+26%</div><div class="lbl"><b>SW개발 생산성 향상 여지</b>잘 쓰면 이만큼 — 문제는 비용 대비 효과의 증명입니다</div><div class="src">Stanford AI Index 2026</div></div>
+      </div>
+      <div style="font-size:13px;color:var(--ink);margin-bottom:10px;text-align:center">AI 전환은 되돌릴 수 없습니다. <b>ROI는 도입(PoC)이 아니라 운영에서 갈립니다</b> — 도입은 했는데 운영에서 멈추는 곳이 많습니다. <b>먼저 재는 쪽이 빠릅니다.</b></div>
+      <div class="stat-src-note">※ 위 수치는 공개 출처의 공개값을 원문 확인 후 인용.</div>
+      <div class="go-strip">⏱ <b>30초·무료·연락처 0</b> — 영업 전화 없이, 아래 8문항으로 바로 확인하세요 ↓</div>
+      <div class="intro-steps">
+        <span class="step-chip">① 8문항 응답 (30초)</span><span class="step-arw">→</span>
+        <span class="step-chip">② 8원칙 약점 Top2 진단</span><span class="step-arw">→</span>
+        <span class="step-chip">③ 연간 누수 여지를 금액 범위로(📐)</span>
+      </div>
+      <div class="rprev">
+        <div class="rp-h">🔮 진단하면 이런 결과가 나옵니다 <span class="rp-tag">예시 화면</span></div>
+        <div class="rp-leak">💸 연간 누수 여지 추정(📐): <b>약 1,080만~2,160만원</b> — 월 지출 밴드×점수대 가설 범위</div>
+        <div class="rp-cards">
+          <div class="rp-card"><span>🛡️ 거버넌스·보안</span><b class="lo">2/5</b><i>개선이 필요합니다</i></div>
+          <div class="rp-card"><span>💰 코스트</span><b class="lo">1.7/5</b><i>취약 — 우선 착수 지점</i></div>
+          <div class="rp-card"><span>🎯 활용·성과</span><b>3.5/5</b><i>기본은 있으나 개선 여지</i></div>
+        </div>
+        <div class="rp-note">※ 위는 예시 값 — 실제 결과는 당신의 응답으로 계산됩니다(30초·연락처 0).</div>
+      </div>
+      <div class="intro-cta">아래 8문항으로 시작하세요 — <b>정답은 없고, 현재 상태만</b> 물어봅니다. 30초면 끝납니다.</div>
+    </section>
+
+    <h2><span class="n">Q</span> AI 활용 현황 진단 (8문항)</h2>
+    <div id="questions"></div>
+    <div class="bant" id="secblock" style="border-color:#b88d00;background:#fffdf5">
+      <div class="bant-h" style="color:#8a6d0e">🛡 AI 보안 확장 3문항 (선택) — AI 보안 전문 파트너 연동 예정 · 샘플</div>
+      <div class="bant-grid" style="grid-template-columns:1fr">
+        <label>S1. 외부에 공개된 AI 서비스(챗봇·API 등)가 있습니까?
+          <span style="display:flex;gap:14px;margin-top:4px;font-weight:400">
+            <label style="display:flex;gap:4px;align-items:center"><input type="radio" name="s1" value="y">있음</label>
+            <label style="display:flex;gap:4px;align-items:center"><input type="radio" name="s1" value="n">없음</label>
+            <label style="display:flex;gap:4px;align-items:center"><input type="radio" name="s1" value="u">모름</label>
+          </span>
+        </label>
+        <label>S2. AI가 고객 정보·사내 기밀 데이터와 연동되어 있습니까?
+          <span style="display:flex;gap:14px;margin-top:4px;font-weight:400">
+            <label style="display:flex;gap:4px;align-items:center"><input type="radio" name="s2" value="y">있음</label>
+            <label style="display:flex;gap:4px;align-items:center"><input type="radio" name="s2" value="n">없음</label>
+            <label style="display:flex;gap:4px;align-items:center"><input type="radio" name="s2" value="u">모름</label>
+          </span>
+        </label>
+        <label>S3. AI 입출력에 가드레일(차단·마스킹·감사 기록)이 있습니까?
+          <span style="display:flex;gap:14px;margin-top:4px;font-weight:400">
+            <label style="display:flex;gap:4px;align-items:center"><input type="radio" name="s3" value="y">있음</label>
+            <label style="display:flex;gap:4px;align-items:center"><input type="radio" name="s3" value="n">없음</label>
+            <label style="display:flex;gap:4px;align-items:center"><input type="radio" name="s3" value="u">모름</label>
+          </span>
+        </label>
+      </div>
+      <div class="bant-note">※ 비채점·익명 — 이 3문항은 점수·적재에 포함되지 않고 <b>이 페이지 안에서만</b> 취약점 진단 안내에 사용됩니다. 취약점 진단 기능은 <b>AI 보안 전문 파트너와 연동 예정(협업 논의 중)</b>이며 현재는 샘플 표시입니다.</div>
+    </div>
+    <div class="bant" id="bant">
+      <div class="bant-h">📋 기업 컨텍스트 — 본사 기준(규모·업종·AWS 도입상황)·진성 게이트용·선택</div>
+      <div class="bant-grid">
+        <label>업종
+          <select id="b_ind"><option value="">선택</option><option value="IT_NET">IT·인터넷</option><option value="AD">광고·미디어</option><option value="GAME">게임·엔터</option><option value="FOOD">식품·외식</option><option value="RETAIL">소매</option><option value="ELEC">전기·정밀</option><option value="AUTO">자동차·기계</option><option value="ENERGY">에너지·자원</option><option value="LOGI">운수·물류</option><option value="TRAVEL">여행·접객</option><option value="FIN">금융</option><option value="CONST">건설·부동산</option><option value="MED">의료·헬스케어</option><option value="EDU">교육·연구기관</option><option value="PUBLIC">공공서비스</option></select>
+        </label>
+        <label>종업원 수
+          <select id="b_size"><option value="">선택</option><option value="1">1-19명</option><option value="2">20-99명</option><option value="3">100-499명</option><option value="4">500-999명</option><option value="5">1000-9999명</option><option value="6">10,000명+</option></select>
+        </label>
+        <label>AWS 도입 상황
+          <select id="b_aws"><option value="">선택</option><option value="direct">도입완료(직접계약)</option><option value="agent">도입완료(대리점 경유)</option><option value="m3">3개월 내</option><option value="m6">반년 내</option><option value="y1">1년 내</option><option value="y1p">1년 후</option><option value="review">도입 검토 중(시기 미정)</option><option value="none_plan">예정 없음</option><option value="other">AWS 외 퍼블릭클라우드 이용</option></select>
+        </label>
+        <label>월 AI 지출 규모(선택·추정)
+          <select id="b_spend"><option value="">선택</option><option value="na">파악 안 됨</option><option value="s1">월 50만원 미만</option><option value="s2">월 50~200만원</option><option value="s3">월 200~1,000만원</option><option value="s4">월 1,000만원 이상</option></select>
+        </label>
+      </div>
+      <div class="bant-note">※ 규모·업종·<b>AWS 도입상황</b>(본사 기준)을 바탕으로, <b>상담이 유익한 단계의 기업만 전문팀에 연결</b>하고 나머지는 개선 정보만 제공합니다(무차별 영업 연결 차단). 자기응답 기반(데모).</div>
+    </div>
+    <div class="bar">
+      <button class="btn-go" onclick="diagnose()">ROI 진단하기 →</button>
+      <button class="btn-ghost" onclick="loadDogfood()">예시: 「우리 케이스」로 채우기</button>
+    </div>
+  </section>
+
+  <section id="report">
+    <h2><span class="n">★</span> 진단 리포트</h2>
+    <div class="score-hero">
+      <div><div class="big" id="totalScore">–</div><div class="grade" id="grade"></div></div>
+      <div class="desc" id="heroDesc"></div>
+    </div>
+
+    <div class="route none" id="routeBadge"></div>
+
+    <div class="roi-note" id="roiNote"></div>
+
+    <div class="no-print" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <button type="button" class="bf-ghost" onclick="window.print()">🖨 결과 1장 저장·인쇄(PDF) — 사내 공유용</button>
+      <span style="font-size:11px;color:var(--sub)">브라우저 인쇄에서 「PDF로 저장」 선택 — 진단 화면은 빼고 결과만 담깁니다.</span>
+    </div>
+
+    <div class="leak-hook" id="leakHook" style="display:none"></div>
+
+    <div class="need-h">🔎 관심사별로 보면 — 우리 회사 상태</div>
+    <div class="need-cards" id="needCards"></div>
+    <div class="need-more">📚 <b>도입사례</b>가 궁금하시면 — <a href="#" onclick="reset();return false">첫 화면의 업종 벤치</a>에서 업종별 활용 패턴을 다시 볼 수 있습니다. · 업종 풀 리포트 샘플(IT·일본어): <a href="bench_report_IT_jp.html" style="color:var(--mint-700);font-weight:600">보기 →</a></div>
+
+    <details class="dogfold" style="margin-top:14px">
+      <summary>📊 상세 데이터 보기 — 8개 항목 점수·레이더 차트</summary>
+      <div class="radar-wrap" style="margin:10px 14px 12px">
+        <svg class="radar" id="radar" viewBox="0 0 300 300" role="img" aria-label="8원칙 진단 레이더 차트"></svg>
+        <div class="axis-list" id="axisList"></div>
+      </div>
+    </details>
+    <!-- 인쇄(PDF)에서만 보이는 사내 공유용 구성: 화면의 접이식(레이더)·첫 화면 업종 벤치는 인쇄 제외라 별도 합성 -->
+    <div class="print-only" id="printAxes" style="margin-top:12px;border:1px solid #ddd;border-radius:8px;padding:8px 12px;page-break-inside:avoid"></div>
+    <div class="print-only" id="printBench" style="margin-top:8px;border:1px solid #ddd;border-radius:8px;padding:8px 12px;page-break-inside:avoid"></div>
+
+    <div class="mbench">
+      <h3>📊 시장과 비교하면 <span class="mb-tag">① 공개 리서치 기준(출처 명기)</span> <span class="mb-tag">② 실회답 익명 벤치=집계 중(5건부터 공개)</span></h3>
+      <div class="mb-lens" id="mbLens"></div>
+      <div class="mb-part">🌱 <b>이번 응답도 익명 집계에 반영됩니다</b>(개인 식별 불가·k-익명) — 업종×규모 그룹의 벤치 공개까지 <b>3 / 5건</b><div class="bf-gauge" style="margin-top:5px"><div class="bf-gfill" style="width:60%"></div></div><span class="bf-gtxt">응답이 쌓이면 「같은 업종·규모 대비 내 위치」로 돌려드립니다(재진단 시 반영)</span></div>
+      <div class="mb-note">※ 시장 서술은 <b>공개 리서치 해석</b>(참고: 일본 기업 생성AI 활용 49.7% [총무성 R7 백서]·조직 AI 도입 88% [Stanford AI Index 2026])·우리 실측 아님. 개인 점수는 30초 자가진단 참고값입니다.</div>
+    </div>
+
+    <div class="improve">
+      <h3>🛠 지금 할 일 Top 3 — 약한 곳부터, 쉬운 말로</h3>
+      <div id="todoList"></div>
+      <div style="font-size:10.5px;color:var(--sub);margin-top:8px">※ 순서는 이번 응답에서 약한 축 순(📐 참고). 자세한 8개 항목 점수는 위 「상세 데이터 보기」에서.</div>
+    </div>
+
+    <div class="dogfood">🐶 <b>도그푸딩</b>: 이 진단 도구는 1인 오너가 <b>여러 AI 에이전트의 다관점 교차검증</b>으로 신규사업 BM 5안을 며칠에 검증하며 만든 「AI 운영 OS」를 제품화한 것입니다. 우리가 AI로 다각 검증을 빠르게 운영한 방법을, 당신의 AI 도입에. <b>※위 점수는 자기응답 기반 데모 샘플(실측·외부검증 아님).</b></div>
+
+    <details class="arch">
+      <summary>🔬 이 진단 뒤의 설계 — 8팀 AI 에이전트 아키텍처</summary>
+      <div class="arch-body">
+        <div class="arch-warn">⚠️ <b>현 무료 데모 = Tier-0 경량 룰(자기응답 기반)</b>입니다. 아래는 <b>실 진단(Tier-1)의 8팀 아키텍처 설계</b> — 게이트 통과 후 순차 제공되며, <b>이 데모에서 8팀이 실행되지는 않습니다</b>(과장 방지).</div>
+        <div class="arch-flow">
+          <span class="step">입력(30초·PII 0)</span><span class="arw">→</span>
+          <span class="step">F 위험 분리: 저위험 1콜 / 고위험 8팀 승급</span><span class="arw">→</span>
+          <span class="step">8팀 병렬(A~H)</span><span class="arw">→</span>
+          <span class="step">부대표 취합·교차검증</span><span class="arw">→</span>
+          <span class="step">H 런타임 예산 게이트</span><span class="arw">→</span>
+          <span class="step">리포트</span>
+        </div>
+        <div class="arch-teams">
+          <div class="tm">A 비용 가시화</div><div class="tm">B 건당 비용</div><div class="tm">C 우선순위</div><div class="tm">D 모델 비교</div>
+          <div class="tm">E 경량 기본</div><div class="tm">F 위험 분리</div><div class="tm">G 모델 교체</div><div class="tm">H 회사 규칙</div>
+        </div>
+        <div class="arch-adv"><b>왜 8팀(멀티에이전트)인가</b> — ① <b>축별 전문성</b>: 각 팀이 자기 축만 깊게 · ② <b>메타 패턴 수렴</b>: 서로 모르고 채점해도 「실행 인프라 高·실측 低」로 일치(단 축별 독립 검증은 <b>적대적 검증자 추가 후</b>·게이트) · ③ <b>교차 이슈 자동 발견</b>: 병렬 팀이 축 경계 충돌을 드러냄 · ④ <b>경제성</b>: 저위험은 1콜, 고위험만 8팀 승급(비용 통제). 단가·정확도는 실 진단(게이트) 후 실측.</div>
+        <div class="arch-adv" style="margin-top:6px">🏛 이 구조(인간 조향 → 오케스트레이션 → 에이전트 실행)는 <b>글로벌 컨설팅이 제시하는 AI-native 운영 모델</b>과 동형입니다 — 인간 개입 수준 3단계(인간 주도/Human-in-the-loop/완전 에이전틱)로 위험도에 맞춰 라우팅. 수백 에이전트 시대의 <b>거버넌스(책임·권한·감사)</b>가 8원칙 H·F가 겨냥하는 지점입니다.</div>
+      </div>
+    </details>
+
+    <div class="ankete-cta" id="secPanel" style="display:none;border-color:#b88d00;background:#fffdf5">
+      <div class="ac-h" style="color:#8a6d0e">🛡 AI 취약점 진단 — AI 보안 전문 파트너 연동 예정 (샘플)</div>
+      <div id="secBody"></div>
+      <div class="ac-d" style="margin-top:6px">외부에 공개된 AI 서비스가 있다면, <b>링크만으로</b> 프롬프트 주입·탈옥·정보 유출 등 실제 공격 시나리오 기반 <b>취약점 스캔 리포트</b>(수십 페이지)를 받아보실 수 있습니다 — <b>1회 무료 스캔 예정</b>(전문 파트너 제공). 후속 정밀 진단·가드레일 도입은 파트너 전문팀이 직접 상담합니다.</div>
+      <a class="ac-btn" href="mailto:info@classmethod.kr?subject=%5BAI-Scan%5D%20AI%20%EC%B7%A8%EC%95%BD%EC%A0%90%20%EC%8A%A4%EC%BA%94%20%EB%AC%B8%EC%9D%98" target="_blank" rel="noopener" style="background:#8a6d0e">✉️ 취약점 스캔 문의 (info@classmethod.kr) →</a>
+      <div style="font-size:11px;color:var(--sub);margin-top:6px">※ 본 섹션 = <b>협업 논의 중인 기능의 샘플 표시</b>(미연동·실제 스캔은 파트너 연동 후 제공). 문의 시 니즈 확인 후 전문 파트너에 연결합니다.</div>
+    </div>
+    <div class="ankete-cta" id="deepCta" style="display:none;border-color:var(--gold)">
+      <div class="ac-h">🔬 실제 청구서 기준 심층 분석 — 프로젝트 상담의 첫 단계</div>
+      <div class="ac-d">위 자가진단(자기응답)을 넘어, <b>실제 빌·사용 로그 기준</b>으로 <b>①에이전트 비용 시뮬레이션 ②인프라 비용 누수 감사 ③도입 통제 로드맵</b>을 분석합니다. 이 심층 분석은 단독 상품이 아니라 <b>맞춤 AI 에이전트 구축·거버넌스 정비 프로젝트의 범위·견적을 정하는 첫 단계</b>입니다(사전 신청·신청=결제 아님·선착 한정). ※ 성과 보장이 아닌 <b>가시성·통제·우선순위화</b>를 제공합니다. 이 30초 진단은 <b>계속 무료·연락처 비수집</b>입니다(신청 폼의 연락처는 신청 대응에만 사용·벤치 집계 미포함).</div>
+      <a class="ac-btn" id="deepBtn" href="#" target="_blank" rel="noopener" style="background:var(--mint-700)">✉️ 이메일로 상담 신청 (info@classmethod.kr) →</a>
+      <span id="deepAlt" style="display:none;font-size:12px;color:var(--mint-700);font-weight:700">신청 창구 준비 중 — 명함 교환·안내받은 담당자에게 위 「결과 1장 저장」 <b>PDF</b>를 전달하시면 이어집니다.</span>
+      <div style="font-size:11px;color:var(--sub);margin-top:6px">버튼을 누르면 <b>진단 요약(점수·익명 참조번호)이 자동으로 담긴 메일</b>이 열립니다 — 회사명과 희망 내용만 채워 보내세요.</div>
+    </div>
+
+    <div class="print-only" style="margin-top:14px;border-top:1.5px solid var(--mint-700);padding-top:8px;font-size:11px;line-height:1.6">
+      본 리포트는 <b>AI-Scan 30초 자가진단</b> 결과입니다(자기응답 기반·실측 아님·연락처 비수집·📐 표기는 가설). <b>다음 단계</b>: ①심층 분석 상담 — <b>info@classmethod.kr</b> ②이 PDF를 담당자에게 전달. 재진단·업종 인사이트: <b>ai-scan-402.pages.dev/ai_roi_diagnosis_kr</b> · Classmethod Korea(classmethod.kr)
+    </div>
+    <div class="nurture" style="margin-top:14px;background:var(--mint-700);color:#fff;border-radius:12px;padding:15px 17px">
+      <div style="font-size:14px;font-weight:700;color:var(--gold)">🤝 다음 단계 — 개선을 클래스메소드 코리아와</div>
+      <div style="font-size:12.5px;color:var(--mint-100);margin-top:5px">약한 축을 비용대책~기술 서포트로 함께 개선하고, AWS 인프라·생성AI 도입·클라우드 디지털 지원까지 — 애자일하게 운영·개선을 반복합니다.</div>
+      <div style="font-size:11.5px;color:var(--gold);margin-top:6px">👥 <b>팀·부서·전사 단위</b> 집계 대시보드는 준비 중입니다 — 필요하시면 설문의 상담 문항에 표시해주세요.</div>
+      <div style="font-size:12px;color:#fff;margin-top:8px">📮 상담·문의: <a href="mailto:info@classmethod.kr" style="color:var(--gold);font-weight:700">info@classmethod.kr</a> <span style="color:var(--mint-300)">(저장한 결과 PDF를 함께 보내주시면 빠릅니다)</span></div>
+      <div style="font-size:11px;color:var(--mint-300);margin-top:6px">※ 본 진단은 본업(클라우드·AI 컨설팅) 연결의 입구입니다.</div>
+    </div>
+    <div class="bar" style="align-items:center">
+      <a class="ac-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfK1izkw72VBWQQHh8yclwlHDdZZ3YGUxsnc7NxOnPHFN78ig/viewform" target="_blank" rel="noopener">🙏 3분 설문 참여 →</a>
+      <button class="btn-ghost" onclick="reset()">← 다시 진단</button>
+    </div>
+  </section>
+
+  <footer>
+    8원칙 = AI 비용 거버넌스 A~H(정식 명칭은 상단 「8원칙을 스스로 적용합니다」 접이식 참조). 무료 입구는 경량 디폴트·캐시(원칙 G)·일일 한도(원칙 H)·진성 게이트(SQL)를 클라이언트에서 시연 — 비용 누수·무차별 핸드오프 차단. 진단 정확도·ROI 추정치·수요는 데모 샘플(📐), 실 진단(Tier-1)은 <b>8원칙 각 축(A~H) 전문 AI 에이전트 8팀 + 교차벤더(Codex) 검증</b>으로 수행하는 <b>설계</b>입니다(게이트 통과 후 순차 제공·현 데모는 Tier-0 룰 기반). 본 진단은 의사결정 보조(추정치)입니다 — 실행 전 실제 청구서·사용 로그 검증, 고위험 결정은 인간 검토를 권장합니다. — 2026-06-29 PoC v1.1(내부용)
+  </footer>
+</div>
+
+<script>
+// 8축 = CG 8원칙. 각 질문 옵션에 점수(0,2,3.5,5)
+// 평이 렌즈 라벨(고객 언어) — 정식 축 명칭 노출은 8원칙 legend(접이식) 한 곳만 허용(계약·Codex v7-7)
+const LENS_PLAIN={A:'비용 가시화',B:'건당 비용',C:'우선순위',D:'모델 비교',E:'경량 기본',F:'위험 분리',G:'모델 교체',H:'회사 규칙'};
+const AXES = [
+  {k:"A", name:"지출 분해", d:"AI 비용이 어디에 얼마 쓰이는지 보이나요?", q:"AI 비용을 어떻게 파악하나요?",
+   o:[["전혀 측정 안 함",0],["월 총액만 봄",2],["작업/팀별 분해",3.5],["작업×성공률까지 분해",5]],
+   leak:"어디서 새는지 모름 → 최적화 불가", imp:"지출을 공급자·제품·팀·워크플로 단위로 분해(구독/API 분리·비용 대장)"},
+  {k:"B", name:"작업 단위", d:"성과를 「건당 비용」으로 재고 있나요?", q:"AI의 가치를 어떻게 보나요?",
+   o:[["안 따짐",0],["호출 수만",2],["성공 작업 수",3.5],["성공당 비용(단위경제)",5]],
+   leak:"ROI 측정 불가 → 투자 정당화 못 함", imp:"비용=시도×비용 / 가치=성공×가치로 단위경제화"},
+  {k:"C", name:"집중점", d:"효과가 큰 업무부터 쓰고 있나요?", q:"가장 비싼 AI 워크플로를 아나요?",
+   o:[["모름",0],["대충 감",2],["Top 몇 개 인지",3.5],["상위 비용 정량 추적",5]],
+   leak:"엉뚱한 데 최적화 → 노력 낭비", imp:"Top 비용 워크플로부터 측정·최적화"},
+  {k:"D", name:"벤치", d:"모델의 품질·가격을 비교해보고 고르나요?", q:"더 저렴한(경량) 모델과 성능·비용을 비교(벤치마크)하나요?",
+   o:[["안 함",0],["가끔 감으로",2],["일부만 비교",3.5],["정답 세트(골든셋)로 정량 비교",5]],
+   leak:"비싼 모델 남용 → 과지출", imp:"정답 세트(골든셋)로 모델별 품질·비용 비교"},
+  {k:"E", name:"기본값", d:"평소 작업은 저렴한 모델이 기본인가요?", q:"루틴 작업의 기본 모델은?",
+   o:[["전부 최고급",0],["감으로 통일",2],["루틴=중급",3.5],["루틴=검증된 경량",5]],
+   leak:"단순 작업에 고비용 모델", imp:"루틴은 경량 디폴트(품질 게이트 통과 시)"},
+  {k:"F", name:"예외 라우팅", d:"위험한 작업만 골라 신중하게 다루나요?", q:"고위험 작업을 어떻게 다루나요?",
+   o:[["구분 없음",0],["감으로",2],["일부 고급",3.5],["고위험=고급+교차검증",5]],
+   leak:"품질 누수 또는 과지출", imp:"모호·전략·고위험 태스크는 의도적 승급 경로(고급+교차검증)"},
+  {k:"G", name:"재가격화", d:"새 모델이 나오면 갈아탈지 재검토하나요?", q:"신모델 출시 때 모델 배정을 재검토(재가격화)하나요?",
+   o:[["안 바꿈",0],["가끔",2],["검토는 함",3.5],["주기적 재배정",5]],
+   leak:"구가격·구모델에 묶임", imp:"신모델 출시=자동 업그레이드가 아니라 비용 최적화 계기(배정표 재가격화)"},
+  {k:"H", name:"중앙 게이트", d:"회사 차원의 사용 규칙·기록이 있나요?", q:"AI 모델 호출을 조직 차원에서 통제하나요?",
+   o:[["팀마다 제각각·통제 없음",0],["권고 수준만",2],["일부 팀·용도만 통제",3.5],["전원 단일 게이트로 중앙 통제",5]],
+   leak:"분산 호출 → 통제·비용 불능", imp:"모델 호출을 단일 배정표로 중앙 통제"},
+];
+
+let answers = new Array(8).fill(null);
+
+// === 무료 입구 비용 거버넌스 (도그푸딩: 8원칙 D·E·F·G·H 자기적용) ===
+const DAILY_CAP = 5;          // 원칙 H: 무료 입구 일일 호출 캡(남용·비용 누수 차단)
+let lastKey = null;           // 원칙 G: 동일 입력 캐시
+function rateKey(){ return 'roi_diag_' + new Date().toISOString().slice(0,10); }
+function rateUsed(){ return +(localStorage.getItem(rateKey())||0); }
+function rateLeft(){ return Math.max(0, DAILY_CAP - rateUsed()); }
+function refreshGov(){ const el=document.getElementById('gb_rateN'); if(el) el.textContent = rateLeft(); }
+// 본사 기준 컨텍스트(2026-07-03): 규모(1-6)·업종(15)·AWS도입상황(8)
+function ctx(){ return {ind:document.getElementById('b_ind').value, size:+document.getElementById('b_size').value||0, aws:document.getElementById('b_aws').value}; }
+const AWS_HOT=['direct','agent','m3','m6'];   // 도입완료 or 반년 내 = 핫
+const AWS_WARM=['y1','y1p','review','other']; // 1년+·검토 중(시기 미정) or AWS外(TAM) = 너처링
+function sqlVerdict(){
+  const c=ctx();
+  if(!c.size||!c.aws) return {tier:'none'};
+  if(AWS_HOT.includes(c.aws)) return {tier:'SQL', ...c};
+  if(AWS_WARM.includes(c.aws)) return {tier:'MQL', ...c};
+  return {tier:'none', ...c};                 // 예정 없음
+}
+function renderRoute(){
+  const v=sqlVerdict(), el=document.getElementById('routeBadge');
+  if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>상담 연결 적합(SQL)</b> — AWS 도입 상황·규모로 볼 때 전문팀 상담이 유익한 단계입니다. <b>상담 경로 2가지</b>: ① 아래 <b>이메일 상담 신청</b>(진단 요약 자동 첨부·연락처는 신청 대응에만) ② 명함 교환·안내받은 담당자가 있다면 위 <b>「결과 1장 저장」 PDF</b>를 전달. <span style="font-weight:400">자기응답 기반 자동 판정(데모)·저희가 먼저 연락할 방법은 없습니다(연락처 비수집).</span>'; }
+  else if(v.tier==='MQL'){ el.className='route mql'; el.innerHTML='🟡 <b>정보 제공 단계(MQL)</b> — 지금은 영업 연결 없이, 약점 개선 정보를 먼저 받아보시는 게 적합합니다(무차별 영업 연결 차단).'; }
+  else { el.className='route none'; el.innerHTML='⚪ 기업 정보 미입력 — 위 항목(규모·업종·AWS 도입상황)을 입력하시면 상담 적합 여부를 자동 안내합니다.'; }
+}
+
+// 데이터 엔진 적재(익명·band only·PII 0). GAS_URL 비면 네트워크 0(로컬만) — 데모 무비용 유지.
+const GAS_URL = "";
+// 유료 심층진단 사전신청 Form URL. 빈 값이면 CTA 비표시(데드링크 0) — 오너가 Form 생성·승인 후 주입.
+// L2 진입 창구(2026-07-09 오너 확정): KR=이메일. 결과 코드 동봉을 본문 템플릿으로 유도.
+const DEEP_URL = "mailto:info@classmethod.kr?subject="+encodeURIComponent("[AI-Scan] 심층 분석 상담 신청")+"&body="+encodeURIComponent("결과 코드: (결과 화면의 AIS2|… 코드를 붙여넣어 주세요)\n회사명/업종: \n상담 희망 내용: ");
+{const dc=document.getElementById('deepCta');dc.style.display='block';const db=document.getElementById('deepBtn');
+ if(DEEP_URL){db.href=DEEP_URL;}
+ else{db.style.display='none';const da=document.getElementById('deepAlt');if(da)da.style.display='inline-block';}} // 매출 입구 상시 표시(v4·창구 미개설 시 대체 안내)
+function uid(){ return 'rd-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); }
+// pilot_id 비가역 불투명화(PII 차단·djb2). 오너는 동일 알고로 코호트 코드 해시해 매핑.
+function hashPilot(s){ if(!s) return ''; let h=5381; for(let i=0;i<s.length;i++){ h=((h<<5)+h+s.charCodeAt(i))>>>0; } return 'h'+h.toString(36); }
+function recordDiagnosis(pct, code){
+  const c=ctx();
+  const v=sqlVerdict();
+  const q=new URLSearchParams(location.search);
+  const lp=q.get('v')||''; const pilot=hashPilot((q.get('pilot')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,16)); // sanitize→해시(영문 기업명도 불투명화·PII 차단)
+  const p={id:(code||uid()), industry:c.ind||'', size_band:c.size, aws_status:c.aws||'',
+    axis_A:answers[0],axis_B:answers[1],axis_C:answers[2],axis_D:answers[3],axis_E:answers[4],axis_F:answers[5],axis_G:answers[6],axis_H:answers[7],
+    total_pct:pct, sql_flag:v.tier, lp_variant:lp, pilot_id:pilot};
+  try{ const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]'); L.push(p); localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200))); }catch(e){}
+  if(GAS_URL){ try{ fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'roi_diagnosis',payload:p})}); }catch(e){} }
+}
+
+function renderSec(){
+  const g=n=>{const el=document.querySelector('input[name="'+n+'"]:checked');return el?el.value:'';};
+  const s1=g('s1'),s2=g('s2'),s3=g('s3');
+  const p=document.getElementById('secPanel'); if(!p) return;
+  if(!s1&&!s2&&!s3){ p.style.display='none'; return; }
+  const risks=[];
+  if(s1==='y') risks.push('외부 공개 AI 서비스 보유 → <b>링크만으로 취약점 스캔 가능</b>한 대상입니다(프롬프트 주입·탈옥·정보 유출 시나리오).');
+  if(s2==='y') risks.push('고객 정보·사내 데이터 연동 → 유출 시 임팩트가 큰 <b>고위험 축</b>입니다. 정밀 진단을 권장합니다.');
+  if(s3==='n') risks.push('가드레일(차단·마스킹·감사) 부재 → 입·출력 통제가 없는 <b>거버넌스 공백</b> 상태입니다.');
+  if(s1==='u'||s2==='u'||s3==='u') risks.push('「모름」 응답 → 현황 파악 자체가 첫 리스크입니다. 자산 목록화부터 권장합니다.');
+  p.style.display='block';
+  document.getElementById('secBody').innerHTML = risks.length
+    ? risks.map(r=>'<div style="font-size:12.5px;line-height:1.55;padding:3px 0">⚠ '+r+'</div>').join('')
+    : '<div style="font-size:12.5px;line-height:1.55;padding:3px 0">✅ 응답 기준 즉시 위험 신호는 낮습니다 — 공개 서비스 출시·데이터 연동 시 재점검을 권장합니다.</div>';
+}
+function renderQ(){
+  const c = document.getElementById('questions');
+  c.innerHTML = AXES.map((a,i)=>`
+    <div class="q">
+      <div class="axis">${a.k}. ${LENS_PLAIN[a.k]||a.name}</div>
+      <div class="qt">${a.q}</div>
+      <div class="opts" data-qi="${i}">
+        ${a.o.map((o,j)=>`<label class="opt" onclick="pick(${i},${j},${o[1]},this)"><input type="radio" name="q${i}">${o[0]}</label>`).join('')}
+      </div>
+    </div>`).join('');
+}
+function pick(qi,oj,score,el){
+  answers[qi]=score;
+  [...el.parentNode.children].forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  el.querySelector('input').checked=true;
+  saveDraft();
+}
+// 입력값 유지(이탈 복귀 시 복원 — 테스터 피드백 2026-07-03): 초안 자동 저장·로드 시 복원
+function saveDraft(){
+  try{
+    const sel=[...document.querySelectorAll('.opts')].map(o=>{const i=[...o.children].findIndex(c=>c.classList.contains('sel'));return i<0?null:i;});
+    localStorage.setItem('roi_draft', JSON.stringify({sel, ind:document.getElementById('b_ind').value, size:document.getElementById('b_size').value, aws:document.getElementById('b_aws').value}));
+  }catch(e){}
+}
+function restoreDraft(){
+  try{
+    const d=JSON.parse(localStorage.getItem('roi_draft')||'null'); if(!d) return;
+    (d.sel||[]).forEach((oj,qi)=>{ if(oj==null) return; const opts=document.querySelectorAll('.opts')[qi]; const el=opts&&opts.children[oj]; if(el) el.click(); });
+    if(d.ind) document.getElementById('b_ind').value=d.ind;
+    if(d.size) document.getElementById('b_size').value=d.size;
+    if(d.aws) document.getElementById('b_aws').value=d.aws;
+  }catch(e){}
+}
+function loadDogfood(){
+  // 우리 케이스 = 8원칙 다 높음
+  const preset=[5,5,3.5,3.5,5,5,5,5];
+  document.querySelectorAll('.opts').forEach((opts,qi)=>{
+    const target=preset[qi];
+    const idx=AXES[qi].o.findIndex(o=>o[1]===target);
+    const lbl=opts.children[idx>=0?idx:opts.children.length-1];
+    lbl.click();
+  });
+}
+
+function polygon(cx,cy,r,scores){
+  return scores.map((s,i)=>{
+    const ang=(-90 + i*45)*Math.PI/180;
+    const rr=r*(s/5);
+    return `${(cx+rr*Math.cos(ang)).toFixed(1)},${(cy+rr*Math.sin(ang)).toFixed(1)}`;
+  }).join(' ');
+}
+function drawRadar(scores){
+  const cx=150,cy=150,R=110;
+  let s='';
+  // grid rings
+  [0.25,0.5,0.75,1].forEach(g=>{
+    const pts=AXES.map((_,i)=>{const ang=(-90+i*45)*Math.PI/180;return `${(cx+R*g*Math.cos(ang)).toFixed(1)},${(cy+R*g*Math.sin(ang)).toFixed(1)}`;}).join(' ');
+    s+=`<polygon points="${pts}" fill="none" stroke="#d8e6e3" stroke-width="1"/>`;
+  });
+  // spokes + labels
+  AXES.forEach((a,i)=>{
+    const ang=(-90+i*45)*Math.PI/180;
+    const lx=cx+(R+16)*Math.cos(ang), ly=cy+(R+16)*Math.sin(ang);
+    s+=`<line x1="${cx}" y1="${cy}" x2="${(cx+R*Math.cos(ang)).toFixed(1)}" y2="${(cy+R*Math.sin(ang)).toFixed(1)}" stroke="#e2eeeb" stroke-width="1"/>`;
+    s+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#0c7b6e">${a.k}</text>`;
+  });
+  // data polygon
+  s+=`<polygon points="${polygon(cx,cy,R,scores)}" fill="rgba(22,163,148,0.25)" stroke="#16a394" stroke-width="2"/>`;
+  document.getElementById('radar').innerHTML=s;
+}
+
+function diagnose(){
+  if(answers.includes(null)){ alert('8문항을 모두 선택해주세요.'); return; }
+  // 원칙 G(캐시) + 원칙 H(일일 캡): 무료 입구가 스스로 비용 누수를 차단
+  const key = answers.join(',') + '|' + [ctx().ind,ctx().size,ctx().aws].join(',');
+  const wasCached = (key === lastKey);
+  const gbCache = document.getElementById('gb_cache');
+  if(wasCached){
+    gbCache.className='gb hit'; gbCache.innerHTML='♻ 직전 동일입력 · 미적재·한도 미소비 (결과는 재계산·원칙 G)';
+  } else {
+    if(rateLeft() <= 0){ alert('무료 진단 일일 한도(' + DAILY_CAP + '회)에 도달했습니다 — 남용·비용 누수 방지(8원칙 H). 내일 다시, 또는 유료 심층진단을 이용하세요.'); return; }
+    localStorage.setItem(rateKey(), rateUsed()+1);
+    lastKey = key; refreshGov();
+    gbCache.className='gb'; gbCache.innerHTML='♻ 신규 계산 1회 (캐시 미스 · 원칙 G)';
+  }
+  // 원칙 F(예외 라우팅): 고위험 축(F·H=0) 감지 시 고급+교차검증 승급 표시
+  const gbRoute = document.getElementById('gb_route');
+  if(answers[5]<=0 || answers[7]<=0){ gbRoute.className='gb hit'; gbRoute.innerHTML='🛡 고위험 축 감지 → 고급+교차검증 승급 (원칙 F)'; }
+  else { gbRoute.className='gb'; gbRoute.innerHTML='🛡 고위험 축만 고급 승급 (원칙 F)'; }
+  const total = answers.reduce((a,b)=>a+b,0); // max 40
+  const pct = Math.round(total/40*100);
+  document.getElementById('totalScore').textContent = pct;
+  let grade, desc, lv;
+  if(pct>=80){lv=4; grade='ROI 우수 (Lv.4-5)'; desc='AI를 단위경제로 통제 중. 미세 누수만 점검하면 됩니다.';}
+  else if(pct>=55){lv=3; grade='ROI 양호 (Lv.3)'; desc='기초는 갖췄으나 비용·품질 게이트에 개선 여지가 있습니다.';}
+  else if(pct>=30){lv=2; grade='ROI 주의 (Lv.2)'; desc='AI를 쓰지만 ROI가 새고 있을 가능성이 큽니다. 우선 측정부터.';}
+  else {lv=1; grade='ROI 위험 (Lv.1)'; desc='AI 지출이 통제 밖일 수 있습니다. 8원칙 기초 도입이 시급합니다.';}
+  const gradeEl=document.getElementById('grade');
+  gradeEl.textContent = grade + ' / 100점 만점 ' + pct + ' (데모 샘플)';
+  gradeEl.className = 'grade lv' + lv;
+  document.getElementById('heroDesc').textContent = desc + ' ※본 점수는 데모 샘플 로직(자기보고 입력 기반)·실측 아님. 실 진단은 8원칙 축별 AI 에이전트로 심층 분석(설계·순차 제공).';
+
+  drawRadar(answers);
+  renderSec();
+
+  document.getElementById('axisList').innerHTML = AXES.map((a,i)=>{
+    const lo = answers[i]<=2;
+    return `<div class="axis-item"><span>${a.k}. ${LENS_PLAIN[a.k]||a.name}</span><span class="${lo?'lo':''}"><b>${answers[i]}</b>/5</span><div class="axis-d">${a.d}</div></div>`;
+  }).join('');
+
+  // 인쇄(PDF) 1장 사내 공유용: 8개 항목 점수 + 업종 활용 패턴을 인쇄 전용으로 합성(화면 접이식·첫 화면 벤치는 인쇄 제외)
+  const paEl=document.getElementById('printAxes');
+  if(paEl){
+    paEl.innerHTML='<div style="font-size:12.5px;font-weight:800;margin-bottom:5px">📊 8개 항목 점수 — 상세 데이터</div>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 16px">'+AXES.map((a,i)=>
+        `<div style="font-size:10px;line-height:1.45;display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #ddd;padding:3px 0"><span><b>${a.k}. ${LENS_PLAIN[a.k]||a.name}</b> — ${a.d}</span><b style="white-space:nowrap">${answers[i]}/5</b></div>`).join('')+'</div>';
+  }
+  const pbEl=document.getElementById('printBench');
+  if(pbEl){
+    const bi=document.getElementById('b_ind');
+    const bm=(typeof BF_MAP!=='undefined'&&bi)?BF_MAP[bi.value]:null;
+    if(bm){
+      pbEl.style.removeProperty('display');
+      pbEl.innerHTML='<div style="font-size:12.5px;font-weight:800;margin-bottom:5px">🏭 업종 활용 패턴 — '+bi.options[bi.selectedIndex].text+' <span style="font-weight:400;font-size:9.5px;color:#777">(공개 리서치 기반 일반 경향·📐)</span></div>'+
+        '<div style="font-size:10px;line-height:1.5;margin-bottom:4px"><b>많이 쓰는 활용</b>: '+bm.use.join(' · ')+'</div>'+
+        bm.ins.map(([k,t],i)=>`<div style="font-size:10px;line-height:1.5;padding:2px 0">${i===0?'★':'·'} ${t} <span style="font-size:9px;color:#8a6d0e">[${LENS_PLAIN[k]||k}]</span></div>`).join('');
+    } else { pbEl.innerHTML=''; pbEl.style.display='none'; }
+  }
+
+  // 누수 금액 환산 훅(📐·자기응답·표시 전용 — 결과 코드에 미포함·단정 금지)
+  const lh=document.getElementById('leakHook');
+  const spendSel=document.getElementById('b_spend')?document.getElementById('b_spend').value:'';
+  const SPEND_MID={s1:25,s2:125,s3:600,s4:1500}; // 만원/월(밴드 중앙값·s4=보수적 가정)
+  const fmt=v=>v>=10000?(Math.round(v/1000)/10)+'억':v.toLocaleString('ko-KR')+'만';
+  if(spendSel==='na'){
+    lh.className='leak-hook'; lh.style.display='block';
+    lh.innerHTML='💸 <b>AI 지출이 아직 파악되지 않고 있습니다</b> — 「어디에 얼마 쓰는지」의 가시화가 첫 개선입니다(지출 분해). 지출이 보이면 누수 추정도 가능해집니다.';
+  } else if(SPEND_MID[spendSel]){
+    const rr = pct>=85?[3,8] : pct>=70?[5,12] : pct>=40?[10,20] : [15,30]; // 📐 가설 범위(점수 밴드별)
+    const yr=SPEND_MID[spendSel]*12;
+    lh.className='leak-hook'; lh.style.display='block';
+    lh.innerHTML='💸 연간 누수 여지 추정(📐가설): <span class="lh-num">약 '+fmt(Math.round(yr*rr[0]/100))+'~'+fmt(Math.round(yr*rr[1]/100))+'원</span> — 입력하신 월 지출 밴드 중앙값×현재 점수대의 가설 누수율('+rr[0]+'~'+rr[1]+'%)로 계산한 <b>참고 범위</b>입니다(자기응답 기반·실측 아님). 8원칙 보완으로 줄일 여지가 있는 금액대입니다.';
+  } else {
+    lh.className='leak-hook muted'; lh.style.display='block';
+    lh.innerHTML='※ 위 기업 컨텍스트에서 <b>월 AI 지출 규모</b>를 선택하면, 연간 누수 여지의 추정 범위(📐)를 함께 보여드립니다.';
+  }
+
+  // 고객 니즈 언어 번역: 거버넌스·보안(H·F) / 코스트(A·E·G) / 활용·성과(C·B·D)
+  const NEEDS=[
+    {icon:'🛡️',name:'거버넌스·보안',desc:'회사 차원의 사용 규칙·위험 관리',ax:[7,5]},
+    {icon:'💰',name:'코스트',desc:'비용의 가시화·절감 구조',ax:[0,4,6]},
+    {icon:'🎯',name:'활용·성과',desc:'어디에 쓰고, 성과를 재는가',ax:[2,1,3]}
+  ];
+  document.getElementById('needCards').innerHTML=NEEDS.map(n=>{
+    const s=n.ax.reduce((t,i)=>t+answers[i],0)/n.ax.length;
+    const w=n.ax.reduce((m,i)=>answers[i]<answers[m]?i:m,n.ax[0]);
+    const band=s>=4?['','잘 갖춰져 있습니다']:s>=3?['','기본은 있으나 개선 여지가 있습니다']:s>=2?['low','개선이 필요합니다']:['low','취약합니다 — 우선 착수 지점'];
+    const act=s>=4?'현 수준 유지 — 신모델·조직 변화 때 재점검':'지금 할 일: '+AXES[w].imp;
+    return `<div class="need-card"><div class="nc-h">${n.icon} ${n.name}</div><div class="nc-d">${n.desc}</div><div class="nc-score ${band[0]}">${Math.round(s*10)/10}<span>/5</span></div><div class="nc-verdict">${band[1]}</div><div class="nc-act">${act}</div></div>`;
+  }).join('');
+
+  // 지금 할 일 Top 3 — 약한 축을 쉬운 말(행동+이유)로 번역 (5벽·누수·우선순위 3블록 통합·2026-07-09)
+  const PLAIN={
+    A:{act:'AI에 어디에 얼마 쓰는지, 구독·API별 목록부터 만드세요',why:'어디서 새는지 모르면 줄일 수도 없습니다'},
+    B:{act:'「몇 번 썼나」가 아니라 「성공 1건에 얼마 들었나」로 세어보세요',why:'성과 단위로 재야 투자 판단이 가능해집니다'},
+    C:{act:'가장 돈이 많이 드는 업무 1개부터 골라 최적화하세요',why:'효과가 큰 곳부터 해야 절감이 체감됩니다'},
+    D:{act:'같은 작업을 더 저렴한 모델에도 시켜보고 품질을 비교하세요',why:'비싼 모델이 항상 필요한 건 아닙니다'},
+    E:{act:'평소 반복 작업의 기본 모델을 저렴한 것으로 바꿔보세요',why:'단순 작업에 최고급 모델은 과소비입니다'},
+    F:{act:'작업을 위험도 3단계로 나누세요 — 일상은 AI 자동, 중요한 건 사람이 확인, 치명적인 건 사람이 최종 결정',why:'전부 조심하면 비싸고, 전부 방치하면 위험합니다'},
+    G:{act:'새 모델이 나오면 「갈아탈까?」 검토를 정기 일정으로 만드세요',why:'구형 모델을 계속 쓰면 같은 품질을 비싸게 삽니다'},
+    H:{act:'회사 차원의 AI 사용 규칙(누가·무엇을·어떤 모델로)을 한 장으로 정하세요',why:'각자 따로 쓰면 비용도 위험도 관리가 안 됩니다'}};
+  const weakest = AXES.map((a,i)=>({a,s:answers[i]})).sort((x,y)=>x.s-y.s).slice(0,3);
+  const whenLabel=['지금','다음','그다음'];
+  document.getElementById('todoList').innerHTML = weakest.map((x,i)=>
+    `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${LENS_PLAIN[x.a.k]||x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">왜: ${PLAIN[x.a.k].why}</div></div></div>`).join('');
+
+  // 시장 벤치 대비 — 개인 약점축 vs 시장 공통 벽(공개 리서치 해석)
+  const MARKET_WALL=['B','C','H'];
+  const myWeak=weakest.map(x=>x.a.k);
+  const overlap=myWeak.filter(k=>MARKET_WALL.includes(k));
+  const axName=k=>{if(LENS_PLAIN[k])return LENS_PLAIN[k];const a=AXES.find(x=>x.k===k);return a?a.name:k;};
+  document.getElementById('mbLens').innerHTML =
+    `<div class="mb-my">우리 회사가 약한 부분 Top3: <b>${myWeak.map(k=>axName(k)).join(' · ')}</b></div>`+
+    `<div class="mb-mkt">시장의 많은 기업이 막히는 곳: <b>건당 비용(성과를 1건당 비용으로 재는 것) · 우선순위(효과 큰 업무부터 쓰는 것) · 회사 규칙(회사 차원의 사용 규칙)</b> — 요컨대 「AI에 어디에 얼마 쓰고 얼마 벌어오는지 아무도 측정하지 못하는 것」이 공통 벽입니다(공개 리서치 해석).</div>`+
+    `<div class="mb-cmp">${overlap.length
+      ? '→ 우리 회사도 시장의 많은 기업과 같은 곳('+overlap.map(k=>axName(k)).join('·')+')에서 막혀 있습니다. 흔한 벽인 만큼 해법도 정형화되어 있어, 구조부터 잡으면 개선이 빠릅니다.'
+      : '→ 우리 회사의 약점은 시장 공통 벽과는 다른 지점입니다. 남들이 놓치기 쉬운, 우리 회사 고유의 개선 기회입니다.'}</div>`;
+
+  const gap = 40-total;
+  document.getElementById('roiNote').innerHTML =
+    `📈 <b>ROI 개선 잠재(📐가설)</b>: 약축 ${weakest.length}개를 8원칙으로 보완 시, AI 비용 효율·출력 품질에 개선 여지(현 ${pct}점 → 목표 85점+). ※본 결과는 30초 <b>구조화 자가진단</b>(자기응답 기반·실비용 분석 아님) — 실측은 비용 대장·정답 세트 검증 후 확정.`;
+
+  const refCode=uid();
+  if(!wasCached) recordDiagnosis(pct, refCode);
+  // ⑤결과 코드(서버리스 축적): 설문·상담 회신에 붙여넣으면 익명 연계(PII 0·복호=scripts/roi_result_code.py)
+  const IDX={0:'0',2:'1',3.5:'2',5:'3'};
+  const AWSC={direct:'D',agent:'A',m3:'3',m6:'6',y1:'Y',y1p:'P',review:'R',none_plan:'N',other:'O'};
+  const c=ctx();
+  const resCode=['AIS2',refCode,(c.ind||'-'),(c.size||'-'),(AWSC[c.aws]||'-'),
+    answers.map(v=>IDX[v]).join(''),pct,sqlVerdict().tier,
+    (new URLSearchParams(location.search).get('v')||'-')].join('|');
+  // 결과 코드 UI 삭제(2026-07-09 오너 지시) — 코드는 KR 상담 메일 본문에 자동 내장(보이지 않게 운반·복호로 상담 컨텍스트 복원)
+  {const db2=document.getElementById('deepBtn');
+   if(db2) db2.href="mailto:info@classmethod.kr?subject="+encodeURIComponent("[AI-Scan] 심층 분석 상담 신청")+"&body="+encodeURIComponent("AI-Scan 진단 요약 — 점수: "+pct+"점\n진단 참조 코드(자동 첨부·익명): "+resCode+"\n회사명/업종: \n상담 희망 내용: ");}
+  renderRoute();
+  document.getElementById('survey').style.display='none';
+  document.getElementById('report').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function reset(){
+  document.getElementById('report').style.display='none';
+  document.getElementById('survey').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+renderQ(); refreshGov(); // 초안 자동복원 OFF(2026-07-05) — 첫 진입 시 미리 선택된 것처럼 보이는 혼란 방지·항상 빈 상태로 시작
+['b_ind','b_size','b_aws'].forEach(id=>document.getElementById(id).addEventListener('change',saveDraft));
+
+/* ── benchmark-first 진입(Phase 1·공개 리서치·업계 관찰 기반 방향성 가설) ──
+   실 스캔 벤치(N≥5)는 표본 축적 후. 여기 축 배정은 📐가설(우리 실측 아님). */
+const BF_MAP = {
+  IT_NET:{ctx:"개발팀·사업팀 불문하고 AI 계정을 각자 파서 영수증으로 청구하는 단계인 업종입니다.",
+    iss:"「SaaS 비용만 수천만 원씩 찍히는데, 대체 뭘 만들어서 얼마나 생산성이 좋아졌는지 위에서 숫자로 내놓으래요.」",
+    use:["개발 로그 요약","사내 위키(Confluence) 검색","코드 리뷰·리팩토링"], ins:[
+    ["E","간단한 에러 로그 분석까지 최고급 모델을 쓰면 돈이 녹습니다 — 루틴은 경량 모델이 기본"],
+    ["H","팀별 API 키 난립을 막는 중앙 게이트웨이가 필수인 단계입니다"],
+    ["A","인프라 비용처럼 LLM 지출도 팀·작업별로 모니터링해야 할 때입니다"]]},
+  AD:{ctx:"매일 카피 수백 개·배너 시안 수십 개를 찍어내야 하는 피로도가 극에 달한 업종입니다.",
+    iss:"「카피 100개 뽑아봐야 쓸 만한 건 2~3개뿐인데, 에디터들은 제일 비싼 최신 모델만 켜놓고 쓰니까 텍스트 비용이 녹아내려요.」",
+    use:["광고 소재 타겟별 변주(후킹 카피)","트렌드 리서치 요약","해외 매체용 번역"], ins:[
+    ["B","단순 '프롬프트 난사'가 아니라 「채택된 결과물당 비용」으로 제작 ROI를 봐야 합니다"],
+    ["G","최신 모델 단가 인하 트렌드를 즉각 반영(재가격화) — 쓰던 모델 유지는 같은 품질을 비싸게 삼"],
+    ["D","A/B 테스트 카피 변형은 가성비 모델로도 충분 — 정답셋으로 비교하면 고급 남용이 잡힙니다"]]},
+  GAME:{ctx:"원화 시안·프롬프트 깎기·시나리오 초안 등 전방위로 굴려보는 업종입니다.",
+    iss:"「시안 뽑는 건 좋은데 저작권 터지면 누가 독박 쓰냐고 법무팀에서 난리에요. 라이브에 대량으로 물리자니 토큰 값 무섭고….」",
+    use:["NPC 대사·퀘스트 텍스트","글로벌 빌드 로컬라이징","QA 테스트 스크립트"], ins:[
+    ["E","시안 단계의 무한 루프는 경량 모델로 봉인해야 지출 급증을 막습니다"],
+    ["F","유저에게 나가는 라이브 텍스트만 골라 고급 모델+검증 경로로 승급하세요"],
+    ["A","스튜디오·프로젝트별로 LLM 예산을 분리 안 하면 정산 때 범인 찾기·적자 전환"]]},
+  FOOD:{ctx:"본사(오피스)와 전국 프랜차이즈 가맹점/직영 매장 간 디지털 격차가 큰 업종입니다.",
+    iss:"「본사에서 수천만 원 들여 매뉴얼 RAG 챗봇을 만들어줘 봤자, 점주님·현장 직원들은 카톡 아니면 보지도 않아요. 현장 정착이 안 됩니다.」",
+    use:["가맹점주 Q&A(위생/물류 공지)","배달앱 리뷰 감성분석·답글 초안","신메뉴 아이데이션"], ins:[
+    ["H","현장 직원들이 개인 계정으로 난사하는 비용을 통제하는 게 먼저입니다"],
+    ["A","점주 전용 모바일 앱에 가볍게 임베딩하는 방식이라야 지출·정착이 잡힙니다"],
+    ["C","매뉴얼 문의가 가장 많은 '물류/반품' 가이드부터 집중 적용하세요"]]},
+  RETAIL:{ctx:"상담원 연결 전 단계(챗봇) 효율화와 상품 리뷰 요약에 목마른 업종입니다.",
+    iss:"「배송 지연·환불 문의에 AI 챗봇이 헛소리(할루시네이션)해서 커뮤니티에 '조롱 짤'로 박제될까 봐 도입을 못 하겠어요.」",
+    use:["악성 리뷰 필터링","MD 추천사 생성","정형 문의(배송/교환) 1차 응대"], ins:[
+    ["F","단순 배송조회는 경량화하고, '환불·클레임'만 고급 모델 거쳐 상담원 전환하세요"],
+    ["G","블랙프라이데이 등 기획전 시즌 트래픽 폭주에 대응할 구조를 미리 설계"],
+    ["B","건당 상담 단가(CPS) 개념으로 「해결된 문의당 비용」을 봐야 ROI가 보입니다"]]},
+  ELEC:{ctx:"수만 페이지의 부품 사양서·도면, 엄격한 품질 표준서에 묻혀 사는 업종입니다.",
+    iss:"「사양서 하나 잘못 읽어 오작동 나면 라인 전체 멈추고 억 단위 손해입니다. AI가 99% 맞춰도 틀린 1% 잡으려고 검수 인력이 더 들어요.」",
+    use:["데이터시트 핵심 스펙 비교","글로벌 표준규격(ISO 등) 대조","불량 리포트 원인 분류"], ins:[
+    ["C","사양 분석 등 공수가 가장 많이 드는 병목 구간부터 우선 적용하세요"],
+    ["D","할루시네이션 필터링용 자체 골든셋(정답셋) 구축이 필수입니다"],
+    ["B","단순 호출이 아니라 '정확히 해결된 분석 건당 비용'으로 관리하세요"]]},
+  AUTO:{ctx:"수많은 1·2차 협력사 밸류체인과 거대한 엔지니어링 매뉴얼을 다루는 업종입니다.",
+    iss:"「정비 매뉴얼 검색용 RAG는 시급한데, 도면 보안 유출 우려로 보안팀이 외부 API 주소를 아예 막아버렸습니다.」",
+    use:["정비 지침서·결함 이력 RAG","공급망(SCM) 계약서 검토","해외 공장 작업표준서 번역"], ins:[
+    ["C","엔지니어들이 헤매는 '과거 결함 레코드' 찾기부터 집중하세요"],
+    ["D","기술 용어 사전(동의어) 커스텀 매핑으로 정확도를 확보합니다"],
+    ["H","사내 보안 규정을 지키는 폐쇄형(Private) 게이트웨이가 관건입니다"]]},
+  ENERGY:{ctx:"국가 기간망·플랜트 등 안전과 컴플라이언스가 절대 우선인 보수적 업종입니다.",
+    iss:"「안전 지침 한 단어만 오역해도 과태료·영업정지입니다. 기술 검토용으론 탐나는데 감사(Audit) 추적이 안 되면 결재를 못 올려요.」",
+    use:["규제 법령 대조(산안법 등)","설비 이상징후 리포트 요약","기술 제안서 초안"], ins:[
+    ["H","누가 어떤 프롬프트로 무엇을 조회했는지 완벽한 로그(Audit Trail)를 보장하세요"],
+    ["F","현장 안전·규제 관련 프롬프트는 무조건 검증 레이어를 거치도록 라우팅"],
+    ["A","부서별 인프라 비용과 LLM 지출을 명확히 분할 정산해야 합니다"]]},
+  LOGI:{ctx:"단가 싸움이 치열하고, 매일 쏟아지는 비정형 문서(인보이스·전표) 처리에 손이 많이 가는 업종입니다.",
+    iss:"「거래처마다 인보이스 서식이 제각각이라 AI를 붙여보려는데, 주소·수량 잘못 인식해 배송 사고 한 번 나면 수습 비용이 더 듭니다.」",
+    use:["비정형 세관문서/인보이스 추출(OCR)","화주·고객 단순 배송문의 응대","배차·계획 보조"], ins:[
+    ["B","'전표 1장 처리당 비용'을 기존 수작업 인건비와 엄격히 비교하세요"],
+    ["E","서식 추출 같은 단순 반복은 최고급 대신 가성비 경량 모델(SLM)로 세팅"],
+    ["G","명절 등 물동량 폭주 시즌에 트래픽 비용이 튀지 않도록 상한선을 설정"]]},
+  TRAVEL:{ctx:"글로벌 고객 대상 다국어 응대와 시즌별 트래픽 롤러코스터가 일상인 업종입니다.",
+    iss:"「휴가철 밤중에 예약 취소·변경 문의가 빗발치는데 상담원은 부족해요. AI를 붙이자니 '환불 불가 규정' 같은 예민한 문제에서 사고 칠까 봐 조마조마합니다.」",
+    use:["다국어 실시간 예약/취소 가이드","현지 호텔/액티비티 현지화","컴플레인 리뷰 1차 스크리닝"], ins:[
+    ["F","단순 위치·이용 안내는 경량, 환불·위약금 분쟁은 상담원 즉시 토스(예외 라우팅)"],
+    ["G","비수기엔 인프라 유지비를 최소화하는 서버리스·재가격화 전략을"],
+    ["B","'해결된 티켓당 단가'로 마케팅 ROI를 관리하세요"]]},
+  FIN:{ctx:"망분리 규제·고객 개인정보 보호·금융감독 가이드라인이 지배하는 가장 까다로운 업종입니다.",
+    iss:"「여신 심사·컴플라이언스 검토에 AI를 쓰고 싶어도 내부 데이터가 클라우드 밖으로 1바이트라도 나가면 징계 사유입니다. 온프레미스 구축비는 너무 무겁고….」",
+    use:["여신/자산 심사서류 요약","금융 약관 변경점 비교","준법감시 매뉴얼 검색"], ins:[
+    ["H","모든 LLM 원장(Log)의 암호화·보존이 필수입니다"],
+    ["F","중요 금융 심사는 인간(Hero)의 최종 승인 단계를 강제 연동하세요"],
+    ["D","금융 특화 도메인 용어를 이해하는지 벤치마크 테스트를 상시 운영"]]},
+  CONST:{ctx:"전국 현장마다 소장님 스타일이 다르고, 프로젝트 단위로 예산·인력이 움직이는 업종입니다.",
+    iss:"「현장마다 여건도 협력업체도 제각각이라 본사에서 표준 AI 툴 줘봤자 아무도 안 씁니다. 수많은 시방서·도면을 현장에서 모바일로 보기도 힘들고요.」",
+    use:["시방서 내 독소조항/누락 검색","현장 안전보건계획서 초안","공정 체크리스트 생성"], ins:[
+    ["H","현장별 파편화된 계정을 본사 계정(중앙 게이트)으로 묶어 비용을 가시화"],
+    ["A","LLM 비용을 각 건설 프로젝트별 원가(PJT별 지출분해)로 산정하세요"],
+    ["C","입찰 제안서·시방서 검토 등 공수가 가장 많이 터지는 업무부터 적용"]]},
+  MED:{ctx:"생명과 직결된 데이터·민감한 환자정보·의학 전문용어가 얽힌 고위험 업종입니다.",
+    iss:"「차트 기록·임상 데이터 요약에 쓰면 의료진 업무가 확 줄 텐데, 오진(할루시네이션) 책임이나 환자정보 유출 우려로 규제 문턱이 너무 높습니다.」",
+    use:["의학 논문·임상 데이터 요약","진료 기록지 초안","제약/의료기기 허가 문서 검토"], ins:[
+    ["H","환자 식별정보(PII)를 자동 마스킹하는 전처리 게이트웨이가 필수입니다"],
+    ["F","진단·처방 보조 등 고위험 영역은 무조건 전문의 검수 단계로 예외 승급"],
+    ["D","의학 전문 벤치마크로 모델 정확도를 정기 검증하세요"]]},
+  EDU:{ctx:"예산은 고정인데 교수·연구원·학생의 생성형 AI 활용 요구가 가장 먼저 터져 나오는 업종입니다.",
+    iss:"「연구원들이 논문 요약·교재 만든다고 유료 계정 열어달라는데 기관 예산은 한정돼 감당이 안 됩니다. 안 해주면 연구 효율 떨어진다고 아우성이고….」",
+    use:["연구 논문 트렌드 분석·요약","다국어 학술지 번역·감수","교육 콘텐츠/시험문제 초안"], ins:[
+    ["A","부서·연구실별 LLM 사용량(토큰) 한도를 지정해 예산 오버를 방지"],
+    ["E","단순 영문 교정·요약은 요금이 저렴한 가성비 모델을 기본값으로"],
+    ["D","학술 데이터 검증용 사내 RAG로 지식을 자산화하세요"]]},
+  PUBLIC:{ctx:"예산 집행 절차가 까다롭고, 행정 감사·결과에 대한 '설명 책임'이 필수인 업종입니다.",
+    iss:"「민원 답변·공문서 초안에 쓰고 싶은데, 나중에 감사·정보공개 청구 때 '왜 AI가 이렇게 답했는지' 근거를 증명 못 하면 담당자가 독박 쓰는 구조라 무섭습니다.」",
+    use:["행정 지침/조례 RAG 검색","다반사 민원 답변 초안","정부 지원사업 조달문서 스크리닝"], ins:[
+    ["H","정부 보안 가이드라인을 충족하는 철저한 접근권한 제어(IAM)가 먼저"],
+    ["A","국민 세금으로 운영되는 만큼 부서·사업별 이용 예산을 투명하게 분해"],
+    ["D","국내 행정·법률 용어에 특화된 모델 평가 벤치마크를 적용하세요"]]}
+};
+(function initBenchFirst(){
+  const src=document.getElementById('b_ind'), sel=document.getElementById('bf_ind');
+  if(!src||!sel) return;
+  sel.innerHTML='<option value="">업종을 선택하세요</option>'+
+    Array.from(src.options).filter(o=>o.value).map(o=>`<option value="${o.value}">${o.textContent}</option>`).join('');
+  const axMap={}; AXES.forEach(a=>axMap[a.k]=a);
+  sel.addEventListener('change',()=>{
+    const m=BF_MAP[sel.value], card=document.getElementById('bf_card');
+    if(!m){ card.classList.remove('on'); return; }
+    document.getElementById('bf_ctx').textContent=m.ctx;
+    document.getElementById('bf_iss').innerHTML='🔥 <b>모두의 고민</b> — '+m.iss;
+    document.getElementById('bf_use').innerHTML='<span class="lbl">✅ 많이 쓰는 활용</span>'+m.use.map(u=>`<span class="bf-chip">${u}</span>`).join('');
+    document.getElementById('bf_ins').innerHTML=m.ins.map(([k,t],i)=>{
+      const a=axMap[k];
+      return `<li${i===0?' class="top"':''}><span class="bf-ins-h">${i===0?'<span class="bf-top-tag">가장 자주 거론</span>':''}<span class="bf-tag">${LENS_PLAIN[k]||(a?a.name:k)}</span></span><span>${t}</span></li>`; }).join('');
+    // 진단 없이 가져가기(상시 펼침): 체크 3항 ↔ 위 렌즈 1:1 매핑(연락처 0·복사 가능·칩=평이 라벨)
+    const tkRows=m.ins.map(([k])=>{const a=axMap[k];return {q:(a?a.d:k),lens:(LENS_PLAIN[k]||(a?a.name:k))};});
+    document.getElementById('bf_check').innerHTML=
+      '<div class="bc-h">📋 진단 없이 가져가기 — 업종 점검 체크 3항<button type="button" class="tk-copy" id="tk_copy">복사</button></div>'+
+      '<div class="bc-sub">이 업종에서 자주 거론되는 점검 포인트 — 각 체크는 위 렌즈와 1:1 대응합니다. 사내 회람용으로 복사하세요.</div>'+
+      tkRows.map(r=>`<div class="bc-row"><span>☐ ${r.q}</span><span class="bf-tag">${r.lens}</span></div>`).join('');
+    document.getElementById('tk_copy').onclick=function(){
+      const txt='[AI 비용 점검 체크 — '+sel.options[sel.selectedIndex].text+']\n'+tkRows.map(r=>'☐ '+r.q+'  (렌즈: '+r.lens+')').join('\n')+'\n(30초 자가진단: '+location.origin+location.pathname+'?ind='+sel.value+')';
+      const b=this;
+      (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1600);}).catch(()=>{prompt('아래 내용을 복사하세요',txt);});
+    };
+    const tz=document.getElementById('bf_taste'); tz.style.display='none'; tz.innerHTML='';
+    card.classList.add('on');
+    // 업종을 하단 진단 폼에도 미리 반영(재입력 방지)
+    if(src.value!==sel.value){ src.value=sel.value; try{saveDraft();}catch(e){} }
+  });
+  document.getElementById('bf_cta').addEventListener('click',()=>{
+    const q=document.getElementById('questions')||document.querySelector('#survey h2');
+    if(q) q.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  // 공유 딥링크: 네트워킹 쿠션에서 「당신 업종 링크」를 바로 건네는 확산 고리
+  document.getElementById('bf_share').addEventListener('click',function(){
+    const v=new URLSearchParams(location.search).get('v');
+    const url=location.origin+location.pathname+'?ind='+sel.value+(v?'&v='+encodeURIComponent(v):'');
+    const b=this;
+    (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='🔗 이 업종 벤치마크 공유',1600);}).catch(()=>{prompt('아래 URL을 복사하세요',url);});
+  });
+  // 1문항 맛보기: 심리 장벽 30초→3초(문간에 발 들이기)·답은 Q1에 이월
+  const TASTE_FB=[
+    '시장의 많은 기업과 같은 상태입니다 — 어디서 새는지 아무도 모르는 단계. 나머지 7문항이면 전체 그림이 보입니다.',
+    '총액은 보이지만 「어디서」 새는지는 아직 보이지 않는 단계입니다 — 분해가 다음 걸음입니다.',
+    '상위권입니다 — 성공률까지 이으면 단위경제(건당 비용)가 완성됩니다.',
+    '최상위 수준입니다 — 나머지 7개 축도 이 수준인지 30초로 확인해보세요.'];
+  const showTaste=()=>{
+    const t=document.getElementById('bf_taste');
+    t.style.display='block';
+    t.innerHTML='<div class="tq">Q. '+AXES[0].q+'</div><div class="topts">'+AXES[0].o.map((o,j)=>'<div class="topt" data-j="'+j+'" data-s="'+o[1]+'">'+o[0]+'</div>').join('')+'</div><div id="tfb"></div>';
+    t.querySelectorAll('.topt').forEach(el=>el.addEventListener('click',()=>{
+      const j=+el.dataset.j, s=+el.dataset.s;
+      document.getElementById('tfb').innerHTML='<div class="tfb">'+TASTE_FB[j]+'<br><button type="button" class="bf-cta" style="margin-top:8px" id="tgo">이어서 — 나머지 7문항으로 전체 그림 ↓</button></div>';
+      document.getElementById('tgo').addEventListener('click',()=>{
+        const opt=document.querySelector('.opts[data-qi="0"]');
+        if(opt&&opt.children[j]) pick(0,j,s,opt.children[j]);
+        document.getElementById('bf_cta').click();
+      });
+    }));
+    t.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  document.getElementById('bf_taste_btn').addEventListener('click',showTaste);
+  document.getElementById('bf_taste_btn2').addEventListener('click',showTaste);
+  // 빠른 선택 칩: 첫 행동을 「고르기」→「누르기」로(콜드 유입 마찰 최소화)
+  document.querySelectorAll('.bf-quick [data-i]').forEach(b=>b.addEventListener('click',()=>{
+    sel.value=b.dataset.i; sel.dispatchEvent(new Event('change'));
+  }));
+  // 딥링크: ?ind=업종 → 벤치 자동 표시(공유 유입 대응)
+  const dl=new URLSearchParams(location.search).get('ind');
+  if(dl&&BF_MAP[dl]){ sel.value=dl; sel.dispatchEvent(new Event('change')); }
+})();
+</script>
+</body>
+</html>
