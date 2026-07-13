@@ -1,0 +1,48 @@
+name: Deploy to Cloudflare Pages
+
+# 수동 재드래그 제거: main에 deploy_pages/ 변경이 push되면
+# 정직성·구조 계약 게이트 통과 후 ai-scan-402 프로젝트로 자동 배포.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'deploy_pages/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch: {}
+
+# 동시 배포 방지(마지막 push만 반영)
+concurrency:
+  group: cf-pages-deploy
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  gate-and-deploy:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # ── 배포 게이트: 하나라도 실패하면 배포 안 됨 (VERIFY/FAIL 축 CI 강제) ──
+      - name: 정직성 가드 (stale·과장·통화 드리프트)
+        run: python scripts/roi_honesty_guard.py
+
+      - name: 구조 계약 체크 (C1 동기화·C2 KR/JP·C3 인코더·C4 noindex·C5 PII 0)
+        run: python scripts/roi_contract_check.py
+
+      # ── 게이트 통과 시에만 실행 ──
+      - name: Deploy deploy_pages/ → Cloudflare Pages (ai-scan-402)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy deploy_pages --project-name=ai-scan-402 --branch=main
