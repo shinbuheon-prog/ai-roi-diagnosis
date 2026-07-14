@@ -8,7 +8,7 @@ PR 머지 → main push (deploy_pages/ 변경)
   → GitHub Actions (.github/workflows/deploy.yml)
      ① 정직성 가드   ② 구조 계약 체크
      └ 하나라도 실패 → 배포 안 됨(게이트)
-  → 통과 시 wrangler pages deploy → ai-scan-402 (기존 URL 유지)
+  → 통과 시 wrangler pages deploy → 프로젝트 `ai-scan` (도메인 ai-scan-402.pages.dev 유지)
 ```
 - 기존 **직접 업로드(드래그) 프로젝트를 그대로** CLI 배포 → 새 서브도메인 안 생김.
 - `deploy_pages/**` 변경 시에만 트리거(문서만 바뀌면 배포 안 함). 수동 실행은 Actions 탭 → Run workflow.
@@ -31,7 +31,7 @@ PR 머지 → main push (deploy_pages/ 변경)
 > ⚠️ 토큰은 **Secret으로만** 관리(코드·커밋·로그에 절대 노출 금지). 워크플로는 `${{ secrets.* }}`로만 참조한다.
 
 ## 확인 포인트
-- **프로젝트명**: 워크플로의 `--project-name=ai-scan-402`가 실제 Pages 프로젝트명과 일치해야 함. 다르면 `.github/workflows/deploy.yml`에서 수정.
+- **프로젝트명**: `--project-name=ai-scan` (프로젝트 이름 = `ai-scan` / 도메인 = `ai-scan-402.pages.dev`. 2026-07-14 대시보드 확인). 서브도메인이 아니라 **프로젝트 이름**을 사용.
 - **production 브랜치**: `--branch=main`이 프로젝트의 production 브랜치와 일치하면 프로덕션 URL로 반영. 다르면 preview로 배포됨(대시보드에서 production 브랜치 확인).
 
 ## 보안 경계
