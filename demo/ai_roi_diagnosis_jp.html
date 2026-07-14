@@ -417,10 +417,10 @@
 
     <div class="need-h">🔎 関心事別に見ると — 御社の状態</div>
     <div class="need-cards" id="needCards"></div>
-    <div class="need-more">📚 <b>導入事例</b>が気になる方は — <a href="#" onclick="reset();return false">最初の画面の業種ベンチ</a>で業種別の活用パターンをもう一度ご覧いただけます。 · 業種フルレポートのサンプル(IT): <a href="bench_report_IT_jp.html" style="color:var(--mint-700);font-weight:600">見る →</a></div>
+    <div class="need-more">📚 業種別の活用パターン — 業種フルレポート(サンプル・IT): <a href="bench_report_IT_jp.html" style="color:var(--mint-700);font-weight:600">見る →</a></div>
 
-    <details class="dogfold" style="margin-top:14px">
-      <summary>📊 詳細データを見る — 8項目のスコア・レーダーチャート</summary>
+    <details class="dogfold" open style="margin-top:14px">
+      <summary>📊 詳細データ — 8項目・レーダー <span style="font-weight:400">(🟢 強 4-5 · 🟠 中 3 · 🔴 弱 0-2 — <b style="color:#e11d48">赤い軸</b>から改善)</span></summary>
       <div class="radar-wrap" style="margin:10px 14px 12px">
         <svg class="radar" id="radar" viewBox="0 0 300 300" role="img" aria-label="8原則 診断レーダーチャート"></svg>
         <div class="axis-list" id="axisList"></div>
@@ -642,13 +642,19 @@ function drawRadar(scores){
     const pts=AXES.map((_,i)=>{const ang=(-90+i*45)*Math.PI/180;return `${(cx+R*g*Math.cos(ang)).toFixed(1)},${(cy+R*g*Math.sin(ang)).toFixed(1)}`;}).join(' ');
     s+=`<polygon points="${pts}" fill="none" stroke="#d8e6e3" stroke-width="1"/>`;
   });
+  const col=v=>v>=4?'#16a394':(v>=3?'#d97706':'#e11d48');
   AXES.forEach((a,i)=>{
     const ang=(-90+i*45)*Math.PI/180;
-    const lx=cx+(R+16)*Math.cos(ang), ly=cy+(R+16)*Math.sin(ang);
+    const lx=cx+(R+17)*Math.cos(ang), ly=cy+(R+17)*Math.sin(ang);
+    const c=col(scores[i]);
     s+=`<line x1="${cx}" y1="${cy}" x2="${(cx+R*Math.cos(ang)).toFixed(1)}" y2="${(cy+R*Math.sin(ang)).toFixed(1)}" stroke="#e2eeeb" stroke-width="1"/>`;
-    s+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#0c7b6e">${a.k}</text>`;
+    s+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="800" fill="${c}">${a.k}<tspan font-size="8" dx="1">${scores[i]}</tspan></text>`;
   });
-  s+=`<polygon points="${polygon(cx,cy,R,scores)}" fill="rgba(22,163,148,0.25)" stroke="#16a394" stroke-width="2"/>`;
+  s+=`<polygon points="${polygon(cx,cy,R,scores)}" fill="rgba(22,163,148,0.14)" stroke="#16a394" stroke-width="2"/>`;
+  scores.forEach((v,i)=>{
+    const ang=(-90+i*45)*Math.PI/180, rr=R*(v/5);
+    s+=`<circle cx="${(cx+rr*Math.cos(ang)).toFixed(1)}" cy="${(cy+rr*Math.sin(ang)).toFixed(1)}" r="4.5" fill="${col(v)}" stroke="#fff" stroke-width="1.3"/>`;
+  });
   document.getElementById('radar').innerHTML=s;
 }
 function diagnose(){
