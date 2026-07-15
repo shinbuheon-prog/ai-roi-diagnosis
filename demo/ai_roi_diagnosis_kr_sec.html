@@ -455,7 +455,7 @@
     <div class="need-more">📚 업종별 활용 패턴 — 업종 풀 리포트 샘플(IT·일본어): <a href="bench_report_IT_jp.html" style="color:var(--mint-700);font-weight:600">보기 →</a></div>
 
     <details class="dogfold" open style="margin-top:14px">
-      <summary>📊 상세 데이터 — 8개 항목·레이더 <span style="font-weight:400">(🟢 강 4-5 · 🟠 중 3 · 🔴 약 0-2 — <b style="color:#e11d48">빨간 축</b>부터 개선)</span></summary>
+      <summary>② 8원칙 레이더 — 상세 데이터(8개 항목) <span style="font-weight:400">(🟢 강 4-5 · 🟠 중 3 · 🔴 약 0-2 — <b style="color:#e11d48">빨간 축</b>부터 개선)</span></summary>
       <div class="radar-wrap" style="margin:10px 14px 12px">
         <svg class="radar" id="radar" viewBox="0 0 300 300" role="img" aria-label="8원칙 진단 레이더 차트"></svg>
         <div class="axis-list" id="axisList"></div>
@@ -466,14 +466,14 @@
     <div class="print-only" id="printBench" style="margin-top:8px;border:1px solid #ddd;border-radius:8px;padding:8px 12px;page-break-inside:avoid"></div>
 
     <div class="mbench">
-      <h3>📊 시장과 비교하면 <span class="mb-tag">① 공개 리서치 기준(출처 명기)</span> <span class="mb-tag">② 실회답 익명 벤치=집계 중(5건부터 공개)</span></h3>
+      <h3>③ 시장과 비교하면 <span class="mb-tag">공개 리서치 기준(출처 명기)</span> <span class="mb-tag">실회답 익명 벤치=집계 중(5건부터 공개)</span></h3>
       <div class="mb-lens" id="mbLens"></div>
       <div class="mb-part">🌱 <b>이번 응답도 익명 집계에 반영됩니다</b>(개인 식별 불가·k-익명) — 업종×규모 그룹의 벤치 공개까지 <b>3 / 5건</b><div class="bf-gauge" style="margin-top:5px"><div class="bf-gfill" style="width:60%"></div></div><span class="bf-gtxt">응답이 쌓이면 「같은 업종·규모 대비 내 위치」로 돌려드립니다(재진단 시 반영)</span></div>
       <div class="mb-note">※ 시장 서술은 <b>공개 리서치 해석</b>(참고: 일본 기업 생성AI 활용 49.7% [총무성 R7 백서]·조직 AI 도입 88% [Stanford AI Index 2026])·우리 실측 아님. 개인 점수는 30초 자가진단 참고값입니다.</div>
     </div>
 
     <div class="improve">
-      <h3>🛠 지금 할 일 Top 3 — 약한 곳부터, 쉬운 말로</h3>
+      <h3>④ 지금 할 일 Top 3 — 약한 곳부터, 쉬운 말로</h3>
       <div id="todoList"></div>
       <div style="font-size:10.5px;color:var(--sub);margin-top:8px">※ 순서는 이번 응답에서 약한 축 순(📐 참고). 자세한 8개 항목 점수는 위 「상세 데이터 보기」에서.</div>
     </div>
@@ -983,11 +983,16 @@ function diagnose(){
   if(km){
     const w0=weakest[0];
     km.style.display='block';
-    km.innerHTML='<div style="font-size:12px;font-weight:800;color:#8a6d0e;margin-bottom:6px">📌 한눈 요약 — 결론과 첫 행동 <span style="font-weight:600">(자기응답 기반 추정·📐)</span></div>'
-      +'<div style="font-size:13px;line-height:1.7"><b>결론</b>: '+grade+' — '+desc+'</div>'
-      +'<div style="font-size:13px;line-height:1.7"><b>지금 첫 행동</b>: '+PLAIN[w0.a.k].act+' <span style="color:var(--sub);font-size:11px">('+(LENS_PLAIN[w0.a.k]||w0.a.name)+' '+w0.s+'/5 — 가장 약한 축)</span></div>'
-      +(leakLine?'<div style="font-size:13px;line-height:1.7"><b>누수 여지</b>: '+leakLine+'</div>':'')
-      +'<div style="font-size:11px;color:var(--sub);margin-top:4px">근거·나머지 할 일(Top 3)·시장 비교는 아래 리포트에서 ↓</div>';
+    const tdL='style="border:1px solid #e6ddc2;padding:6px 9px;background:#faf6ea;font-weight:700;width:38%"';
+    const tdR='style="border:1px solid #e6ddc2;padding:6px 9px"';
+    km.innerHTML='<div style="font-size:12px;font-weight:800;color:#8a6d0e;margin-bottom:8px">① 요약 카르테 — 우리 회사의 현재지 <span style="font-weight:600">(자기응답 기반 추정·📐)</span></div>'
+      +'<table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:8px">'
+      +'<tr><td '+tdL+'>8원칙 종합</td><td '+tdR+'><b>'+grade+'</b> · '+pct+'점/100 <span style="color:var(--sub);font-size:11px">('+desc+')</span></td></tr>'
+      +'<tr><td '+tdL+'>최약축 · 첫 착수</td><td '+tdR+'><b>'+(LENS_PLAIN[w0.a.k]||w0.a.name)+'</b> '+w0.s+'/5 — '+PLAIN[w0.a.k].act+'</td></tr>'
+      +(leakLine?'<tr><td '+tdL+'>연간 누수 여지</td><td '+tdR+'>'+leakLine+'</td></tr>':'')
+      +'<tr><td '+tdL+'>업종 내 위치</td><td '+tdR+'>표본 축적 중 — 같은 업종·규모 5건+ 집계 후 제공 <span style="color:var(--sub);font-size:11px">(k-익명·재진단 시 반영)</span></td></tr>'
+      +'</table>'
+      +'<div style="font-size:11px;color:var(--sub)">② 8원칙 레이더 · ③ 시장 비교 · ④ 지금 할 일 Top3 — 아래 리포트에서 ↓</div>';
   }
 
   // 시장 벤치 대비 — 개인 약점축 vs 시장 공통 벽(공개 리서치 해석)
