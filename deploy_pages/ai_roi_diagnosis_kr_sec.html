@@ -426,7 +426,6 @@
     </div>
     <div class="bar">
       <button class="btn-go" onclick="diagnose()">ROI 진단하기 →</button>
-      <button class="btn-ghost" onclick="loadDogfood()">예시: 「우리 케이스」로 채우기</button>
     </div>
   </section>
 
@@ -895,7 +894,7 @@ function diagnose(){
   // 인쇄(PDF) 1장 사내 공유용: 8개 항목 점수 + 업종 활용 패턴을 인쇄 전용으로 합성(화면 접이식·첫 화면 벤치는 인쇄 제외)
   const paEl=document.getElementById('printAxes');
   if(paEl){
-    paEl.innerHTML='<div style="font-size:12.5px;font-weight:800;margin-bottom:5px">📊 8개 항목 점수 — 상세 데이터</div>'+
+    paEl.innerHTML='<div style="font-size:12.5px;font-weight:800;margin-bottom:5px">② 8원칙 점수 — 상세 데이터</div>'+
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 16px">'+AXES.map((a,i)=>
         `<div style="font-size:10px;line-height:1.45;display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #ddd;padding:3px 0"><span><b>${a.k}. ${LENS_PLAIN[a.k]||a.name}</b> — ${a.d}</span><b style="white-space:nowrap">${answers[i]}/5</b></div>`).join('')+'</div>';
   }
@@ -1028,6 +1027,8 @@ function reset(){
 }
 renderQ(); refreshGov(); applyPartner(); // 초안 자동복원 OFF(2026-07-05) — 첫 진입 시 미리 선택된 것처럼 보이는 혼란 방지·항상 빈 상태로 시작 / applyPartner=파트너 config 슬롯 주입(자료 회수 후 값만 채움)
 ['b_ind','b_size','b_aws'].forEach(id=>document.getElementById(id).addEventListener('change',saveDraft));
+// 인쇄 시 8팀 아키텍처 펼치기 — 사내 공유·전달 가치 ↑(2026-07-15)
+window.addEventListener('beforeprint',function(){var a=document.querySelector('details.arch');if(a)a.setAttribute('open','');});
 
 /* ── benchmark-first 진입(Phase 1·공개 리서치·업계 관찰 기반 방향성 가설) ──
    실 스캔 벤치(N≥5)는 표본 축적 후. 여기 축 배정은 📐가설(우리 실측 아님). */
