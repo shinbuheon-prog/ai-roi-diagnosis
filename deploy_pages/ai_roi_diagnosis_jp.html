@@ -420,7 +420,7 @@
     <div class="need-more">📚 業種別の活用パターン — 業種フルレポート(サンプル・IT): <a href="bench_report_IT_jp.html" style="color:var(--mint-700);font-weight:600">見る →</a></div>
 
     <details class="dogfold" open style="margin-top:14px">
-      <summary>📊 詳細データ — 8項目・レーダー <span style="font-weight:400">(🟢 強 4-5 · 🟠 中 3 · 🔴 弱 0-2 — <b style="color:#e11d48">赤い軸</b>から改善)</span></summary>
+      <summary>② 8原則レーダー — 詳細データ(8項目) <span style="font-weight:400">(🟢 強 4-5 · 🟠 中 3 · 🔴 弱 0-2 — <b style="color:#e11d48">赤い軸</b>から改善)</span></summary>
       <div class="radar-wrap" style="margin:10px 14px 12px">
         <svg class="radar" id="radar" viewBox="0 0 300 300" role="img" aria-label="8原則 診断レーダーチャート"></svg>
         <div class="axis-list" id="axisList"></div>
@@ -431,14 +431,14 @@
     <div class="print-only" id="printBench" style="margin-top:8px;border:1px solid #ddd;border-radius:8px;padding:8px 12px;page-break-inside:avoid"></div>
 
     <div class="mbench">
-      <h3>📊 市場と比べると <span class="mb-tag">① 公開リサーチ基準(出典明記)</span> <span class="mb-tag">② 実回答の匿名ベンチ=集計中(5件から公開)</span></h3>
+      <h3>③ 市場と比べると <span class="mb-tag">公開リサーチ基準(出典明記)</span> <span class="mb-tag">実回答の匿名ベンチ=集計中(5件から公開)</span></h3>
       <div class="mb-lens" id="mbLens"></div>
       <div class="mb-part">🌱 <b>今回の回答も匿名集計に反映されます</b>(個人特定不可・k-匿名) — 業種×規模グループのベンチ公開まで <b>3 / 5件</b><div class="bf-gauge" style="margin-top:5px"><div class="bf-gfill" style="width:60%"></div></div><span class="bf-gtxt">回答が貯まると「同業種・同規模と比べた自分の位置」でお返しします(再診断時に反映)</span></div>
       <div class="mb-note">※ 市場の記述は<b>公開リサーチの解釈</b>(参考: 日本企業の生成AI活用 49.7% [総務省 R7白書]・組織のAI導入 88% [Stanford AI Index 2026])・当社の実測ではありません。個人スコアは30秒セルフ診断の参考値です。</div>
     </div>
 
     <div class="improve">
-      <h3>🛠 今やること Top 3 — 弱いところから、やさしい言葉で</h3>
+      <h3>④ 今やること Top 3 — 弱いところから、やさしい言葉で</h3>
       <div id="todoList"></div>
       <div style="font-size:10.5px;color:var(--sub);margin-top:8px">※ 順序は今回の回答で弱かった軸の順(📐 参考)。8項目の詳細スコアは上の「詳細データを見る」から。</div>
     </div>
@@ -780,11 +780,16 @@ function diagnose(){
   if(km){
     const w0=weakest[0];
     km.style.display='block';
-    km.innerHTML='<div style="font-size:12px;font-weight:800;color:#8a6d0e;margin-bottom:6px">📌 ひと目要約 — 結論と最初の行動 <span style="font-weight:600">(自己回答ベースの推定・📐)</span></div>'
-      +'<div style="font-size:13px;line-height:1.7"><b>結論</b>: '+grade+' — '+desc+'</div>'
-      +'<div style="font-size:13px;line-height:1.7"><b>今すぐの最初の行動</b>: '+PLAIN[w0.a.k].act+' <span style="color:var(--sub);font-size:11px">('+(LENS_PLAIN[w0.a.k]||w0.a.name)+' '+w0.s+'/5 — 最も弱い軸)</span></div>'
-      +(leakLine?'<div style="font-size:13px;line-height:1.7"><b>漏れ余地</b>: '+leakLine+'</div>':'')
-      +'<div style="font-size:11px;color:var(--sub);margin-top:4px">根拠・残りのTo Do(Top 3)・市場比較は下のレポートで ↓</div>';
+    const tdL='style="border:1px solid #e6ddc2;padding:6px 9px;background:#faf6ea;font-weight:700;width:38%"';
+    const tdR='style="border:1px solid #e6ddc2;padding:6px 9px"';
+    km.innerHTML='<div style="font-size:12px;font-weight:800;color:#8a6d0e;margin-bottom:8px">① 要約カルテ — 御社の現在地 <span style="font-weight:600">(自己回答ベースの推定・📐)</span></div>'
+      +'<table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:8px">'
+      +'<tr><td '+tdL+'>8原則 総合</td><td '+tdR+'><b>'+grade+'</b> · '+pct+'点/100 <span style="color:var(--sub);font-size:11px">('+desc+')</span></td></tr>'
+      +'<tr><td '+tdL+'>最弱軸 · 最初の着手</td><td '+tdR+'><b>'+(LENS_PLAIN[w0.a.k]||w0.a.name)+'</b> '+w0.s+'/5 — '+PLAIN[w0.a.k].act+'</td></tr>'
+      +(leakLine?'<tr><td '+tdL+'>年間 漏れ余地</td><td '+tdR+'>'+leakLine+'</td></tr>':'')
+      +'<tr><td '+tdL+'>業種内ポジション</td><td '+tdR+'>サンプル蓄積中 — 同業種・規模5件+の集計後に提供 <span style="color:var(--sub);font-size:11px">(k-匿名・再診断時に反映)</span></td></tr>'
+      +'</table>'
+      +'<div style="font-size:11px;color:var(--sub)">② 8原則レーダー · ③ 市場比較 · ④ 今やること Top3 — 下のレポートで ↓</div>';
   }
   document.getElementById('roiNote').innerHTML =
     `📈 <b>ROI改善余地(📐仮説)</b>: 弱軸 ${weakest.length}個を8原則で補強すると、AIコスト効率・出力品質に改善余地(現 ${pct}点 → 目標 85点+)。※本結果は30秒の<b>構造化セルフ診断</b>(自己回答ベース・実コスト分析ではありません) — 実測はコスト台帳・正解セット検証後に確定。`;

@@ -30,3 +30,13 @@ tmp/
 # 내부 전용(제출·커밋 금지) 캘리브레이션 노트 — 오너 결정(2026-07-10 B: 로컬 보관)
 *_내부전용.md
 confidential_patterns.local.txt
+
+# 고객 실명 컨설팅 원본(커밋 금지 — CLAUDE.md 「본사 고객 실명=git 미커밋」)
+# C부문(業務改善) 자동화의 입력·근거이나 원본은 로컬 보관, 응모물은 익명화 산출만 커밋
+*.docx
+~$*
+*_Claude_Enterprise_회신*
+*보안검토자료*
+Solbrain*
+솔브레인*
+TTA_*
