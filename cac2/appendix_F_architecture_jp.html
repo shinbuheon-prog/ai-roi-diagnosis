@@ -36,7 +36,7 @@
 <body>
 <div class="sheet">
   <h1>付録F — サービス・アーキテクチャ設計図</h1>
-  <div class="sub">AI-Scan(AI運用ROI診断) · 製品/データ/検証の3レーン — <b>稼働中</b>と<b>設計(ゲート後)</b>を正直に区別して表記。</div>
+  <div class="sub">AI-Scan(AI運用ROI診断) · 製品/拡張(セキュリティ×レポート3ティア)/データ/検証の<b>4レーン</b> — <b>稼働中</b>と<b>設計(ゲート後)</b>を正直に区別して表記。</div>
 
   <h2>製品レーン — 入口から実行接続まで<span class="tag on">稼働中</span></h2>
   <div class="flow">
@@ -54,6 +54,19 @@
   </div>
   <div class="note">Tier-1はゲート(実データ・ゴールデンセット検証)通過後に段階提供 — 「作れる」ではなく「作る順序」を設計として提示。</div>
 
+  <h2>拡張レーン — セキュリティ診断 × レポート3ティア<span class="tag on">2026-07-15 稼働(サンプル)</span></h2>
+  <div class="flow">
+    <div class="nd"><b>AIセキュリティ拡張3問</b>非採点・匿名 — 外部公開AI/機密連動/ガードレール有無(KR版に標準搭載)</div><span class="arw">→</span>
+    <div class="nd"><b>模擬脆弱点スキャン</b>サンプル表示(実スキャン=AIセキュリティ専門パートナー連携後・実名は同意後)</div><span class="arw">→</span>
+    <div class="nd gold"><b>転換構造</b>1回無料スキャン→有料(SaaS/On-premise/Professional=パートナー提供・価格未確定)= 第三者収益の新レーン</div>
+  </div>
+  <div class="flow" style="margin-top:8px">
+    <div class="nd"><b>業種ベンチ(公開リサーチ)</b>living report — 全体の鏡</div><span class="arw">→</span>
+    <div class="nd"><b>速報カルテ(無料·稼働)</b>①要約カルテ4指標→②8原則→③市場→④Top3 — 印刷=社内共有レポート</div><span class="arw">→</span>
+    <div class="nd blue"><b>詳細カルテ(有料·設計)</b>処方·Offering·24ヶ月ロードマップ — 収益3層(付録B)へ接続</div>
+  </div>
+  <div class="note">診断ファネル(調査→個社速報→個社カルテ)は自社の活用度診断レポート群と<b>相補</b> — レンズ(コストガバナンス vs 活用成熟度)と獲得構造(セルフサーブ・インバウンド vs アウトバウンド調査)の両輪で差別化(独自指標は複製しない)。</div>
+
   <h2>データ・レーン — 複利の配管<span class="tag on">配管=稼働・ベンチ公開=標本ゲート</span></h2>
   <div class="flow">
     <div class="nd"><b>匿名積載</b>band・スコアのみ(連絡先・企業名・自由記述は非収集)</div><span class="arw">→</span>
@@ -69,10 +82,12 @@
     <tr><td>②構造契約 22件(自動)</td><td>KR/JP同期・エンコーダ↔復号器・noindex・PII 0</td><td>2エディションの整合を機械保証</td></tr>
     <tr><td>③機密スイープ(自動)</td><td>実名・機密パターンをステージング全ファイルに照合</td><td>人的ミスの再発防止(運用中に実際の流出を検出→機械化)</td></tr>
     <tr><td>④クロスベンダー監査(半自動)</td><td>別ベンダーAIによるREFUTE-first監査(7ラウンド)</td><td>自己検証の単一障害点を回避 — v7でREFUTED 6件→全件修正</td></tr>
+    <tr><td>⑤名前付き検証チーム(常駐)</td><td>researcher/planner/<b>critic</b>/verifierの4役エージェント — 提出物ごとにcritic(REFUTE-first)が敵対検証</td><td>セッション内で誇張・自己蚕食・NG抵触を事前遮断(例: 隣接診断との軸重複リスクを検出→防衛線を明文化)</td></tr>
+    <tr><td>⑥CI/CD自動デプロイ(自動)</td><td>main merge→3ゲート→Cloudflare Pagesへ自動反映(GitHub Actions・手動デプロイ廃止)</td><td>公開デモ=常に最新コミットと一致 — 「動く証拠」の鮮度を機械保証(PR毎にライブ検証)</td></tr>
   </table>
   <div class="note">この検証レーンは製品の主張(8原則ガバナンス)を<b>自分たちの開発にまず適用</b>したもの — ドッグフーディングの実物。</div>
 
-  <div class="foot">応募付録(社内・noindex)・応募者特定情報なし。稼働中/設計の区別・未実測(需要N=0等)は付録A参照 — 2026-07-11。</div>
+  <div class="foot">応募付録(社内・noindex)・応募者特定情報なし。稼働中/設計の区別・未実測(需要N=0等)は付録A参照 — 2026-07-15(拡張レーン・検証⑤⑥追加)。</div>
 </div>
 </body>
 </html>
