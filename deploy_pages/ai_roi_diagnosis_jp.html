@@ -529,6 +529,8 @@ const AXES = [
 let answers = new Array(8).fill(null);
 
 // === 無料入口のコストガバナンス(ドッグフーディング: 8原則 D・E・F・G・H 自己適用) ===
+// チャネル計測(体験型ファネル・全チャネル収束): 流入元タグ ?src= キャプチャ — ホワイトリスト(任意文字列遮断)・セッション固定(ランディング→診断まで維持)・PIIではない(チャネル名のみ・2026-07-15)
+const SRC=(function(){try{const w=['slide','share','pdf','result','checklist','mail','webinar','community','signature'];const q=new URLSearchParams(location.search).get('src');if(q&&w.indexOf(q)>-1){sessionStorage.setItem('roi_src',q);}return sessionStorage.getItem('roi_src')||'direct';}catch(e){return 'direct';}})();
 const DAILY_CAP = 5;          // 原則 H: 無料入口の日次呼び出し上限(乱用・コスト漏れ遮断)
 let lastKey = null;           // 原則 G: 同一入力キャッシュ
 function rateKey(){ return 'roi_diag_' + new Date().toISOString().slice(0,10); }
@@ -571,7 +573,7 @@ function recordDiagnosis(pct, code){
   const v=sqlVerdict();
   const q=new URLSearchParams(location.search);
   const lp=q.get('v')||''; const pilot=hashPilot((q.get('pilot')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,16)); // sanitize→해시(영문 기업명도 불투명화·PII 차단)
-  const p={id:(code||uid()), industry:c.ind||'', size_band:c.size, aws_status:c.aws||'',
+  const p={id:(code||uid()), src:SRC, industry:c.ind||'', size_band:c.size, aws_status:c.aws||'',
     axis_A:answers[0],axis_B:answers[1],axis_C:answers[2],axis_D:answers[3],axis_E:answers[4],axis_F:answers[5],axis_G:answers[6],axis_H:answers[7],
     total_pct:pct, sql_flag:v.tier, lp_variant:lp, pilot_id:pilot};
   try{ const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]'); L.push(p); localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200))); }catch(e){}
