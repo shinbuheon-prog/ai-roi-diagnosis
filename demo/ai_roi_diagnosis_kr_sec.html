@@ -444,7 +444,7 @@
     <div class="roi-note" id="roiNote"></div>
 
     <div class="no-print" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-      <button type="button" class="bf-ghost" onclick="window.print()">🖨 결과 1장 저장·인쇄(PDF) — 사내 공유용</button>
+      <button type="button" class="bf-ghost" onclick="window.print()">🖨 결과 리포트 저장·인쇄(PDF) — 사내 공유용</button>
       <span style="font-size:11px;color:var(--sub)">브라우저 인쇄에서 「PDF로 저장」 선택 — 진단 화면은 빼고 결과만 담깁니다.</span>
     </div>
 
@@ -452,7 +452,7 @@
 
     <div class="need-h">🔎 관심사별로 보면 — 우리 회사 상태</div>
     <div class="need-cards" id="needCards"></div>
-    <div class="need-more">📚 업종별 활용 패턴 — 업종 풀 리포트 샘플은 아래 <b>「🖨 결과 1장 저장·인쇄(PDF)」</b>에 <b>사내 공유용</b>으로 함께 담깁니다(별도 화면 이동 없이 1장에).</div>
+    <div class="need-more">📚 업종별 활용 패턴 — 업종 풀 리포트 샘플은 아래 <b>「🖨 결과 리포트 저장·인쇄(PDF)」</b>에 <b>사내 공유용</b>으로 함께 담깁니다(별도 화면 이동 없이 리포트 안에).</div>
 
     <details class="dogfold" open style="margin-top:14px">
       <summary>② 8원칙 레이더 — 상세 데이터(8개 항목) <span style="font-weight:400">(🟢 강 4-5 · 🟠 중 3 · 🔴 약 0-2 — <b style="color:#e11d48">빨간 축</b>부터 개선)</span></summary>
@@ -523,7 +523,7 @@
       <div class="ac-h">🔬 실제 청구서 기준 심층 분석 — 프로젝트 상담의 첫 단계</div>
       <div class="ac-d">위 자가진단(자기응답)을 넘어, <b>실제 빌·사용 로그 기준</b>으로 <b>①에이전트 비용 시뮬레이션 ②인프라 비용 누수 감사 ③도입 통제 로드맵</b>을 분석합니다. 이 심층 분석은 단독 상품이 아니라 <b>맞춤 AI 에이전트 구축·거버넌스 정비 프로젝트의 범위·견적을 정하는 첫 단계</b>입니다(사전 신청·신청=결제 아님·선착 한정). ※ 성과 보장이 아닌 <b>가시성·통제·우선순위화</b>를 제공합니다. 이 30초 진단은 <b>계속 무료·연락처 비수집</b>입니다(신청 폼의 연락처는 신청 대응에만 사용·벤치 집계 미포함).</div>
       <a class="ac-btn" id="deepBtn" href="#" target="_blank" rel="noopener" style="background:var(--mint-700)">✉️ 이메일로 상담 신청 (info@classmethod.kr) →</a>
-      <span id="deepAlt" style="display:none;font-size:12px;color:var(--mint-700);font-weight:700">신청 창구 준비 중 — 명함 교환·안내받은 담당자에게 위 「결과 1장 저장」 <b>PDF</b>를 전달하시면 이어집니다.</span>
+      <span id="deepAlt" style="display:none;font-size:12px;color:var(--mint-700);font-weight:700">신청 창구 준비 중 — 명함 교환·안내받은 담당자에게 위 「결과 리포트 저장」 <b>PDF</b>를 전달하시면 이어집니다.</span>
       <div style="font-size:11px;color:var(--sub);margin-top:6px">버튼을 누르면 <b>진단 요약(점수·익명 참조번호)이 자동으로 담긴 메일</b>이 열립니다 — 회사명과 희망 내용만 채워 보내세요.</div>
     </div>
 
@@ -601,7 +601,7 @@ function sqlVerdict(){
 }
 function renderRoute(){
   const v=sqlVerdict(), el=document.getElementById('routeBadge');
-  if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>상담 연결 적합(SQL)</b> — AWS 도입 상황·규모로 볼 때 전문팀 상담이 유익한 단계입니다. <b>상담 경로 2가지</b>: ① 아래 <b>이메일 상담 신청</b>(진단 요약 자동 첨부·연락처는 신청 대응에만) ② 명함 교환·안내받은 담당자가 있다면 위 <b>「결과 1장 저장」 PDF</b>를 전달. <span style="font-weight:400">자기응답 기반 자동 판정(데모)·저희가 먼저 연락할 방법은 없습니다(연락처 비수집).</span>'; }
+  if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>상담 연결 적합(SQL)</b> — AWS 도입 상황·규모로 볼 때 전문팀 상담이 유익한 단계입니다. <b>상담 경로 2가지</b>: ① 아래 <b>이메일 상담 신청</b>(진단 요약 자동 첨부·연락처는 신청 대응에만) ② 명함 교환·안내받은 담당자가 있다면 위 <b>「결과 리포트 저장」 PDF</b>를 전달. <span style="font-weight:400">자기응답 기반 자동 판정(데모)·저희가 먼저 연락할 방법은 없습니다(연락처 비수집).</span>'; }
   else if(v.tier==='MQL'){ el.className='route mql'; el.innerHTML='🟡 <b>정보 제공 단계(MQL)</b> — 지금은 영업 연결 없이, 약점 개선 정보를 먼저 받아보시는 게 적합합니다(무차별 영업 연결 차단).'; }
   else { el.className='route none'; el.innerHTML='⚪ 기업 정보 미입력 — 위 항목(규모·업종·AWS 도입상황)을 입력하시면 상담 적합 여부를 자동 안내합니다.'; }
 }
@@ -903,12 +903,21 @@ function diagnose(){
   if(pbEl){
     const bi=document.getElementById('b_ind');
     const bm=(typeof BF_MAP!=='undefined'&&bi)?BF_MAP[bi.value]:null;
+    pbEl.style.removeProperty('display');
+    let ph='<div style="font-size:12.5px;font-weight:800;margin-bottom:5px">🏭 업종 풀 리포트 샘플 <span style="font-weight:400;font-size:9.5px;color:#777">(공개 리서치 기반·📐·AI-Scan 실측 아님)</span></div>'+
+      '<div style="display:flex;gap:8px 14px;flex-wrap:wrap;font-size:10px;margin-bottom:5px">'+
+      '<span><b>49.7%</b> 일본기업 생성AI 활용 <span style="color:#888">[총무성 R7 백서]</span></span>'+
+      '<span><b>88% / 70%</b> 조직 AI 도입 / 1기능+ 이용 <span style="color:#888">[Stanford AI Index 2026]</span></span>'+
+      '<span><b>+26%</b> SW개발 생산성 여지 <span style="color:#888">[동]</span></span></div>'+
+      '<div style="font-size:10px;line-height:1.5;margin-bottom:4px">8원칙 렌즈: 시장 공통 벽 = <b>B 건당비용·C 우선순위·H 회사규칙</b> 미정비(어디에 얼마 쓰고 얼마 버는지 미측정).</div>';
     if(bm){
-      pbEl.style.removeProperty('display');
-      pbEl.innerHTML='<div style="font-size:12.5px;font-weight:800;margin-bottom:5px">🏭 업종 활용 패턴 — '+bi.options[bi.selectedIndex].text+' <span style="font-weight:400;font-size:9.5px;color:#777">(공개 리서치 기반 일반 경향·📐)</span></div>'+
+      ph+='<div style="border-top:1px dashed #ddd;margin-top:5px;padding-top:5px;font-size:11.5px;font-weight:700">— '+bi.options[bi.selectedIndex].text+' 업종 패턴</div>'+
         '<div style="font-size:10px;line-height:1.5;margin-bottom:4px"><b>많이 쓰는 활용</b>: '+bm.use.join(' · ')+'</div>'+
         bm.ins.map(([k,t],i)=>`<div style="font-size:10px;line-height:1.5;padding:2px 0">${i===0?'★':'·'} ${t} <span style="font-size:9px;color:#8a6d0e">[${LENS_PLAIN[k]||k}]</span></div>`).join('');
-    } else { pbEl.innerHTML=''; pbEl.style.display='none'; }
+    } else {
+      ph+='<div style="font-size:9.5px;color:#888">※ 기업 컨텍스트에서 업종을 선택하면 업종별 활용 패턴도 함께 담깁니다.</div>';
+    }
+    pbEl.innerHTML=ph;
   }
 
   // 누수 금액 환산 훅(📐·자기응답·표시 전용 — 결과 코드에 미포함·단정 금지)

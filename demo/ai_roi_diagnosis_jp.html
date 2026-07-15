@@ -409,7 +409,7 @@
     <div class="roi-note" id="roiNote"></div>
 
     <div class="no-print" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-      <button type="button" class="bf-ghost" onclick="window.print()">🖨 結果を1枚で保存・印刷(PDF) — 社内共有用</button>
+      <button type="button" class="bf-ghost" onclick="window.print()">🖨 結果レポートを保存・印刷(PDF) — 社内共有用</button>
       <span style="font-size:11px;color:var(--sub)">ブラウザの印刷で「PDFに保存」を選択 — 診断画面は除き、結果だけが入ります。</span>
     </div>
 
@@ -417,7 +417,7 @@
 
     <div class="need-h">🔎 関心事別に見ると — 御社の状態</div>
     <div class="need-cards" id="needCards"></div>
-    <div class="need-more">📚 業種別の活用パターン — 業種フルレポート(サンプル)は下の<b>「🖨 結果を1枚で保存・印刷(PDF)」</b>に<b>社内共有用</b>として一緒に収まります(別画面への移動なしで1枚に)。</div>
+    <div class="need-more">📚 業種別の活用パターン — 業種フルレポート(サンプル)は下の<b>「🖨 結果レポートを保存・印刷(PDF)」</b>に<b>社内共有用</b>として一緒に収まります(別画面への移動なしでレポート内に)。</div>
 
     <details class="dogfold" open style="margin-top:14px">
       <summary>② 8原則レーダー — 詳細データ(8項目) <span style="font-weight:400">(🟢 強 4-5 · 🟠 中 3 · 🔴 弱 0-2 — <b style="color:#e11d48">赤い軸</b>から改善)</span></summary>
@@ -470,8 +470,8 @@
       <div class="ac-h">🔬 実際の請求書ベースの深掘り分析 — プロジェクト相談の第一歩</div>
       <div class="ac-d">上のセルフ診断(自己回答)を超えて、<b>実際のビル・利用ログベース</b>で<b>①エージェントコスト・シミュレーション ②インフラコスト漏れ監査 ③導入統制ロードマップ</b>を分析します。この深掘り分析は単独商品ではなく、<b>カスタムAIエージェント構築・ガバナンス整備プロジェクトの範囲・見積を決める第一歩</b>です(事前申込・申込=決済ではありません・先着限定)。※ 成果保証ではなく<b>可視性・統制・優先順位づけ</b>を提供します。この30秒診断は<b>今後も無料・連絡先非収集</b>です(申込フォームの連絡先は申込対応のみに使用・ベンチ集計に含めません)。</div>
       <a class="ac-btn" id="deepBtn" href="#" target="_blank" rel="noopener" style="background:var(--mint-700)">📮 お問い合わせフォームから相談する (classmethod.jp/inquiry) →</a>
-      <span id="deepAlt" style="display:none;font-size:12px;color:var(--mint-700);font-weight:700">申込窓口は準備中 — 名刺交換・ご案内した担当者に上の「結果を1枚で保存」<b>PDF</b>をお渡しいただければ繋がります。</span>
-      <div style="font-size:11px;color:var(--sub);margin-top:6px">フォームの本文に「<b>AI-Scan 深掘り分析希望</b>」と、診断結果(スコア・業種 — 上の「結果を1枚で保存」PDFの内容)をご記入いただくと、ご相談がスムーズです。</div>
+      <span id="deepAlt" style="display:none;font-size:12px;color:var(--mint-700);font-weight:700">申込窓口は準備中 — 名刺交換・ご案内した担当者に上の「結果レポートを保存」<b>PDF</b>をお渡しいただければ繋がります。</span>
+      <div style="font-size:11px;color:var(--sub);margin-top:6px">フォームの本文に「<b>AI-Scan 深掘り分析希望</b>」と、診断結果(スコア・業種 — 上の「結果レポートを保存」PDFの内容)をご記入いただくと、ご相談がスムーズです。</div>
     </div>
 
     <div class="print-only" style="margin-top:14px;border-top:1.5px solid var(--mint-700);padding-top:8px;font-size:11px;line-height:1.6">
@@ -547,7 +547,7 @@ function sqlVerdict(){
 }
 function renderRoute(){
   const v=sqlVerdict(), el=document.getElementById('routeBadge');
-  if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>ご相談に適した段階(SQL)</b> — AWS導入状況・規模から、専門チームへのご相談が有益な段階です。<b>ご相談の経路は2つ</b>: ① 下の<b>お問い合わせフォームからのご相談</b>(連絡先は対応のみに使用) ② 名刺交換・ご案内した担当者がいれば、上の<b>「結果を1枚で保存」PDF</b>をお渡しください。<span style="font-weight:400">自己回答ベースの自動判定(デモ)・当方から先にご連絡する手段はありません(連絡先非収集)。</span>'; }
+  if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>ご相談に適した段階(SQL)</b> — AWS導入状況・規模から、専門チームへのご相談が有益な段階です。<b>ご相談の経路は2つ</b>: ① 下の<b>お問い合わせフォームからのご相談</b>(連絡先は対応のみに使用) ② 名刺交換・ご案内した担当者がいれば、上の<b>「結果レポートを保存」PDF</b>をお渡しください。<span style="font-weight:400">自己回答ベースの自動判定(デモ)・当方から先にご連絡する手段はありません(連絡先非収集)。</span>'; }
   else if(v.tier==='MQL'){ el.className='route mql'; el.innerHTML='🟡 <b>情報提供の段階(MQL)</b> — いまは営業連絡なしで、弱点改善の情報を先にお受け取りいただくのが適切です(無差別な営業連絡を遮断)。'; }
   else { el.className='route none'; el.innerHTML='⚪ 企業情報が未入力 — 上の項目(規模・業種・AWS導入状況)を入力すると、ご相談の適否を自動でご案内します。'; }
 }
@@ -694,12 +694,21 @@ function diagnose(){
   if(pbEl){
     const bi=document.getElementById('b_ind');
     const bm=(typeof BF_MAP!=='undefined'&&bi)?BF_MAP[bi.value]:null;
+    pbEl.style.removeProperty('display');
+    let ph='<div style="font-size:12.5px;font-weight:800;margin-bottom:5px">🏭 業種フルレポート(サンプル) <span style="font-weight:400;font-size:9.5px;color:#777">(公開リサーチベース・📐・AI-Scanの実測ではない)</span></div>'+
+      '<div style="display:flex;gap:8px 14px;flex-wrap:wrap;font-size:10px;margin-bottom:5px">'+
+      '<span><b>49.7%</b> 日本企業の生成AI活用 <span style="color:#888">[総務省R7白書]</span></span>'+
+      '<span><b>88% / 70%</b> 組織のAI導入 / 1機能以上利用 <span style="color:#888">[Stanford AI Index 2026]</span></span>'+
+      '<span><b>+26%</b> SW開発 生産性の余地 <span style="color:#888">[同]</span></span></div>'+
+      '<div style="font-size:10px;line-height:1.5;margin-bottom:4px">8原則レンズ: 市場共通の壁 = <b>B 成功あたりコスト・C 集中点・H 中央ゲート</b>の未整備(どこにいくら使い、いくら生むかを測れていない)。</div>';
     if(bm){
-      pbEl.style.removeProperty('display');
-      pbEl.innerHTML='<div style="font-size:12.5px;font-weight:800;margin-bottom:5px">🏭 業種の活用パターン — '+bi.options[bi.selectedIndex].text+' <span style="font-weight:400;font-size:9.5px;color:#777">(公開リサーチベースの一般傾向・📐)</span></div>'+
+      ph+='<div style="border-top:1px dashed #ddd;margin-top:5px;padding-top:5px;font-size:11.5px;font-weight:700">— '+bi.options[bi.selectedIndex].text+' 業種パターン</div>'+
         '<div style="font-size:10px;line-height:1.5;margin-bottom:4px"><b>よくある活用</b>: '+bm.use.join(' · ')+'</div>'+
         bm.ins.map(([k,t],i)=>`<div style="font-size:10px;line-height:1.5;padding:2px 0">${i===0?'★':'·'} ${t} <span style="font-size:9px;color:#8a6d0e">[${LENS_PLAIN[k]||k}]</span></div>`).join('');
-    } else { pbEl.innerHTML=''; pbEl.style.display='none'; }
+    } else {
+      ph+='<div style="font-size:9.5px;color:#888">※ 企業コンテキストで業種を選ぶと、業種別の活用パターンも一緒に収まります。</div>';
+    }
+    pbEl.innerHTML=ph;
   }
 
   // 漏れ金額換算フック(📐・自己回答・表示専用 — 結果コードに含めない・断定禁止)
