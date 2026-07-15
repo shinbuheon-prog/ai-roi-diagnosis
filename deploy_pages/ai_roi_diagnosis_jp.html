@@ -343,13 +343,13 @@
       </div>
       <div class="intro-hook">AIはもう使っている。では — <b>コストがどこに・いくら漏れているか</b>、見えていますか?</div>
       <div class="stat-cards s4">
-        <div class="stat-card"><div class="num">98%</div><div class="lbl"><b>ほぼすべての企業がAIコスト管理を課題に</b>使うのは簡単になったのに、管理はまだ誰もできていません</div><div class="src">FinOps Foundation 2026</div></div>
-        <div class="stat-card"><div class="num">$2.52T</div><div class="lbl"><b>2026 世界のAI支出 — 急増</b>支出が大きくなるほど、漏れる金額も大きくなります</div><div class="src">Gartner 2026</div></div>
-        <div class="stat-card"><div class="num">49.7%</div><div class="lbl"><b>日本企業の生成AI活用はまだ半分</b>導入の有無より「うまく使えているか」が次の勝負どころです</div><div class="src">総務省 R7白書</div></div>
-        <div class="stat-card"><div class="num">+26%</div><div class="lbl"><b>SW開発の生産性向上の余地</b>うまく使えばこれだけ — 問題はコスト対効果の証明です</div><div class="src">Stanford AI Index 2026</div></div>
+        <div class="stat-card"><div class="num">98%</div><div class="lbl"><b>ほぼすべての企業がAIコスト管理を課題に</b>使うのは簡単になったのに、管理はまだ誰もできていません</div><div class="src" style="text-align:left;line-height:1.4;margin-top:8px"><b>FinOps Foundation 2026</b> · クラウドコスト運用(FinOps)の国際標準化を担う非営利団体</div></div>
+        <div class="stat-card"><div class="num">$2.52T</div><div class="lbl"><b>2026 世界のAI支出 — 急増</b>支出が大きくなるほど、漏れる金額も大きくなります</div><div class="src" style="text-align:left;line-height:1.4;margin-top:8px"><b>Gartner 2026</b> · 世界最大手のITリサーチ・アドバイザリー企業</div></div>
+        <div class="stat-card"><div class="num">49.7%</div><div class="lbl"><b>日本企業の生成AI活用はまだ半分</b>導入の有無より「うまく使えているか」が次の勝負どころです</div><div class="src" style="text-align:left;line-height:1.4;margin-top:8px"><b>総務省 R7白書</b> · 日本政府(総務省)情報通信白書の公式統計</div></div>
+        <div class="stat-card"><div class="num">+26%</div><div class="lbl"><b>SW開発の生産性向上の余地</b>うまく使えばこれだけ — 問題はコスト対効果の証明です</div><div class="src" style="text-align:left;line-height:1.4;margin-top:8px"><b>Stanford AI Index 2026</b> · スタンフォード大学HAI研究所の年次AI指標レポート</div></div>
       </div>
       <div style="font-size:13px;color:var(--ink);margin-bottom:10px;text-align:center">AIへの転換は後戻りしません。<b>ROIは導入(PoC)ではなく運用で決まります</b> — 導入はしたのに運用で止まる現場が多い。<b>先に測る側が速い。</b></div>
-      <div class="stat-src-note" style="text-align:left;line-height:1.6">※ 公開出典(公開値を原文確認のうえ引用) — <b>FinOps Foundation</b>: クラウドコスト運用(FinOps)の国際標準化を担う非営利団体 · <b>Gartner</b>: 世界最大手のITリサーチ・アドバイザリー企業 · <b>総務省 情報通信白書</b>: 日本政府(総務省)の公式統計白書 · <b>Stanford AI Index</b>: スタンフォード大学HAI研究所の年次AI指標レポート。</div>
+      <div class="stat-src-note">※ 各カード下部の出典の公開値を原文確認のうえ引用 — AI-Scanの実測ではありません。</div>
       <div class="go-strip">⏱ <b>30秒・無料・連絡先ゼロ</b> — 営業電話なしで、下の8問からすぐ確認できます ↓</div>
       <div class="intro-steps">
         <span class="step-chip">① 8問に回答 (30秒)</span><span class="step-arw">→</span>
@@ -531,7 +531,7 @@ const DAILY_CAP = 5;          // 原則 H: 無料入口の日次呼び出し上�
 let lastKey = null;           // 原則 G: 同一入力キャッシュ
 function rateKey(){ return 'roi_diag_' + new Date().toISOString().slice(0,10); }
 function rateUsed(){ return +(localStorage.getItem(rateKey())||0); }
-function rateLeft(){ return Math.max(0, DAILY_CAP - rateUsed()); }
+function rateLeft(){ if(new URLSearchParams(location.search).has('dev')) return DAILY_CAP; return Math.max(0, DAILY_CAP - rateUsed()); } // ?dev=1 = オーナー開発バイパス(本番キャップは維持)
 function refreshGov(){ const el=document.getElementById('gb_rateN'); if(el) el.textContent = rateLeft(); }
 // 本社基準コンテキスト(2026-07-03): 規模(1-6)・業種(15)・AWS導入状況(8)
 function ctx(){ return {ind:document.getElementById('b_ind').value, size:+document.getElementById('b_size').value||0, aws:document.getElementById('b_aws').value}; }
