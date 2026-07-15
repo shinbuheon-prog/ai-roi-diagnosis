@@ -76,7 +76,7 @@
   .rprev .rp-tag{font-size:10px;font-weight:800;background:var(--mint-100);color:var(--mint-700);border-radius:9px;padding:1px 8px;margin-left:6px;vertical-align:1px}
   .rprev .rp-leak{font-size:12px;background:var(--goldL);border-left:3px solid var(--gold);border-radius:7px;padding:7px 10px;margin-bottom:8px}
   .rprev .rp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .rprev .rp-card{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:11px}
+  .rprev .rp-card{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:11px;text-align:center}
   .rprev .rp-card span{display:block;font-weight:700}
   .rprev .rp-card b{font-size:16px;color:var(--mint-700)}
   .rprev .rp-card b.lo{color:var(--warn)}
@@ -93,7 +93,7 @@
   .leak-hook.muted{background:#f4f6f6;border-color:var(--line);color:var(--sub);font-size:12px}
   .need-h{font-size:14px;font-weight:700;margin-top:14px}
   .need-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
-  .need-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px rgba(20,70,64,.05)}
+  .need-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px rgba(20,70,64,.05);text-align:center}
   .need-card .nc-h{font-size:13.5px;font-weight:700}
   .need-card .nc-d{font-size:11px;color:var(--sub);margin:2px 0 6px}
   .need-card .nc-score{font-size:22px;font-weight:800;color:var(--mint-700)}
@@ -348,7 +348,7 @@
         <div class="stat-card"><div class="num">49.7%</div><div class="lbl"><b>日本企業の生成AI活用はまだ半分</b>導入の有無より「うまく使えているか」が次の勝負どころです</div><div class="src" style="text-align:center;line-height:1.5;margin-top:8px"><b>総務省 R7白書</b> · 日本政府(総務省)情報通信白書の公式統計</div></div>
         <div class="stat-card"><div class="num">+26%</div><div class="lbl"><b>SW開発の生産性向上の余地</b>うまく使えばこれだけ — 問題はコスト対効果の証明です</div><div class="src" style="text-align:center;line-height:1.5;margin-top:8px"><b>Stanford AI Index 2026</b> · スタンフォード大学HAI研究所の年次AI指標レポート</div></div>
       </div>
-      <div style="font-size:13px;color:var(--ink);margin-bottom:10px;text-align:center">AIへの転換は後戻りしません。<b>ROIは導入(PoC)ではなく運用で決まります</b> — 導入はしたのに運用で止まる現場が多い。<b>コストを先に測る側が先行します。</b></div>
+      <div style="font-size:13px;color:var(--ink);margin-bottom:10px;text-align:center"><b>ROIは導入(PoC)ではなく運用で決まります</b> — コストを先に測る側が先行します。</div>
       <div class="stat-src-note">※ 各カード下部の出典の公開値を原文確認のうえ引用 — AI-Scanの実測ではありません。</div>
       <div class="go-strip">⏱ <b>30秒・無料・連絡先ゼロ</b> — 営業電話なしで、下の8問からすぐ確認できます ↓</div>
       <div class="intro-steps">
@@ -535,7 +535,7 @@ const DAILY_CAP = 5;          // 原則 H: 無料入口の日次呼び出し上�
 let lastKey = null;           // 原則 G: 同一入力キャッシュ
 function rateKey(){ return 'roi_diag_' + new Date().toISOString().slice(0,10); }
 function rateUsed(){ return +(localStorage.getItem(rateKey())||0); }
-function rateLeft(){ if(new URLSearchParams(location.search).has('dev')) return DAILY_CAP; return Math.max(0, DAILY_CAP - rateUsed()); } // ?dev=1 = オーナー開発バイパス(本番キャップは維持)
+function rateLeft(){ try{ if(new URLSearchParams(location.search).has('dev')) localStorage.setItem('roi_dev_bypass','1'); if(localStorage.getItem('roi_dev_bypass')==='1') return DAILY_CAP; }catch(e){} return Math.max(0, DAILY_CAP - rateUsed()); } // ?dev=1 一度訪問→localStorage固定(以降維持)。本番キャップは維持。解除=localStorage.removeItem('roi_dev_bypass')
 function refreshGov(){ const el=document.getElementById('gb_rateN'); if(el) el.textContent = rateLeft(); }
 // 本社基準コンテキスト(2026-07-03): 規模(1-6)・業種(15)・AWS導入状況(8)
 function ctx(){ return {ind:document.getElementById('b_ind').value, size:+document.getElementById('b_size').value||0, aws:document.getElementById('b_aws').value}; }
