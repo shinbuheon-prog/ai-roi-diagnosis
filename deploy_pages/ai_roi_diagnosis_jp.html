@@ -343,12 +343,12 @@
       </div>
       <div class="intro-hook">AIはもう使っている。では — <b>コストがどこに・いくら漏れているか</b>、見えていますか?</div>
       <div class="stat-cards s4">
-        <div class="stat-card"><div class="num">98%</div><div class="lbl"><b>ほぼすべての企業がAIコスト管理を課題に</b>使うのは簡単になったのに、管理はまだ誰もできていません</div><div class="src" style="text-align:left;line-height:1.4;margin-top:8px"><b>FinOps Foundation 2026</b> · クラウドコスト運用(FinOps)の国際標準化を担う非営利団体</div></div>
-        <div class="stat-card"><div class="num">$2.52T</div><div class="lbl"><b>2026 世界のAI支出 — 急増</b>支出が大きくなるほど、漏れる金額も大きくなります</div><div class="src" style="text-align:left;line-height:1.4;margin-top:8px"><b>Gartner 2026</b> · 世界最大手のITリサーチ・アドバイザリー企業</div></div>
-        <div class="stat-card"><div class="num">49.7%</div><div class="lbl"><b>日本企業の生成AI活用はまだ半分</b>導入の有無より「うまく使えているか」が次の勝負どころです</div><div class="src" style="text-align:left;line-height:1.4;margin-top:8px"><b>総務省 R7白書</b> · 日本政府(総務省)情報通信白書の公式統計</div></div>
-        <div class="stat-card"><div class="num">+26%</div><div class="lbl"><b>SW開発の生産性向上の余地</b>うまく使えばこれだけ — 問題はコスト対効果の証明です</div><div class="src" style="text-align:left;line-height:1.4;margin-top:8px"><b>Stanford AI Index 2026</b> · スタンフォード大学HAI研究所の年次AI指標レポート</div></div>
+        <div class="stat-card"><div class="num">98%</div><div class="lbl"><b>ほぼすべての企業がAIコスト管理を課題に</b>使うのは簡単になったのに、管理はまだ誰もできていません</div><div class="src" style="text-align:center;line-height:1.5;margin-top:8px"><b>FinOps Foundation 2026</b> · クラウドコスト運用(FinOps)の国際標準化を担う非営利団体</div></div>
+        <div class="stat-card"><div class="num">$2.52T</div><div class="lbl"><b>2026 世界のAI支出 — 急増</b>支出が大きくなるほど、漏れる金額も大きくなります</div><div class="src" style="text-align:center;line-height:1.5;margin-top:8px"><b>Gartner 2026</b> · 世界最大手のITリサーチ・アドバイザリー企業</div></div>
+        <div class="stat-card"><div class="num">49.7%</div><div class="lbl"><b>日本企業の生成AI活用はまだ半分</b>導入の有無より「うまく使えているか」が次の勝負どころです</div><div class="src" style="text-align:center;line-height:1.5;margin-top:8px"><b>総務省 R7白書</b> · 日本政府(総務省)情報通信白書の公式統計</div></div>
+        <div class="stat-card"><div class="num">+26%</div><div class="lbl"><b>SW開発の生産性向上の余地</b>うまく使えばこれだけ — 問題はコスト対効果の証明です</div><div class="src" style="text-align:center;line-height:1.5;margin-top:8px"><b>Stanford AI Index 2026</b> · スタンフォード大学HAI研究所の年次AI指標レポート</div></div>
       </div>
-      <div style="font-size:13px;color:var(--ink);margin-bottom:10px;text-align:center">AIへの転換は後戻りしません。<b>ROIは導入(PoC)ではなく運用で決まります</b> — 導入はしたのに運用で止まる現場が多い。<b>先に測る側が速い。</b></div>
+      <div style="font-size:13px;color:var(--ink);margin-bottom:10px;text-align:center">AIへの転換は後戻りしません。<b>ROIは導入(PoC)ではなく運用で決まります</b> — 導入はしたのに運用で止まる現場が多い。<b>コストを先に測る側が先行します。</b></div>
       <div class="stat-src-note">※ 各カード下部の出典の公開値を原文確認のうえ引用 — AI-Scanの実測ではありません。</div>
       <div class="go-strip">⏱ <b>30秒・無料・連絡先ゼロ</b> — 営業電話なしで、下の8問からすぐ確認できます ↓</div>
       <div class="intro-steps">
@@ -389,8 +389,8 @@
       </div>
       <div class="bant-note">※ 規模・業種・<b>AWS導入状況</b>(本社基準)をもとに、<b>ご相談が有益な段階の企業のみ専門チームへおつなぎ</b>し、それ以外には改善情報のみ提供します(無差別な営業連絡を遮断)。自己回答ベース(デモ)。</div>
     </div>
-    <div class="bar">
-      <button class="btn-go" onclick="diagnose()">ROIを診断する →</button>
+    <div class="bar" style="justify-content:center;margin-top:22px">
+      <button class="btn-go" onclick="diagnose()" style="min-width:260px;font-size:15px;padding:13px 28px">ROIを診断する →</button>
     </div>
   </section>
 
@@ -490,7 +490,11 @@
   </section>
 
   <footer>
-    8原則 = AIコストガバナンス A〜H(正式名称は上部「8原則を自ら適用しています」の折りたたみを参照)。無料入口は軽量デフォルト・キャッシュ(原則 G)・日次上限(原則 H)・真性ゲート(SQL)をクライアントで試演 — コスト漏れ・無差別ハンドオフを遮断。診断精度・ROI推定値・需要はデモサンプル(📐)、実診断(Tier-1)は<b>8原則の各軸(A〜H)専門AIエージェント8チーム + クロスベンダー(Codex)検証</b>で行う<b>設計</b>です(ゲート通過後に順次提供・現デモはTier-0ルールベース)。本診断は意思決定の補助(推定値)です — 実行前に実際の請求書・利用ログでの検証、高リスクの意思決定には人間によるレビューを推奨します。 — 2026-06-29 PoC v1.1(社内用)
+    <div style="margin-bottom:5px"><b>8原則</b> = AIコストガバナンス A〜H(正式名称は上部「8原則を自ら適用しています」の折りたたみを参照)。</div>
+    <div style="margin-bottom:5px"><b>無料入口のドッグフーディング</b>: 軽量デフォルト・キャッシュ(G)・日次上限(H)・真性ゲート(SQL)を試演 — コスト漏れ・無差別ハンドオフを自ら遮断。</div>
+    <div style="margin-bottom:5px"><b>現デモ = Tier-0 ルールベースのサンプル</b>(精度・ROI・需要は 📐 推定)。実診断(Tier-1) = 8原則 A〜H 専門AI 8チーム + クロスベンダー(Codex)検証の<b>設計</b>(ゲート通過後に順次提供)。</div>
+    <div style="margin-bottom:5px">本診断は<b>意思決定の補助(推定値)</b> — 実行前に実際の請求書・利用ログで検証、高リスクの意思決定は人間レビューを推奨。</div>
+    <div style="opacity:.6">2026-06-29 PoC v1.1(社内用)</div>
   </footer>
 </div>
 
