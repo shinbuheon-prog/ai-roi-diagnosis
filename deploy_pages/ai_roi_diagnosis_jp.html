@@ -104,10 +104,6 @@
   .need-card .nc-verdict{font-size:12px;margin:2px 0 6px}
   .need-card .nc-act{font-size:11px;color:var(--sub);line-height:1.5;border-top:1px dotted var(--line);padding-top:6px}
   .need-more{font-size:12px;color:var(--sub);margin-top:8px}
-  /* 標本進行ゲージ(結果画面専用・入口では非表示 — 標本少の逆効果防止・2026-07-11): 定数=発行時に手動更新 */
-  .bf-gauge{height:7px;background:#eef2f1;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:6px 0 3px;max-width:340px}
-  .bf-gfill{height:100%;background:var(--mint-500);border-radius:6px}
-  .bf-gtxt{font-size:10.5px;color:var(--mint-700);font-weight:600}
   .mb-part{background:var(--mint-50);border-radius:8px;padding:9px 12px;margin-top:8px;font-size:11.5px;color:var(--sub);line-height:1.55}
   .stat-src-note{font-size:10px;color:var(--sub);margin:-8px 0 12px;text-align:right}
   @media(max-width:560px){.need-cards{grid-template-columns:1fr}}
@@ -411,6 +407,7 @@
 
     <div class="no-print" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
       <button type="button" class="bf-ghost" onclick="window.print()">🖨 結果レポートを保存・印刷(PDF) — 社内共有用</button>
+      <button type="button" class="bf-ghost" onclick="shareResult(this)">🔗 同僚にこの診断を共有(リンクコピー)</button>
       <span style="font-size:11px;color:var(--sub)">ブラウザの印刷で「PDFに保存」を選択 — 診断画面は除き、結果だけが入ります。</span>
     </div>
 
@@ -476,7 +473,7 @@
     </div>
 
     <div class="print-only" style="margin-top:14px;border-top:1.5px solid var(--mint-700);padding-top:8px;font-size:11px;line-height:1.6">
-      本レポートは<b>AI-Scan 30秒セルフ診断</b>の結果です(自己回答ベース・実測ではありません・連絡先非収集・📐は仮説表記)。<b>次のステップ</b>: ①深掘り分析のご相談 — <b>classmethod.jp/inquiry</b>(「AI-Scan希望」と記入) ②本PDFを担当者に共有。再診断・業種インサイト: <b>ai-scan-402.pages.dev/ai_roi_diagnosis_jp</b> · Classmethod(classmethod.jp)
+      本レポートは<b>AI-Scan 30秒セルフ診断</b>の結果です(自己回答ベース・実測ではありません・連絡先非収集・📐は仮説表記)。<b>次のステップ</b>: ①深掘り分析のご相談 — <b>classmethod.jp/inquiry</b>(「AI-Scan希望」と記入) ②本PDFを担当者に共有。再診断・業種インサイト: <b>ai-scan-402.pages.dev/ai_roi_diagnosis_jp?src=pdf</b> · Classmethod(classmethod.jp)
     </div>
     <div class="nurture" style="margin-top:14px;background:var(--mint-700);color:#fff;border-radius:12px;padding:15px 17px">
       <div style="font-size:14px;font-weight:700;color:var(--gold)">🤝 次のステップ — 改善をクラスメソッドコリアと</div>
@@ -538,6 +535,8 @@ function rateKey(){ return 'roi_diag_' + new Date().toISOString().slice(0,10); }
 function rateUsed(){ return +(localStorage.getItem(rateKey())||0); }
 function rateLeft(){ try{ if(new URLSearchParams(location.search).has('dev')) localStorage.setItem('roi_dev_bypass','1'); if(localStorage.getItem('roi_dev_bypass')==='1') return DAILY_CAP; }catch(e){} return Math.max(0, DAILY_CAP - rateUsed()); } // ?dev=1 一度訪問→localStorage固定(以降維持)。本番キャップは維持。解除=localStorage.removeItem('roi_dev_bypass')
 function refreshGov(){ const el=document.getElementById('gb_rateN'); if(el) el.textContent = rateLeft(); }
+// 結果画面の共有(自己増殖ループ・スコア非含有・流入元タグ ?src=result — 2026-07-15)
+function shareResult(b){const url=location.origin+location.pathname+'?src=result';(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='コピー済 ✓ — 同僚が開くと新しい診断で開始';setTimeout(()=>{b.textContent='🔗 同僚にこの診断を共有(リンクコピー)';},2000);}).catch(()=>{prompt('以下のURLをコピーして同僚にお渡しください',url);});}
 // 本社基準コンテキスト(2026-07-03): 規模(1-6)・業種(15)・AWS導入状況(8)
 function ctx(){ return {ind:document.getElementById('b_ind').value, size:+document.getElementById('b_size').value||0, aws:document.getElementById('b_aws').value}; }
 const AWS_HOT=['direct','agent','m3','m6'];
@@ -790,7 +789,7 @@ function diagnose(){
       +'<tr><td '+tdL+'>8原則 総合</td><td '+tdR+'><b>'+grade+'</b> · '+pct+'点/100 <span style="color:var(--sub);font-size:11px">('+desc+')</span></td></tr>'
       +'<tr><td '+tdL+'>最弱軸 · 最初の着手</td><td '+tdR+'><b>'+(LENS_PLAIN[w0.a.k]||w0.a.name)+'</b> '+w0.s+'/5 — '+PLAIN[w0.a.k].act+'</td></tr>'
       +(leakLine?'<tr><td '+tdL+'>年間 漏れ余地</td><td '+tdR+'>'+leakLine+'</td></tr>':'')
-      +'<tr><td '+tdL+'>業種内ポジション</td><td '+tdR+'>サンプル蓄積中 — 同業種・規模5件+の集計後に提供 <span style="color:var(--sub);font-size:11px">(k-匿名・再診断時に反映)</span></td></tr>'
+      +'<tr><td '+tdL+'>業種内ポジション</td><td '+tdR+'>サンプル蓄積中 — 同業種・規模5件+到達時に<b>このページへ自動表示</b> <span style="color:var(--sub);font-size:11px">(k-匿名・別途通知なし[連絡先0]・再診断時に反映)</span></td></tr>'
       +'</table>'
       +'<div style="font-size:11px;color:var(--sub)">② 8原則レーダー · ③ 市場比較 · ④ 今やること Top3 — 下のレポートで ↓</div>';
   }
@@ -934,7 +933,7 @@ const BF_MAP = {
       '<div class="bc-sub">この業種でよく語られる点検ポイント — 各チェックは上のレンズと1:1対応。社内回覧用にコピーできます。</div>'+
       tkRows.map(r=>`<div class="bc-row"><span>☐ ${r.q}</span><span class="bf-tag">${r.lens}</span></div>`).join('');
     document.getElementById('tk_copy').onclick=function(){
-      const txt='[AIコスト点検チェック — '+sel.options[sel.selectedIndex].text+']\n'+tkRows.map(r=>'☐ '+r.q+'  (レンズ: '+r.lens+')').join('\n')+'\n(30秒セルフ診断: '+location.origin+location.pathname+'?ind='+sel.value+')';
+      const txt='[AIコスト点検チェック — '+sel.options[sel.selectedIndex].text+']\n'+tkRows.map(r=>'☐ '+r.q+'  (レンズ: '+r.lens+')').join('\n')+'\n(30秒セルフ診断: '+location.origin+location.pathname+'?ind='+sel.value+'&src=checklist)';
       const b=this;
       (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent='コピーしました ✓';setTimeout(()=>b.textContent='コピー',1600);}).catch(()=>{prompt('以下の内容をコピーしてください',txt);});
     };
@@ -949,7 +948,7 @@ const BF_MAP = {
   // 共有ディープリンク: ネットワーキングで「御社の業種リンク」をそのまま渡せる拡散ループ
   document.getElementById('bf_share').addEventListener('click',function(){
     const v=new URLSearchParams(location.search).get('v');
-    const url=location.origin+location.pathname+'?ind='+sel.value+(v?'&v='+encodeURIComponent(v):'');
+    const url=location.origin+location.pathname+'?ind='+sel.value+'&src=share'+(v?'&v='+encodeURIComponent(v):'');
     const b=this;
     (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='コピーしました ✓';setTimeout(()=>b.textContent='🔗 この業種ベンチマークを共有',1600);}).catch(()=>{prompt('このURLをコピーしてください',url);});
   });
