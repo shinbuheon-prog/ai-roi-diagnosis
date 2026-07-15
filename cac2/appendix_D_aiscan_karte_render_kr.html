@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI-Scan 個社別 비용 거버넌스 카르테 (詳細·샘플 렌더)</title>
+<style>
+  :root{
+    --mint-700:#0c7b6e;--mint-600:#138a7c;--mint-500:#16a394;--mint-300:#7fd3c7;--mint-100:#d6efea;--mint-50:#e8f7f4;
+    --blue-700:#1d4e89;--blue-500:#2f6db3;--blue-100:#dbe7f5;--blue-50:#eef4fb;
+    --amber:#d97706;--amberL:#fef3e2;--red:#e11d48;--redL:#fde8ee;--green:#16a394;--greenL:#e5f6ec;
+    --ink:#1d2b2a;--sub:#5a6b69;--line:#d8e6e3;--bg:#f4faf9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+  /* 표지 */
+  .cover{background:linear-gradient(135deg,var(--mint-700),var(--blue-700));color:#fff;border-radius:0 0 16px 16px;padding:34px 30px 28px;margin-bottom:22px}
+  .cover .kicker{font-size:12px;letter-spacing:.1em;opacity:.85;font-weight:700}
+  .cover h1{font-size:26px;margin:8px 0 14px;line-height:1.25}
+  .cover .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 18px;font-size:12.5px}
+  .cover .meta b{opacity:.8;font-weight:600;display:block;font-size:11px}
+  .cover .conf{margin-top:14px;font-size:11px;background:rgba(255,255,255,.15);display:inline-block;padding:3px 10px;border-radius:6px}
+  /* 섹션 */
+  section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px;box-shadow:0 1px 3px rgba(20,70,64,.05);page-break-inside:avoid}
+  h2{font-size:15px;color:var(--mint-700);display:flex;align-items:center;gap:9px;margin-bottom:12px;border-bottom:2px solid var(--mint-100);padding-bottom:8px}
+  h2 .no{background:var(--mint-600);color:#fff;font-size:12px;border-radius:6px;padding:2px 9px;font-weight:800}
+  h2 .en{margin-left:auto;font-size:10.5px;color:var(--sub);font-weight:400;letter-spacing:.05em}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--mint-50);color:var(--mint-700);font-size:12px}
+  .kv td:first-child{background:#faf6ea;font-weight:700;width:34%}
+  .big{font-size:22px;font-weight:800;color:var(--blue-700)}
+  /* 레이더 */
+  .radar-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .legend{font-size:12px;color:var(--sub);line-height:1.9}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  /* 벤치 바 */
+  .bar{background:#eef4fb;border:1px solid var(--blue-100);border-radius:8px;height:26px;position:relative;margin:8px 0}
+  .bar .fill{position:absolute;top:0;left:0;height:100%;background:linear-gradient(90deg,var(--blue-500),var(--blue-700));border-radius:8px 0 0 8px}
+  .bar .me{position:absolute;top:-2px;font-size:11px;font-weight:800;color:#fff;padding:4px 6px}
+  /* 처방 */
+  .rx td:first-child{font-weight:700;color:var(--red);width:16%}
+  .off{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+  .off .c{border:1px solid var(--blue-100);border-top:4px solid var(--blue-500);border-radius:10px;padding:12px 13px;font-size:12px}
+  .off .c b{color:var(--blue-700)}
+  .road{display:flex;gap:8px;flex-wrap:wrap}
+  .road .seg{flex:1;min-width:150px;background:var(--mint-50);border:1px solid var(--mint-300);border-radius:9px;padding:10px 12px;font-size:12px}
+  .road .seg b{color:var(--mint-700);display:block;margin-bottom:3px}
+  .ph{color:var(--amber);font-weight:700}
+  .honest{background:var(--amberL);border:1px solid #f4d9a8;border-radius:10px;padding:12px 15px;font-size:12px;color:#7a5310}
+  .badge{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 9px;margin-right:6px}
+  .bNew{background:var(--greenL);color:var(--mint-700);border:1px solid var(--mint-300)}
+  .bTier{background:var(--blue-50);color:var(--blue-700);border:1px solid var(--blue-100)}
+  footer{font-size:10.5px;color:var(--sub);text-align:center;margin-top:18px;line-height:1.7}
+  @media print{ body{background:#fff} section{box-shadow:none} }
+</style>
+</head>
+<body>
+
+  <div class="cover">
+    <div class="kicker">AI-SCAN · 個社別 詳細 카르테 (Report C 계열)</div>
+    <h1>AI 비용·운영 거버넌스 카르테<br><span style="font-size:16px;font-weight:400;opacity:.9">8원칙(A~H) 詳細 진단 · 처방 · 로드맵</span></h1>
+    <div class="meta">
+      <div><b>제출 대상</b>[고객사명] 様</div>
+      <div><b>작성</b>[운영사·컨설턴트]</div>
+      <div><b>진단 기준</b>[YYYY-MM-DD] · 자가응답+[지출 연동 시 실측]</div>
+      <div><b>티어</b>詳細(유료·컨설턴트 검수 전달)</div>
+    </div>
+    <div class="conf">대외비 · 수신자 내부 검토 한정</div>
+  </div>
+
+  <div style="margin:0 2px 16px">
+    <span class="badge bNew">샘플 렌더(플레이스홀더)</span>
+    <span class="badge bTier">詳細=C부문 산출물 · 速報 무료판=B</span>
+    <span style="font-size:11.5px;color:var(--sub)">※ 값은 📐 자가응답 샘플이며 실측 아님 · 특정 고객 데이터 미포함</span>
+  </div>
+
+  <section>
+    <h2><span class="no">01</span> EXECUTIVE SUMMARY <span class="en">현재지 6지표 카르테</span></h2>
+    <table class="kv">
+      <tr><td>8원칙 종합</td><td><span class="big">📐 105</span> /140 · <b>ROI 우수 대(Lv.4-5)</b> — 단위경제 통제 중, 미세 누수 점검 단계</td></tr>
+      <tr><td>업종 내 위치</td><td>📐 상위권 <span class="ph">(표본 5건+ 집계 후 확정·k-익명)</span></td></tr>
+      <tr><td>최약축 · 첫 착수</td><td><b>C 우선순위</b> 3.5/5 — 가장 비싼 업무 1개부터 최적화</td></tr>
+      <tr><td>연간 누수 여지</td><td>📐 약 [원화 / N만엔] 범위 <span class="ph">(월 지출 밴드×점수대 가설·실측 아님)</span></td></tr>
+      <tr><td>강축</td><td>A 비용 가시화 · E 경량 기본 (업종 선두 집단)</td></tr>
+      <tr><td>다음 24개월 주제</td><td>약축 계측 → 게이트·재가격화 → 데이터 복리 재진단</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">02</span> 8원칙 레이더 <span class="en">강/약 가시화</span></h2>
+    <div class="radar-wrap">
+      <svg width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="8원칙 레이더(샘플)">
+        <g fill="none" stroke="#d8e6e3">
+          <polygon points="120,20 191,49 220,120 191,191 120,220 49,191 20,120 49,49"/>
+          <polygon points="120,45 174,66 195,120 174,174 120,195 66,174 45,120 66,66"/>
+          <polygon points="120,70 157,83 170,120 157,157 120,170 83,157 70,120 83,83"/>
+        </g>
+        <!-- 샘플 값 폴리곤(강 mint) -->
+        <polygon points="120,28 180,60 205,120 165,175 120,150 70,180 40,120 70,70"
+          fill="rgba(22,163,148,.16)" stroke="#16a394" stroke-width="2"/>
+        <g font-size="9" fill="#5a6b69" font-family="sans-serif">
+          <text x="116" y="15">A</text><text x="196" y="48">B</text><text x="224" y="123">C</text><text x="196" y="196">D</text>
+          <text x="116" y="235">E</text><text x="34" y="196">F</text><text x="6" y="123">G</text><text x="34" y="48">H</text>
+        </g>
+      </svg>
+      <div class="legend">
+        <div><span class="dot" style="background:#16a394"></span>강(≥4): A 비용가시화 · E 경량기본</div>
+        <div><span class="dot" style="background:#d97706"></span>중(3): D 모델비교 · G 모델교체</div>
+        <div><span class="dot" style="background:#e11d48"></span>약(≤2): <b>C 우선순위</b> · H 회사규칙 — <b>빨간 축부터</b></div>
+        <div style="font-size:11px;margin-top:6px;color:#8a8">※ 레이더는 샘플 값(📐). 실판은 진단 응답으로 산출.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">03</span> 업종 벤치 포지션 <span class="en">Industry Position</span></h2>
+    <div class="bar"><div class="fill" style="width:75%"></div><span class="me" style="left:71%">📐 우리</span></div>
+    <div style="font-size:12px;color:var(--sub)">[업종] 안에서 📐 상위권. 업종 평균 대비 A·E 강, C·H 약. <span class="ph">(실회답 익명 벤치는 5건+ 집계 후 공개·출처: 공개 리서치 + 자체 표본·N&lt;5 마스킹)</span></div>
+  </section>
+
+  <section>
+    <h2><span class="no">04</span> 비용 누수 지점 <span class="en">본 진단의 핵심 관점</span></h2>
+    <table>
+      <tr><th>약축</th><th>누수 경로</th></tr>
+      <tr><td><b>C 우선순위</b></td><td>비싼 업무 미특정 → 저효과 업무에 과지출</td></tr>
+      <tr><td><b>H 회사규칙</b></td><td>중앙 게이트 부재 → 부서별 중복 지출·감사 불가</td></tr>
+      <tr><td>B 건당비용</td><td>성공 1건당 원가 미계측 → 과금 모델 방치</td></tr>
+    </table>
+    <p style="font-size:11.5px;color:var(--sub);margin-top:8px">📐 절감 잠재는 가설(실측 전). 실제 청구서·사용 로그 기준 확정은 실측 진단에서.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">05</span> 처방 <span class="en">약축별 개선 액션 · Recommended Measures</span></h2>
+    <table class="rx">
+      <tr><th style="width:16%">약축</th><th>개선 액션</th><th style="width:22%">기대 효과(📐)</th></tr>
+      <tr><td>C</td><td>가장 비싼 업무 1개 선정 → 그 업무부터 모델·프롬프트 최적화</td><td>집중 절감 체감</td></tr>
+      <tr><td>H</td><td>단일 게이트웨이 도입 → 사용·비용 중앙 통제·감사</td><td>중복지출·거버넌스</td></tr>
+      <tr><td>B</td><td>성공 단위 정의 → 건당 원가 계측 대시보드</td><td>투자 판단 가능</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">06</span> OFFERING <span class="en">수익 3층 연결 · 진단=트리거, 유료화는 실행에서</span></h2>
+    <div class="off">
+      <div class="c"><b>L1 크로스셀</b><br>약축 처방을 본업 서비스로 연결(도입·구축·교육).</div>
+      <div class="c"><b>L2 프로젝트</b><br>게이트·라우팅·계측 구축. 견적 📐 [원화/N만엔·대략].</div>
+      <div class="c"><b>L3 실행대행/IS</b><br>정기 계측·재가격화 운영(recurring).</div>
+    </div>
+    <p style="font-size:11.5px;color:var(--sub);margin-top:8px">※ 진단 자체는 무료(직접 유료화 아님). 위 실행 단계에서 수익.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">07</span> QUICK START · 24개월 로드맵 <span class="en">연차 카르테</span></h2>
+    <div class="road">
+      <div class="seg"><b>0~3개월</b>약축(C·H) 계측 셋업 · 기본값 점검</div>
+      <div class="seg"><b>3~6개월</b>예외 라우팅 · 중앙 게이트 파일럿</div>
+      <div class="seg"><b>6~12개월</b>재가격화 · 부서 확산</div>
+      <div class="seg"><b>12~24개월</b>데이터 복리 · 재진단 band 상향</div>
+    </div>
+    <p style="font-size:11.5px;color:var(--sub);margin-top:8px">연차 재진단으로 band 추이 정량 추적(올해가 베이스라인).</p>
+  </section>
+
+  <section>
+    <div class="honest">
+      <b>정직성 · 마스킹 경계</b><br>
+      ① 값은 📐 <b>자가응답 샘플</b>(지출 연동 시 실측 승격) — 「달성」 단정 금지.<br>
+      ② 「업종 내 위치」는 <b>실측 랭킹 없음</b>(표본 N&lt;5·k-익명) → 집계 후 제공.<br>
+      ③ 자사 AIXC 활용성숙도 진단과 <b>상보</b>(비용축 ↔ 활용축)이며 AIXC 고유 지표 미복제·자체 8원칙.<br>
+      ④ 특정 고객 데이터·실명 미포함(양식 샘플). 실전달본은 마스킹·브랜드 노출 게이트 후 확정.
+    </div>
+  </section>
+
+  <footer>
+    AI-Scan 個社別 詳細 카르테 · 샘플 렌더 v0.1 · 2026-07-15 · 자사 리포트 계열 서식 구조 차용(지표·내용 미복제) · noindex.<br>
+    詳細 카르테=C부문 산출물(컨설턴트 전달) / 무료 다운로드 速報=B부문(셀프서브). 문의: [운영사·연락].
+  </footer>
+
+</body>
+</html>
