@@ -49,6 +49,14 @@
   .stage .row{font-size:11.5px;color:var(--muted);line-height:1.55;margin-bottom:6px}
   .stage .row b{color:var(--ink)}
   .stage code,.kv code,.layer code,.principle code{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:11px;background:#efe9dc;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#3a3a3a}
+  /* 復元: .principle ダークボックス陰影 (ko版と同一・言語切替時に消えないよう補完 2026-07-15) */
+  .principle{background:var(--dark);color:#e9e4d8;border-radius:12px;padding:20px 22px}
+  .principle h2{color:#fff}
+  .principle .ey{color:var(--accent)}
+  .principle .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+  .principle .b{font-size:12.5px;line-height:1.6}
+  .principle .b b{color:var(--accent)}
+  .principle code{background:#23262b;border-color:#33373d;color:#cfe58f}
   /* reproducibility grid */
   .repro{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
   .kv{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
