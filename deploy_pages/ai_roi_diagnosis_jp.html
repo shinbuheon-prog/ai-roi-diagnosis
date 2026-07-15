@@ -50,9 +50,11 @@
   .cmp .dn{color:var(--warn);font-weight:700}
   .print-only{display:none}
   @media print{
-    #survey,.dogfold,.no-print,.nurture,#deepCta,.bar,.cmp{display:none!important}
+    /* P0(2026-07-15): 進入マーケティングヒーロー(header.top)・漏れ重複ボックス(#leakHook)を印刷非表示 */
+    #survey,.dogfold,.no-print,.nurture,#deepCta,.bar,.cmp,header.top,#leakHook{display:none!important}
     body{background:#fff;padding:10px}
     .score-hero,.mbench,.walls,.leak,.improve,.need-card,.leak-hook,.roi-note{box-shadow:none!important}
+    .ankete-cta,.need-card,.print-only{page-break-inside:avoid}
     .print-only{display:block!important}
   }
   .diff-badges{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
