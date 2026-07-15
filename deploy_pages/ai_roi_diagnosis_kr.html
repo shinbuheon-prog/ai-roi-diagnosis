@@ -583,6 +583,8 @@ const AXES = [
 let answers = new Array(8).fill(null);
 
 // === 무료 입구 비용 거버넌스 (도그푸딩: 8원칙 D·E·F·G·H 자기적용) ===
+// 채널 계측(체험형 퍼널·전 채널 수렴): 유입원 태그 ?src= 캡처 — 화이트리스트(임의 문자열 차단)·세션 고정(랜딩→진단 유지)·PII 아님(채널명만·2026-07-15)
+const SRC=(function(){try{const w=['slide','share','pdf','result','checklist','mail','webinar','community','signature'];const q=new URLSearchParams(location.search).get('src');if(q&&w.indexOf(q)>-1){sessionStorage.setItem('roi_src',q);}return sessionStorage.getItem('roi_src')||'direct';}catch(e){return 'direct';}})();
 const DAILY_CAP = 5;          // 원칙 H: 무료 입구 일일 호출 캡(남용·비용 누수 차단)
 let lastKey = null;           // 원칙 G: 동일 입력 캐시
 function rateKey(){ return 'roi_diag_' + new Date().toISOString().slice(0,10); }
@@ -625,7 +627,7 @@ function recordDiagnosis(pct, code){
   const v=sqlVerdict();
   const q=new URLSearchParams(location.search);
   const lp=q.get('v')||''; const pilot=hashPilot((q.get('pilot')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,16)); // sanitize→해시(영문 기업명도 불투명화·PII 차단)
-  const p={id:(code||uid()), industry:c.ind||'', size_band:c.size, aws_status:c.aws||'',
+  const p={id:(code||uid()), src:SRC, industry:c.ind||'', size_band:c.size, aws_status:c.aws||'',
     axis_A:answers[0],axis_B:answers[1],axis_C:answers[2],axis_D:answers[3],axis_E:answers[4],axis_F:answers[5],axis_G:answers[6],axis_H:answers[7],
     total_pct:pct, sql_flag:v.tier, lp_variant:lp, pilot_id:pilot};
   try{ const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]'); L.push(p); localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200))); }catch(e){}
