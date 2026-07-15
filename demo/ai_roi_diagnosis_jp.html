@@ -391,7 +391,6 @@
     </div>
     <div class="bar">
       <button class="btn-go" onclick="diagnose()">ROIを診断する →</button>
-      <button class="btn-ghost" onclick="loadDogfood()">例:「自社ケース」で記入</button>
     </div>
   </section>
 
@@ -686,7 +685,7 @@ function diagnose(){
   // 印刷(PDF)1枚 社内共有用: 8項目スコア + 業種の活用パターンを印刷専用に合成(画面の折りたたみ・入口ベンチは印刷対象外)
   const paEl=document.getElementById('printAxes');
   if(paEl){
-    paEl.innerHTML='<div style="font-size:12.5px;font-weight:800;margin-bottom:5px">📊 8項目スコア — 詳細データ</div>'+
+    paEl.innerHTML='<div style="font-size:12.5px;font-weight:800;margin-bottom:5px">② 8原則スコア — 詳細データ</div>'+
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 16px">'+AXES.map((a,i)=>
         `<div style="font-size:10px;line-height:1.45;display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #ddd;padding:3px 0"><span><b>${a.k}. ${LENS_PLAIN[a.k]||a.name}</b> — ${a.d}</span><b style="white-space:nowrap">${answers[i]}/5</b></div>`).join('')+'</div>';
   }
@@ -981,6 +980,8 @@ const BF_MAP = {
   if(dl&&BF_MAP[dl]){ sel.value=dl; sel.dispatchEvent(new Event('change')); }
 })();
 ['b_ind','b_size','b_aws'].forEach(id=>document.getElementById(id).addEventListener('change',saveDraft));
+// 印刷時に8チーム・アーキテクチャを展開 — 社内共有・伝達の価値↑(2026-07-15)
+window.addEventListener('beforeprint',function(){var a=document.querySelector('details.arch');if(a)a.setAttribute('open','');});
 </script>
 </body>
 </html>
