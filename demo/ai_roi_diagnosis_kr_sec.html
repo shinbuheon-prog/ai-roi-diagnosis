@@ -52,9 +52,11 @@
   .cmp .dn{color:var(--warn);font-weight:700}
   .print-only{display:none}
   @media print{
-    #survey,.dogfold,.no-print,.nurture,#deepCta,.bar,.cmp{display:none!important}
+    /* P0(2026-07-15): 진입 마케팅 히어로(header.top)·누수 중복 박스(#leakHook) 인쇄 숨김 */
+    #survey,.dogfold,.no-print,.nurture,#deepCta,.bar,.cmp,header.top,#leakHook{display:none!important}
     body{background:#fff;padding:10px}
     .score-hero,.mbench,.walls,.leak,.improve,.need-card,.leak-hook,.roi-note{box-shadow:none!important}
+    .ankete-cta,.need-card,.print-only{page-break-inside:avoid}
     .print-only{display:block!important}
   }
   .diff-badges{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
