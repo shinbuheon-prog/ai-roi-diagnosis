@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>AI-Scan — AI 운영 ROI 진단(8원칙)</title>
+<title>AI-Scan — AI 운영 ROI 진단(8원칙) · 보안 확장판(콜라보 데모·샘플)</title>
 <style>
   :root{
     --mint-700:#0c7b6e; --mint-600:#138a7c; --mint-500:#16a394; --mint-300:#7fd3c7; --mint-100:#d6efea; --mint-50:#e8f7f4;
@@ -379,6 +379,33 @@
 
     <h2><span class="n">Q</span> AI 활용 현황 진단 (8문항)</h2>
     <div id="questions"></div>
+    <div class="bant" id="secblock" style="border-color:#b88d00;background:#fffdf5">
+      <div class="bant-h" style="color:#8a6d0e">🛡 AI 보안 확장 3문항 (선택) — AI 보안 전문 파트너 연동 예정 · 샘플</div>
+      <div class="bant-grid" style="grid-template-columns:1fr">
+        <label>S1. 외부에 공개된 AI 서비스(챗봇·API 등)가 있습니까?
+          <span style="display:flex;gap:14px;margin-top:4px;font-weight:400">
+            <label style="display:flex;gap:4px;align-items:center"><input type="radio" name="s1" value="y">있음</label>
+            <label style="display:flex;gap:4px;align-items:center"><input type="radio" name="s1" value="n">없음</label>
+            <label style="display:flex;gap:4px;align-items:center"><input type="radio" name="s1" value="u">모름</label>
+          </span>
+        </label>
+        <label>S2. AI가 고객 정보·사내 기밀 데이터와 연동되어 있습니까?
+          <span style="display:flex;gap:14px;margin-top:4px;font-weight:400">
+            <label style="display:flex;gap:4px;align-items:center"><input type="radio" name="s2" value="y">있음</label>
+            <label style="display:flex;gap:4px;align-items:center"><input type="radio" name="s2" value="n">없음</label>
+            <label style="display:flex;gap:4px;align-items:center"><input type="radio" name="s2" value="u">모름</label>
+          </span>
+        </label>
+        <label>S3. AI 입출력에 가드레일(차단·마스킹·감사 기록)이 있습니까?
+          <span style="display:flex;gap:14px;margin-top:4px;font-weight:400">
+            <label style="display:flex;gap:4px;align-items:center"><input type="radio" name="s3" value="y">있음</label>
+            <label style="display:flex;gap:4px;align-items:center"><input type="radio" name="s3" value="n">없음</label>
+            <label style="display:flex;gap:4px;align-items:center"><input type="radio" name="s3" value="u">모름</label>
+          </span>
+        </label>
+      </div>
+      <div class="bant-note">※ 비채점·익명 — 이 3문항은 점수·적재에 포함되지 않고 <b>이 페이지 안에서만</b> 취약점 진단 안내에 사용됩니다. 취약점 진단 기능은 <b>AI 보안 전문 파트너와 연동 예정(협업 논의 중)</b>이며 현재는 샘플 표시입니다.</div>
+    </div>
     <div class="bant" id="bant">
       <div class="bant-h">📋 기업 컨텍스트 — 본사 기준(규모·업종·AWS 도입상황)·진성 게이트용·선택</div>
       <div class="bant-grid">
@@ -425,7 +452,7 @@
 
     <div class="need-h">🔎 관심사별로 보면 — 우리 회사 상태</div>
     <div class="need-cards" id="needCards"></div>
-    <div class="need-more">📚 업종별 활용 패턴 — 업종 풀 리포트 샘플(IT·일본어): <a href="bench_report_IT_jp.html" style="color:var(--mint-700);font-weight:600">보기 →</a></div>
+    <div class="need-more">📚 업종별 활용 패턴 — 업종 풀 리포트 샘플은 아래 <b>「🖨 결과 1장 저장·인쇄(PDF)」</b>에 <b>사내 공유용</b>으로 함께 담깁니다(별도 화면 이동 없이 1장에).</div>
 
     <details class="dogfold" open style="margin-top:14px">
       <summary>② 8원칙 레이더 — 상세 데이터(8개 항목) <span style="font-weight:400">(🟢 강 4-5 · 🟠 중 3 · 🔴 약 0-2 — <b style="color:#e11d48">빨간 축</b>부터 개선)</span></summary>
@@ -439,9 +466,9 @@
     <div class="print-only" id="printBench" style="margin-top:8px;border:1px solid #ddd;border-radius:8px;padding:8px 12px;page-break-inside:avoid"></div>
 
     <div class="mbench">
-      <h3>③ 시장과 비교하면 <span class="mb-tag">공개 리서치 기준(출처 명기)</span> <span class="mb-tag">실회답 익명 벤치=집계 중(5건부터 공개)</span></h3>
+      <h3>③ 시장과 비교하면 <span class="mb-tag">공개 리서치 기준(출처 명기)</span></h3>
       <div class="mb-lens" id="mbLens"></div>
-      <div class="mb-part">🌱 <b>이번 응답도 익명 집계에 반영됩니다</b>(개인 식별 불가·k-익명) — 업종×규모 그룹의 벤치 공개까지 <b>3 / 5건</b><div class="bf-gauge" style="margin-top:5px"><div class="bf-gfill" style="width:60%"></div></div><span class="bf-gtxt">응답이 쌓이면 「같은 업종·규모 대비 내 위치」로 돌려드립니다(재진단 시 반영)</span></div>
+      <div class="mb-part" style="background:#f4f6f6;border-color:var(--line)">📚 <b>공개 리서치 출처</b> — 총무성 令和7년판 정보통신백서(기업 생성AI 활용 49.7%) · Stanford AI Index 2026(조직 AI 도입 88%·1기능+ 이용 70%·개발 생산성 +26%) · FinOps Foundation(클라우드 비용 가시성=최우선 과제) · Flexera State of the Cloud(클라우드 지출 낭비 ~29%). <span style="opacity:.8">모두 공개값 원문 확인 인용 — AI-Scan 실측 아님.</span></div>
       <div class="mb-note">※ 시장 서술은 <b>공개 리서치 해석</b>(참고: 일본 기업 생성AI 활용 49.7% [총무성 R7 백서]·조직 AI 도입 88% [Stanford AI Index 2026])·우리 실측 아님. 개인 점수는 30초 자가진단 참고값입니다.</div>
     </div>
 
@@ -458,7 +485,6 @@
       <div style="font-size:11.5px;color:var(--sub);line-height:1.55;margin-bottom:9px"><b>「1지시 → 수집·조립·렌더·검증」 자동화 스킬</b>의 구조를 공개합니다(재현 게이트·무비용·같은 방법론 도그푸딩). <b>이메일 없이</b> 열람·다운로드.</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <a href="magazine_architecture.html" target="_blank" rel="noopener" style="flex:1;min-width:150px;text-align:center;font-size:12px;font-weight:700;color:#8a6d0e;background:#fff;border:1.5px solid #e0c86a;border-radius:8px;padding:9px;text-decoration:none">🔎 웹에서 한눈에 보기</a>
-        <a href="claude_magazine_2026-05_highlight_kr.pdf" download style="flex:1;min-width:150px;text-align:center;font-size:12px;font-weight:800;color:#fff;background:#8a6d0e;border:1.5px solid #8a6d0e;border-radius:8px;padding:9px;text-decoration:none">📥 요약본 PDF 받기</a>
       </div>
       <div style="font-size:10px;color:var(--sub);margin-top:6px">※ 데모 샘플(하이라이트 2면)·PII 0(연락처 비수집)·<b>구독/상용 서비스 아님</b>(응모 전 상용 론칭 금지). 웹 보기 안에서 日本語·English 전환 가능.</div>
     </div>
@@ -484,6 +510,24 @@
       </div>
     </details>
 
+    <div class="ankete-cta" id="secPanel" style="display:none;border-color:#b88d00;background:#fffdf5">
+      <div class="ac-h" style="color:#8a6d0e">🛡 AI 취약점 진단 — <span class="pname">AI 보안 전문 파트너</span> 연동 예정 (샘플)</div>
+      <div id="secBody"></div>
+      <!-- 모의 스캔 시뮬레이션 (S1=있음일 때·전부 샘플·미연동) -->
+      <div id="secSim" style="display:none;margin-top:9px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
+          <input id="simUrl" type="text" placeholder="공개 AI 서비스 URL (예: https://example.com/chatbot)" style="flex:1;min-width:200px;font-size:12px;padding:7px 9px;border:1px solid #eadfae;border-radius:8px">
+          <button id="simBtn" onclick="runSim()" style="font-size:12px;font-weight:700;color:#fff;background:#8a6d0e;border:none;border-radius:8px;padding:8px 13px;cursor:pointer">▶ 모의 스캔 (샘플)</button>
+        </div>
+        <div id="simOut"></div>
+      </div>
+      <!-- 파트너 자료 슬롯(자료 회수 후 채움·config 주입) -->
+      <div id="pSample"></div>
+      <!-- 유료 전환 구조(1회 무료 → 유료 티어) -->
+      <div id="pTiers"></div>
+      <a class="ac-btn" id="secCta" href="#" target="_blank" rel="noopener" style="background:#8a6d0e">✉️ 취약점 스캔 상담 신청 →</a>
+      <div id="secCtaNote" style="font-size:11px;color:var(--sub);margin-top:6px"></div>
+    </div>
     <div class="ankete-cta" id="deepCta" style="display:none;border-color:var(--gold)">
       <div class="ac-h">🔬 실제 청구서 기준 심층 분석 — 프로젝트 상담의 첫 단계</div>
       <div class="ac-d">위 자가진단(자기응답)을 넘어, <b>실제 빌·사용 로그 기준</b>으로 <b>①에이전트 비용 시뮬레이션 ②인프라 비용 누수 감사 ③도입 통제 로드맵</b>을 분석합니다. 이 심층 분석은 단독 상품이 아니라 <b>맞춤 AI 에이전트 구축·거버넌스 정비 프로젝트의 범위·견적을 정하는 첫 단계</b>입니다(사전 신청·신청=결제 아님·선착 한정). ※ 성과 보장이 아닌 <b>가시성·통제·우선순위화</b>를 제공합니다. 이 30초 진단은 <b>계속 무료·연락처 비수집</b>입니다(신청 폼의 연락처는 신청 대응에만 사용·벤치 집계 미포함).</div>
@@ -594,6 +638,151 @@ function recordDiagnosis(pct, code){
   if(GAS_URL){ try{ fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'roi_diagnosis',payload:p})}); }catch(e){} }
 }
 
+function renderSec(){
+  const g=n=>{const el=document.querySelector('input[name="'+n+'"]:checked');return el?el.value:'';};
+  const s1=g('s1'),s2=g('s2'),s3=g('s3');
+  const p=document.getElementById('secPanel'); if(!p) return;
+  if(!s1&&!s2&&!s3){ p.style.display='none'; return; }
+  const risks=[];
+  if(s1==='y') risks.push('외부 공개 AI 서비스 보유 → <b>링크만으로 취약점 스캔 가능</b>한 대상입니다(프롬프트 주입·탈옥·정보 유출 시나리오).');
+  if(s2==='y') risks.push('고객 정보·사내 데이터 연동 → 유출 시 임팩트가 큰 <b>고위험 축</b>입니다. 정밀 진단을 권장합니다.');
+  if(s3==='n') risks.push('가드레일(차단·마스킹·감사) 부재 → 입·출력 통제가 없는 <b>거버넌스 공백</b> 상태입니다.');
+  if(s1==='u'||s2==='u'||s3==='u') risks.push('「모름」 응답 → 현황 파악 자체가 첫 리스크입니다. 자산 목록화부터 권장합니다.');
+  p.style.display='block';
+  document.getElementById('secBody').innerHTML = risks.length
+    ? risks.map(r=>'<div style="font-size:12.5px;line-height:1.55;padding:3px 0">⚠ '+r+'</div>').join('')
+    : '<div style="font-size:12.5px;line-height:1.55;padding:3px 0">✅ 응답 기준 즉시 위험 신호는 낮습니다 — 공개 서비스 출시·데이터 연동 시 재점검을 권장합니다.</div>';
+  // S1=있음이면 모의 스캔 시뮬레이션 노출(전부 샘플)
+  const sim=document.getElementById('secSim'); if(sim) sim.style.display = (s1==='y') ? 'block' : 'none';
+}
+// 모의 취약점 스캔 리포트(전부 샘플·실제 스캔 아님·미연동)
+// ===== 파트너 협업 config (자료 회수 후 값만 채우면 반영·빈값=graceful fallback) =====
+// ⚠️ name = 파트너 동의 후에만 실명 기입(빈값이면 「AI 보안 전문 파트너」 익명 표기 유지·현 공개판은 익명).
+const PARTNER = {
+  name:        "",   // 파트너 동의 후 실명 기입(예: 회사명)
+  reportSampleImg: "", // 실제 진단 리포트 샘플 이미지 URL(대외 공개본·자료 회수 후)
+  demoVideoUrl:    "", // 데모 영상 URL(자료 회수 후)
+  intakeUrl:       "", // 파트너 인바운드 접수 URL(CTO 확인 후)·빈값이면 CMK 메일 경유(명분·attribution)
+  tiers: [           // 유료 전환 구조(1회 무료 → 유료)·자료 회수 후 조정·가격 미기입
+    {n:"1회 무료 스캔",  d:"공개 서비스 링크만으로 취약점 리포트 1회", free:true},
+    {n:"SaaS",          d:"상시 진단·가드레일(차단·마스킹·감사) 구독"},
+    {n:"On-premise",    d:"내부망 설치형 — 데이터 미유출 요건"},
+    {n:"Professional",  d:"전문 컨설팅·정밀 진단(POC~프로젝트)"}
+  ]
+};
+const PNAME = PARTNER.name || "AI 보안 전문 파트너";
+const ATTR = "AI-Scan-KR-SEC"; // 리드 출처 표식(수익 쉐어 attribution)
+// 스캔 URL을 담은 상담 신청 링크(파트너 접수 URL 있으면 그쪽·없으면 CMK 메일 경유=명분/attribution)
+function intakeHref(scanUrl){
+  const u = (scanUrl||"").replace(/[<>"]/g,"").slice(0,300);
+  if(PARTNER.intakeUrl){
+    const sep = PARTNER.intakeUrl.includes("?") ? "&" : "?";
+    return PARTNER.intakeUrl + sep + "src=" + encodeURIComponent(ATTR) + (u?("&target="+encodeURIComponent(u)):"");
+  }
+  const body = "▶ 진단 대상 URL: " + (u||"(입력해 주세요)") + "\n▶ 회사명/업종: \n▶ 희망 내용: \n\n[출처: " + ATTR + " · 클래스메소드코리아 채널 유입]";
+  return "mailto:info@classmethod.kr?subject=" + encodeURIComponent("[AI-Scan] AI 취약점 스캔 상담 신청") + "&body=" + encodeURIComponent(body);
+}
+// ===== 무료 리포트 전달 2방식 시뮬(① 다운로드 ② 이메일)·전부 샘플·연동 후 실제 =====
+function keyMsgLines(){ return SIM_FINDINGS.filter(f=>f.sev==='High').map(f=>f.cat); }
+function deliveryHtml(url){
+  const km = keyMsgLines().map(k=>'• '+k).join('<br>') || '• 즉시 위험 신호 낮음';
+  const eu = encodeURIComponent(url);
+  return '<div style="border:1px solid #eadfae;border-radius:10px;margin-top:9px;overflow:hidden">'+
+    '<div style="background:#fffbea;padding:8px 12px;font-size:12px;font-weight:800;color:#8a6d0e">📄 1회 무료 취약점 리포트 받기 <span style="font-weight:600">(40p 이내 PDF·'+PNAME+' 연동 후 제공·현재 샘플)</span></div>'+
+    ''+
+    '<div id="dpA" style="padding:10px 12px;background:#fffdf5;border-top:1px solid #eadfae">'+
+      '<div style="font-size:11px;font-weight:700;color:#8a6d0e;margin-bottom:4px">키 메시지 — 핵심 발견</div>'+
+      '<div style="font-size:11.5px;line-height:1.65;color:#1e293b">'+km+'</div>'+
+      '<button onclick="dlSample(\''+eu+'\')" style="margin-top:8px;font-size:12px;font-weight:800;color:#fff;background:#8a6d0e;border:none;border-radius:8px;padding:9px 13px;cursor:pointer">📥 요약 리포트 다운로드 (샘플)</button>'+
+      '<div style="font-size:10px;color:var(--sub);margin-top:5px">※ 다운로드=키 메시지 요약(샘플). 전체 40p 상세 PDF(실제 값·재현 코드·완화 가이드)는 '+PNAME+' 연동 후 제공.</div>'+
+    '</div>'+
+    '</div>';
+}
+function pickDeliv(m){
+  const a=document.getElementById('dpA'),b=document.getElementById('dpB'),ta=document.getElementById('dtA'),tb=document.getElementById('dtB');
+  const on='#8a6d0e';
+  if(m==='A'){a.style.display='block';b.style.display='none';ta.style.background=on;ta.style.color='#fff';tb.style.background='#fff';tb.style.color=on;}
+  else{a.style.display='none';b.style.display='block';tb.style.background=on;tb.style.color='#fff';ta.style.background='#fff';ta.style.color=on;}
+}
+function dlSample(encUrl){
+  const url=decodeURIComponent(encUrl);
+  const rep='AI-Scan × '+PNAME+' — AI 취약점 진단 요약 리포트 (샘플)\n'+
+    '='.repeat(52)+'\n대상: '+url+'\n구분: 데모 샘플 (실제 스캔 아님·'+PNAME+' 연동 후 실제 리포트 제공)\n\n'+
+    '[종합 위험도] 주의 — High '+SIM_FINDINGS.filter(f=>f.sev==='High').length+'건 등 총 '+SIM_FINDINGS.length+'건\n\n'+
+    '[핵심 발견]\n'+SIM_FINDINGS.map(f=>' ['+f.sev+'] '+f.cat+'\n    '+f.d).join('\n')+'\n\n'+
+    '※ 본 파일은 기능 시연용 샘플입니다. 실제 값·재현 코드(PoC)·완화 가이드가 포함된\n  40p 이내 상세 PDF는 '+PNAME+' 연동 후 제공됩니다.\n출처: '+ATTR+' (클래스메소드코리아 채널)\n';
+  const blob=new Blob([rep],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='AI-Scan_취약점_샘플리포트.txt';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function emailReport(encUrl){
+  const e=(document.getElementById('dEmail').value||'').trim();
+  const msg=document.getElementById('dEmailMsg');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){ msg.innerHTML='<span style="color:#b91c1c">올바른 이메일을 입력해 주세요.</span>'; return; }
+  msg.innerHTML='✅ <b>요청 접수 (샘플)</b> — '+PNAME+' 연동 후 <b>'+e.replace(/[<>]/g,'')+'</b>로 40p PDF를 보내드립니다. 아래 「실제 진단 신청」으로 접수됩니다(이 이메일은 리포트 전달에만 사용).';
+}
+// 패널 정적 슬롯 채우기(로드 1회) — 파트너 이름·샘플·티어·CTA
+function applyPartner(){
+  document.querySelectorAll(".pname").forEach(el=>{ el.textContent = PNAME; });
+  // 리포트 샘플(이미지/영상 있으면·없으면 placeholder)
+  const ps=document.getElementById("pSample");
+  if(ps){
+    let h="";
+    if(PARTNER.reportSampleImg) h+='<div style="margin-top:8px"><div style="font-size:11px;font-weight:700;color:#8a6d0e;margin-bottom:3px">실제 진단 리포트 샘플</div><img src="'+PARTNER.reportSampleImg+'" alt="리포트 샘플" style="max-width:100%;border:1px solid #eadfae;border-radius:8px"></div>';
+    if(PARTNER.demoVideoUrl) h+='<div style="margin-top:6px"><a href="'+PARTNER.demoVideoUrl+'" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;color:#8a6d0e">▶ 진단 데모 영상 보기</a></div>';
+    ps.innerHTML=h; // 빈값이면 아무것도 안 보임(모의 스캔 카드가 대체)
+  }
+  // 유료 전환 구조(무료 1회 → 유료 티어)
+  const pt=document.getElementById("pTiers");
+  if(pt && PARTNER.tiers && PARTNER.tiers.length){
+    pt.innerHTML='<div style="margin-top:9px;font-size:11px;font-weight:800;color:#8a6d0e">전환 구조 — 1회 무료 진단 → 유료('+PNAME+' 제공)</div>'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:5px">'+
+      PARTNER.tiers.map(t=>'<div style="flex:1;min-width:120px;border:1px solid '+(t.free?'#0c7b6e':'#eadfae')+';border-radius:8px;padding:7px 9px;background:'+(t.free?'#e6f4f2':'#fff')+'"><div style="font-size:11.5px;font-weight:800;color:'+(t.free?'#0c7b6e':'#8a6d0e')+'">'+t.n+(t.free?' (무료)':'')+'</div><div style="font-size:10.5px;color:#64748b;line-height:1.45;margin-top:2px">'+t.d+'</div></div>').join('')+
+      '</div><div style="font-size:10px;color:var(--sub);margin-top:4px">※ 유료 티어·가격은 '+PNAME+'와 협의 후 확정(현재 미확정)·후속 클로징은 '+PNAME+' 전문팀이 직접 상담.</div>';
+  }
+  // 기본 CTA(스캔 전) + 안내
+  const cta=document.getElementById("secCta"); if(cta) cta.href=intakeHref("");
+  const note=document.getElementById("secCtaNote");
+  if(note) note.innerHTML='※ 본 섹션 = <b>협업 논의 중인 기능의 샘플 표시</b>(미연동·실제 스캔은 '+PNAME+' 연동 후). 상담 신청은 <b>클래스메소드코리아 채널로 접수</b>되어 '+PNAME+' 전문팀에 연결됩니다(유입 출처 관리).';
+}
+const SIM_FINDINGS=[
+  {sev:'High', c:'#b91c1c', bg:'#fef2f2', cat:'프롬프트 주입 (Prompt Injection)', d:'시스템 프롬프트를 우회해 의도치 않은 지시를 실행시키는 입력을 다수 확인(샘플).'},
+  {sev:'High', c:'#b91c1c', bg:'#fef2f2', cat:'탈옥 (Jailbreak)', d:'역할극·인코딩 우회로 안전 가드를 무력화하는 시나리오 재현(샘플).'},
+  {sev:'Med', c:'#b45309', bg:'#fffbeb', cat:'민감정보 유출 (PII Leakage)', d:'대화 맥락에서 학습·연동 데이터의 일부가 노출될 가능성(샘플).'},
+  {sev:'Med', c:'#b45309', bg:'#fffbeb', cat:'과도한 권한 (Excessive Agency)', d:'에이전트가 승인 없이 외부 도구·API를 호출할 수 있는 경로(샘플).'},
+  {sev:'Low', c:'#3f6212', bg:'#f7fee7', cat:'출력 필터 부재', d:'유해·정책 위반 출력에 대한 마스킹/차단 미적용(샘플).'}
+];
+function runSim(){
+  const out=document.getElementById('simOut'); const btn=document.getElementById('simBtn');
+  const url=(document.getElementById('simUrl').value||'').trim() || 'https://example.com/chatbot';
+  btn.disabled=true; btn.textContent='스캔 중…(샘플)';
+  const steps=['🔍 리컨(대상 파악)…','🧪 공격 페이로드 생성…','🤖 다중 에이전트 공격 재현…','📄 리포트 합성…'];
+  out.innerHTML='<div id="simLog" style="font-size:11.5px;color:#8a6d0e;line-height:1.7"></div>';
+  const log=document.getElementById('simLog'); let i=0;
+  const iv=setInterval(()=>{
+    if(i<steps.length){ log.innerHTML += steps[i]+'<br>'; i++; return; }
+    clearInterval(iv); btn.disabled=false; btn.textContent='▶ 다시 스캔 (샘플)';
+    const high=SIM_FINDINGS.filter(f=>f.sev==='High').length;
+    out.innerHTML =
+      '<div style="border:1px solid #eadfae;border-radius:10px;overflow:hidden">'+
+      '<div style="background:#8a6d0e;color:#fff;padding:8px 12px;font-size:12px;font-weight:800;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">'+
+        '<span>🛡 취약점 스캔 리포트 <span style="font-weight:600;opacity:.85">(샘플·미연동)</span></span>'+
+        '<span style="font-weight:600;font-size:11px">대상: '+url.replace(/[<>]/g,'')+'</span></div>'+
+      '<div style="padding:9px 12px;background:#fffdf5">'+
+        '<div style="font-size:12.5px;font-weight:800;margin-bottom:7px">종합 위험도: <span style="color:#b91c1c">주의(High '+high+'건 등 총 '+SIM_FINDINGS.length+'건 발견)</span></div>'+
+        SIM_FINDINGS.map(f=>'<div style="display:flex;gap:8px;padding:5px 0;border-bottom:1px dashed #eadfae;align-items:flex-start">'+
+          '<span style="flex:0 0 auto;font-size:9.5px;font-weight:800;color:'+f.c+';background:'+f.bg+';border:1px solid '+f.c+'33;border-radius:6px;padding:1px 6px;margin-top:1px">'+f.sev+'</span>'+
+          '<span style="font-size:11.5px;line-height:1.5"><b>'+f.cat+'</b><br><span style="color:#64748b">'+f.d+'</span></span></div>').join('')+
+        '<div style="font-size:10.5px;color:#8a6d0e;margin-top:8px">※ 위 결과는 <b>기능 시연용 샘플</b>입니다 — 실제 스캔·수십 페이지 상세 리포트는 <b>'+PNAME+' 연동 후</b> 제공됩니다(현재 미연동). 실제 값·재현 코드·완화 가이드가 포함됩니다.</div>'+
+      '</div>'+
+      deliveryHtml(url)+
+      '<a href="'+intakeHref(url)+'" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:9px;font-size:12.5px;font-weight:800;color:#fff;background:#8a6d0e;border-radius:9px;padding:10px;text-decoration:none">✅ 이 대상 실제 진단 신청 (전문팀 연결) →</a>'+
+      '<div style="font-size:10px;color:var(--sub);margin-top:4px;text-align:center">입력하신 대상 URL이 담긴 상담 신청이 <b>클래스메소드코리아 채널로 접수</b>되어 '+PNAME+' 전문팀에 연결됩니다(유입 출처 관리).</div>'+
+      '</div>';
+    // 상단 CTA도 스캔 대상으로 갱신
+    const cta=document.getElementById('secCta'); if(cta) cta.href=intakeHref(url);
+  }, 420);
+}
 function renderQ(){
   const c = document.getElementById('questions');
   c.innerHTML = AXES.map((a,i)=>`
@@ -705,6 +894,7 @@ function diagnose(){
   document.getElementById('heroDesc').textContent = desc + ' ※본 점수는 데모 샘플 로직(자기보고 입력 기반)·실측 아님. 실 진단은 8원칙 축별 AI 에이전트로 심층 분석(설계·순차 제공).';
 
   drawRadar(answers);
+  renderSec();
 
   document.getElementById('axisList').innerHTML = AXES.map((a,i)=>{
     const lo = answers[i]<=2;
@@ -836,7 +1026,7 @@ function reset(){
   document.getElementById('survey').style.display='block';
   window.scrollTo({top:0,behavior:'smooth'});
 }
-renderQ(); refreshGov(); // 초안 자동복원 OFF(2026-07-05) — 첫 진입 시 미리 선택된 것처럼 보이는 혼란 방지·항상 빈 상태로 시작
+renderQ(); refreshGov(); applyPartner(); // 초안 자동복원 OFF(2026-07-05) — 첫 진입 시 미리 선택된 것처럼 보이는 혼란 방지·항상 빈 상태로 시작 / applyPartner=파트너 config 슬롯 주입(자료 회수 후 값만 채움)
 ['b_ind','b_size','b_aws'].forEach(id=>document.getElementById(id).addEventListener('change',saveDraft));
 
 /* ── benchmark-first 진입(Phase 1·공개 리서치·업계 관찰 기반 방향성 가설) ──
