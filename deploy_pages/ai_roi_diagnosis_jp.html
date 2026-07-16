@@ -558,32 +558,33 @@ function renderJourney(answers){
   let sim='';
   if(sp){
     const lo=sp.m*0.15, hi=sp.m*0.30;
+    const ylo=lo*12, yhi=hi*12; // 年換算 — ケア総額・モニタリング年額と同じ単位で比較
     let verdict;
-    if(hi<2) verdict='→ 現在の支出規模では<b>セルフ改善(無料)がまず合理的</b>です — 購読仮説(月¥2万〜4万)より削減余地が小さいためです。';
-    else if(lo<4) verdict='→ 削減余地と購読仮説(月¥2万〜4万)が<b>同程度の規模</b> — セルフ改善から始めても十分合理的です。';
-    else verdict='→ 削減余地が購読仮説(月¥2万〜4万)を上回ります — ケア総額仮説(¥63万〜95万)の回収は約<b>'+Math.max(1,Math.round(63/hi))+'〜'+Math.round(95/lo)+'ヶ月</b>(📐)。';
-    sim='<div style="margin-top:9px;border:1px dashed var(--mint-300);border-radius:9px;padding:9px 12px;font-size:11.5px;line-height:1.6;background:#fbfefd">💡 <b>コストシミュレーション(全て📐仮説)</b> — 支出バンド「'+sp.l+'」× 漏れ仮定15~30% ≈ <b>月約'+fmt(lo)+'〜'+fmt(hi)+'万円</b>の削減余地 '+verdict+'</div>';
+    if(hi<2) verdict='→ 年間削減余地が小さい規模 — <b>セルフ改善(無料)がまず合理的</b>です。';
+    else if(lo<4) verdict='→ 年間削減余地 vs マネージドモニタリング年額仮説(¥24万〜48万)が<b>同程度の規模</b> — セルフ改善から始めても十分合理的です。';
+    else verdict='→ 年間削減余地がケア総額仮説(¥63万〜95万)を<b>上回ります</b> — 回収は約<b>'+Math.max(1,Math.round(63/hi))+'〜'+Math.round(95/lo)+'ヶ月</b>(📐)。';
+    sim='<div style="margin-top:9px;border:1px dashed var(--mint-300);border-radius:9px;padding:9px 12px;font-size:11.5px;line-height:1.6;background:#fbfefd">💡 <b>コストシミュレーション(全て📐仮説)</b> — 支出バンド「'+sp.l+'」× 漏れ仮定15~30% ≈ 月約'+fmt(lo)+'〜'+fmt(hi)+'万円 = <b>年約'+fmt(ylo)+'〜'+fmt(yhi)+'万円</b>の削減余地 '+verdict+'</div>';
   }else{
     sim='<div style="margin-top:9px;font-size:10.5px;color:var(--sub)">💡 月のAI支出バンドを選択すると削減余地シミュレーション(📐)が表示されます — 支出の把握自体がA軸(コスト見える化)の第一歩です。</div>';
   }
   el.style.display='block';
-  el.innerHTML='<h3 style="font-size:14.5px;margin-bottom:9px">🗺 御社の次の旅程 <span style="font-size:10.5px;font-weight:600;color:var(--sub)">(ご案内であり勧誘の強制ではありません · ケア/購読=設計段階 · 契約/決済ではありません)</span></h3>'
+  el.innerHTML='<h3 style="font-size:14.5px;margin-bottom:9px">🗺 御社の次の旅程 <span style="font-size:10.5px;font-weight:600;color:var(--sub)">(ご案内であり勧誘の強制ではありません · ケア/モニタリング=設計段階 · 契約/決済ではありません)</span></h3>'
     +'<div style="display:flex;gap:6px;flex-wrap:wrap">'
     +step('STEP 1','無料検診','30秒診断 ✓','done')
     +arw+step('STEP 2','診断レポート','今この画面','now')
     +arw+step('STEP 3','集中ケア','90日改善スプリント',care?'reco':'off')
-    +arw+step('STEP 4','定期検診購読','月次モニタリング',care?'off':'reco')
+    +arw+step('STEP 4','定期検診','モニタリング · ケア修了特典',care?'off':'reco')
     +arw+step('↻','再処方','異常検知時','off')
     +'</div>'
     // 経路A — セルフ改善(無料・常に第一): プッシュ緩和・体験型の哲学と一貫
     +'<div style="margin-top:10px;border:1.5px solid var(--mint-300);background:#fff;border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.65">🆓 <b>経路A — セルフ改善(無料・今すぐ)</b>: 上記④「今やること Top3」をご自身で実行 → <b>90日後の再診断(無料)</b>で改善をご確認ください。<b>この経路だけで十分な企業も多くあります</b> — 診断・再診断はずっと無料です。</div>'
     // 経路B — 支援が必要なとき(設計・📐): メリット3 + 価格仮説
     +(care
-      ? '<div style="margin-top:8px;border:1.5px solid #e0c86a;background:#fffdf5;border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.65">🔥 <b>経路B — 集中ケアプラン(90日・設計)</b> <span style="font-size:10.5px;color:var(--sub)">御社の結果基準: 赤い軸 '+reds.length+'個('+reds.join('·')+')</span><div style="margin-top:5px">① <b>90日定額</b> — 見積交渉なしで開始・範囲固定 ② 週次処方(軽量基本・リスク分離→モデル乗り換え→全社ルール)を<b>専門家が代行実行</b> — 担当者の工数最小 ③ 終了時に<b>再診断の前後比較</b> — 改善を数字で証明(改善しなければ分かる)</div><div style="margin-top:5px;font-size:11px;color:#8a6d0e"><b>価格の推奨設計案(📐仮説・未確定)</b>: 総額¥63万〜95万 — 非関係会社の有償PoCでのみ確定</div></div>'
-      : '<div style="margin-top:8px;border:1.5px solid #e0c86a;background:#fffdf5;border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.65">🩺 <b>経路B — 定期検診購読(モニタリング・設計)</b> <span style="font-size:10.5px;color:var(--sub)">御社の結果基準: 基礎は良好'+(reds.length?'(赤い軸 '+reds.length+'個: '+reds.join('·')+')':'')+'</span><div style="margin-top:5px">① モデル価格変動・新規チーム利用を<b>自動監視</b> — 放置すると再び漏れる構造を遮断 ② <b>異常時のみレポート</b> — 平常時の運用負担ゼロ ③ スコア推移の記録 — 改善の維持を証明</div><div style="margin-top:5px;font-size:11px;color:#8a6d0e"><b>価格の推奨設計案(📐仮説・未確定)</b>: 月額¥2万〜4万 — 実測ゲート後に確定</div></div>')
+      ? '<div style="margin-top:8px;border:1.5px solid #e0c86a;background:#fffdf5;border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.65">🔥 <b>経路B — 集中ケアプラン(90日・設計)</b> <span style="font-size:10.5px;color:var(--sub)">御社の結果基準: 赤い軸 '+reds.length+'個('+reds.join('·')+')</span><div style="margin-top:5px">① <b>90日定額</b> — 見積交渉なしで開始・範囲固定 ② 週次処方(軽量基本・リスク分離→モデル乗り換え→全社ルール)を<b>専門家が代行実行</b> — 担当者の工数最小 ③ 終了時に<b>再診断の前後比較</b> — 改善を数字で証明(改善しなければ分かる)</div><div style="margin-top:5px;font-size:11px;color:#8a6d0e"><b>価格の推奨設計案(📐仮説・未確定)</b>: <b>有償PoC(4週パイロット)</b> ¥16万〜26万で小さく検証 → ケア移行時は<b>PoC費用を全額控除</b> → 集中ケア(90日)総額¥63万〜95万</div><div style="margin-top:4px;font-size:11px;color:var(--mint-700)">🎁 <b>ケア修了特典(設計)</b>: STEP 4のモニタリングを<b>GASで無料構築</b>(お客様のWorkspace・お客様所有) — セルフ運用なら追加費用0 · マネージドレポートご希望時のみ月額¥2万〜4万(仮説)</div></div>'
+      : '<div style="margin-top:8px;border:1.5px solid #e0c86a;background:#fffdf5;border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.65">🩺 <b>経路B — 定期検診モニタリング(設計)</b> <span style="font-size:10.5px;color:var(--sub)">御社の結果基準: 基礎は良好'+(reds.length?'(赤い軸 '+reds.length+'個: '+reds.join('·')+')':'')+'</span><div style="margin-top:5px">① モデル価格変動・新規チーム利用を<b>自動監視</b> — 放置すると再び漏れる構造を遮断 ② <b>異常時のみレポート</b> — 平常時の運用負担ゼロ ③ スコア推移の記録 — 改善の維持を証明</div><div style="margin-top:5px;font-size:11px;color:#8a6d0e"><b>価格の推奨設計案(📐仮説・未確定)</b>: GASモニタリング構築(お客様のWorkspace・お客様所有) + マネージドレポート月額¥2万〜4万 — <b>セルフ運用へ切替可(月額0)</b>・実測ゲート後に確定</div></div>')
     +sim
     +'<div class="no-print" style="margin-top:9px"><a href="https://classmethod.jp/inquiry" target="_blank" rel="noopener" style="display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--mint-700);border-radius:8px;padding:8px 14px;text-decoration:none">✉️ '+(care?'ケアプラン':'モニタリング')+'のご相談 →</a> <span style="font-size:10.5px;color:var(--sub)">今決める必要はありません · フォーム本文に「AI-Scan '+(care?'ケアプラン':'モニタリング')+'希望」とご記入ください</span></div>'
-    +'<div style="font-size:10px;color:var(--sub);margin-top:7px">※ 旅程判定(赤い軸≤2点×2個)・シミュレーション計算=<b>実動作</b> · ケア・購読商品と価格=<b>設計仮説</b>(📐・実測ゲート後に確定)。シミュレーション=支出バンド中央値×漏れ仮定15~30%(自己回答ベース・実測ではない)。本ブロック=決済・契約ではなく旅程のご案内。</div>';
+    +'<div style="font-size:10px;color:var(--sub);margin-top:7px">※ 旅程判定(赤い軸≤2点×2個)・シミュレーション計算=<b>実動作</b> · ケア・モニタリング商品と価格・特典=<b>設計仮説</b>(📐・実測ゲート後に確定)。シミュレーション=支出バンド中央値×漏れ仮定15~30%(自己回答ベース・実測ではない)。本ブロック=決済・契約ではなく旅程のご案内。</div>';
 }
 // 本社基準コンテキスト(2026-07-03): 規模(1-6)・業種(15)・AWS導入状況(8)
 function ctx(){ return {ind:document.getElementById('b_ind').value, size:+document.getElementById('b_size').value||0, aws:document.getElementById('b_aws').value}; }
