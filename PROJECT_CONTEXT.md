@@ -10,7 +10,7 @@
 | 진단 엔진 정의 | `prompts/ai_roi_diagnosis_prompt_v1.md` | 8원칙 SYSTEM·JSON 스키마·정직성 규칙 |
 | 데모(동작) | `demo/*.html` | HTML이 마스터. 4쌍 KR/JP |
 | 데이터엔진 DB | `product/2026-06-29_데이터엔진_누적DB_스케치.md` | Sheets 2탭·k-익명성·린 구현(미배포) |
-| CAC2 응모 | `cac2/2026-06-22_재프레임제안_AI운영ROI도구.md`(방향) · `cac2/2026-06-30_응모서초안_AI운영ROI진단_B부문.md`(정직성 마스터·**B부문 정정 2026-07-08**) · `strategy/2026-07-08_사업재설계_v4_진단트리거화_ARK형_실행파이프라인_수익3층.md`(**v4 재설계·B 평가축·요건 체크**) · `cac2/2026-06-30_제안서_AI운영ROI진단_고객향_ghoost구조.md`(고객향·ghoost 구조) · **`cac2/2026-07-01_증거스냅샷_제출준비.md`(검증 vs 게이트·재현 커맨드)** | 마감 8/31·사전엔트리+본응모 2폼·FB 3명(타부문 +3)·Dev.io +2 |
+| CAC2 응모 — **2축·세션 분리 운영(2026-07-17)** | **B부문(事業創出·AI-Scan)**: 마스터=`cac2/2026-06-30_응모서초안_AI운영ROI진단_B부문.md`(정직성 마스터·B부문 정정 2026-07-08) · v4 재설계=`strategy/2026-07-08_사업재설계_v4_진단트리거화_ARK형_실행파이프라인_수익3층.md` · 증거스냅샷=`cac2/2026-07-01_증거스냅샷_제출준비.md` · **데모=여정 v16(PR #52)까지 반영·beachhead=케어 PoC 재배치(07-16)** · 남은 게이트=**FB 3명(다음 주)**·마스킹·엔트리 폼. **C부문(業務改善·Claude 컨설팅 자동화 세팅)**: 마스터=`cac2/2026-07-14_응모서초안_Claude도입컨설팅자동화_C부문.md`(v0.1 골격) · 실물=`product/ce_security_qa_kit/`(6파일·구축 완료) · 생사 게이트=`strategy/2026-07-14_3부문분리_응모설계_1인3안.md` G0-b · 남은 실물 게이트=신규 1건 前後 실측·시범자 1~2명·동의(미충족 시 B 단독) | 마감 **8/31 23:59**·심사=1차 AI→2차 28명(완전 마스킹)·FB 3명 부문별 필수(+3)·DevIO 포기 확정·**부문별 자기완결(교차 언급 금지)**·세션 분리: B탭=데모/여정/B응모서·C탭=C응모서/ce_security_qa_kit/blog·규칙=`memory/bc-session-split-operation.md` |
 | 교차검증 | `codex_tasks/verify-ai-roi-{diagnosis,v2-suite}.md` | REFUTE-first |
 | 적재 백엔드 | 공유 collector `~/Desktop/gas-projects/kbeauty-collector`(type 10 `roi_diagnosis`) | [gas/README](gas/README.md) |
 
