@@ -443,6 +443,8 @@
 
     <div style="font-size:10.5px;color:var(--sub);margin-top:8px">※ 上記スコアは<b>自己回答ベースのデモサンプル</b>(実測・外部検証ではない)。</div>
 
+    <div class="journey" id="journeyBlock" style="display:none;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px rgba(20,70,64,.05);page-break-inside:avoid"></div>
+
     <details class="arch">
       <summary>🔬 この診断の裏側の設計 — 8チームAIエージェント・アーキテクチャ</summary>
       <div class="arch-body">
@@ -530,7 +532,7 @@ let answers = new Array(8).fill(null);
 
 // === 無料入口のコストガバナンス(ドッグフーディング: 8原則 D・E・F・G・H 自己適用) ===
 // チャネル計測(体験型ファネル・全チャネル収束): 流入元タグ ?src= キャプチャ — ホワイトリスト(任意文字列遮断)・セッション固定(ランディング→診断まで維持)・PIIではない(チャネル名のみ・2026-07-15)
-const SRC=(function(){try{const w=['slide','share','pdf','result','checklist','mail','webinar','community','signature'];const q=new URLSearchParams(location.search).get('src');if(q&&w.indexOf(q)>-1){sessionStorage.setItem('roi_src',q);}return sessionStorage.getItem('roi_src')||'direct';}catch(e){return 'direct';}})();
+const SRC=(function(){try{const w=['slide','share','pdf','result','checklist','mail','webinar','community','signature','monitor'];const q=new URLSearchParams(location.search).get('src');if(q&&w.indexOf(q)>-1){sessionStorage.setItem('roi_src',q);}return sessionStorage.getItem('roi_src')||'direct';}catch(e){return 'direct';}})();
 const DAILY_CAP = 5;          // 原則 H: 無料入口の日次呼び出し上限(乱用・コスト漏れ遮断)
 let lastKey = null;           // 原則 G: 同一入力キャッシュ
 function rateKey(){ return 'roi_diag_' + new Date().toISOString().slice(0,10); }
@@ -539,6 +541,31 @@ function rateLeft(){ try{ if(new URLSearchParams(location.search).has('dev')) lo
 function refreshGov(){ const el=document.getElementById('gb_rateN'); if(el) el.textContent = rateLeft(); }
 // 結果画面の共有(自己増殖ループ・スコア非含有・流入元タグ ?src=result — 2026-07-15)
 function shareResult(b){const url=location.origin+location.pathname+'?src=result';(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='コピー済 ✓ — 同僚が開くと新しい診断で開始';setTimeout(()=>{b.textContent='🔗 同僚にこの診断を共有(リンクコピー)';},2000);}).catch(()=>{prompt('以下のURLをコピーして同僚にお渡しください',url);});}
+// 🗺 旅程レンダー — パッケージ旅程モデル(検診→ケア→定期検診・循環)。赤い軸判定=実動作 / ケア・購読商品=設計(価格未確定・N=0・📐)(2026-07-16)
+function renderJourney(answers){
+  const el=document.getElementById('journeyBlock'); if(!el) return;
+  const reds=[]; AXES.forEach(function(a,i){ if(answers[i]<=2) reds.push(LENS_PLAIN[a.k]||a.name); });
+  const care=reds.length>=2;
+  function step(no,t,sub,state){
+    const c=state==='reco'?['#b88d00','#fffbea','#8a6d0e']:state==='now'?['var(--mint-500)','var(--mint-50)','var(--mint-700)']:state==='done'?['var(--mint-300)','#fff','var(--mint-700)']:['var(--line)','#fff','var(--sub)'];
+    return '<div style="flex:1;min-width:104px;text-align:center;padding:8px 5px;border-radius:9px;border:1.5px solid '+c[0]+';background:'+c[1]+'"><div style="font-size:10px;font-weight:800;color:'+c[2]+'">'+no+'</div><div style="font-size:11.5px;font-weight:800;margin-top:1px">'+t+'</div><div style="font-size:9.5px;color:var(--sub);line-height:1.4">'+sub+'</div></div>';
+  }
+  const arw='<div style="align-self:center;color:var(--mint-500);font-weight:800">→</div>';
+  el.style.display='block';
+  el.innerHTML='<h3 style="font-size:14.5px;margin-bottom:9px">🗺 御社の次の旅程 <span style="font-size:10.5px;font-weight:600;color:var(--sub)">(旅程のご案内 · ケア/購読=設計段階 · 契約/決済ではありません)</span></h3>'
+    +'<div style="display:flex;gap:6px;flex-wrap:wrap">'
+    +step('STEP 1','無料検診','30秒診断 ✓','done')
+    +arw+step('STEP 2','カルテ','今この画面','now')
+    +arw+step('STEP 3','集中ケア','90日改善スプリント',care?'reco':'off')
+    +arw+step('STEP 4','定期検診購読','月次モニタリング',care?'off':'reco')
+    +arw+step('↻','再処方','異常検知時','off')
+    +'</div>'
+    +(care
+      ? '<div style="margin-top:10px;border:1.5px solid #e0c86a;background:#fffdf5;border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.65">🔥 <b>推奨: 集中ケアプラン(90日・設計)</b> — 赤い軸 <b>'+reds.length+'個</b>('+reds.join('·')+') → 週次処方: <b>1〜4週</b> 軽量基本・リスク分離 → <b>5〜8週</b> モデル乗り換え・モデル比較 → <b>9〜12週</b> 全社ルール(中央ゲート)設置。終了時に<b>再診断の前後比較</b>で改善を証明。<span style="color:var(--sub);font-size:11px">定額・期間=📐未確定(設計)</span></div>'
+      : '<div style="margin-top:10px;border:1.5px solid var(--mint-300);background:var(--mint-50);border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.65">🩺 <b>推奨: 定期検診購読(モニタリング・設計)</b> — 基礎は良好'+(reds.length?'(赤い軸 '+reds.length+'個: '+reds.join('·')+')':'')+' → 月額で<b>8原則自動チェック・異常レポート・改善推移</b>を御社環境で維持。<span style="color:var(--sub);font-size:11px">月額=📐未確定(設計)</span></div>')
+    +'<div class="no-print" style="margin-top:9px"><a href="https://classmethod.jp/inquiry" target="_blank" rel="noopener" style="display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--mint-700);border-radius:8px;padding:8px 14px;text-decoration:none">✉️ '+(care?'ケアプラン':'モニタリング')+'のご相談 →</a> <span style="font-size:10.5px;color:var(--sub)">フォーム本文に「AI-Scan '+(care?'ケアプラン':'モニタリング')+'希望」とご記入ください</span></div>'
+    +'<div style="font-size:10px;color:var(--sub);margin-top:7px">※ 旅程推薦ロジック(赤い軸≤2点 × 2個基準)=<b>実動作</b> · 集中ケア・購読商品=<b>設計段階</b>(価格未確定・実測ゲート後・📐)。本ブロック=決済・契約ではなく旅程案内のサンプル。</div>';
+}
 // 本社基準コンテキスト(2026-07-03): 規模(1-6)・業種(15)・AWS導入状況(8)
 function ctx(){ return {ind:document.getElementById('b_ind').value, size:+document.getElementById('b_size').value||0, aws:document.getElementById('b_aws').value}; }
 const AWS_HOT=['direct','agent','m3','m6'];
@@ -795,6 +822,7 @@ function diagnose(){
       +'</table>'
       +'<div style="font-size:11px;color:var(--sub)">② 8原則レーダー · ③ 市場比較 · ④ 今やること Top3 — 下のレポートで ↓</div>';
   }
+  renderJourney(answers); // 🗺 旅程案内(ケア/購読の自動推薦・設計ラベル)
   document.getElementById('roiNote').innerHTML =
     `📈 <b>ROI改善余地(📐仮説)</b>: 弱軸 ${weakest.length}個を8原則で補強すると、AIコスト効率・出力品質に改善余地(現 ${pct}点 → 目標 85点+)。※本結果は30秒の<b>構造化セルフ診断</b>(自己回答ベース・実コスト分析ではありません) — 実測はコスト台帳・正解セット検証後に確定。`;
   const refCode=uid();
