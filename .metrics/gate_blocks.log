@@ -1,0 +1,5 @@
+# gate_blocks.log — pre-commit 게이트가 실제로 차단한 이벤트 (H 중앙게이트 실측·append-only)
+# 배경: 「규칙을 프롬프트가 아니라 훅으로 강제」의 실증 데이터. 커밋 물리 차단 1건 = 결함이 저장소에 들어가기 전 시스템이 잡은 실측.
+# format: <ISO8601 UTC> <gate_name>   (gate_name ∈ honesty_guard | contract_check | confidential_sweep)
+# ⚠️ 정직 경계: 이것은 본 프로젝트의 자기적용(도그푸딩) 실측이지, 고객사 조직 개선 실측이 아니다.
+2026-07-16T13:53:56Z confidential_sweep
