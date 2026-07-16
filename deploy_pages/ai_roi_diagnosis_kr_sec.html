@@ -491,10 +491,19 @@
         </div>
         <div style="margin-top:8px;font-size:11.5px;color:var(--ink)">✉️ <b>케어플랜·PoC·모니터링 상담도 이 창구 하나로</b> <span style="font-size:10.5px;color:var(--sub)">(신청 연락처는 대응에만 사용·벤치 미포함)</span></div></div>
       <div style="margin-top:4px;font-size:10.5px;color:var(--sub)">개선 실행 ~ <b>AWS 인프라·생성AI 도입·클라우드 지원</b>까지 확장 상담 가능 · 팀·부서·전사 집계 대시보드 준비 중(상담 시 문의) · 본 진단은 본업(클라우드·AI 컨설팅) 연결의 입구입니다.</div>
-      <div style="text-align:center;margin-top:12px">
-        <a class="ac-btn" id="deepBtn" href="#" target="_blank" rel="noopener" style="background:var(--mint-700)">✉️ 이메일로 상담 신청 (info@classmethod.kr) →</a>
-        <span id="deepAlt" style="display:none;font-size:12px;color:var(--mint-700);font-weight:700">신청 창구 준비 중 — 명함 교환·안내받은 담당자에게 위 「결과 리포트 저장」 <b>PDF</b>를 전달하시면 이어집니다.</span>
-        <div style="margin-top:7px;font-size:11px;color:var(--sub)">Gmail·웹메일을 쓰시면 <button type="button" onclick="copyMail(this)" style="font-size:11px;font-weight:700;color:var(--mint-700);background:var(--mint-50);border:1px solid var(--mint-300);border-radius:7px;padding:3px 9px;cursor:pointer">📋 주소·내용 복사</button> 후 붙여넣기</div>
+      <div style="margin-top:12px;border-top:1px dashed var(--line);padding-top:11px">
+        <div style="font-size:11.5px;color:var(--ink);text-align:center;margin-bottom:8px">✉️ <b>메일 앱 실행 없이 신청</b> — 아래를 복사해 <b>Gmail·Outlook·웹메일 어디서든</b> 붙여넣어 보내세요</div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button type="button" onclick="copyMail(this,'addr')" class="ac-btn" style="background:#fff;color:var(--mint-700);border:1.5px solid var(--mint-500);font-size:12.5px;padding:9px 16px">📋 받는 주소 복사</button>
+          <button type="button" onclick="copyMail(this,'full')" class="ac-btn" style="background:var(--mint-700);font-size:12.5px;padding:9px 16px">📋 상담 내용 전체 복사</button>
+        </div>
+        <details style="margin-top:9px;font-size:11.5px;color:var(--sub)">
+          <summary style="cursor:pointer;color:var(--mint-700);font-weight:600">▸ 복사될 내용 미리보기</summary>
+          <pre id="deepPreview" style="white-space:pre-wrap;word-break:break-all;background:#f7faf9;border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin-top:6px;font-size:11px;line-height:1.6;color:var(--ink);font-family:inherit"></pre>
+          <div style="margin-top:4px;color:var(--sub)">※ <b>회사명·상담 요청 사항</b>만 채워서 보내주세요. 참조 코드는 상담 시 결과를 자동 복원하는 용도로 <b>개인정보가 없습니다</b>(삭제하지 마세요).</div>
+        </details>
+        <div style="text-align:center;margin-top:8px"><a id="deepBtn" href="#" target="_blank" rel="noopener" style="font-size:11px;color:var(--sub);text-decoration:underline">메일 앱이 열려도 괜찮으면 앱으로 바로 열기</a>
+        <span id="deepAlt" style="display:none;font-size:11px;color:var(--mint-700)">신청 창구 준비 중 — 명함 교환·안내받은 담당자에게 위 「결과 리포트 저장」 <b>PDF</b>를 전달하시면 이어집니다.</span></div>
       </div>
     </div>
 
@@ -609,12 +618,12 @@ function refreshGov(){ const el=document.getElementById('gb_rateN'); if(el) el.t
 // 결과 화면 공유(자기증식 고리·점수 미포함·유입원 태그 ?src=result — 2026-07-15)
 function shareResult(b){const url=location.origin+location.pathname+'?src=result';(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='복사됨 ✓ — 동료가 열면 새 진단으로 시작';setTimeout(()=>{b.textContent='🔗 동료에게 이 진단 공유(링크 복사)';},2000);}).catch(()=>{prompt('아래 URL을 복사해 동료에게 전달하세요',url);});}
 // 📋 mailto 대안 — Gmail·웹메일 사용자용(기본 메일 앱 대신 클립보드 복사). deepBtn.href(mailto)에서 주소·본문 추출.
-function copyMail(b){
-  const href=document.getElementById('deepBtn').getAttribute('href')||'';
-  const to=(href.match(/mailto:([^?]+)/)||[])[1]||'info@classmethod.kr';
-  let body=''; try{ body=decodeURIComponent((href.match(/[?&]body=([^&]*)/)||[])[1]||''); }catch(e){}
-  const txt='받는 사람: '+to+'\n\n'+body;
-  const done=()=>{ const o=b.textContent; b.textContent='복사됨 ✓ 메일에 붙여넣기'; setTimeout(()=>{b.textContent=o;},2500); };
+// 📋 상담 신청 복사 — mailto(OS 기본 앱 의존) 대신 클립보드. window._deepMail={to,subject,body}(진단 후 세팅).
+function copyMail(b,mode){
+  const m=window._deepMail||{to:'info@classmethod.kr',subject:'[AI-Scan] 심층 분석 상담 신청',body:''};
+  const txt = mode==='addr' ? m.to : ('받는 사람: '+m.to+'\n제목: '+m.subject+'\n\n'+m.body);
+  const o=b.textContent;
+  const done=()=>{ b.textContent=mode==='addr'?'주소 복사됨 ✓':'복사됨 ✓ 메일에 붙여넣기'; setTimeout(()=>{b.textContent=o;},2500); };
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(done).catch(()=>{ prompt('아래를 복사해 메일로 보내세요',txt); });
 }
 // 🗺 여정 렌더 v7 — 셀프 무료 경로+PoC 티어 미니 카드(📐·PoC 종료 가능·케어=희망 시 추가). 판정=실동작 / 상품·가격=설계 가설(2026-07-16)
@@ -1072,8 +1081,11 @@ function diagnose(){
     answers.map(v=>IDX[v]).join(''),pct,sqlVerdict().tier,
     (new URLSearchParams(location.search).get('v')||'-')].join('|');
   // 결과 코드 UI 삭제(2026-07-09 오너 지시) — 코드는 KR 상담 메일 본문에 자동 내장(보이지 않게 운반·복호로 상담 컨텍스트 복원)
-  {const db2=document.getElementById('deepBtn');
-   if(db2) db2.href="mailto:info@classmethod.kr?subject="+encodeURIComponent("[AI-Scan] 심층 분석 상담 신청")+"&body="+encodeURIComponent("AI-Scan 진단 요약 — 점수: "+pct+"점\n진단 참조 코드(자동 첨부·익명): "+resCode+"\n회사명/업종: \n상담 희망 내용: ");}
+  {const _to="info@classmethod.kr", _subj="[AI-Scan] 심층 분석 상담 신청";
+   const _body="AI-Scan 진단 요약 — 점수: "+pct+"점\n진단 참조 코드(상담 시 결과 복원용·개인정보 없음·삭제 마세요): "+resCode+"\n회사명/업종: \n상담 요청 사항: ";
+   window._deepMail={to:_to,subject:_subj,body:_body};
+   const dpv=document.getElementById('deepPreview'); if(dpv) dpv.textContent='받는 사람: '+_to+'\n제목: '+_subj+'\n\n'+_body;
+   const db2=document.getElementById('deepBtn'); if(db2) db2.href="mailto:"+_to+"?subject="+encodeURIComponent(_subj)+"&body="+encodeURIComponent(_body);}
   renderRoute();
   document.getElementById('survey').style.display='none';
   document.getElementById('report').style.display='block';
