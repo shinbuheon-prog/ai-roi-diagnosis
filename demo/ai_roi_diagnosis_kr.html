@@ -530,7 +530,7 @@
     </div>
     <div class="ankete-cta" id="deepCta" style="display:none;border-color:var(--gold)">
       <div class="ac-h">🔬 실제 청구서 기준 심층 분석 — 프로젝트 상담의 첫 단계</div>
-      <div class="ac-d">위 자가진단(자기응답)을 넘어, <b>실제 빌·사용 로그 기준</b>으로 <b>①에이전트 비용 시뮬레이션 ②인프라 비용 누수 감사 ③도입 통제 로드맵</b>을 분석합니다. 이 심층 분석은 단독 상품이 아니라 <b>맞춤 AI 에이전트 구축·거버넌스 정비 프로젝트의 범위·견적을 정하는 첫 단계</b>입니다(사전 신청·신청=결제 아님·선착 한정). ※ 성과 보장이 아닌 <b>가시성·통제·우선순위화</b>를 제공합니다. 이 30초 진단은 <b>계속 무료·연락처 비수집</b>입니다(신청 폼의 연락처는 신청 대응에만 사용·벤치 집계 미포함).</div>
+      <div class="ac-d">위 자가진단(자기응답)을 넘어, <b>실제 빌·사용 로그 기준</b>으로 <b>①에이전트 비용 시뮬레이션 ②인프라 비용 누수 감사 ③도입 통제 로드맵</b>을 분석합니다. 이 심층 분석은 단독 상품이 아니라 <b>맞춤 AI 에이전트 구축·거버넌스 정비 프로젝트의 범위·견적을 정하는 첫 단계</b>입니다(사전 신청·신청=결제 아님·선착 한정). ※ 성과 보장이 아닌 <b>가시성·통제·우선순위화</b>를 제공합니다. 이 30초 진단은 <b>계속 무료·연락처 비수집</b>입니다(신청 폼의 연락처는 신청 대응에만 사용·벤치 집계 미포함). <b>위 여정 경로 B(케어플랜·PoC·모니터링) 상담도 이 창구 하나로 받습니다.</b></div>
       <a class="ac-btn" id="deepBtn" href="#" target="_blank" rel="noopener" style="background:var(--mint-700)">✉️ 이메일로 상담 신청 (info@classmethod.kr) →</a>
       <span id="deepAlt" style="display:none;font-size:12px;color:var(--mint-700);font-weight:700">신청 창구 준비 중 — 명함 교환·안내받은 담당자에게 위 「결과 리포트 저장」 <b>PDF</b>를 전달하시면 이어집니다.</span>
       <div style="font-size:11px;color:var(--sub);margin-top:6px">버튼을 누르면 <b>진단 요약(점수·익명 참조번호)이 자동으로 담긴 메일</b>이 열립니다 — 회사명과 희망 내용만 채워 보내세요.</div>
@@ -629,15 +629,13 @@ function renderJourney(answers){
   }else{
     sim='<div style="margin-top:9px;font-size:10.5px;color:var(--sub)">💡 월 AI 지출 밴드를 선택하면 절감 여지 시뮬레이션(📐)이 표시됩니다 — 지출 파악 자체가 A축(비용 가시화)의 첫걸음.</div>';
   }
-  const mail='mailto:info@classmethod.kr?subject='+encodeURIComponent(care?'[AI-Scan] 집중케어플랜(90일) 상담':'[AI-Scan] 정기검진 모니터링 상담')+'&body='+encodeURIComponent('결과 코드: (결과 화면의 AIS2|… 코드를 붙여넣어 주세요)\n회사명/업종: \n상담 희망 내용: ');
   el.style.display='block';
   el.innerHTML='<h3 style="font-size:14.5px;margin-bottom:9px">🗺 우리 회사의 다음 여정 <span style="font-size:10.5px;font-weight:600;color:var(--sub)">(안내이며 권유 강제 아님 · 케어/모니터링=설계 단계 · 계약/결제 아님)</span></h3>'
     +'<div style="display:flex;gap:6px;flex-wrap:wrap">'
     +step('STEP 1','무료 검진','30초 진단 ✓','done')
     +arw+step('STEP 2','진단 리포트','지금 이 화면','now')
     +arw+step('STEP 3','집중케어','90일 개선 스프린트',care?'reco':'off')
-    +arw+step('STEP 4','정기검진','모니터링 · 케어 수료 시 특전',care?'off':'reco')
-    +arw+step('↻','재처방','이상 감지 시','off')
+    +arw+step('STEP 4','정기검진','월간 모니터링 · 이상 시 재처방',care?'off':'reco')
     +'</div>'
     // 경로 A — 셀프 개선(무료·항상 첫 번째): 푸시 완화·체험형 철학 일관
     +'<div style="margin-top:10px;border:1.5px solid var(--mint-300);background:#fff;border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.65">🆓 <b>경로 A — 셀프 개선(무료·지금 바로)</b>: 위 ④ 지금 할 일 Top3를 직접 실행 → <b>90일 후 재진단(무료)</b>으로 개선을 확인하세요. <b>이 경로만으로 충분한 기업도 많습니다</b> — 진단·재진단은 계속 무료입니다.</div>'
@@ -646,8 +644,8 @@ function renderJourney(answers){
       ? '<div style="margin-top:8px;border:1.5px solid #e0c86a;background:#fffdf5;border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.65">🔥 <b>경로 B — 집중케어플랜(90일·설계)</b> <span style="font-size:10.5px;color:var(--sub)">귀사 결과 기준: 빨간 축 '+reds.length+'개('+reds.join('·')+')</span><div style="margin-top:5px">① <b>90일 정액</b> — 견적 협상 없이 시작·범위 고정 ② 주차별 처방(경량 기본·위험 분리→모델 교체→회사 규칙)을 <b>전문가가 대신 실행</b> — 담당자 공수 최소 ③ 종료 시 <b>재진단 前後 비교</b> — 개선을 숫자로 증명(안 되면 티가 남)</div><div style="margin-top:5px;font-size:11px;color:#8a6d0e"><b>가격 추천 설계안(📐 가설·확정 아님)</b>: <b>유상 PoC(4주 파일럿)</b> 150~250만원(약 16~26만엔)으로 소액 검증 → 케어 전환 시 <b>PoC 비용 전액 공제</b> → 집중케어(90일) 총 600~900만원(약 63~95만엔)</div><div style="margin-top:4px;font-size:11px;color:var(--mint-700)">🎁 <b>케어 수료 특전(설계)</b>: STEP 4 모니터링을 <b>GAS로 무료 구축</b>(고객 Workspace·고객 소유) — 셀프 운영이면 추가 비용 0 · 관리형 리포트 희망 시에만 월 20~40만원(약 2~4만엔) 가설</div></div>'
       : '<div style="margin-top:8px;border:1.5px solid #e0c86a;background:#fffdf5;border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.65">🩺 <b>경로 B — 정기검진 모니터링(설계)</b> <span style="font-size:10.5px;color:var(--sub)">귀사 결과 기준: 기초 양호'+(reds.length?'(빨간 축 '+reds.length+'개: '+reds.join('·')+')':'')+'</span><div style="margin-top:5px">① 모델 가격 변동·신규 팀 사용을 <b>자동 감시</b> — 방치하면 다시 새는 구조를 차단 ② <b>이상 시에만 리포트</b> — 평소 운영 부담 0 ③ 점수 추이 기록 — 개선 유지를 증명</div><div style="margin-top:5px;font-size:11px;color:#8a6d0e"><b>가격 추천 설계안(📐 가설·확정 아님)</b>: GAS 모니터링 세팅(고객 Workspace·고객 소유) + 관리형 리포트 월 20~40만원(약 2~4만엔) — <b>셀프 운영 전환 가능(월 비용 0)</b>·실측 게이트 후 확정</div></div>')
     +sim
-    +'<div class="no-print" style="margin-top:9px"><a href="'+mail+'" style="display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--mint-700);border-radius:8px;padding:8px 14px;text-decoration:none">✉️ '+(care?'케어플랜':'모니터링')+' 상담 문의 →</a> <span style="font-size:10.5px;color:var(--sub)">지금 결정할 필요 없음 · 연락처는 상담 대응에만 사용(비수집 원칙 유지)</span></div>'
-    +'<div style="font-size:10px;color:var(--sub);margin-top:7px">※ 여정 판정(빨간 축≤2점×2개)·시뮬레이션 계산=<b>실동작</b> · 케어·모니터링 상품과 가격·특전=<b>설계 가설</b>(📐·실측 게이트 후 확정). 시뮬레이션=지출 밴드 중앙값×누수 가정 15~30%(자기응답 기반·실측 아님). 본 블록=결제·계약이 아닌 여정 안내.</div>';
+    +'<div class="no-print" style="margin-top:9px;font-size:11px;color:var(--sub)">✉️ '+(care?'케어플랜·PoC':'모니터링')+' 상담은 아래 <b>「심층 분석 신청」 창구 하나</b>로 받습니다 — 지금 결정할 필요 없습니다.</div>'
+    +'<div style="font-size:10px;color:var(--sub);margin-top:7px">※ 판정·시뮬레이션=실동작(자기응답 기반·실측 아님) · 케어·모니터링·가격·특전=설계 가설(📐) · 본 블록=결제·계약 아님.</div>';
 }
 // 본사 기준 컨텍스트(2026-07-03): 규모(1-6)·업종(15)·AWS도입상황(8)
 function ctx(){ return {ind:document.getElementById('b_ind').value, size:+document.getElementById('b_size').value||0, aws:document.getElementById('b_aws').value}; }

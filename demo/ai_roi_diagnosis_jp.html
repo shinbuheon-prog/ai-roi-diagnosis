@@ -468,7 +468,7 @@
 
     <div class="ankete-cta" id="deepCta" style="display:none;border-color:var(--gold)">
       <div class="ac-h">🔬 実際の請求書ベースの深掘り分析 — プロジェクト相談の第一歩</div>
-      <div class="ac-d">上のセルフ診断(自己回答)を超えて、<b>実際のビル・利用ログベース</b>で<b>①エージェントコスト・シミュレーション ②インフラコスト漏れ監査 ③導入統制ロードマップ</b>を分析します。この深掘り分析は単独商品ではなく、<b>カスタムAIエージェント構築・ガバナンス整備プロジェクトの範囲・見積を決める第一歩</b>です(事前申込・申込=決済ではありません・先着限定)。※ 成果保証ではなく<b>可視性・統制・優先順位づけ</b>を提供します。この30秒診断は<b>今後も無料・連絡先非収集</b>です(申込フォームの連絡先は申込対応のみに使用・ベンチ集計に含めません)。</div>
+      <div class="ac-d">上のセルフ診断(自己回答)を超えて、<b>実際のビル・利用ログベース</b>で<b>①エージェントコスト・シミュレーション ②インフラコスト漏れ監査 ③導入統制ロードマップ</b>を分析します。この深掘り分析は単独商品ではなく、<b>カスタムAIエージェント構築・ガバナンス整備プロジェクトの範囲・見積を決める第一歩</b>です(事前申込・申込=決済ではありません・先着限定)。※ 成果保証ではなく<b>可視性・統制・優先順位づけ</b>を提供します。この30秒診断は<b>今後も無料・連絡先非収集</b>です(申込フォームの連絡先は申込対応のみに使用・ベンチ集計に含めません)。<b>上の旅程・経路B(ケアプラン・PoC・モニタリング)のご相談もこの窓口ひとつで承ります。</b></div>
       <a class="ac-btn" id="deepBtn" href="#" target="_blank" rel="noopener" style="background:var(--mint-700)">📮 お問い合わせフォームから相談する (classmethod.jp/inquiry) →</a>
       <span id="deepAlt" style="display:none;font-size:12px;color:var(--mint-700);font-weight:700">申込窓口は準備中 — 名刺交換・ご案内した担当者に上の「結果レポートを保存」<b>PDF</b>をお渡しいただければ繋がります。</span>
       <div style="font-size:11px;color:var(--sub);margin-top:6px">フォームの本文に「<b>AI-Scan 深掘り分析希望</b>」と、診断結果(スコア・業種 — 上の「結果レポートを保存」PDFの内容)をご記入いただくと、ご相談がスムーズです。</div>
@@ -573,8 +573,7 @@ function renderJourney(answers){
     +step('STEP 1','無料検診','30秒診断 ✓','done')
     +arw+step('STEP 2','診断レポート','今この画面','now')
     +arw+step('STEP 3','集中ケア','90日改善スプリント',care?'reco':'off')
-    +arw+step('STEP 4','定期検診','モニタリング · ケア修了特典',care?'off':'reco')
-    +arw+step('↻','再処方','異常検知時','off')
+    +arw+step('STEP 4','定期検診','月次モニタリング · 異常時は再処方',care?'off':'reco')
     +'</div>'
     // 経路A — セルフ改善(無料・常に第一): プッシュ緩和・体験型の哲学と一貫
     +'<div style="margin-top:10px;border:1.5px solid var(--mint-300);background:#fff;border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.65">🆓 <b>経路A — セルフ改善(無料・今すぐ)</b>: 上記④「今やること Top3」をご自身で実行 → <b>90日後の再診断(無料)</b>で改善をご確認ください。<b>この経路だけで十分な企業も多くあります</b> — 診断・再診断はずっと無料です。</div>'
@@ -583,8 +582,8 @@ function renderJourney(answers){
       ? '<div style="margin-top:8px;border:1.5px solid #e0c86a;background:#fffdf5;border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.65">🔥 <b>経路B — 集中ケアプラン(90日・設計)</b> <span style="font-size:10.5px;color:var(--sub)">御社の結果基準: 赤い軸 '+reds.length+'個('+reds.join('·')+')</span><div style="margin-top:5px">① <b>90日定額</b> — 見積交渉なしで開始・範囲固定 ② 週次処方(軽量基本・リスク分離→モデル乗り換え→全社ルール)を<b>専門家が代行実行</b> — 担当者の工数最小 ③ 終了時に<b>再診断の前後比較</b> — 改善を数字で証明(改善しなければ分かる)</div><div style="margin-top:5px;font-size:11px;color:#8a6d0e"><b>価格の推奨設計案(📐仮説・未確定)</b>: <b>有償PoC(4週パイロット)</b> ¥16万〜26万で小さく検証 → ケア移行時は<b>PoC費用を全額控除</b> → 集中ケア(90日)総額¥63万〜95万</div><div style="margin-top:4px;font-size:11px;color:var(--mint-700)">🎁 <b>ケア修了特典(設計)</b>: STEP 4のモニタリングを<b>GASで無料構築</b>(お客様のWorkspace・お客様所有) — セルフ運用なら追加費用0 · マネージドレポートご希望時のみ月額¥2万〜4万(仮説)</div></div>'
       : '<div style="margin-top:8px;border:1.5px solid #e0c86a;background:#fffdf5;border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.65">🩺 <b>経路B — 定期検診モニタリング(設計)</b> <span style="font-size:10.5px;color:var(--sub)">御社の結果基準: 基礎は良好'+(reds.length?'(赤い軸 '+reds.length+'個: '+reds.join('·')+')':'')+'</span><div style="margin-top:5px">① モデル価格変動・新規チーム利用を<b>自動監視</b> — 放置すると再び漏れる構造を遮断 ② <b>異常時のみレポート</b> — 平常時の運用負担ゼロ ③ スコア推移の記録 — 改善の維持を証明</div><div style="margin-top:5px;font-size:11px;color:#8a6d0e"><b>価格の推奨設計案(📐仮説・未確定)</b>: GASモニタリング構築(お客様のWorkspace・お客様所有) + マネージドレポート月額¥2万〜4万 — <b>セルフ運用へ切替可(月額0)</b>・実測ゲート後に確定</div></div>')
     +sim
-    +'<div class="no-print" style="margin-top:9px"><a href="https://classmethod.jp/inquiry" target="_blank" rel="noopener" style="display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--mint-700);border-radius:8px;padding:8px 14px;text-decoration:none">✉️ '+(care?'ケアプラン':'モニタリング')+'のご相談 →</a> <span style="font-size:10.5px;color:var(--sub)">今決める必要はありません · フォーム本文に「AI-Scan '+(care?'ケアプラン':'モニタリング')+'希望」とご記入ください</span></div>'
-    +'<div style="font-size:10px;color:var(--sub);margin-top:7px">※ 旅程判定(赤い軸≤2点×2個)・シミュレーション計算=<b>実動作</b> · ケア・モニタリング商品と価格・特典=<b>設計仮説</b>(📐・実測ゲート後に確定)。シミュレーション=支出バンド中央値×漏れ仮定15~30%(自己回答ベース・実測ではない)。本ブロック=決済・契約ではなく旅程のご案内。</div>';
+    +'<div class="no-print" style="margin-top:9px;font-size:11px;color:var(--sub)">✉️ '+(care?'ケアプラン・PoC':'モニタリング')+'のご相談は下の<b>「深掘り分析」窓口ひとつ</b>で承ります — 今決める必要はありません。</div>'
+    +'<div style="font-size:10px;color:var(--sub);margin-top:7px">※ 判定・シミュレーション=実動作(自己回答ベース・実測ではない) · ケア・モニタリング・価格・特典=設計仮説(📐) · 本ブロック=決済・契約ではありません。</div>';
 }
 // 本社基準コンテキスト(2026-07-03): 規模(1-6)・業種(15)・AWS導入状況(8)
 function ctx(){ return {ind:document.getElementById('b_ind').value, size:+document.getElementById('b_size').value||0, aws:document.getElementById('b_aws').value}; }
