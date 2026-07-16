@@ -1,0 +1,8 @@
+#!/bin/sh
+# 저장소 사본(재현용). 설치: cp scripts/hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+# 커밋 전 강제 게이트 3종 — 프롬프트 룰의 기계적 집행. 차단 이벤트는 .metrics/gate_blocks.log에 append.
+LOG=".metrics/gate_blocks.log"
+mkdir -p .metrics
+python scripts/roi_honesty_guard.py || { printf '%s honesty_guard\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$LOG"; echo ""; echo "🔴 커밋 차단: 정직성 가드 위반. (.metrics/gate_blocks.log 기록)"; exit 1; }
+python scripts/roi_contract_check.py || { printf '%s contract_check\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$LOG"; echo ""; echo "🔴 커밋 차단: 구조 계약 위반. (.metrics/gate_blocks.log 기록)"; exit 1; }
+python scripts/confidential_sweep.py || { printf '%s confidential_sweep\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$LOG"; echo ""; echo "🔴 커밋 차단: 기밀 실명 검출. (.metrics/gate_blocks.log 기록)"; exit 1; }
