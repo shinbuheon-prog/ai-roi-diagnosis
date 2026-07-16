@@ -468,7 +468,11 @@
 
     <div class="ankete-cta" id="deepCta" style="display:none;border-color:var(--gold)">
       <div class="ac-h">🔬 実際の請求書ベースの深掘り分析 — プロジェクト相談の第一歩</div>
-      <div class="ac-d">上のセルフ診断(自己回答)を超えて、<b>実際のビル・利用ログベース</b>で<b>①エージェントコスト・シミュレーション ②インフラコスト漏れ監査 ③導入統制ロードマップ</b>を分析します。この深掘り分析は単独商品ではなく、<b>カスタムAIエージェント構築・ガバナンス整備プロジェクトの範囲・見積を決める第一歩</b>です(事前申込・申込=決済ではありません・先着限定)。※ 成果保証ではなく<b>可視性・統制・優先順位づけ</b>を提供します。この30秒診断は<b>今後も無料・連絡先非収集</b>です(申込フォームの連絡先は申込対応のみに使用・ベンチ集計に含めません)。<b>上の旅程・経路B(ケアプラン・PoC・モニタリング)のご相談もこの窓口ひとつで承ります。</b></div>
+      <div class="ac-d">セルフ診断を超えて<b>実際のビル・利用ログベース</b>で分析 — プロジェクトの範囲・見積を決める第一歩。
+        <div style="margin-top:6px">· <b>① エージェントコスト・シミュレーション ② インフラコスト漏れ監査 ③ 導入統制ロードマップ</b></div>
+        <div>· 申込=決済ではありません・先着限定 — 成果保証ではなく<b>可視性・統制・優先順位づけ</b>を提供</div>
+        <div>· 30秒診断は今後も無料・連絡先非収集(申込の連絡先は対応のみに使用・ベンチ集計に含めません)</div>
+        <div>· <b>ケアプラン・PoC・モニタリングのご相談もこの窓口ひとつで</b></div></div>
       <a class="ac-btn" id="deepBtn" href="#" target="_blank" rel="noopener" style="background:var(--mint-700)">📮 お問い合わせフォームから相談する (classmethod.jp/inquiry) →</a>
       <span id="deepAlt" style="display:none;font-size:12px;color:var(--mint-700);font-weight:700">申込窓口は準備中 — 名刺交換・ご案内した担当者に上の「結果レポートを保存」<b>PDF</b>をお渡しいただければ繋がります。</span>
       <div style="font-size:11px;color:var(--sub);margin-top:6px">フォームの本文に「<b>AI-Scan 深掘り分析希望</b>」と、診断結果(スコア・業種 — 上の「結果レポートを保存」PDFの内容)をご記入いただくと、ご相談がスムーズです。</div>
@@ -541,8 +545,8 @@ function rateLeft(){ try{ if(new URLSearchParams(location.search).has('dev')) lo
 function refreshGov(){ const el=document.getElementById('gb_rateN'); if(el) el.textContent = rateLeft(); }
 // 結果画面の共有(自己増殖ループ・スコア非含有・流入元タグ ?src=result — 2026-07-15)
 function shareResult(b){const url=location.origin+location.pathname+'?src=result';(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='コピー済 ✓ — 同僚が開くと新しい診断で開始';setTimeout(()=>{b.textContent='🔗 同僚にこの診断を共有(リンクコピー)';},2000);}).catch(()=>{prompt('以下のURLをコピーして同僚にお渡しください',url);});}
-// 🗺 旅程レンダー v2 — セルフ無料経路併記(プッシュ緩和)+価格仮説(📐)+支出バンド連動コストシミュレーション。判定・シミュ=実動作 / 商品・価格=設計仮説(2026-07-16)
-function renderJourney(answers){
+// 🗺 旅程レンダー v6 — セルフ無料経路+PoCティア定価制(📐)+コスト対比(漏れ推定と同一式・単一ソース)。判定・計算=実動作 / 商品・価格=設計仮説(2026-07-16)
+function renderJourney(answers,pct){
   const el=document.getElementById('journeyBlock'); if(!el) return;
   const reds=[]; AXES.forEach(function(a,i){ if(answers[i]<=2) reds.push(LENS_PLAIN[a.k]||a.name); });
   const care=reds.length>=2;
@@ -551,45 +555,47 @@ function renderJourney(answers){
     return '<div style="flex:1;min-width:104px;text-align:center;padding:8px 5px;border-radius:9px;border:1.5px solid '+c[0]+';background:'+c[1]+'"><div style="font-size:10px;font-weight:800;color:'+c[2]+'">'+no+'</div><div style="font-size:11.5px;font-weight:800;margin-top:1px">'+t+'</div><div style="font-size:9.5px;color:var(--sub);line-height:1.4">'+sub+'</div></div>';
   }
   const arw='<div style="align-self:center;color:var(--mint-500);font-weight:800">→</div>';
-  // 💡 コストシミュレーション(全て📐仮説) — 支出バンド中央値 × 漏れ仮定15~30%(本診断書のFlexeraフレームと同一仮定)
-  const SPEND={s1:{m:3,l:'月5万円未満'},s2:{m:12,l:'月5~20万円'},s3:{m:60,l:'月20~100万円'},s4:{m:150,l:'月100万円以上'}};
+  // 💡 コスト対比(📐) — 上の「年間の漏れ余地」(leakHook)と同一式(支出バンド中央値×スコア帯の仮説漏れ率)・単一ソースで重複・矛盾を防止
+  const SPEND={s1:2.5,s2:12,s3:60,s4:150};
   const fmt=function(v){return v>=10?Math.round(v):Math.round(v*10)/10;};
-  const spEl=document.getElementById('b_spend'); const sp=SPEND[(spEl&&spEl.value)||''];
+  const spEl=document.getElementById('b_spend'); const m=SPEND[(spEl&&spEl.value)||''];
   let sim='';
-  if(sp){
-    const lo=sp.m*0.15, hi=sp.m*0.30;
-    const ylo=lo*12, yhi=hi*12; // 年換算 — ケア総額・モニタリング年額と同じ単位で比較
+  if(m){
+    const rr = pct>=85?[3,8] : pct>=70?[5,12] : pct>=40?[10,20] : [15,30]; // leakHookと同一の仮説レンジ
+    const ylo=m*12*rr[0]/100, yhi=m*12*rr[1]/100;
     let verdict;
-    if(hi<2) verdict='→ 年間削減余地が小さい規模 — <b>セルフ改善(無料)がまず合理的</b>です。';
-    else if(lo<4) verdict='→ 年間削減余地 vs マネージドモニタリング年額仮説(¥24万〜48万)が<b>同程度の規模</b> — セルフ改善から始めても十分合理的です。';
-    else verdict='→ 年間削減余地がケア総額仮説(¥63万〜95万)を<b>上回ります</b> — 回収は約<b>'+Math.max(1,Math.round(63/hi))+'〜'+Math.round(95/lo)+'ヶ月</b>(📐)。';
-    sim='<div style="margin-top:9px;border:1px dashed var(--mint-300);border-radius:9px;padding:9px 12px;font-size:11.5px;line-height:1.6;background:#fbfefd">💡 <b>コストシミュレーション(全て📐仮説)</b> — 支出バンド「'+sp.l+'」× 漏れ仮定15~30% ≈ 月約'+fmt(lo)+'〜'+fmt(hi)+'万円 = <b>年約'+fmt(ylo)+'〜'+fmt(yhi)+'万円</b>の削減余地 '+verdict+'</div>';
+    if(yhi<16) verdict='PoC費用(¥16万)より小さい規模 — <b>セルフ改善(無料)がまず合理的</b>です。';
+    else if(ylo<47) verdict='PoC〜ケア費用帯と<b>同程度の規模</b> — セルフ改善から始めても十分合理的です。';
+    else verdict='ケア総額(¥47万〜68万)を<b>上回ります</b> — 回収は約<b>'+Math.max(1,Math.round(47*12/yhi))+'〜'+Math.round(68*12/ylo)+'ヶ月</b>(📐)。';
+    sim='<div style="margin-top:9px;border:1px dashed var(--mint-300);border-radius:9px;padding:9px 12px;font-size:11.5px;line-height:1.6;background:#fbfefd">💡 <b>コスト対比(📐仮説)</b> — 上の<b>年間の漏れ余地(約'+fmt(ylo)+'〜'+fmt(yhi)+'万円)</b>は '+verdict+'</div>';
   }else{
-    sim='<div style="margin-top:9px;font-size:10.5px;color:var(--sub)">💡 月のAI支出バンドを選択すると削減余地シミュレーション(📐)が表示されます — 支出の把握自体がA軸(コスト見える化)の第一歩です。</div>';
+    sim='<div style="margin-top:9px;font-size:10.5px;color:var(--sub)">💡 月のAI支出バンドを選択するとコスト対比(📐)が表示されます。</div>';
   }
   el.style.display='block';
   el.innerHTML='<h3 style="font-size:14.5px;margin-bottom:9px">🗺 御社の次の旅程 <span style="font-size:10.5px;font-weight:600;color:var(--sub)">(ご案内であり勧誘の強制ではありません · ケア/モニタリング=設計段階 · 契約/決済ではありません)</span></h3>'
     +'<div style="display:flex;gap:6px;flex-wrap:wrap">'
     +step('STEP 1','無料検診','30秒診断 ✓','done')
     +arw+step('STEP 2','診断レポート','今この画面','now')
-    +arw+step('STEP 3','集中ケア','90日改善スプリント',care?'reco':'off')
+    +arw+step('STEP 3','集中ケア','60/90日改善スプリント',care?'reco':'off')
     +arw+step('STEP 4','定期検診','月次モニタリング · 異常時は再処方',care?'off':'reco')
     +'</div>'
     // 経路A — セルフ改善(無料・常に第一): プッシュ緩和・体験型の哲学と一貫
     +'<div style="margin-top:10px;border:1.5px solid var(--mint-300);background:#fff;border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.6">🆓 <b>経路A — セルフ改善(無料)</b>: ④「今やること Top3」をご自身で実行 → <b>90日後の無料再診断</b>で確認。<b>この経路だけで十分な企業も多くあります。</b></div>'
     // 経路B — 支援が必要なとき(設計・📐): メリット行分離 + 価格仮説
     +(care
-      ? '<div style="margin-top:8px;border:1.5px solid #e0c86a;background:#fffdf5;border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.6">🔥 <b>経路B — 集中ケアプラン(90日・設計)</b> <span style="font-size:10.5px;color:var(--sub)">赤い軸 '+reds.length+'個('+reds.join('·')+')</span>'
-        +'<div style="margin-top:6px">· <b>90日定額</b> — 見積交渉なしで開始</div>'
-        +'<div>· 週次処方を<b>専門家が代行</b> — 担当者の工数最小</div>'
+      ? '<div style="margin-top:8px;border:1.5px solid #e0c86a;background:#fffdf5;border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.6">🔥 <b>経路B — 集中ケアプラン(設計・定価制)</b> <span style="font-size:10.5px;color:var(--sub)">赤い軸 '+reds.length+'個('+reds.join('·')+')</span>'
+        +'<div style="margin-top:6px">· 週次処方を<b>専門家が代行</b> — 担当者の工数最小</div>'
         +'<div>· 終了時に<b>再診断の前後比較</b>で改善を証明</div>'
-        +'<div style="margin-top:6px;font-size:11px;color:#8a6d0e"><b>価格(📐仮説)</b>: PoC 4週 ¥16万〜26万 → ケア移行時は<b>全額控除</b> → 90日総額¥63万〜95万</div>'
-        +'<div style="margin-top:3px;font-size:11px;color:var(--mint-700)">🎁 <b>修了特典(設計)</b>: モニタリングをGASで無料構築(お客様所有) — セルフ運用0円 · マネージドレポートのみ月額¥2万〜4万</div></div>'
+        +'<div style="margin-top:6px;font-size:11px;color:#8a6d0e"><b>価格(📐仮説・定価制)</b></div>'
+        +'<div style="font-size:11px;color:#8a6d0e">· PoC ベーシック ¥16万 → ケア移行時 <b>60日 ¥47万</b></div>'
+        +'<div style="font-size:11px;color:#8a6d0e">· PoC スタンダード ¥26万 → ケア移行時 <b>90日 ¥68万</b></div>'
+        +'<div style="font-size:10px;color:var(--sub)">移行価格=PoC費用全額控除を反映 · 非関係会社の有償PoCでのみ確定</div>'
+        +'<div style="margin-top:3px;font-size:11px;color:var(--mint-700)">🎁 <b>修了特典(設計)</b>: モニタリングをGASで無料構築(お客様所有) — セルフ運用0円</div></div>'
       : '<div style="margin-top:8px;border:1.5px solid #e0c86a;background:#fffdf5;border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.6">🩺 <b>経路B — 定期検診モニタリング(設計)</b> <span style="font-size:10.5px;color:var(--sub)">基礎は良好'+(reds.length?'(赤い軸 '+reds.length+'個: '+reds.join('·')+')':'')+'</span>'
         +'<div style="margin-top:6px">· モデル価格変動・新規利用を<b>自動監視</b> — 再び漏れる構造を遮断</div>'
         +'<div>· <b>異常時のみレポート</b> — 平常時の運用負担ゼロ</div>'
         +'<div>· スコア推移の記録 — 改善の維持を証明</div>'
-        +'<div style="margin-top:6px;font-size:11px;color:#8a6d0e"><b>価格(📐仮説)</b>: GAS構築(お客様所有) + マネージドレポート月額¥2万〜4万 — セルフ運用へ切替可(月額0)</div></div>')
+        +'<div style="margin-top:6px;font-size:11px;color:#8a6d0e"><b>価格(📐仮説)</b>: GASモニタリング構築(お客様所有・初期設定費未定) — 以後<b>セルフ運用 月0円</b></div></div>')
     +sim;
 }
 // 本社基準コンテキスト(2026-07-03): 規模(1-6)・業種(15)・AWS導入状況(8)
@@ -605,7 +611,7 @@ function sqlVerdict(){
 }
 function renderRoute(){
   const v=sqlVerdict(), el=document.getElementById('routeBadge');
-  if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>ご相談に適した段階(SQL)</b> — AWS導入状況・規模から、専門チームへのご相談が有益な段階です。<b>ご相談の経路は2つ</b>: ① 下の<b>お問い合わせフォームからのご相談</b>(連絡先は対応のみに使用) ② 名刺交換・ご案内した担当者がいれば、上の<b>「結果レポートを保存」PDF</b>をお渡しください。<span style="font-weight:400">自己回答ベースの自動判定(デモ)・当方から先にご連絡する手段はありません(連絡先非収集)。</span>'; }
+  if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>ご相談に適した段階</b> — AWS導入状況・規模から、専門チームへのご相談が有益な段階です。ご相談は下の<b>「深掘り分析」</b>窓口から。<span style="font-weight:400">(自己回答ベースの自動判定・デモ・連絡先非収集)</span>'; }
   else if(v.tier==='MQL'){ el.className='route mql'; el.innerHTML='🟡 <b>情報提供の段階(MQL)</b> — いまは営業連絡なしで、弱点改善の情報を先にお受け取りいただくのが適切です(無差別な営業連絡を遮断)。'; }
   else { el.className='route none'; el.innerHTML='⚪ 企業情報が未入力 — 上の項目(規模・業種・AWS導入状況)を入力すると、ご相談の適否を自動でご案内します。'; }
 }
@@ -848,7 +854,7 @@ function diagnose(){
       +'</table>'
       +'<div style="font-size:11px;color:var(--sub)">② 8原則レーダー · ③ 市場比較 · ④ 今やること Top3 — 下のレポートで ↓</div>';
   }
-  renderJourney(answers); // 🗺 旅程案内(ケア/購読の自動推薦・設計ラベル)
+  renderJourney(answers,pct); // 🗺 旅程案内(ケア/モニタリング自動推薦・コスト対比=漏れ推定と同一式)
   document.getElementById('roiNote').innerHTML =
     `📈 <b>ROI改善余地(📐仮説)</b>: 弱軸 ${weakest.length}個を8原則で補強すると、AIコスト効率・出力品質に改善余地(現 ${pct}点 → 目標 85点+)。※本結果は30秒の<b>構造化セルフ診断</b>(自己回答ベース・実コスト分析ではありません) — 実測はコスト台帳・正解セット検証後に確定。`;
   const refCode=uid();
