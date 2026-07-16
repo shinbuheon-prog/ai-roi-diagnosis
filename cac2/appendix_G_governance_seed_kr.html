@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>부록 G — 복제 가능한 거버넌스 세팅 (진단→심기) 설계도</title>
+<style>
+  :root{
+    --mint-700:#0c7b6e;--mint-600:#138a7c;--mint-500:#16a394;--mint-300:#7fd3c7;--mint-100:#d6efea;--mint-50:#e8f7f4;
+    --blue-700:#1d4e89;--blue-500:#2f6db3;--blue-100:#dbe7f5;--blue-50:#eef4fb;
+    --amber:#d97706;--amberL:#fef3e2;--red:#e11d48;--green:#16a394;--greenL:#e5f6ec;
+    --ink:#1d2b2a;--sub:#5a6b69;--line:#d8e6e3;--bg:#f4faf9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.62}
+  .wrap{max-width:940px;margin:0 auto;padding:0 18px 60px}
+  header.top{background:linear-gradient(135deg,var(--mint-700),var(--blue-700));color:#fff;border-radius:0 0 14px 14px;padding:30px 28px 24px;margin-bottom:20px}
+  .eyebrow{font-size:12px;letter-spacing:.09em;font-weight:700;opacity:.85}
+  h1{font-size:23px;margin:7px 0 6px}
+  header .sub{font-size:12.5px;opacity:.92;line-height:1.6}
+  .badges{margin-top:12px}
+  .badge{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:3px 9px;margin-right:6px}
+  .bNew{background:rgba(255,255,255,.16);color:#fff}
+  .bGate{background:#fff3e0;color:#8a5a00}
+  h2{font-size:16px;color:var(--mint-700);display:flex;align-items:center;gap:9px;margin:24px 0 12px;border-bottom:2px solid var(--mint-100);padding-bottom:8px}
+  h2 .n{background:var(--mint-600);color:#fff;font-size:12px;border-radius:6px;padding:2px 9px;font-weight:800}
+  h2 .tag{margin-left:auto;font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 9px}
+  .tOn{background:var(--greenL);color:var(--mint-700);border:1px solid var(--mint-300)}
+  .tDesign{background:var(--amberL);color:var(--amber);border:1px solid #f4d9a8}
+  .flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:4px 0}
+  .nd{background:#fff;border:1px solid var(--line);border-left:4px solid var(--mint-500);border-radius:9px;padding:10px 13px;font-size:12px;flex:1;min-width:150px}
+  .nd b{display:block;font-size:12.5px;color:var(--mint-700);margin-bottom:2px}
+  .nd.gold{border-left-color:var(--amber)} .nd.gold b{color:var(--amber)}
+  .nd.blue{border-left-color:var(--blue-500)} .nd.blue b{color:var(--blue-700)}
+  .arw{align-self:center;color:var(--mint-500);font-weight:800;font-size:16px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--mint-50);color:var(--mint-700);font-size:12px}
+  td.k{font-weight:700;white-space:nowrap;background:#faf6ea}
+  .card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 16px;box-shadow:0 1px 3px rgba(20,70,64,.05)}
+  .honest{background:var(--amberL);border:1px solid #f4d9a8;border-radius:10px;padding:12px 15px;font-size:12.5px;color:#7a5310;margin-top:14px}
+  .why{background:var(--blue-50);border:1px solid var(--blue-100);border-radius:10px;padding:12px 15px;font-size:12.5px;margin-top:12px}
+  code{font-family:Consolas,monospace;font-size:11.5px;background:#eef2f1;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  footer{margin-top:26px;font-size:10.5px;color:var(--sub);border-top:1px solid var(--line);padding-top:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">응모 부록 G · 확장 설계 (설계도)</div>
+    <h1>진단(체험) → 복제 가능한 거버넌스 세팅을 고객 환경에 심는다</h1>
+    <div class="sub">무료 진단(트리거)에서 관심을 확인한 고객의 <b>자기 환경(Google Workspace) 안</b>에, 8원칙 거버넌스 룰을 <b>경량·무build로 복제 실행</b>하고 소액으로 유지하는 경로의 설계도. 「자율성 등급(위임 거버넌스)」의 운영판.</div>
+    <div class="badges">
+      <span class="badge bNew">② 거버넌스 구독의 저비용 진입형</span>
+      <span class="badge bGate">📐 설계 · 실측 게이트 전 · 착수 아님</span>
+    </div>
+  </header>
+
+  <h2><span class="n">1</span>전체 흐름 — 4스텝 <span class="tag tDesign">설계(가동은 게이트 후)</span></h2>
+  <div class="flow">
+    <div class="nd"><b>① 진단(체험·무료)</b>30초 8원칙 자가진단 — 약축·금액 범위(현행 가동·과금 0)</div><span class="arw">→</span>
+    <div class="nd"><b>② 관심 확인(풀)</b>결과 PDF 회람·상담 — 연락처 0·수신자 자발(콜드메일 강요 아님)</div><span class="arw">→</span>
+    <div class="nd gold"><b>③ 세팅 심기</b>고객 Workspace에 경량 GAS 룰 복제(디폴트·캐시·중앙 게이트 로그) — 고객 환경 내 처리</div><span class="arw">→</span>
+    <div class="nd blue"><b>④ 소액 구독 유지</b>월간 모니터링·이상 리포트·재가격화 — 척추의 recurring 본체</div>
+  </div>
+  <div class="why"><b>왜 「심는다」인가</b> — 도구를 <i>하나 더</i> 파는 게 아니라, 고객이 이미 쓰는 환경(Workspace)에 <b>우리 8원칙을 규칙으로 이식</b>. 데이터가 고객 밖으로 안 나가고(국경데이터·PII 회피), 인프라 비용 0(GAS), 고객이 소유. = 우리가 사내에서 검증한 <b>세팅 자동화 방법론의 고객 환경판</b>.</div>
+
+  <h2><span class="n">2</span>세팅 구성요소 — 무엇을 심는가 <span class="tag tDesign">설계</span></h2>
+  <table>
+    <tr><th>구성요소</th><th>하는 일(8원칙 축)</th><th>실행 위치</th></tr>
+    <tr><td class="k">경량 디폴트 룰</td><td>평소 작업은 저렴한 모델 기본, 고위험만 승급(E·F)</td><td>GAS 스크립트(고객 Workspace)</td></tr>
+    <tr><td class="k">캐시 레이어</td><td>동일 요청 재사용으로 재호출 차단(G)</td><td>GAS + 스프레드시트/Properties</td></tr>
+    <tr><td class="k">중앙 게이트 로그</td><td>누가·어디에 얼마 썼는지 단일 창구 기록·감사(A·H)</td><td>고객 스프레드시트(고객 소유)</td></tr>
+    <tr><td class="k">이상 리포트</td><td>지출 급증·과한 모델·통제 밖 사용 감지 시 알림</td><td>GAS 트리거 + 고객 메일</td></tr>
+    <tr><td class="k">재진단 훅</td><td>월간 8원칙 재점검 → band 추이(개선 추적)</td><td>AI-Scan 재진단(<code>?src=monitor</code>)</td></tr>
+  </table>
+  <div class="honest" style="margin-top:10px"><b>GAS의 한계 정직</b> — GAS는 <b>「복제 가능한 거버넌스 룰 스캐폴드」로는 적합</b>(무build·고객 소유·저비용)하나, <b>8팀 실시간 병렬 LLM 엔진은 아님</b>(실행 6분·동시성 한도). 실측 심층 진단(Tier-1)은 별도 인프라 — 여기서는 <b>「규칙·모니터링을 고객 환경에 심는」 부분</b>만 GAS로 재현.</div>
+
+  <h2><span class="n">3</span>왜 복제 가능한가 — 사내 검증된 세팅 방법론과 같은 사상 <span class="tag tOn">방법론 가동 중</span></h2>
+  <div class="card" style="font-size:12.5px;line-height:1.7">
+    같은 「1지시 → 근거·템플릿·규칙을 조립 → 검증」 세팅 방법론이 이미 <b>두 곳에서 재현</b>됨을 우리 작업장이 실증:
+    <div style="margin-top:8px">• <b>사내 컨설팅 문서 자동화</b>(근거 인덱스 + Q&A 템플릿 + 상태 라벨) — 반복 지식 노동의 세팅화<br>
+    • <b>콘텐츠 자동 발행</b>(1지시 매거진) — 이종 업무에도 같은 구조 재현</div>
+    본 설계 = 그 방법론을 <b>「고객 환경의 AI 운영 거버넌스」</b>라는 세 번째 업무에 적용한 것 — 「복제 가능」이 구호가 아니라 <b>이미 2회 재현된 패턴의 확장</b>임을 근거로 함(재현성=B-2 검증 흔적).
+  </div>
+
+  <h2><span class="n">4</span>수익·안전 경계 <span class="tag tDesign">설계</span></h2>
+  <table>
+    <tr><th>항목</th><th>설계</th></tr>
+    <tr><td class="k">과금 대상</td><td><b>진단=무료(트리거)</b> / <b>세팅 유지·모니터링=소액 월과금</b> — 층 분리(「직접 유료화 안 함」 원칙 준수)</td></tr>
+    <tr><td class="k">데이터</td><td>고객 Workspace 내 처리·고객 소유 → 국경데이터·PII 리스크 회피. AI-Scan 적재는 band·score만(변동 없음)</td></tr>
+    <tr><td class="k">수익 위치</td><td>② 상시 거버넌스 구독(recurring)의 <b>저비용 진입형</b> — 척추의 고마진 본체(응모서 §2-5 보조창출 5)</td></tr>
+    <tr><td class="k">확장</td><td>본사·CMKR·해외법인 각 버전이 자기 고객 환경에 동일 룰 심기(무build 복제)</td></tr>
+  </table>
+
+  <div class="honest">
+    <b>정직성 경계 (과장 금지 · critic 반영)</b><br>
+    ① 본 설계는 <b>설계도</b>다 — GAS 세팅 실물·소액 과금은 <b>미착수</b>(실측 게이트[적재 가동·시범 고객] 후).<br>
+    ② 전환율·churn·소액 단가·절감 효과 = 전부 <b>N=0·📐</b>. 「가동 중」으로 읽히지 않도록 스텝③④에 「설계」 라벨.<br>
+    ③ GAS=복제 스캐폴드 한정(실시간 8팀 엔진 아님).<br>
+    ④ 진단(트리거)의 무료·연락처 0·PII 0는 불변 — 과금은 모니터링 층에서만.
+  </div>
+
+  <footer>
+    응모 부록 G · 확장 설계도(설계·착수 아님) · noindex · 2026-07-16 · 6렌즈 L2(위임 거버넌스)의 제품 형태 · 응모서 §2-5 보조창출 5와 정합.<br>
+    복제 방법론의 실증 = 사내 컨설팅 세팅·자동 매거진(재현성 증거). 실물 GAS PoC·과금 착수는 실측 게이트 통과 후.
+  </footer>
+</div>
+</body>
+</html>
