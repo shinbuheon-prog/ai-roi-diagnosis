@@ -1,6 +1,7 @@
 # AI 도입 ROI 진단 · 리드 너처링 — 워크스페이스
 
 > Classmethod Korea 신규사업 후보 · **CAC2 B부문(事業創出) + C부문(業務改善) 2축 응모**(2026-07-08 부문 재편: 구 「C부문(창출)」=현 B). K-Beauty 속마음 리뷰에서 법무 5리스크로 피봇해 분기한 독립 프로젝트.
+> ⚠ **C부문은 전용 저장소로 분리(2026-07-17)** → [`cac2-c-workspace`](https://github.com/shinbuheon-prog/cac2-c-workspace) · 이관 내역=[`cac2/C부문_이관_안내.md`](cac2/C부문_이관_안내.md). 이 저장소 = B부문+공용 전략 전담.
 
 ## 0. 정체성 · 북극성
 - **제품명**: **AI-Scan**(AI 스캔·**확정 2026-07-01**) — 「Scan, then Start」. 본사 AI-Starter 앞에 서는 무료 진단 입구([네이밍](strategy/2026-07-01_제품네이밍_해외법인영업확장.md)).
