@@ -32,6 +32,7 @@ from pathlib import Path
 from roi_multiagent_diagnose import (
     AXES, axis_agent_system, rule_diagnose, call_json_local, _ollama_alive,
     DEFAULT_LOCAL_MODEL, RESULTS_DIR,
+    META_KEYS, case_facts_block, axis_agent_system_primed,  # 2026-07-19 엔진으로 일원화
 )
 from roi_token_cost import build_user_message, write_result
 
@@ -55,24 +56,7 @@ def grade_of(total_pct: float) -> str:
 #   ③여러 경로 생성 후 **사실관계가 참인 것만 선별**(test-time selection)하면 추가 개선.
 # 우리 적용: B=응답값을 명시 나열+인용 강제(점화) / C=B를 N회 생성 후 **근거성 통과분 채택**
 #   (필터는 이미 있는 eval_rationales의 근거성 판정 재사용 — 로컬이라 N배 추론도 미터링 0).
-def case_facts_block(case: dict) -> str:
-    """케이스의 자기보고 응답값을 '항목: 값' 목록으로 — 사실 점화용."""
-    return "\n".join(f"- {k}: {v}" for k, v in case.items()
-                     if k not in META_KEYS and isinstance(v, str) and v)
-
-
-def axis_agent_system_primed(code: str, name: str, q: str, facts: str) -> str:
-    """B/C 모드 — 사실 점화 + 인용 강제(추측·일반론 금지)."""
-    return (f"당신은 AI 비용 거버넌스 8원칙 중 **{code} {name}** 단일 축 전문 평가자다.\n"
-            f"핵심 질문: {q}\n\n"
-            f"[대상 기업의 자기보고 응답 — 판단의 유일한 근거]\n{facts}\n\n"
-            f"규칙:\n"
-            f"1) 위 응답 중 **이 축과 직접 관련된 항목의 값을 rationale에 그대로 인용**하라.\n"
-            f"2) 응답에 없는 사실을 추측하거나 일반론으로 답하지 마라.\n"
-            f"3) 자기보고 추정이며 실측이 아님을 전제로 이 축만 0~5로 채점하라.\n"
-            f'JSON만 출력: {{"axis":"{code}","score":0-5,"rationale":"인용 포함 근거 한 줄"}}')
-
-
+# ※ case_facts_block·axis_agent_system_primed·META_KEYS는 엔진(roi_multiagent_diagnose)에서 import(2026-07-19 일원화).
 def _is_grounded(case: dict, rationale: str) -> bool:
     """rationale이 케이스 응답값을 실제로 인용했는가(= eval_rationales ⑤와 동일 기준)."""
     vals = [str(v) for k, v in case.items() if k not in META_KEYS and isinstance(v, str) and v]
@@ -121,7 +105,6 @@ def score_case_mock(case: dict):
 # ===== ① rationale(설명) 품질 프록시 — 추가 추론 0(같은 콜의 rationale 필드 재사용) =====
 # ⚠️ 「설명이 유용한가」의 인간 판단이 아니라, 자동 검출 가능한 **형식·근거성·정합성** 프록시.
 POSITIVE_WORDS = ("좋", "충분", "우수", "양호", "적절", "훌륭", "잘 되", "잘되", "체계적")
-META_KEYS = ("id", "expected_grade", "expected_verdict", "note", "industry", "자유 서술")
 
 
 def eval_rationales(case: dict, per_axis: dict) -> dict:
