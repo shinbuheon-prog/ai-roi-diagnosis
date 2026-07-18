@@ -49,13 +49,60 @@ def grade_of(total_pct: float) -> str:
             else "주의" if total_pct >= 40 else "ROI 위험")
 
 
-def score_case_local(host: str, model_id: str, case: dict):
-    """골든 케이스 1건을 로컬 모델 8축 채점 → (local_scores, n_parsed, per_axis)."""
+# ===== 근거성 개선 실험 (A/B/C) — 2026-07-18 =====
+# 근거: 공개 연구(arXiv 2603.09906·Google Research·⚠️원문 미확인·프레임만) — ①「사실 점화」
+#   (관련 배경 사실을 문맥에 명시)가 인출을 돕고 ②중간 환각 1건이 결과를 크게 훼손하며
+#   ③여러 경로 생성 후 **사실관계가 참인 것만 선별**(test-time selection)하면 추가 개선.
+# 우리 적용: B=응답값을 명시 나열+인용 강제(점화) / C=B를 N회 생성 후 **근거성 통과분 채택**
+#   (필터는 이미 있는 eval_rationales의 근거성 판정 재사용 — 로컬이라 N배 추론도 미터링 0).
+def case_facts_block(case: dict) -> str:
+    """케이스의 자기보고 응답값을 '항목: 값' 목록으로 — 사실 점화용."""
+    return "\n".join(f"- {k}: {v}" for k, v in case.items()
+                     if k not in META_KEYS and isinstance(v, str) and v)
+
+
+def axis_agent_system_primed(code: str, name: str, q: str, facts: str) -> str:
+    """B/C 모드 — 사실 점화 + 인용 강제(추측·일반론 금지)."""
+    return (f"당신은 AI 비용 거버넌스 8원칙 중 **{code} {name}** 단일 축 전문 평가자다.\n"
+            f"핵심 질문: {q}\n\n"
+            f"[대상 기업의 자기보고 응답 — 판단의 유일한 근거]\n{facts}\n\n"
+            f"규칙:\n"
+            f"1) 위 응답 중 **이 축과 직접 관련된 항목의 값을 rationale에 그대로 인용**하라.\n"
+            f"2) 응답에 없는 사실을 추측하거나 일반론으로 답하지 마라.\n"
+            f"3) 자기보고 추정이며 실측이 아님을 전제로 이 축만 0~5로 채점하라.\n"
+            f'JSON만 출력: {{"axis":"{code}","score":0-5,"rationale":"인용 포함 근거 한 줄"}}')
+
+
+def _is_grounded(case: dict, rationale: str) -> bool:
+    """rationale이 케이스 응답값을 실제로 인용했는가(= eval_rationales ⑤와 동일 기준)."""
+    vals = [str(v) for k, v in case.items() if k not in META_KEYS and isinstance(v, str) and v]
+    return any(v in rationale for v in vals)
+
+
+def score_case_local(host: str, model_id: str, case: dict, mode: str = "A", n_samples: int = 3):
+    """골든 케이스 1건 8축 채점 → (local_scores, n_parsed, per_axis).
+    A=현행(temp 0) / B=사실 점화(temp 0) / C=B + test-time selection(temp>0·N회·근거성 필터)."""
     um = build_user_message(case)
+    facts = case_facts_block(case)
     local, per_axis = {}, {}
     parsed_ok = 0
     for code, name, q in AXES:
-        p, _it, _ot = call_json_local(host, model_id, axis_agent_system(code, name, q), um, 200)
+        system = (axis_agent_system(code, name, q) if mode == "A"
+                  else axis_agent_system_primed(code, name, q, facts))
+        if mode == "C":
+            # N회 생성 → 근거성 통과 첫 샘플 채택(전부 실패 시 마지막 파싱본)
+            chosen = None
+            for i in range(n_samples):
+                p, _it, _ot = call_json_local(host, model_id, system, um, 200,
+                                              temperature=0.7, seed=1000 + i)
+                if isinstance(p, dict) and not p.get("_parse_error"):
+                    chosen = chosen or p
+                    if _is_grounded(case, str(p.get("rationale") or "")):
+                        chosen = p
+                        break
+            p = chosen
+        else:
+            p, _it, _ot = call_json_local(host, model_id, system, um, 200, temperature=0.0)
         if isinstance(p, dict) and not p.get("_parse_error"):
             per_axis[code] = p
             sc = p.get("score")
@@ -104,6 +151,9 @@ def main() -> int:
     ap.add_argument("--model", default=DEFAULT_LOCAL_MODEL, help="Ollama 모델 태그(예: qwen2.5:3b·gemma2:2b)")
     ap.add_argument("--dry-run", action="store_true", help="모델 없이 계획·케이스 수만")
     ap.add_argument("--selftest", action="store_true", help="룰을 로컬로 mock → 코드 경로 검증(MAE 0)")
+    ap.add_argument("--mode", choices=["A", "B", "C"], default="A",
+                    help="A=현행(temp 0·기준선) / B=사실 점화+인용 강제(temp 0) / C=B+test-time selection(temp 0.7·N회·근거성 필터)")
+    ap.add_argument("--samples", type=int, default=3, help="(C 전용) 축별 생성 횟수")
     args = ap.parse_args()
 
     cases = json.loads(GOLDEN.read_text(encoding="utf-8"))["cases"]
@@ -121,8 +171,11 @@ def main() -> int:
         if not _ollama_alive(host):
             print(f"ERROR: Ollama 미연결({host}). `ollama serve` 후 `ollama pull {args.model}`.\n"
                   f"       로컬=미터링 0·외부 API 0·PII 0."); return 1
-        scorer = lambda c: score_case_local(host, args.model, c)
-        print(f"=== 로컬 모델 품질 평가 (Ollama {host} · 모델={args.model} · 미터링 0) ===")
+        scorer = lambda c: score_case_local(host, args.model, c, args.mode, args.samples)
+        mode_desc = {"A": "A 현행(temp 0·기준선)", "B": "B 사실 점화+인용 강제(temp 0)",
+                     "C": f"C B+test-time selection(temp 0.7·{args.samples}회·근거성 필터)"}[args.mode]
+        print(f"=== 로컬 모델 품질 평가 (Ollama {host} · 모델={args.model} · 미터링 0)\n"
+              f"    실험 모드: {mode_desc} ===")
 
     g_hit = 0
     mae_sum = axes_total = axes_parsed = 0
@@ -185,9 +238,13 @@ def main() -> int:
 
     if not args.selftest:
         ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        p = RESULTS_DIR / f"roi_local_eval_{args.model.replace(':','-')}_{ts}.json"
+        p = RESULTS_DIR / f"roi_local_eval_{args.mode}_{args.model.replace(':','-')}_{ts}.json"
         saved = write_result(p, {
             "provider": "local", "model": args.model, "n_cases": n,
+            "experiment_mode": args.mode,
+            "mode_note": {"A": "현행 프롬프트·temp 0(기준선)",
+                          "B": "사실 점화(응답값 명시)+인용 강제·temp 0",
+                          "C": f"B + test-time selection(temp 0.7·{args.samples}회·근거성 통과분 채택)"}[args.mode],
             "grade_match_pct": round(g_hit / n * 100, 1),
             "avg_mae_vs_rules": round(avg_mae, 3),
             "json_parse_pct": round(parse_rate, 1),
