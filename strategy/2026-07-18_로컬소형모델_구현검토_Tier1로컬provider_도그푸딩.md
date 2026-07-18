@@ -8,7 +8,7 @@
 
 ## 0. 연결점 — 이미 설계된 슬롯에 구체 모델 매핑
 
-[컨셉 아키텍처 §3.5](2026-06-30_컨셉아키텍처_무인무build_진단교육컨설팅OS.md)에 **이미 「Tier-1 = CLI(정액 구독)·Ollama 로컬(미터링 0)」** 슬롯이 존재. 단 **코드 실물은 `roi_multiagent_diagnose.py`의 provider=`rules`(Tier-0·0토큰)·`api`(Anthropic 미터링)만 구현**·`local`(ollama/llama.cpp) **미구현 = 갭**. 이 개발자의 GGUF 모델이 그 빈 슬롯의 구체 후보다.
+[컨셉 아키텍처 §3.5](2026-06-30_컨셉아키텍처_무인무build_진단교육컨설팅OS.md)에 **이미 「Tier-1 = CLI(정액 구독)·Ollama 로컬(미터링 0)」** 슬롯이 존재. 단 **코드 실물은 `roi_multiagent_diagnose.py`의 provider=`rules`(Tier-0·0토큰)·`api`(Anthropic 미터링)만 구현**·`local`(ollama/llama.cpp) **미구현이던 갭 → ✅ 구현 완료(2026-07-18·아래 §6)**. 이 개발자의 GGUF 모델이 그 빈 슬롯의 구체 후보다.
 
 ## 1. 어디에 쓰나 — 3 후보 판정
 
@@ -39,8 +39,18 @@
 ## 5. 판정 · 다음 스텝
 
 - **즉시 가능(무비용·오너 로컬)**: **C 실험 1회** — 로컬 소형 instruct 모델로 골든셋 rationale 생성 → 검증 게이트로 품질 스코어. 「소형 로컬이 우리 처방 품질을 내는가」 첫 데이터. (이게 되면 B의 근거가 생김.)
-- **게이트 후**: **B 구현** — `roi_multiagent_diagnose.py` provider=`local` 추가(ollama). Tier-1 도그푸딩·미터링 0.
+- **✅ B 구현 완료(2026-07-18)** — 아래 §6. 다음 = C 실험(오너 로컬)으로 품질 실측.
 - **불채택 확정**: **A** — 데모 입구는 룰 기반 결정론 유지(무비용 절대).
 - **응모서·데모**: **불변**.
+
+## 6. 구현 결과 (B·2026-07-18)
+
+`scripts/roi_multiagent_diagnose.py`에 **provider=`local`(Ollama) 추가**:
+- **콜러/비용 추상화**: `call_json`(api)·`call_json_local`(ollama)을 `caller`/`cost_of`로 분기 — single/multi 라우팅 로직 100% 공유(중복 0).
+- **무비용·무의존**: `urllib`만(외부 패키지 0)·`http://localhost:11434`(외부 네트워크 0=루프백)·미터링 0·비용 0·PII 0(로컬 처리). `format=json·temperature=0`(결정론).
+- **graceful**: Ollama 미연결 시 `ollama serve`/`pull` 안내 후 exit 1(크래시 0). `--dry-run`으로 모델 없이 라우팅 계획 검증.
+- **정직성**: 결과 JSON honesty에 「비용 0=서버 전력 별도·품질=소형 모델 실측 전 📐」 명기. summary에 provider 필드.
+- **검증**: 구문 OK·rules/api 회귀 불변·local dry-run(qwen2.5:3b 기본·auto 라우팅)·미연결 graceful — 4경로 통과. honesty guard·구조 계약 22건 통과. **데모(정적 HTML) 미변경**.
+- **실행(오너 로컬)**: `ollama serve && ollama pull qwen2.5:3b` → `python scripts/roi_multiagent_diagnose.py --provider local --mode auto`. C 실험(골든셋 품질 실측)이 다음.
 
 *2026-07-18 · B탭 · 검토층(구현 아님) · 관련: [[external-keynote-citation-gate]](모델·수치 인용 게이트)·Lab 에세이 C4(specialized/eval)·컨셉아키텍처 §3.5.*

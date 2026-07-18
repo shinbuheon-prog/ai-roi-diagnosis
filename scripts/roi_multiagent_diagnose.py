@@ -11,17 +11,25 @@
 - 무build 커스터마이징 시연: org 프로파일(roi_samples.json)만 바꾸면 코드 변경 0으로
   진단 대상이 바뀐다 = 컨셉 §3의 「프로파일/데이터 기반 무build」 1차 예시.
 
-모드:
-- single : 1콜 진단(PoC 스펙 — Sonnet 1콜→JSON)
+provider (Tier·비용):
+- rules : Tier-0 룰 기반 결정론(외부 API 0·토큰비 0원·디폴트)
+- api   : Tier-1 미터링 API(Anthropic·고위험 검증용)
+- local : Tier-1 Ollama 로컬(미터링 0·외부 API 0=localhost·PII 0·도그푸딩)
+          — 컨셉 §3.5 「Ollama 로컬」 슬롯 실물화. 「라우팅=자본 배분·경량 디폴트」(8원칙 E·F)를
+            우리 엔진이 로컬 소형 모델로 자기적용. ⚠️게이트 후·정확도 미검증(효과=골든셋 실측 후).
+
+모드(--provider api|local 전용):
+- single : 1콜 진단(PoC 스펙 — 1콜→JSON)
 - multi  : 8축 에이전트(A~H) 병렬 채점 + 집계 에이전트 1콜 (컨셉 Phase2 비전)
 
 실행:
-    export ANTHROPIC_API_KEY=sk-ant-...
-    python scripts/roi_multiagent_diagnose.py --mode multi          # 전 샘플
-    python scripts/roi_multiagent_diagnose.py --mode single --only mid-maturity
-    python scripts/roi_multiagent_diagnose.py --mode multi --dry-run  # API키 없이 오케스트레이션 계획만
+    python scripts/roi_multiagent_diagnose.py                        # rules(0토큰·디폴트)
+    export ANTHROPIC_API_KEY=sk-ant-... ; python … --provider api --mode multi
+    ollama serve ; ollama pull qwen2.5:3b                            # 로컬 준비(오너)
+    python … --provider local --model qwen2.5:3b --mode auto         # 로컬 소형·미터링 0
+    python … --provider local --dry-run                             # 모델 없이 계획 검증
 
-요구: pip install "anthropic>=0.40.0" (실 실행 시). 가격·프롬프트 로직은 roi_token_cost.py 재사용.
+요구: pip install "anthropic>=0.40.0" (--provider api). local=Ollama(urllib만·무의존).
 """
 
 from __future__ import annotations
@@ -158,37 +166,74 @@ def route_mode(sample: dict) -> tuple[str, str]:
     return "single", f"루틴(룰점수 {score}%)→경량 1콜(원칙 E)"
 
 
+def _parse_json_blob(txt: str):
+    """LLM 텍스트에서 첫 { ~ 마지막 } 추출·파싱(공통)."""
+    try:
+        s = txt[txt.find("{"): txt.rfind("}") + 1]
+        return json.loads(s)
+    except Exception:
+        return {"_raw": txt[:200], "_parse_error": True}
+
+
 def call_json(client, model_id: str, system: str, user: str, max_tokens: int):
-    """1콜 → (parsed_json|None, in_tok, out_tok)."""
+    """Anthropic API 1콜 → (parsed_json|None, in_tok, out_tok)."""
     resp = client.messages.create(
         model=model_id, max_tokens=max_tokens, system=system,
         messages=[{"role": "user", "content": user}],
     )
     txt = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
-    parsed = None
+    return _parse_json_blob(txt), resp.usage.input_tokens, resp.usage.output_tokens
+
+
+DEFAULT_LOCAL_MODEL = "qwen2.5:3b"  # 로컬 소형 instruct 기본(개발자 3대장=Qwen3.5·Gemma4·LFM2.5 계열)
+
+
+def _ollama_alive(host: str) -> bool:
+    """Ollama 로컬 서버 생존 확인(localhost·외부 네트워크 아님)."""
+    import urllib.request
     try:
-        s = txt[txt.find("{"): txt.rfind("}") + 1]
-        parsed = json.loads(s)
+        with urllib.request.urlopen(f"{host}/api/tags", timeout=3):
+            return True
     except Exception:
-        parsed = {"_raw": txt[:200], "_parse_error": True}
-    return parsed, resp.usage.input_tokens, resp.usage.output_tokens
+        return False
+
+
+def call_json_local(host: str, model_id: str, system: str, user: str, max_tokens: int):
+    """Ollama 로컬 1콜 → (parsed_json|None, prompt_tok, eval_tok).
+    외부 API 0·미터링 0(localhost 루프백)·urllib만(무의존). format=json·temperature=0(결정론)."""
+    import urllib.request
+    body = json.dumps({
+        "model": model_id, "stream": False, "format": "json",
+        "messages": [{"role": "system", "content": system},
+                     {"role": "user", "content": user}],
+        "options": {"num_predict": max_tokens, "temperature": 0},
+    }).encode("utf-8")
+    req = urllib.request.Request(f"{host}/api/chat", data=body,
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=180) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    txt = data.get("message", {}).get("content", "")
+    return _parse_json_blob(txt), data.get("prompt_eval_count", 0), data.get("eval_count", 0)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="ROI 멀티에이전트 진단 오케스트레이터(스캐폴드)")
-    ap.add_argument("--provider", choices=["rules", "api"], default="rules",
-                    help="rules=Tier-0 룰 기반 0토큰(디폴트·확장성) / api=미터링 API(고위험·검증용)")
+    ap.add_argument("--provider", choices=["rules", "api", "local"], default="rules",
+                    help="rules=Tier-0 룰 0토큰(디폴트) / api=미터링 API(고위험 검증) / local=Ollama 로컬(미터링 0·PII 0·도그푸딩)")
     ap.add_argument("--mode", choices=["single", "multi", "auto"], default="auto",
-                    help="(--provider api 전용) auto=8원칙 자기적용 라우팅(경량 디폴트·고위험만 multi)")
+                    help="(--provider api|local 전용) auto=8원칙 자기적용 라우팅(경량 디폴트·고위험만 multi)")
     ap.add_argument("--only", help="특정 샘플 id만")
     ap.add_argument("--model", default="sonnet", help="haiku/sonnet/opus 또는 전체 ID")
     ap.add_argument("--dry-run", action="store_true", help="API 없이 오케스트레이션 계획·토큰 추정")
     ap.add_argument("--max-tokens", type=int, default=700)
     args = ap.parse_args()
 
-    model_id = MODEL_ALIASES.get(args.model, args.model)
-    if model_id not in MODEL_PRICING_USD:
-        print(f"ERROR: 미등록 모델 '{model_id}'"); return 2
+    if args.provider == "local":
+        model_id = DEFAULT_LOCAL_MODEL if args.model == "sonnet" else args.model  # Ollama 태그(가격표 무관)
+    else:
+        model_id = MODEL_ALIASES.get(args.model, args.model)
+        if model_id not in MODEL_PRICING_USD:
+            print(f"ERROR: 미등록 모델 '{model_id}'"); return 2
 
     system_full = extract_system_prompt(PROMPT_PATH.read_text(encoding="utf-8"))
     samples = json.loads(SAMPLES_PATH.read_text(encoding="utf-8"))["samples"]
@@ -222,42 +267,57 @@ def main() -> int:
         print("실측: export ANTHROPIC_API_KEY=... 후 --dry-run 제거.")
         return 0
 
-    # ----- 실 실행 -----
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
-    if not api_key:
-        print("ERROR: ANTHROPIC_API_KEY 미설정."); return 1
-    if anthropic is None:
-        print("ERROR: pip install \"anthropic>=0.40.0\""); return 1
-    client = anthropic.Anthropic(api_key=api_key)
+    # ----- 실 실행: provider별 콜러·비용 함수 추상화 -----
+    if args.provider == "local":
+        host = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
+        if not _ollama_alive(host):
+            print(f"ERROR: Ollama 미연결({host}). `ollama serve` 후 `ollama pull {model_id}`.\n"
+                  f"       로컬=미터링 0·외부 API 0·PII 0 (Tier-1 도그푸딩·컨셉 §3.5)."); return 1
+        def caller(system, user, mt): return call_json_local(host, model_id, system, user, mt)
+        def cost_of(it, ot): return 0.0  # 로컬=미터링 0
+        print(f"✅ provider=local (Ollama {host}) · 모델={model_id} — 미터링 0·외부 API 0·PII 0")
+    else:
+        api_key = os.environ.get("ANTHROPIC_API_KEY")
+        if not api_key:
+            print("ERROR: ANTHROPIC_API_KEY 미설정."); return 1
+        if anthropic is None:
+            print("ERROR: pip install \"anthropic>=0.40.0\""); return 1
+        client = anthropic.Anthropic(api_key=api_key)
+        def caller(system, user, mt): return call_json(client, model_id, system, user, mt)
+        def cost_of(it, ot): return cost_usd(model_id, it, ot)
 
     results, tot_cost = [], 0.0
     for s, eff_mode, why in routed:
         um = build_user_message(s)
         rec = {"id": s["id"], "mode": eff_mode, "route_reason": why}
         if eff_mode == "single":
-            parsed, it, ot = call_json(client, model_id, system_full, um, args.max_tokens)
-            c = cost_usd(model_id, it, ot)
+            parsed, it, ot = caller(system_full, um, args.max_tokens)
+            c = cost_of(it, ot)
             rec.update(diagnosis=parsed, cost_usd=round(c, 6), calls=1)
         else:
             axis_scores, ci, co = {}, 0, 0
             for code, name, q in AXES:
-                p, it, ot = call_json(client, model_id, axis_agent_system(code, name, q), um, 200)
+                p, it, ot = caller(axis_agent_system(code, name, q), um, 200)
                 axis_scores[code] = p
                 ci += it; co += ot
             agg_user = "8축 채점 결과:\n" + json.dumps(axis_scores, ensure_ascii=False)
-            agg, it, ot = call_json(client, model_id, AGG_SYSTEM, agg_user, args.max_tokens)
+            agg, it, ot = caller(AGG_SYSTEM, agg_user, args.max_tokens)
             ci += it; co += ot
-            c = cost_usd(model_id, ci, co)
+            c = cost_of(ci, co)
             rec.update(axis_scores=axis_scores, aggregate=agg, cost_usd=round(c, 6), calls=9)
         tot_cost += rec["cost_usd"]
         print(f"  - {s['id']:14s} ${rec['cost_usd']:.5f} ({rec['calls']}콜)")
         results.append(rec)
 
+    honesty = ("스캐폴드 — 정확도 미검증(Phase2 골든셋). "
+               + ("provider=local: 미터링 0·외부 API 0·PII 0(로컬). 비용 0=서버 자원(전력) 별도·품질=소형 모델 실측 전 📐."
+                  if args.provider == "local"
+                  else "비용=USD 실청구, 원/엔 환산 별도."))
     summary = {
-        "mode": args.mode, "model": model_id, "n": len(results),
+        "provider": args.provider, "mode": args.mode, "model": model_id, "n": len(results),
         "total_cost_usd": round(tot_cost, 6),
         "avg_cost_usd": round(tot_cost / len(results), 6) if results else 0,
-        "honesty": "스캐폴드 — 정확도 미검증(Phase2 골든셋). 비용=USD 실청구, 원/엔 환산 별도.",
+        "honesty": honesty,
         "results": results, "generated_at": datetime.now(timezone.utc).isoformat(),
     }
     RESULTS_DIR.mkdir(exist_ok=True)
