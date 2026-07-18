@@ -197,15 +197,20 @@ def _ollama_alive(host: str) -> bool:
         return False
 
 
-def call_json_local(host: str, model_id: str, system: str, user: str, max_tokens: int):
+def call_json_local(host: str, model_id: str, system: str, user: str, max_tokens: int,
+                    temperature: float = 0.0, seed: int | None = None):
     """Ollama 로컬 1콜 → (parsed_json|None, prompt_tok, eval_tok).
-    외부 API 0·미터링 0(localhost 루프백)·urllib만(무의존). format=json·temperature=0(결정론)."""
+    외부 API 0·미터링 0(localhost 루프백)·urllib만(무의존). format=json.
+    temperature 기본 0=결정론(재현). >0은 test-time selection용 다양성 확보 시에만."""
     import urllib.request
+    opts = {"num_predict": max_tokens, "temperature": temperature}
+    if seed is not None:
+        opts["seed"] = seed
     body = json.dumps({
         "model": model_id, "stream": False, "format": "json",
         "messages": [{"role": "system", "content": system},
                      {"role": "user", "content": user}],
-        "options": {"num_predict": max_tokens, "temperature": 0},
+        "options": opts,
     }).encode("utf-8")
     req = urllib.request.Request(f"{host}/api/chat", data=body,
                                  headers={"Content-Type": "application/json"})
