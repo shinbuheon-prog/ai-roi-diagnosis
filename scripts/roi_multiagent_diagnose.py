@@ -45,6 +45,7 @@ from pathlib import Path
 from roi_token_cost import (
     extract_system_prompt, build_user_message, cost_usd, rough_tokens,
     MODEL_ALIASES, MODEL_PRICING_USD, PROMPT_PATH, SAMPLES_PATH, RESULTS_DIR,
+    write_result,
 )
 
 try:
@@ -145,14 +146,12 @@ def run_rules(samples: list) -> int:
         print(f"  - {s['id']:14s} total={d['total_pct']:3d}% · {d['grade']} · "
               f"[SDR {sdr['verdict']}/{sdr['priority']}→{sdr['next_action']}] · 약축 {weak}")
         out.append({"id": s["id"], **d, "cost_usd": 0.0})
-    RESULTS_DIR.mkdir(exist_ok=True)
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    p = RESULTS_DIR / f"roi_rules_{ts}.json"
-    p.write_text(json.dumps({"provider": "rules", "cost_usd": 0.0, "results": out,
-                             "honesty": "룰 기반 0토큰·자기보고 추정·정확도 미검증(고위험만 Tier-1/2 승급)",
-                             "generated_at": datetime.now(timezone.utc).isoformat()},
-                            ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\n총 비용 $0.00 (외부 API 0콜) · → {p}")
+    saved = write_result(RESULTS_DIR / f"roi_rules_{ts}.json", {
+        "provider": "rules", "cost_usd": 0.0, "results": out,
+        "honesty": "룰 기반 0토큰·자기보고 추정·정확도 미검증(고위험만 Tier-1/2 승급)",
+        "generated_at": datetime.now(timezone.utc).isoformat()})
+    print(f"\n총 비용 $0.00 (외부 API 0콜)" + (f" · → {saved}" if saved else ""))
     return 0
 
 
@@ -320,11 +319,10 @@ def main() -> int:
         "honesty": honesty,
         "results": results, "generated_at": datetime.now(timezone.utc).isoformat(),
     }
-    RESULTS_DIR.mkdir(exist_ok=True)
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    out = RESULTS_DIR / f"roi_multiagent_{args.mode}_{args.model}_{ts}.json"
-    out.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\n총 ${tot_cost:.5f} USD · 평균 ${summary['avg_cost_usd']:.5f}/건 · → {out}")
+    saved = write_result(RESULTS_DIR / f"roi_multiagent_{args.mode}_{args.model}_{ts}.json", summary)
+    print(f"\n총 ${tot_cost:.5f} USD · 평균 ${summary['avg_cost_usd']:.5f}/건"
+          + (f" · → {saved}" if saved else ""))
     return 0
 
 

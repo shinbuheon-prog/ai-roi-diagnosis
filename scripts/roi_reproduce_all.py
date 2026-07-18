@@ -41,6 +41,10 @@ STEPS = [
     ("영업 창구 기대매출(인입·법인)", ["roi_gateway_value.py"], "창출"),
     ("IRT vs 단순평균(순위 신뢰)", ["roi_irt_demo.py"], "IRT"),
     ("정직성 가드(문서 드리프트)", ["roi_honesty_guard.py"], "위반"),
+    # 2026-07-18 추가 — Tier-1 로컬 provider 계열(모델 없이 재현 가능한 경로만)
+    ("로컬 provider 계획(dry)", ["roi_multiagent_diagnose.py", "--provider", "local", "--dry-run"], None),
+    ("로컬 품질 하네스(selftest)", ["roi_local_eval.py", "--selftest"], "PASS"),
+    ("제출본 변환기(selftest)", ["build_submission.py", "--selftest"], "PASS"),
 ]
 
 

@@ -33,7 +33,7 @@ from roi_multiagent_diagnose import (
     AXES, axis_agent_system, rule_diagnose, call_json_local, _ollama_alive,
     DEFAULT_LOCAL_MODEL, RESULTS_DIR,
 )
-from roi_token_cost import build_user_message
+from roi_token_cost import build_user_message, write_result
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[attr-defined]
@@ -50,23 +50,53 @@ def grade_of(total_pct: float) -> str:
 
 
 def score_case_local(host: str, model_id: str, case: dict):
-    """골든 케이스 1건을 로컬 모델 8축 채점 → (local_scores, n_parsed)."""
+    """골든 케이스 1건을 로컬 모델 8축 채점 → (local_scores, n_parsed, per_axis)."""
     um = build_user_message(case)
-    local = {}
+    local, per_axis = {}, {}
     parsed_ok = 0
     for code, name, q in AXES:
         p, _it, _ot = call_json_local(host, model_id, axis_agent_system(code, name, q), um, 200)
-        sc = p.get("score") if isinstance(p, dict) and not p.get("_parse_error") else None
-        if isinstance(sc, (int, float)):
-            local[code] = float(sc)
-            parsed_ok += 1
-    return local, parsed_ok
+        if isinstance(p, dict) and not p.get("_parse_error"):
+            per_axis[code] = p
+            sc = p.get("score")
+            if isinstance(sc, (int, float)):
+                local[code] = float(sc)
+                parsed_ok += 1
+    return local, parsed_ok, per_axis
 
 
 def score_case_mock(case: dict):
-    """selftest용 — 룰 점수를 '로컬 출력'으로 mock(MAE 0·파싱 100% 기대)."""
+    """selftest용 — 룰 점수를 '로컬 출력'으로 mock(MAE 0·파싱 100% 기대). rationale 없음(룰=설명 미생성)."""
     rule = rule_diagnose(case)["axis_scores"]
-    return {c: float(v) for c, v in rule.items()}, len(rule)
+    return {c: float(v) for c, v in rule.items()}, len(rule), None
+
+
+# ===== ① rationale(설명) 품질 프록시 — 추가 추론 0(같은 콜의 rationale 필드 재사용) =====
+# ⚠️ 「설명이 유용한가」의 인간 판단이 아니라, 자동 검출 가능한 **형식·근거성·정합성** 프록시.
+POSITIVE_WORDS = ("좋", "충분", "우수", "양호", "적절", "훌륭", "잘 되", "잘되", "체계적")
+META_KEYS = ("id", "expected_grade", "expected_verdict", "note", "industry", "자유 서술")
+
+
+def eval_rationales(case: dict, per_axis: dict) -> dict:
+    """4지표 카운트 — ④비어있지않음 ⑤입력근거성(환각 프록시) ⑥점수-근거 정합 ⑦다양성(복붙 검출)."""
+    input_vals = [str(v) for k, v in case.items() if k not in META_KEYS and isinstance(v, str) and v]
+    nonempty = grounded = consistent = 0
+    texts = []
+    for _code, d in per_axis.items():
+        r = str(d.get("rationale") or "").strip()
+        texts.append(r)
+        if len(r) >= 5:
+            nonempty += 1
+        # ⑤ 입력 근거성: 케이스의 실제 응답값(enum)을 rationale이 언급하는가
+        if any(v in r for v in input_vals):
+            grounded += 1
+        # ⑥ 정합: 낮은 점수(≤2)인데 긍정 표현이면 모순
+        sc = d.get("score")
+        contradictory = (isinstance(sc, (int, float)) and sc <= 2 and any(w in r for w in POSITIVE_WORDS))
+        if not contradictory:
+            consistent += 1
+    return {"n": len(per_axis), "nonempty": nonempty, "grounded": grounded,
+            "consistent": consistent, "uniq": len(set(t for t in texts if t))}
 
 
 def main() -> int:
@@ -96,10 +126,16 @@ def main() -> int:
 
     g_hit = 0
     mae_sum = axes_total = axes_parsed = 0
+    rat = {"n": 0, "nonempty": 0, "grounded": 0, "consistent": 0, "uniq": 0, "cases": 0}
     rows = []
     for c in cases:
         rule = rule_diagnose(c)
-        local, n_parsed = scorer(c)
+        local, n_parsed, per_axis = scorer(c)
+        if per_axis:  # ① rationale 지표(로컬 실행 시만 — mock은 설명 미생성)
+            r = eval_rationales(c, per_axis)
+            rat["cases"] += 1
+            for k in ("n", "nonempty", "grounded", "consistent", "uniq"):
+                rat[k] += r[k]
         axes_total += len(AXES)
         axes_parsed += n_parsed
         # 룰 레퍼런스 일관성: 파싱된 축만 MAE
@@ -127,21 +163,40 @@ def main() -> int:
     print(f"\n① grade 정합 {g_hit}/{n} = {g_hit/n*100:.0f}% (vs golden expected)")
     print(f"② 룰 레퍼런스 일관성 평균 MAE = {avg_mae:.3f} (0~5 척도·0=완전 일치)")
     print(f"③ 형식 안정성(JSON 파싱) = {axes_parsed}/{axes_total} = {parse_rate:.0f}%")
-    print("\n⚠️ 이건 룰 일관성·형식 안정성(채택 프록시)이지 실고객 정확도 아님(Phase2 게이트).")
+
+    rationale_summary = {}
+    if rat["cases"]:
+        rn = rat["n"] or 1
+        pct = lambda k: rat[k] / rn * 100
+        uniq_pct = rat["uniq"] / rn * 100
+        print(f"\n[① rationale(설명) 품질 프록시 — 추가 추론 0]")
+        print(f"④ 비어있지 않음 = {rat['nonempty']}/{rn} = {pct('nonempty'):.0f}%")
+        print(f"⑤ 입력 근거성(응답값 언급·환각 프록시) = {rat['grounded']}/{rn} = {pct('grounded'):.0f}%")
+        print(f"⑥ 점수-근거 정합(낮은 점수+긍정어=모순) = {rat['consistent']}/{rn} = {pct('consistent'):.0f}%")
+        print(f"⑦ 다양성(축별 유니크·복붙 검출) = {rat['uniq']}/{rn} = {uniq_pct:.0f}%")
+        rationale_summary = {
+            "rationale_nonempty_pct": round(pct("nonempty"), 1),
+            "rationale_grounded_pct": round(pct("grounded"), 1),
+            "rationale_consistent_pct": round(pct("consistent"), 1),
+            "rationale_unique_pct": round(uniq_pct, 1),
+        }
+
+    print("\n⚠️ 전 지표는 룰 일관성·형식·근거성 **프록시**이지 실고객 정확도·설명 유용성 아님(Phase2 인간 검수 게이트).")
 
     if not args.selftest:
-        RESULTS_DIR.mkdir(exist_ok=True)
         ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         p = RESULTS_DIR / f"roi_local_eval_{args.model.replace(':','-')}_{ts}.json"
-        p.write_text(json.dumps({
+        saved = write_result(p, {
             "provider": "local", "model": args.model, "n_cases": n,
             "grade_match_pct": round(g_hit / n * 100, 1),
             "avg_mae_vs_rules": round(avg_mae, 3),
             "json_parse_pct": round(parse_rate, 1),
-            "honesty": "룰 일관성·형식 안정성(채택 프록시)·실고객 정확도 아님·로컬 미터링 0·비용 0",
+            **rationale_summary,
+            "honesty": "룰 일관성·형식 안정성·설명 근거성(채택 프록시)·실고객 정확도 아님·로컬 미터링 0·비용 0",
             "generated_at": datetime.now(timezone.utc).isoformat(),
-        }, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"→ {p}")
+        })
+        if saved:
+            print(f"→ {saved}")
 
     # selftest 검증: mock은 MAE 0·파싱 100% 여야 함
     if args.selftest:
