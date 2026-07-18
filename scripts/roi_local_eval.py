@@ -26,6 +26,7 @@ import argparse
 import json
 import os
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -167,11 +168,14 @@ def main() -> int:
     mae_sum = axes_total = axes_parsed = 0
     rat = {"n": 0, "nonempty": 0, "grounded": 0, "consistent": 0, "uniq": 0, "cases": 0}
     rows = []
+    per_case = []      # 2026-07-19 신설 — 케이스별 결과(McNemar·bootstrap 검정의 원자료·Codex 지적)
+    durations = []     # 케이스별 소요(초) — p50/p95 보고용
     for c in cases:
+        _t0 = time.time()
         rule = rule_diagnose(c)
         local, n_parsed, per_axis = scorer(c)
         if per_axis:  # ① rationale 지표(로컬 실행 시만 — mock은 설명 미생성)
-            r = eval_rationales(c, per_axis)
+            r = _r
             rat["cases"] += 1
             for k in ("n", "nonempty", "grounded", "consistent", "uniq"):
                 rat[k] += r[k]
@@ -190,6 +194,17 @@ def main() -> int:
             local_grade = "-"
         g_ok = local_grade == c["expected_grade"]
         g_hit += g_ok
+        _dt = time.time() - _t0
+        durations.append(round(_dt, 2))
+        _r = eval_rationales(c, per_axis) if per_axis else None
+        per_case.append({           # 원자료 — 쌍체 검정용(모드 간 case id로 매칭)
+            "id": c["id"], "grade_match": bool(g_ok),
+            "local_grade": local_grade, "expected_grade": c["expected_grade"],
+            "case_mae": (round(case_mae, 4) if diffs else None),
+            "axes_parsed": n_parsed, "seconds": round(_dt, 2),
+            **({"rationale": {k: _r[k] for k in ("n", "nonempty", "grounded", "consistent", "uniq")}}
+               if _r else {}),
+        })
         mark = "✅" if g_ok else "⚠️"
         # 진행 즉시 출력(80콜×수십초 = 장시간 — 무출력이면 hang과 구분 불가·2026-07-19 개선)
         print(f"  [{len(rows)+1}/{len(cases)}] {mark} {c['id']:12s} grade {local_grade}"
@@ -239,6 +254,10 @@ def main() -> int:
             "avg_mae_vs_rules": round(avg_mae, 3),
             "json_parse_pct": round(parse_rate, 1),
             **rationale_summary,
+            "seconds_p50": (sorted(durations)[len(durations)//2] if durations else None),
+            "seconds_p95": (sorted(durations)[max(0, int(len(durations)*0.95)-1)] if durations else None),
+            "seconds_total": round(sum(durations), 1) if durations else None,
+            "per_case": per_case,
             "honesty": "룰 일관성·형식 안정성·설명 근거성(채택 프록시)·실고객 정확도 아님·로컬 미터링 0·비용 0",
             "generated_at": datetime.now(timezone.utc).isoformat(),
         })
