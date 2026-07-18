@@ -51,6 +51,14 @@
 - **graceful**: Ollama 미연결 시 `ollama serve`/`pull` 안내 후 exit 1(크래시 0). `--dry-run`으로 모델 없이 라우팅 계획 검증.
 - **정직성**: 결과 JSON honesty에 「비용 0=서버 전력 별도·품질=소형 모델 실측 전 📐」 명기. summary에 provider 필드.
 - **검증**: 구문 OK·rules/api 회귀 불변·local dry-run(qwen2.5:3b 기본·auto 라우팅)·미연결 graceful — 4경로 통과. honesty guard·구조 계약 22건 통과. **데모(정적 HTML) 미변경**.
-- **실행(오너 로컬)**: `ollama serve && ollama pull qwen2.5:3b` → `python scripts/roi_multiagent_diagnose.py --provider local --mode auto`. C 실험(골든셋 품질 실측)이 다음.
+- **실행(오너 로컬)**: `ollama serve && ollama pull qwen2.5:3b` → `python scripts/roi_multiagent_diagnose.py --provider local --mode auto`.
+
+## 7. C 실험 하네스 완성 (2026-07-18)
+
+`scripts/roi_local_eval.py` — 로컬 소형 모델이 우리 8원칙 진단 구조를 **따를 수 있는가**를 골든셋 10케이스로 3지표 측정:
+- **① grade 정합**(로컬 grade vs golden expected_grade 일치율) · **② 룰 레퍼런스 일관성**(로컬 8축 vs 룰 8축 MAE·0=완전 일치) · **③ 형식 안정성**(JSON 파싱 성공률·소형 모델이 스키마 지키나).
+- **정직성**: 「정확도(실고객 ground truth) 아님 — 룰 일관성·형식 안정성=채택 프록시」·실 정확도는 Phase2 전문가 라벨 게이트. 로컬=미터링 0·PII 0·비용 0.
+- **검증**: `--selftest`(룰을 로컬로 mock → MAE 0·파싱 100%·PASS)·`--dry-run`(80콜 계획)·미연결 graceful — 3경로 통과. 기존 `roi_golden.json`(10케이스)·`roi_golden.py` 재사용(중복 0).
+- **오너 실행**: `python scripts/roi_local_eval.py --model qwen2.5:3b` → 결과 JSON(grade 정합%·평균 MAE·파싱%)이 `_results/`에 적재. **「효과 미측정」 갭의 첫 측정 인프라 = 완성**. 남은 것 = 오너 로컬에서 실제 모델 1회 실행(그 수치가 나오면 채택 가부 판단).
 
 *2026-07-18 · B탭 · 검토층(구현 아님) · 관련: [[external-keynote-citation-gate]](모델·수치 인용 게이트)·Lab 에세이 C4(specialized/eval)·컨셉아키텍처 §3.5.*

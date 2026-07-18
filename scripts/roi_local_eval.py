@@ -1,0 +1,156 @@
+"""로컬 소형 모델 품질 평가 — Tier-1 local provider의 C 실험 하네스 (0원·미터링 0).
+
+목적: [구현 검토 §5·§6](strategy/2026-07-18_로컬소형모델_구현검토_…)의 「C 실험」 실물.
+로컬 소형 모델(Ollama)이 우리 8원칙 진단 구조를 **따를 수 있는가**를 3지표로 측정 —
+골든셋 10케이스를 로컬 모델 multi(8축 채점)로 돌려:
+  ① grade 정합       : 로컬 grade vs golden expected_grade 일치율
+  ② 룰 레퍼런스 일관성: 로컬 8축 점수 vs 룰 8축 점수 MAE(평균 절대 편차)
+  ③ 형식 안정성       : JSON 파싱 성공률(소형 모델이 스키마를 지키나)
+
+⚠️ 정직성(필독):
+- 이건 **정확도(실고객 ground truth) 아님**. golden.json은 합성 도메인 라벨(내부).
+  측정하는 것 = 「소형 로컬이 ①룰과 얼마나 일관되고 ②형식을 지키는가」 = 채택 가부의 프록시.
+- 「효과 있다」 주장은 실고객 전문가 라벨 게이트 후에만(Phase2). 본 하네스는 그 전 단계.
+- 로컬=미터링 0·외부 API 0(localhost)·PII 0. 비용 0(서버 전력 별도).
+
+실행(오너 로컬):
+    ollama serve ; ollama pull qwen2.5:3b
+    python scripts/roi_local_eval.py --model qwen2.5:3b
+    python scripts/roi_local_eval.py --dry-run       # 모델 없이 계획
+    python scripts/roi_local_eval.py --selftest      # 룰을 로컬로 mock → 코드 경로 검증(MAE 0)
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+from roi_multiagent_diagnose import (
+    AXES, axis_agent_system, rule_diagnose, call_json_local, _ollama_alive,
+    DEFAULT_LOCAL_MODEL, RESULTS_DIR,
+)
+from roi_token_cost import build_user_message
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[attr-defined]
+except Exception:
+    pass
+
+GOLDEN = Path(__file__).resolve().parent / "roi_golden.json"
+
+
+def grade_of(total_pct: float) -> str:
+    """룰과 동일 공식(roi_multiagent_diagnose.rule_diagnose 준거)."""
+    return ("우수" if total_pct >= 80 else "양호" if total_pct >= 60
+            else "주의" if total_pct >= 40 else "ROI 위험")
+
+
+def score_case_local(host: str, model_id: str, case: dict):
+    """골든 케이스 1건을 로컬 모델 8축 채점 → (local_scores, n_parsed)."""
+    um = build_user_message(case)
+    local = {}
+    parsed_ok = 0
+    for code, name, q in AXES:
+        p, _it, _ot = call_json_local(host, model_id, axis_agent_system(code, name, q), um, 200)
+        sc = p.get("score") if isinstance(p, dict) and not p.get("_parse_error") else None
+        if isinstance(sc, (int, float)):
+            local[code] = float(sc)
+            parsed_ok += 1
+    return local, parsed_ok
+
+
+def score_case_mock(case: dict):
+    """selftest용 — 룰 점수를 '로컬 출력'으로 mock(MAE 0·파싱 100% 기대)."""
+    rule = rule_diagnose(case)["axis_scores"]
+    return {c: float(v) for c, v in rule.items()}, len(rule)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="로컬 소형 모델 품질 평가(C 실험·골든셋)")
+    ap.add_argument("--model", default=DEFAULT_LOCAL_MODEL, help="Ollama 모델 태그(예: qwen2.5:3b·gemma2:2b)")
+    ap.add_argument("--dry-run", action="store_true", help="모델 없이 계획·케이스 수만")
+    ap.add_argument("--selftest", action="store_true", help="룰을 로컬로 mock → 코드 경로 검증(MAE 0)")
+    args = ap.parse_args()
+
+    cases = json.loads(GOLDEN.read_text(encoding="utf-8"))["cases"]
+
+    if args.dry_run:
+        print(f"[DRY-RUN] 골든 {len(cases)}케이스 × 8축 = {len(cases)*8}콜(로컬·미터링 0) 예정 · 모델={args.model}")
+        print("실행: ollama serve && ollama pull " + args.model + " 후 --dry-run 제거.")
+        return 0
+
+    if args.selftest:
+        scorer = lambda c: score_case_mock(c)
+        print("=== SELFTEST (룰을 로컬로 mock — MAE 0·grade=룰 골든 일치율 기대) ===")
+    else:
+        host = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
+        if not _ollama_alive(host):
+            print(f"ERROR: Ollama 미연결({host}). `ollama serve` 후 `ollama pull {args.model}`.\n"
+                  f"       로컬=미터링 0·외부 API 0·PII 0."); return 1
+        scorer = lambda c: score_case_local(host, args.model, c)
+        print(f"=== 로컬 모델 품질 평가 (Ollama {host} · 모델={args.model} · 미터링 0) ===")
+
+    g_hit = 0
+    mae_sum = axes_total = axes_parsed = 0
+    rows = []
+    for c in cases:
+        rule = rule_diagnose(c)
+        local, n_parsed = scorer(c)
+        axes_total += len(AXES)
+        axes_parsed += n_parsed
+        # 룰 레퍼런스 일관성: 파싱된 축만 MAE
+        diffs = [abs(local[code] - rule["axis_scores"][code]) for code, _n, _q in AXES if code in local]
+        case_mae = sum(diffs) / len(diffs) if diffs else float("nan")
+        if diffs:
+            mae_sum += sum(diffs)
+        # 로컬 grade (파싱된 축 기반·룰과 동일 공식)
+        if local:
+            local_total = sum(local.values()) / (len(local) * 5) * 100
+            local_grade = grade_of(local_total)
+        else:
+            local_grade = "-"
+        g_ok = local_grade == c["expected_grade"]
+        g_hit += g_ok
+        mark = "✅" if g_ok else "⚠️"
+        rows.append(f"  {mark} {c['id']:12s} local grade {local_grade}"
+                    f"({'=' if g_ok else '≠'}{c['expected_grade']}) · "
+                    f"MAE {case_mae:.2f} · 파싱 {n_parsed}/8")
+
+    n = len(cases)
+    parse_rate = axes_parsed / axes_total * 100 if axes_total else 0
+    avg_mae = mae_sum / axes_parsed if axes_parsed else float("nan")
+    print("\n".join(rows))
+    print(f"\n① grade 정합 {g_hit}/{n} = {g_hit/n*100:.0f}% (vs golden expected)")
+    print(f"② 룰 레퍼런스 일관성 평균 MAE = {avg_mae:.3f} (0~5 척도·0=완전 일치)")
+    print(f"③ 형식 안정성(JSON 파싱) = {axes_parsed}/{axes_total} = {parse_rate:.0f}%")
+    print("\n⚠️ 이건 룰 일관성·형식 안정성(채택 프록시)이지 실고객 정확도 아님(Phase2 게이트).")
+
+    if not args.selftest:
+        RESULTS_DIR.mkdir(exist_ok=True)
+        ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        p = RESULTS_DIR / f"roi_local_eval_{args.model.replace(':','-')}_{ts}.json"
+        p.write_text(json.dumps({
+            "provider": "local", "model": args.model, "n_cases": n,
+            "grade_match_pct": round(g_hit / n * 100, 1),
+            "avg_mae_vs_rules": round(avg_mae, 3),
+            "json_parse_pct": round(parse_rate, 1),
+            "honesty": "룰 일관성·형식 안정성(채택 프록시)·실고객 정확도 아님·로컬 미터링 0·비용 0",
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+        }, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"→ {p}")
+
+    # selftest 검증: mock은 MAE 0·파싱 100% 여야 함
+    if args.selftest:
+        ok = abs(avg_mae) < 1e-9 and parse_rate == 100
+        print(("✅ selftest PASS (MAE 0·파싱 100% — 코드 경로 정상)" if ok
+               else f"❌ selftest FAIL (MAE={avg_mae}·파싱={parse_rate}%)"))
+        return 0 if ok else 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
