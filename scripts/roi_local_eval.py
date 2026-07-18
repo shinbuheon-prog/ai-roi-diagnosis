@@ -70,21 +70,34 @@ def score_case_local(host: str, model_id: str, case: dict, mode: str = "A", n_sa
     um = build_user_message(case)
     facts = case_facts_block(case)
     local, per_axis = {}, {}
+    cand_log = []          # C 모드 후보 전량(감사용·Codex 항목4)
     parsed_ok = 0
     for code, name, q in AXES:
         system = (axis_agent_system(code, name, q) if mode == "A"
                   else axis_agent_system_primed(code, name, q, facts))
         if mode == "C":
-            # N회 생성 → 근거성 통과 첫 샘플 채택(전부 실패 시 마지막 파싱본)
-            chosen = None
+            # N회 생성 → 근거성 통과 첫 샘플 채택(전부 실패 시 첫 파싱본)
+            # ⚠️ 선택 기준(=_is_grounded)이 지표 ⑤와 동일 → **⑤는 C에서 순환(자기충족)**·
+            #    감사 가능하도록 **후보 전량(seed·grounded·score·선택 사유)** 기록(Codex 항목4).
+            chosen, chosen_i = None, None
             for i in range(n_samples):
                 p, _it, _ot = call_json_local(host, model_id, system, um, 200,
                                               temperature=0.7, seed=1000 + i)
-                if isinstance(p, dict) and not p.get("_parse_error"):
-                    chosen = chosen or p
-                    if _is_grounded(case, str(p.get("rationale") or "")):
-                        chosen = p
-                        break
+                okp = isinstance(p, dict) and not p.get("_parse_error")
+                gnd = okp and _is_grounded(case, str(p.get("rationale") or ""))
+                cand_log.append({"axis": code, "seed": 1000 + i, "parsed": bool(okp),
+                                 "grounded": bool(gnd),
+                                 "score": (p.get("score") if okp else None),
+                                 "selected": False})
+                if okp and chosen is None:
+                    chosen, chosen_i = p, len(cand_log) - 1      # 폴백 후보(첫 파싱본)
+                if gnd:
+                    chosen, chosen_i = p, len(cand_log) - 1      # 근거성 통과 → 채택
+                    break
+            if chosen_i is not None:
+                cand_log[chosen_i]["selected"] = True
+                cand_log[chosen_i]["select_reason"] = (
+                    "grounded" if cand_log[chosen_i]["grounded"] else "fallback_first_parsed")
             p = chosen
         else:
             p, _it, _ot = call_json_local(host, model_id, system, um, 200, temperature=0.0)
@@ -94,13 +107,20 @@ def score_case_local(host: str, model_id: str, case: dict, mode: str = "A", n_sa
             if isinstance(sc, (int, float)):
                 local[code] = float(sc)
                 parsed_ok += 1
-    return local, parsed_ok, per_axis
+    return local, parsed_ok, per_axis, cand_log
 
 
 def score_case_mock(case: dict):
-    """selftest용 — 룰 점수를 '로컬 출력'으로 mock(MAE 0·파싱 100% 기대). rationale 없음(룰=설명 미생성)."""
+    """selftest용 — 룰 점수를 '로컬 출력'으로 mock(MAE 0·파싱 100% 기대).
+    ★ per_axis(rationale 포함)를 반환해 **로컬 집계·per_case 경로까지 회귀 커버**
+    (2026-07-19 — 구 버전은 None을 반환해 `_r` 미정의 회귀를 selftest가 통과시켰음·Codex 지적)."""
     rule = rule_diagnose(case)["axis_scores"]
-    return {c: float(v) for c, v in rule.items()}, len(rule), None
+    scores = {c: float(v) for c, v in rule.items()}
+    vals = [str(v) for k, v in case.items() if k not in META_KEYS and isinstance(v, str) and v]
+    cite = vals[0] if vals else "샘플응답"
+    per_axis = {c: {"axis": c, "score": v, "rationale": f"{cite} 기준 mock 근거({c})"}
+                for c, v in scores.items()}
+    return scores, len(rule), per_axis, []
 
 
 # ===== ① rationale(설명) 품질 프록시 — 추가 추론 0(같은 콜의 rationale 필드 재사용) =====
@@ -143,7 +163,12 @@ def main() -> int:
     cases = json.loads(GOLDEN.read_text(encoding="utf-8"))["cases"]
 
     if args.dry_run:
-        print(f"[DRY-RUN] 골든 {len(cases)}케이스 × 8축 = {len(cases)*8}콜(로컬·미터링 0) 예정 · 모델={args.model}")
+        # 실행 경로와 **동일 공식**으로 계산(2026-07-19 수정 — C를 80콜로 오표시하던 결함)
+        mult = args.samples if args.mode == "C" else 1
+        n_calls = len(cases) * len(AXES) * mult
+        print(f"[DRY-RUN] 모드 {args.mode} · 골든 {len(cases)}케이스 × {len(AXES)}축"
+              + (f" × {mult}샘플" if mult > 1 else "")
+              + f" = {n_calls}콜(로컬·미터링 0) 예정 · 모델={args.model}")
         print("실행: ollama serve && ollama pull " + args.model + " 후 --dry-run 제거.")
         return 0
 
@@ -173,7 +198,8 @@ def main() -> int:
     for c in cases:
         _t0 = time.time()
         rule = rule_diagnose(c)
-        local, n_parsed, per_axis = scorer(c)
+        local, n_parsed, per_axis, cand_log = scorer(c)
+        _r = eval_rationales(c, per_axis) if per_axis else None  # ← 사용 전 정의(2026-07-19 회귀 수정)
         if per_axis:  # ① rationale 지표(로컬 실행 시만 — mock은 설명 미생성)
             r = _r
             rat["cases"] += 1
@@ -196,12 +222,12 @@ def main() -> int:
         g_hit += g_ok
         _dt = time.time() - _t0
         durations.append(round(_dt, 2))
-        _r = eval_rationales(c, per_axis) if per_axis else None
         per_case.append({           # 원자료 — 쌍체 검정용(모드 간 case id로 매칭)
             "id": c["id"], "grade_match": bool(g_ok),
             "local_grade": local_grade, "expected_grade": c["expected_grade"],
             "case_mae": (round(case_mae, 4) if diffs else None),
             "axes_parsed": n_parsed, "seconds": round(_dt, 2),
+            **({"candidates": cand_log} if cand_log else {}),
             **({"rationale": {k: _r[k] for k in ("n", "nonempty", "grounded", "consistent", "uniq")}}
                if _r else {}),
         })
