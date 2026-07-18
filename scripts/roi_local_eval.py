@@ -174,8 +174,11 @@ def main() -> int:
         scorer = lambda c: score_case_local(host, args.model, c, args.mode, args.samples)
         mode_desc = {"A": "A 현행(temp 0·기준선)", "B": "B 사실 점화+인용 강제(temp 0)",
                      "C": f"C B+test-time selection(temp 0.7·{args.samples}회·근거성 필터)"}[args.mode]
+        n_calls = len(cases) * len(AXES) * (args.samples if args.mode == "C" else 1)
         print(f"=== 로컬 모델 품질 평가 (Ollama {host} · 모델={args.model} · 미터링 0)\n"
-              f"    실험 모드: {mode_desc} ===")
+              f"    실험 모드: {mode_desc}\n"
+              f"    예정 {n_calls}콜 · 로컬 CPU 기준 콜당 十수초 → **수십 분 소요 가능**(케이스별 진행 출력)",
+              flush=True)
 
     g_hit = 0
     mae_sum = axes_total = axes_parsed = 0
@@ -205,6 +208,10 @@ def main() -> int:
         g_ok = local_grade == c["expected_grade"]
         g_hit += g_ok
         mark = "✅" if g_ok else "⚠️"
+        # 진행 즉시 출력(80콜×수십초 = 장시간 — 무출력이면 hang과 구분 불가·2026-07-19 개선)
+        print(f"  [{len(rows)+1}/{len(cases)}] {mark} {c['id']:12s} grade {local_grade}"
+              f"({'=' if g_ok else '≠'}{c['expected_grade']}) · MAE {case_mae:.2f} · 파싱 {n_parsed}/8",
+              flush=True)
         rows.append(f"  {mark} {c['id']:12s} local grade {local_grade}"
                     f"({'=' if g_ok else '≠'}{c['expected_grade']}) · "
                     f"MAE {case_mae:.2f} · 파싱 {n_parsed}/8")
@@ -212,7 +219,7 @@ def main() -> int:
     n = len(cases)
     parse_rate = axes_parsed / axes_total * 100 if axes_total else 0
     avg_mae = mae_sum / axes_parsed if axes_parsed else float("nan")
-    print("\n".join(rows))
+    print("\n[집계]")
     print(f"\n① grade 정합 {g_hit}/{n} = {g_hit/n*100:.0f}% (vs golden expected)")
     print(f"② 룰 레퍼런스 일관성 평균 MAE = {avg_mae:.3f} (0~5 척도·0=완전 일치)")
     print(f"③ 형식 안정성(JSON 파싱) = {axes_parsed}/{axes_total} = {parse_rate:.0f}%")
