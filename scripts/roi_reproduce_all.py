@@ -45,6 +45,7 @@ STEPS = [
     ("로컬 provider 계획(dry)", ["roi_multiagent_diagnose.py", "--provider", "local", "--dry-run"], None),
     ("로컬 품질 하네스(selftest)", ["roi_local_eval.py", "--selftest"], "PASS"),
     ("제출본 변환기(selftest)", ["build_submission.py", "--selftest"], "PASS"),
+    ("A/B 쌍체 검정(selftest)", ["roi_ab_stats.py", "--selftest"], "PASS"),
 ]
 
 
