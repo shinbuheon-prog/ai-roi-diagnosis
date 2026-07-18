@@ -1,0 +1,16 @@
+{
+  "provider": "local",
+  "model": "qwen2.5:3b",
+  "n_cases": 10,
+  "experiment_mode": "C",
+  "mode_note": "B + test-time selection(temp 0.7·3회·근거성 통과분 채택)",
+  "grade_match_pct": 40.0,
+  "avg_mae_vs_rules": 1.488,
+  "json_parse_pct": 100.0,
+  "rationale_nonempty_pct": 100.0,
+  "rationale_grounded_pct": 96.2,
+  "rationale_consistent_pct": 100.0,
+  "rationale_unique_pct": 97.5,
+  "honesty": "룰 일관성·형식 안정성·설명 근거성(채택 프록시)·실고객 정확도 아님·로컬 미터링 0·비용 0",
+  "generated_at": "2026-07-18T15:48:18.412426+00:00"
+}

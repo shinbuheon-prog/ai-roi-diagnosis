@@ -78,6 +78,30 @@ def axis_agent_system(code: str, name: str, q: str) -> str:
             f'JSON만 출력: {{"axis":"{code}","score":0-5,"rationale":"근거 한 줄"}}')
 
 
+# ===== 사실 점화(fact priming) 프롬프트 — provider=local 기본 (2026-07-19 승격) =====
+# 근거: A/B 실측(§11-c) — 미지시 지표 grade 정합 20→40%·정합 100%(사전 등록 판정으로 B 채택).
+# api provider에는 미적용(primed는 로컬 sLM에서만 검증됨·정직성).
+META_KEYS = ("id", "expected_grade", "expected_verdict", "note", "industry", "자유 서술")
+
+
+def case_facts_block(case: dict) -> str:
+    """케이스의 자기보고 응답값을 '항목: 값' 목록으로 — 사실 점화용."""
+    return "\n".join(f"- {k}: {v}" for k, v in case.items()
+                     if k not in META_KEYS and isinstance(v, str) and v)
+
+
+def axis_agent_system_primed(code: str, name: str, q: str, facts: str) -> str:
+    """사실 점화 + 인용 강제(추측·일반론 금지) — 로컬 sLM 검증판."""
+    return (f"당신은 AI 비용 거버넌스 8원칙 중 **{code} {name}** 단일 축 전문 평가자다.\n"
+            f"핵심 질문: {q}\n\n"
+            f"[대상 기업의 자기보고 응답 — 판단의 유일한 근거]\n{facts}\n\n"
+            f"규칙:\n"
+            f"1) 위 응답 중 **이 축과 직접 관련된 항목의 값을 rationale에 그대로 인용**하라.\n"
+            f"2) 응답에 없는 사실을 추측하거나 일반론으로 답하지 마라.\n"
+            f"3) 자기보고 추정이며 실측이 아님을 전제로 이 축만 0~5로 채점하라.\n"
+            f'JSON만 출력: {{"axis":"{code}","score":0-5,"rationale":"인용 포함 근거 한 줄"}}')
+
+
 AGG_SYSTEM = (
     "당신은 8원칙 진단 집계 에이전트다. 8축 점수(0~5)를 받아 종합한다.\n"
     "다운시프트가 품질 게이트를 깨면 가치가 더 깎임을 고려(원칙 D·F). ROI 잠재는 범위·가설(📐).\n"
@@ -300,8 +324,11 @@ def main() -> int:
             rec.update(diagnosis=parsed, cost_usd=round(c, 6), calls=1)
         else:
             axis_scores, ci, co = {}, 0, 0
+            facts = case_facts_block(s) if args.provider == "local" else None  # B 채택(§11-c)
             for code, name, q in AXES:
-                p, it, ot = caller(axis_agent_system(code, name, q), um, 200)
+                sys_prompt = (axis_agent_system_primed(code, name, q, facts) if facts
+                              else axis_agent_system(code, name, q))
+                p, it, ot = caller(sys_prompt, um, 200)
                 axis_scores[code] = p
                 ci += it; co += ot
             agg_user = "8축 채점 결과:\n" + json.dumps(axis_scores, ensure_ascii=False)
