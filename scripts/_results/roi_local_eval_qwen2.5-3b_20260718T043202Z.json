@@ -1,0 +1,11 @@
+{
+  "provider": "local",
+  "model": "qwen2.5:3b",
+  "n_cases": 10,
+  "grade_match_pct": 20.0,
+  "avg_mae_vs_rules": 1.375,
+  "json_parse_pct": 100.0,
+  "honesty": "룰 일관성·형식 안정성 채택 프록시이며 실고객 정확도가 아님; 로컬 미터링 0·비용 0",
+  "generated_at": "2026-07-18T04:32:02Z",
+  "recovery_note": "80/80 inference calls completed; aggregate JSON reconstructed from stdout after sandbox denied the script's final write."
+}
