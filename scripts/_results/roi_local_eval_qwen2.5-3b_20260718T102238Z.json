@@ -1,0 +1,14 @@
+{
+  "provider": "local",
+  "model": "qwen2.5:3b",
+  "n_cases": 10,
+  "grade_match_pct": 20.0,
+  "avg_mae_vs_rules": 1.375,
+  "json_parse_pct": 100.0,
+  "rationale_nonempty_pct": 100.0,
+  "rationale_grounded_pct": 76.2,
+  "rationale_consistent_pct": 96.2,
+  "rationale_unique_pct": 100.0,
+  "honesty": "룰 일관성·형식 안정성·설명 근거성(채택 프록시)·실고객 정확도 아님·로컬 미터링 0·비용 0",
+  "generated_at": "2026-07-18T10:22:38.277587+00:00"
+}

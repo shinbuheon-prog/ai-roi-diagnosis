@@ -45,7 +45,23 @@ except Exception:
 WORKSPACE = Path(__file__).resolve().parent.parent
 PROMPT_PATH = WORKSPACE / "prompts" / "ai_roi_diagnosis_prompt_v1.md"
 SAMPLES_PATH = Path(__file__).resolve().parent / "roi_samples.json"
-RESULTS_DIR = Path(__file__).resolve().parent / "_results"
+# 결과 적재 경로 — 샌드박스/권한 제약 환경에서 ROI_RESULTS_DIR로 오버라이드 가능(2026-07-18).
+RESULTS_DIR = Path(os.environ.get("ROI_RESULTS_DIR") or (Path(__file__).resolve().parent / "_results"))
+
+
+def write_result(path: Path, payload: dict):
+    """결과 JSON 저장(공통). 권한·경로 실패 시 **stdout 폴백**(수동 복구 가능·추론 재실행 불요).
+    반환: 저장 경로 | None(폴백)."""
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        return path
+    except OSError as e:
+        print(f"\n⚠️ 결과 저장 실패({type(e).__name__}: {e})\n"
+              f"   해결: ROI_RESULTS_DIR=<쓰기 가능 경로> 로 재실행 · 또는 아래 JSON을 수동 저장\n"
+              f"   (추론은 이미 완료 — 재실행 불요)\n")
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return None
 
 MODEL_ALIASES = {
     "haiku": "claude-haiku-4-5-20251001",
