@@ -1,0 +1,993 @@
+{
+  "provider": "local",
+  "model": "qwen2.5:3b",
+  "n_cases": 10,
+  "experiment_mode": "C",
+  "mode_note": "B + test-time selection(temp 0.7·3회·근거성 통과분 채택)",
+  "grade_match_pct": 40.0,
+  "avg_mae_vs_rules": 1.488,
+  "json_parse_pct": 100.0,
+  "rationale_nonempty_pct": 100.0,
+  "rationale_grounded_pct": 96.2,
+  "rationale_consistent_pct": 98.8,
+  "rationale_unique_pct": 95.0,
+  "seconds_p50": 134.1,
+  "seconds_p95": 199.17,
+  "seconds_total": 1467.3,
+  "per_case": [
+    {
+      "id": "g01-allmin",
+      "grade_match": false,
+      "local_grade": "주의",
+      "expected_grade": "ROI 위험",
+      "case_mae": 2.0,
+      "axes_parsed": 8,
+      "seconds": 134.1,
+      "candidates": [
+        {
+          "axis": "A",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "B",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "C",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "D",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "E",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "F",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "G",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "H",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        }
+      ],
+      "rationale": {
+        "n": 8,
+        "nonempty": 8,
+        "grounded": 8,
+        "consistent": 8,
+        "uniq": 8
+      }
+    },
+    {
+      "id": "g02-allmax",
+      "grade_match": false,
+      "local_grade": "양호",
+      "expected_grade": "우수",
+      "case_mae": 1.875,
+      "axes_parsed": 8,
+      "seconds": 199.17,
+      "candidates": [
+        {
+          "axis": "A",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": false,
+          "score": 3,
+          "selected": true,
+          "select_reason": "fallback_first_parsed"
+        },
+        {
+          "axis": "A",
+          "seed": 1001,
+          "parsed": true,
+          "grounded": false,
+          "score": 3,
+          "selected": false
+        },
+        {
+          "axis": "A",
+          "seed": 1002,
+          "parsed": true,
+          "grounded": false,
+          "score": 3,
+          "selected": false
+        },
+        {
+          "axis": "B",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": false,
+          "score": 3,
+          "selected": true,
+          "select_reason": "fallback_first_parsed"
+        },
+        {
+          "axis": "B",
+          "seed": 1001,
+          "parsed": true,
+          "grounded": false,
+          "score": 3,
+          "selected": false
+        },
+        {
+          "axis": "B",
+          "seed": 1002,
+          "parsed": true,
+          "grounded": false,
+          "score": 3,
+          "selected": false
+        },
+        {
+          "axis": "C",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 3,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "D",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "E",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 3,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "F",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": false,
+          "score": 3,
+          "selected": false
+        },
+        {
+          "axis": "F",
+          "seed": 1001,
+          "parsed": true,
+          "grounded": true,
+          "score": 3,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "G",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 3,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "H",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 5,
+          "selected": true,
+          "select_reason": "grounded"
+        }
+      ],
+      "rationale": {
+        "n": 8,
+        "nonempty": 8,
+        "grounded": 6,
+        "consistent": 8,
+        "uniq": 8
+      }
+    },
+    {
+      "id": "g03-allmid",
+      "grade_match": true,
+      "local_grade": "주의",
+      "expected_grade": "주의",
+      "case_mae": 0.125,
+      "axes_parsed": 8,
+      "seconds": 81.0,
+      "candidates": [
+        {
+          "axis": "A",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "B",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "C",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "D",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "E",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "F",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "G",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "H",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 3,
+          "selected": true,
+          "select_reason": "grounded"
+        }
+      ],
+      "rationale": {
+        "n": 8,
+        "nonempty": 8,
+        "grounded": 8,
+        "consistent": 8,
+        "uniq": 8
+      }
+    },
+    {
+      "id": "g04-gov-gap",
+      "grade_match": false,
+      "local_grade": "주의",
+      "expected_grade": "양호",
+      "case_mae": 2.25,
+      "axes_parsed": 8,
+      "seconds": 148.32,
+      "candidates": [
+        {
+          "axis": "A",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 3,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "B",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 3,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "C",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 3,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "D",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "E",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 3,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "F",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": false,
+          "score": 3,
+          "selected": false
+        },
+        {
+          "axis": "F",
+          "seed": 1001,
+          "parsed": true,
+          "grounded": false,
+          "score": 3,
+          "selected": false
+        },
+        {
+          "axis": "F",
+          "seed": 1002,
+          "parsed": true,
+          "grounded": true,
+          "score": 3,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "G",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 3,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "H",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 3,
+          "selected": true,
+          "select_reason": "grounded"
+        }
+      ],
+      "rationale": {
+        "n": 8,
+        "nonempty": 8,
+        "grounded": 8,
+        "consistent": 8,
+        "uniq": 7
+      }
+    },
+    {
+      "id": "g05-cost-blind",
+      "grade_match": true,
+      "local_grade": "주의",
+      "expected_grade": "주의",
+      "case_mae": 1.625,
+      "axes_parsed": 8,
+      "seconds": 514.65,
+      "candidates": [
+        {
+          "axis": "A",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "B",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": false,
+          "score": 2,
+          "selected": true,
+          "select_reason": "fallback_first_parsed"
+        },
+        {
+          "axis": "B",
+          "seed": 1001,
+          "parsed": true,
+          "grounded": false,
+          "score": 2,
+          "selected": false
+        },
+        {
+          "axis": "B",
+          "seed": 1002,
+          "parsed": true,
+          "grounded": false,
+          "score": 2,
+          "selected": false
+        },
+        {
+          "axis": "C",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "D",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "E",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "F",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "G",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "H",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        }
+      ],
+      "rationale": {
+        "n": 8,
+        "nonempty": 8,
+        "grounded": 7,
+        "consistent": 7,
+        "uniq": 8
+      }
+    },
+    {
+      "id": "g06-overspend",
+      "grade_match": true,
+      "local_grade": "주의",
+      "expected_grade": "주의",
+      "case_mae": 1.5,
+      "axes_parsed": 8,
+      "seconds": 117.43,
+      "candidates": [
+        {
+          "axis": "A",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 3,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "B",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "C",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "D",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "E",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "F",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "G",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "H",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        }
+      ],
+      "rationale": {
+        "n": 8,
+        "nonempty": 8,
+        "grounded": 8,
+        "consistent": 8,
+        "uniq": 7
+      }
+    },
+    {
+      "id": "g07-low-need",
+      "grade_match": false,
+      "local_grade": "주의",
+      "expected_grade": "양호",
+      "case_mae": 1.5,
+      "axes_parsed": 8,
+      "seconds": 168.77,
+      "candidates": [
+        {
+          "axis": "A",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "B",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "C",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "D",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "E",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "F",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "G",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "H",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        }
+      ],
+      "rationale": {
+        "n": 8,
+        "nonempty": 8,
+        "grounded": 8,
+        "consistent": 8,
+        "uniq": 8
+      }
+    },
+    {
+      "id": "g08-hot",
+      "grade_match": false,
+      "local_grade": "주의",
+      "expected_grade": "ROI 위험",
+      "case_mae": 1.75,
+      "axes_parsed": 8,
+      "seconds": 37.11,
+      "candidates": [
+        {
+          "axis": "A",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "B",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "C",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "D",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "E",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "F",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "G",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "H",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        }
+      ],
+      "rationale": {
+        "n": 8,
+        "nonempty": 8,
+        "grounded": 8,
+        "consistent": 8,
+        "uniq": 8
+      }
+    },
+    {
+      "id": "g09-mixed-hi",
+      "grade_match": false,
+      "local_grade": "주의",
+      "expected_grade": "양호",
+      "case_mae": 1.9375,
+      "axes_parsed": 8,
+      "seconds": 32.94,
+      "candidates": [
+        {
+          "axis": "A",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 3,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "B",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "C",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "D",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "E",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "F",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "G",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "H",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        }
+      ],
+      "rationale": {
+        "n": 8,
+        "nonempty": 8,
+        "grounded": 8,
+        "consistent": 8,
+        "uniq": 7
+      }
+    },
+    {
+      "id": "g10-mixed-lo",
+      "grade_match": true,
+      "local_grade": "주의",
+      "expected_grade": "주의",
+      "case_mae": 0.3125,
+      "axes_parsed": 8,
+      "seconds": 33.78,
+      "candidates": [
+        {
+          "axis": "A",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "B",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "C",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "D",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "E",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "F",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "G",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 2,
+          "selected": true,
+          "select_reason": "grounded"
+        },
+        {
+          "axis": "H",
+          "seed": 1000,
+          "parsed": true,
+          "grounded": true,
+          "score": 3,
+          "selected": true,
+          "select_reason": "grounded"
+        }
+      ],
+      "rationale": {
+        "n": 8,
+        "nonempty": 8,
+        "grounded": 8,
+        "consistent": 8,
+        "uniq": 7
+      }
+    }
+  ],
+  "honesty": "룰 일관성·형식 안정성·설명 근거성(채택 프록시)·실고객 정확도 아님·로컬 미터링 0·비용 0",
+  "generated_at": "2026-07-19T00:59:55.515255+00:00"
+}
