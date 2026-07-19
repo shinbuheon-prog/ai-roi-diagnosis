@@ -1,0 +1,181 @@
+{
+  "provider": "local",
+  "model": "qwen2.5:3b",
+  "n_cases": 10,
+  "experiment_mode": "B",
+  "mode_note": "사실 점화(응답값 명시)+인용 강제·temp 0",
+  "grade_match_pct": 40.0,
+  "avg_mae_vs_rules": 1.488,
+  "json_parse_pct": 100.0,
+  "rationale_nonempty_pct": 100.0,
+  "rationale_grounded_pct": 93.8,
+  "rationale_consistent_pct": 98.8,
+  "rationale_unique_pct": 95.0,
+  "seconds_p50": 110.41,
+  "seconds_p95": 130.46,
+  "seconds_total": 1137.6,
+  "per_case": [
+    {
+      "id": "g01-allmin",
+      "grade_match": false,
+      "local_grade": "주의",
+      "expected_grade": "ROI 위험",
+      "case_mae": 2.0,
+      "axes_parsed": 8,
+      "seconds": 93.54,
+      "rationale": {
+        "n": 8,
+        "nonempty": 8,
+        "grounded": 8,
+        "consistent": 8,
+        "uniq": 8
+      }
+    },
+    {
+      "id": "g02-allmax",
+      "grade_match": false,
+      "local_grade": "양호",
+      "expected_grade": "우수",
+      "case_mae": 1.75,
+      "axes_parsed": 8,
+      "seconds": 119.6,
+      "rationale": {
+        "n": 8,
+        "nonempty": 8,
+        "grounded": 6,
+        "consistent": 8,
+        "uniq": 8
+      }
+    },
+    {
+      "id": "g03-allmid",
+      "grade_match": true,
+      "local_grade": "주의",
+      "expected_grade": "주의",
+      "case_mae": 0.125,
+      "axes_parsed": 8,
+      "seconds": 110.41,
+      "rationale": {
+        "n": 8,
+        "nonempty": 8,
+        "grounded": 8,
+        "consistent": 8,
+        "uniq": 8
+      }
+    },
+    {
+      "id": "g04-gov-gap",
+      "grade_match": false,
+      "local_grade": "주의",
+      "expected_grade": "양호",
+      "case_mae": 2.25,
+      "axes_parsed": 8,
+      "seconds": 81.69,
+      "rationale": {
+        "n": 8,
+        "nonempty": 8,
+        "grounded": 7,
+        "consistent": 8,
+        "uniq": 7
+      }
+    },
+    {
+      "id": "g05-cost-blind",
+      "grade_match": true,
+      "local_grade": "주의",
+      "expected_grade": "주의",
+      "case_mae": 1.625,
+      "axes_parsed": 8,
+      "seconds": 106.52,
+      "rationale": {
+        "n": 8,
+        "nonempty": 8,
+        "grounded": 6,
+        "consistent": 8,
+        "uniq": 7
+      }
+    },
+    {
+      "id": "g06-overspend",
+      "grade_match": true,
+      "local_grade": "주의",
+      "expected_grade": "주의",
+      "case_mae": 1.5,
+      "axes_parsed": 8,
+      "seconds": 130.46,
+      "rationale": {
+        "n": 8,
+        "nonempty": 8,
+        "grounded": 8,
+        "consistent": 8,
+        "uniq": 7
+      }
+    },
+    {
+      "id": "g07-low-need",
+      "grade_match": false,
+      "local_grade": "주의",
+      "expected_grade": "양호",
+      "case_mae": 1.5,
+      "axes_parsed": 8,
+      "seconds": 105.85,
+      "rationale": {
+        "n": 8,
+        "nonempty": 8,
+        "grounded": 8,
+        "consistent": 8,
+        "uniq": 8
+      }
+    },
+    {
+      "id": "g08-hot",
+      "grade_match": false,
+      "local_grade": "주의",
+      "expected_grade": "ROI 위험",
+      "case_mae": 1.75,
+      "axes_parsed": 8,
+      "seconds": 121.06,
+      "rationale": {
+        "n": 8,
+        "nonempty": 8,
+        "grounded": 8,
+        "consistent": 7,
+        "uniq": 8
+      }
+    },
+    {
+      "id": "g09-mixed-hi",
+      "grade_match": false,
+      "local_grade": "주의",
+      "expected_grade": "양호",
+      "case_mae": 2.0625,
+      "axes_parsed": 8,
+      "seconds": 168.9,
+      "rationale": {
+        "n": 8,
+        "nonempty": 8,
+        "grounded": 8,
+        "consistent": 8,
+        "uniq": 7
+      }
+    },
+    {
+      "id": "g10-mixed-lo",
+      "grade_match": true,
+      "local_grade": "주의",
+      "expected_grade": "주의",
+      "case_mae": 0.3125,
+      "axes_parsed": 8,
+      "seconds": 99.61,
+      "rationale": {
+        "n": 8,
+        "nonempty": 8,
+        "grounded": 8,
+        "consistent": 8,
+        "uniq": 8
+      }
+    }
+  ],
+  "honesty": "룰 일관성·형식 안정성·설명 근거성(채택 프록시)·실고객 정확도 아님·로컬 미터링 0·비용 0",
+  "generated_at": "2026-07-18T23:56:55.574299+00:00"
+}
