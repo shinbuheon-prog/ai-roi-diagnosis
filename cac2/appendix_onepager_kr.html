@@ -52,7 +52,9 @@
   .cta .row2{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;margin:4px 0}
   .cta .mk{font-size:14px}
   .foot{margin-top:12px;border-top:1px solid var(--line);padding-top:8px;font-size:10px;color:var(--sub)}
-  @media print{body{background:#fff;padding:0;font-size:11.5px}.sheet{border:none;padding:8mm 7mm;max-width:none}.cards,.flow,.two,.lane,.cta,.key{page-break-inside:avoid}.cta{background:#0c7b6e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  @page{size:A4;margin:10mm}
+  /* 1장 고정: print CSS 적용 상태에서 A4 사용영역(1047px) 대비 3.4% 초과 → zoom 0.92(여유 약 60px). 본문 증설 시 재측정 필요. */
+  @media print{body{background:#fff;padding:0;font-size:11.5px;zoom:.92}.sheet{border:none;padding:8mm 7mm;max-width:none}.cards,.flow,.two,.lane,.cta,.key{page-break-inside:avoid}.cta{background:#0c7b6e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
