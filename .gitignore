@@ -9,6 +9,13 @@ _artifacts/
 !deploy_pages/claude_magazine_2026-05_highlight_kr.pdf
 !deploy_pages/claude_magazine_2026-05_highlight_jp.pdf
 
+# 예외: 원페이저(FB 의뢰 첨부·제출 패키지 자산)
+# 이유(2026-07-20 사고): 추적 밖이라 HTML 마스터만 갱신되고 PDF가 5일간 조용히 stale
+#  → 「30초」 표기와 구 BM이 남은 자료를 FB에 첨부할 뻔함. git 이력이 있어야 stale 판별 가능.
+# 규칙: HTML(cac2/appendix_onepager_*.html) 수정 시 PDF 재생성·동시 커밋.
+!deploy_pages/AI-Scan_Onepager_KR.pdf
+!deploy_pages/AI-Scan_Onepager_JP.pdf
+
 # 의존·캐시
 node_modules/
 __pycache__/
