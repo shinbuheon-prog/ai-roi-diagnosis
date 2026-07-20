@@ -94,6 +94,8 @@
   .bf-quick .tastelink{background:none;border:none;color:var(--mint-700);font-weight:700;cursor:pointer;text-decoration:underline;font-size:12px;padding:0}
   .leak-hook{background:var(--goldL);border:1.5px solid var(--gold);border-radius:12px;padding:12px 15px;margin-top:14px;font-size:13px;line-height:1.6}
   .leak-hook .lh-num{font-size:19px;font-weight:800;color:#8a6d0e}
+  /* 외부 FB①-1 반영(2026-07-20): 「실측 아님」이 긴 문장에 묻힌다 → 수치 앞 배지로 시각 격상 */
+  .est-badge{display:inline-block;font-size:10.5px;font-weight:800;color:#8a6d0e;background:#fff;border:1.5px solid var(--gold);border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:2px;letter-spacing:.02em}
   .leak-hook.muted{background:#f4f6f6;border-color:var(--line);color:var(--sub);font-size:12px}
   .need-h{font-size:14px;font-weight:700;margin-top:14px}
   .need-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
@@ -470,7 +472,7 @@
     </div>
 
     <div class="improve">
-      <h3>④ 지금 할 일 Top 3 — 약한 곳부터, 쉬운 말로</h3>
+      <h3 id="todoHead">④ 지금 할 일 Top 3 — 약한 곳부터, 쉬운 말로</h3>
       <div id="todoList"></div>
       <div style="font-size:10.5px;color:var(--sub);margin-top:8px">※ 순서는 이번 응답에서 약한 축 순(📐 참고). 자세한 8개 항목 점수는 위 「상세 데이터 보기」에서.</div>
     </div>
@@ -1006,7 +1008,7 @@ function diagnose(){
     const yr=SPEND_MID[spendSel]*12;
     const lo=fmt(Math.round(yr*rr[0]/100)), hi=fmt(Math.round(yr*rr[1]/100));
     lh.className='leak-hook'; lh.style.display='block';
-    lh.innerHTML='💸 연간 누수 여지 추정(📐가설): <span class="lh-num">약 '+lo+'~'+hi+'원</span> — 입력하신 월 지출 밴드 중앙값×현재 점수대의 가설 누수율('+rr[0]+'~'+rr[1]+'%)로 계산한 <b>참고 범위</b>입니다(자기응답 기반·실측 아님). 8원칙 보완으로 줄일 여지가 있는 금액대입니다. <b>실제 청구서·사용 로그 기준 확정은 실측 진단에서.</b>';
+    lh.innerHTML='💸 연간 누수 여지 추정(📐가설): <span class="est-badge">추정값 · 실측 아님</span><span class="lh-num">약 '+lo+'~'+hi+'원</span> — 입력하신 월 지출 밴드 중앙값×현재 점수대의 가설 누수율('+rr[0]+'~'+rr[1]+'%)로 계산한 <b>참고 범위</b>입니다(자기응답 기반·실측 아님). 8원칙 보완으로 줄일 여지가 있는 금액대입니다. <b>실제 청구서·사용 로그 기준 확정은 실측 진단에서.</b>';
     leakLine='연간 약 '+lo+'~'+hi+'원 범위(📐 가설·자기응답 기반·실측 아님)';
   } else {
     lh.className='leak-hook muted'; lh.style.display='block';
@@ -1037,10 +1039,23 @@ function diagnose(){
     F:{act:'작업을 위험도 3단계로 나누세요 — 일상은 AI 자동, 중요한 건 사람이 확인, 치명적인 건 사람이 최종 결정',why:'전부 조심하면 비싸고, 전부 방치하면 위험합니다'},
     G:{act:'새 모델이 나오면 「갈아탈까?」 검토를 정기 일정으로 만드세요',why:'구형 모델을 계속 쓰면 같은 품질을 비싸게 삽니다'},
     H:{act:'회사 차원의 AI 사용 규칙(누가·무엇을·어떤 모델로)을 한 장으로 정하세요',why:'각자 따로 쓰면 비용도 위험도 관리가 안 됩니다'}};
-  const weakest = AXES.map((a,i)=>({a,s:answers[i]})).sort((x,y)=>x.s-y.s).slice(0,3);
+  const sortedAx = AXES.map((a,i)=>({a,s:answers[i]})).sort((x,y)=>x.s-y.s);
+  const weakest = sortedAx.slice(0,3);
   const whenLabel=['지금','다음','그다음'];
+  // 외부 FB①-3 반영(2026-07-20): 최저축도 고득점이면 「약한 곳 Top3」는 자기모순 → 유지·재점검 안내로 대체
+  if(sortedAx[0].s>=4){
+    document.getElementById('todoHead').textContent='④ 지금 할 일 — 이미 상위 수준입니다';
+    document.getElementById('todoList').innerHTML=
+      '<div class="todo-step"><div class="todo-n">✓</div><div><span class="todo-when">유지</span> <span class="todo-tag">8원칙 전 축 '+sortedAx[0].s+'/5 이상</span>'
+      +'<div class="todo-act">지금 구조를 그대로 유지하시고, <b>신모델 출시·조직 변화 시점에 재점검</b>하세요(원칙 G·H).</div>'
+      +'<div class="todo-why">왜: 이 단계에서 비용 축을 더 깎기보다, <b>기준이 흔들리는 시점을 놓치지 않는 것</b>이 이득이 큽니다</div></div></div>'
+      +'<div class="todo-step"><div class="todo-n">+</div><div><span class="todo-when">다음</span> <span class="todo-tag">축 확장</span>'
+      +'<div class="todo-act">비용 축이 갖춰졌다면 <b>다른 축(보안·품질)</b>으로 점검 범위를 넓히는 것을 권합니다.</div>'
+      +'<div class="todo-why">왜: 비용 통제가 된 조직의 다음 병목은 대개 <b>비용 밖</b>에 있습니다</div></div></div>';
+  } else {
   document.getElementById('todoList').innerHTML = weakest.map((x,i)=>
     `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${LENS_PLAIN[x.a.k]||x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">왜: ${PLAIN[x.a.k].why}</div></div></div>`).join('');
+  }
 
   // 📌 한눈 요약(외부 FB F2 반영 2026-07-13): 결론·첫 행동·누수 범위를 결과 최상단 1블록으로
   const km=document.getElementById('keyMsg');
@@ -1250,7 +1265,7 @@ const BF_MAP = {
     t.innerHTML='<div class="tq">Q. '+AXES[0].q+'</div><div class="topts">'+AXES[0].o.map((o,j)=>'<div class="topt" data-j="'+j+'" data-s="'+o[1]+'">'+o[0]+'</div>').join('')+'</div><div id="tfb"></div>';
     t.querySelectorAll('.topt').forEach(el=>el.addEventListener('click',()=>{
       const j=+el.dataset.j, s=+el.dataset.s;
-      document.getElementById('tfb').innerHTML='<div class="tfb">'+TASTE_FB[j]+'<br><button type="button" class="bf-cta" style="margin-top:8px" id="tgo">이어서 — 나머지 7문항으로 전체 그림 ↓</button></div>';
+      document.getElementById('tfb').innerHTML='<div class="tfb">'+TASTE_FB[j]+'<br><button type="button" class="bf-cta" style="margin-top:8px" id="tgo">이어서 나머지 7문항으로 이동 (약 50초) ↓</button></div>';
       document.getElementById('tgo').addEventListener('click',()=>{
         const opt=document.querySelector('.opts[data-qi="0"]');
         if(opt&&opt.children[j]) pick(0,j,s,opt.children[j]);
