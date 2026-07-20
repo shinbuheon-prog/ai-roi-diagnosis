@@ -92,6 +92,8 @@
   .bf-quick .tastelink{background:none;border:none;color:var(--mint-700);font-weight:700;cursor:pointer;text-decoration:underline;font-size:12px;padding:0}
   .leak-hook{background:var(--goldL);border:1.5px solid var(--gold);border-radius:12px;padding:12px 15px;margin-top:14px;font-size:13px;line-height:1.6}
   .leak-hook .lh-num{font-size:19px;font-weight:800;color:#8a6d0e}
+  /* 外部FB①-1 反映(2026-07-20): 「実測ではない」が長文に埋もれる → 数値の前にバッジで視覚的に格上げ */
+  .est-badge{display:inline-block;font-size:10.5px;font-weight:800;color:#8a6d0e;background:#fff;border:1.5px solid var(--gold);border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:2px;letter-spacing:.02em}
   .leak-hook.muted{background:#f4f6f6;border-color:var(--line);color:var(--sub);font-size:12px}
   .need-h{font-size:14px;font-weight:700;margin-top:14px}
   .need-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
@@ -435,7 +437,7 @@
     </div>
 
     <div class="improve">
-      <h3>④ 今やること Top 3 — 弱いところから、やさしい言葉で</h3>
+      <h3 id="todoHead">④ 今やること Top 3 — 弱いところから、やさしい言葉で</h3>
       <div id="todoList"></div>
       <div style="font-size:10.5px;color:var(--sub);margin-top:8px">※ 順序は今回の回答で弱かった軸の順(📐 参考)。8項目の詳細スコアは上の「詳細データを見る」から。</div>
     </div>
@@ -769,7 +771,7 @@ function diagnose(){
     const yr=SPEND_MID[spendSel]*12;
     const lo=fmt(Math.round(yr*rr[0]/100*10)/10), hi=fmt(Math.round(yr*rr[1]/100*10)/10);
     lh.className='leak-hook'; lh.style.display='block';
-    lh.innerHTML='💸 年間の漏れ余地の推定(📐仮説): <span class="lh-num">約 '+lo+'~'+hi+'円</span> — ご入力の月支出バンド中央値×現在のスコア帯の仮説漏れ率('+rr[0]+'~'+rr[1]+'%)で計算した<b>参考レンジ</b>です(自己回答ベース・実測ではありません)。8原則の補完で減らせる余地のある金額帯です。<b>実際の請求書・利用ログ基準の確定は実測診断で。</b>';
+    lh.innerHTML='💸 年間の漏れ余地の推定(📐仮説): <span class="est-badge">推定値 · 実測ではありません</span><span class="lh-num">約 '+lo+'~'+hi+'円</span> — ご入力の月支出バンド中央値×現在のスコア帯の仮説漏れ率('+rr[0]+'~'+rr[1]+'%)で計算した<b>参考レンジ</b>です(自己回答ベース・実測ではありません)。8原則の補完で減らせる余地のある金額帯です。<b>実際の請求書・利用ログ基準の確定は実測診断で。</b>';
     leakLine='年間 約 '+lo+'~'+hi+'円のレンジ(📐仮説・自己回答ベース・実測ではありません)';
   } else {
     lh.className='leak-hook muted'; lh.style.display='block';
@@ -800,7 +802,8 @@ function diagnose(){
     F:{act:'作業をリスクで3段階に分けましょう — 日常はAI自動、重要なものは人が確認、致命的なものは人が最終決定',why:'全部慎重だと高くつき、全部放置だと危険です'},
     G:{act:'新モデルが出たら「乗り換えるか?」の検討を定期予定にしましょう',why:'旧モデルを使い続けると、同じ品質を高く買うことになります'},
     H:{act:'会社レベルのAI利用ルール(誰が・何を・どのモデルで)を1枚で決めましょう',why:'各自バラバラに使うと、コストもリスクも管理できません'}};
-  const weakest = AXES.map((a,i)=>({a,s:answers[i]})).sort((x,y)=>x.s-y.s).slice(0,3);
+  const sortedAx = AXES.map((a,i)=>({a,s:answers[i]})).sort((x,y)=>x.s-y.s);
+  const weakest = sortedAx.slice(0,3);
   const whenLabel=['いま','次に','その次'];
   document.getElementById('mbLens') && (()=>{
     const MARKET_WALL=['B','C','H'];
@@ -814,8 +817,20 @@ function diagnose(){
         ? '→ 御社も市場の多くの企業と同じところ('+overlap.map(k=>axName(k)).join('·')+')でつまずいています。よくある壁だからこそ解決策も定型化されており、構造から整えると改善が早いです。'
         : '→ 御社の弱点は市場の共通の壁とは違うところにあります。他社が見落としがちな、御社固有の改善チャンスです。'}</div>`;
   })();
+  // 外部FB①-3 反映(2026-07-20): 最低軸も高得点なら「弱いところ Top3」は自己矛盾 → 維持・再点検の案内に差し替え
+  if(sortedAx[0].s>=4){
+    document.getElementById('todoHead').textContent='④ 今やること — すでに上位水準です';
+    document.getElementById('todoList').innerHTML=
+      '<div class="todo-step"><div class="todo-n">✓</div><div><span class="todo-when">維持</span> <span class="todo-tag">8原則 全軸 '+sortedAx[0].s+'/5 以上</span>'
+      +'<div class="todo-act">今の構造をそのまま維持し、<b>新モデルの登場・組織変更のタイミングで再点検</b>してください（原則 G・H）。</div>'
+      +'<div class="todo-why">なぜ: この段階でコスト軸をさらに削るより、<b>基準が揺らぐ時点を逃さないこと</b>の方が効きます</div></div></div>'
+      +'<div class="todo-step"><div class="todo-n">+</div><div><span class="todo-when">次に</span> <span class="todo-tag">軸の拡張</span>'
+      +'<div class="todo-act">コスト軸が整っているなら、<b>別の軸（セキュリティ・品質）</b>へ点検範囲を広げることをお勧めします。</div>'
+      +'<div class="todo-why">なぜ: コスト統制ができた組織の次のボトルネックは、多くの場合<b>コストの外</b>にあります</div></div></div>';
+  } else {
   document.getElementById('todoList').innerHTML = weakest.map((x,i)=>
     `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${LENS_PLAIN[x.a.k]||x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">なぜ: ${PLAIN[x.a.k].why}</div></div></div>`).join('');
+  }
 
   // 📌 ひと目要約(外部FB F2反映 2026-07-13): 結論・最初の行動・漏れレンジを結果最上段の1ブロックに
   const km=document.getElementById('keyMsg');
@@ -1003,7 +1018,7 @@ const BF_MAP = {
     t.innerHTML='<div class="tq">Q. '+AXES[0].q+'</div><div class="topts">'+AXES[0].o.map((o,j)=>'<div class="topt" data-j="'+j+'" data-s="'+o[1]+'">'+o[0]+'</div>').join('')+'</div><div id="tfb"></div>';
     t.querySelectorAll('.topt').forEach(el=>el.addEventListener('click',()=>{
       const j=+el.dataset.j, s=+el.dataset.s;
-      document.getElementById('tfb').innerHTML='<div class="tfb">'+TASTE_FB[j]+'<br><button type="button" class="bf-cta" style="margin-top:8px" id="tgo">続けて — 残り7問で全体像 ↓</button></div>';
+      document.getElementById('tfb').innerHTML='<div class="tfb">'+TASTE_FB[j]+'<br><button type="button" class="bf-cta" style="margin-top:8px" id="tgo">続けて残り7問へ移動（約50秒） ↓</button></div>';
       document.getElementById('tgo').addEventListener('click',()=>{
         const opt=document.querySelector('.opts[data-qi="0"]');
         if(opt&&opt.children[j]) pick(0,j,s,opt.children[j]);
