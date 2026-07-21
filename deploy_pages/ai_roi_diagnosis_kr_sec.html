@@ -254,6 +254,12 @@
   .bf-check .bc-row:last-child{border-bottom:none;padding-bottom:2px}
   .bf-you{font-size:11.5px;color:var(--mint-700);background:var(--mint-50);border-radius:7px;padding:7px 9px;margin-bottom:9px;line-height:1.5}
   .bf-samp{font-size:11px;color:var(--sub);background:#f4f6f6;border-radius:7px;padding:7px 9px;margin-bottom:10px;line-height:1.5}
+  /* 외부 FB③ 서면 반영(2026-07-21): 시작 전 텍스트 압축 — 상세부 접기(KR만) */
+  .bf-detail{margin-bottom:10px}
+  .bf-detail summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--mint-700);background:var(--mint-50);border:1px solid var(--mint-300);border-radius:8px;padding:8px 11px;list-style:none}
+  .bf-detail summary::-webkit-details-marker{display:none}
+  .bf-detail summary:hover{background:#e0f0ed}
+  .bf-detail[open] summary{margin-bottom:8px}
   .bf-cta{display:inline-block;background:var(--mint-600);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:9px;cursor:pointer;border:none}
   .bf-cta:hover{background:var(--mint-700)}
   .bf-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -334,10 +340,14 @@
         <div class="bf-card" id="bf_card">
           <div class="bf-ctx" id="bf_ctx"></div>
           <div class="bf-iss" id="bf_iss"></div>
-          <div class="bf-use" id="bf_use"></div>
-          <div class="bf-lbl">💸 비용 관점 — 약 1분 진단이 보는 렌즈</div>
-          <ul class="bf-ins" id="bf_ins"></ul>
-          <div class="bf-check" id="bf_check"></div>
+          <!-- 외부 FB③ 서면 반영(2026-07-21): 「진단 시작 전 이탈」 — 상세부를 접어 초기 노출=업종 1줄+현장 인용+CTA로 압축(KR만·JP=상세 유지) -->
+          <details class="bf-detail">
+            <summary>📂 이 업종 상세 보기 — 많이 쓰는 활용·비용 관점 3줄 ▾</summary>
+            <div class="bf-use" id="bf_use"></div>
+            <div class="bf-lbl">💸 비용 관점 — 약 1분 진단이 보는 렌즈</div>
+            <ul class="bf-ins" id="bf_ins"></ul>
+            <div class="bf-check" id="bf_check"></div>
+          </details>
           <div class="bf-you">💡 <b>당신 회사는 다를 수 있습니다</b> — 위는 업종의 일반 경향일 뿐, 8원칙 어느 축이든 열려 있습니다. <b>실제로 어디가 걸리는지는 약 1분 진단으로</b> 확인하세요.</div>
           <div class="bf-samp">📐 위 내용은 <b>공개 리서치·업계 관찰 기반의 일반 경향</b>입니다(우리 실측·고정 정답 아님). 진단 데이터가 쌓일수록 <b>실제 기업들의 익명 비교 벤치로 발전</b>합니다.</div>
           <div class="bf-actions">
