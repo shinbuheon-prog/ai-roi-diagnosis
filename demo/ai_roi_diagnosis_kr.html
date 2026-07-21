@@ -713,6 +713,21 @@ function recordDiagnosis(pct, code){
   if(GAS_URL){ try{ fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'roi_diagnosis',payload:p})}); }catch(e){} }
 }
 
+// D4 — 외부 FB①-2 반영(본판 이식·2026-07-21): 보안 3문항을 진단 흐름에서 분리, 결과 하단 배너로 재배치
+function relocateSecBlock(){
+  const sb=document.getElementById('secblock'), sp=document.getElementById('secPanel');
+  if(!sb||!sp||document.getElementById('secBanner')) return;
+  sb.style.display='none';
+  const b=document.createElement('div');
+  b.id='secBanner'; b.className='ankete-cta';
+  b.style.cssText='display:none;border-color:#b88d00;background:#fffdf5;cursor:pointer';
+  b.innerHTML='<div class="ac-h" style="color:#8a6d0e">🛡 AI 보안도 점검해보시겠습니까? — <b>3문항·비채점·약 30초</b></div>'
+    +'<div style="font-size:12.5px;line-height:1.6;margin-top:4px">비용 통제가 갖춰진 조직의 다음 병목은 대개 <b>보안</b>입니다. 비용 진단(8원칙)과는 <b>별개 트랙</b>이며, 답하지 않아도 위 결과에는 영향이 없습니다. <b style="color:#8a6d0e">열기 ▾</b></div>';
+  sp.parentNode.insertBefore(b, sp);
+  sp.parentNode.insertBefore(sb, sp);
+  b.addEventListener('click',()=>{ sb.style.display='block'; b.style.display='none'; sb.scrollIntoView({behavior:'smooth',block:'center'}); });
+  sb.addEventListener('change', renderSec);
+}
 function renderSec(){
   const g=n=>{const el=document.querySelector('input[name="'+n+'"]:checked');return el?el.value:'';};
   const s1=g('s1'),s2=g('s2'),s3=g('s3');
@@ -969,6 +984,9 @@ function diagnose(){
   document.getElementById('heroDesc').textContent = desc + ' ※본 점수는 데모 샘플 로직(자기보고 입력 기반)·실측 아님. 실 진단은 8원칙 축별 AI 에이전트로 심층 분석(설계·순차 제공).';
 
   drawRadar(answers);
+  // D4: 재배치는 로드 시 완료됨 — 여기서는 결과 하단 배너만 노출(보안 문항을 아직 안 열었을 때)
+  const _sb=document.getElementById('secBanner');
+  if(_sb && document.getElementById('secblock').style.display==='none') _sb.style.display='block';
   renderSec();
 
   document.getElementById('axisList').innerHTML = AXES.map((a,i)=>{
@@ -1295,6 +1313,8 @@ const BF_MAP = {
   const dl=new URLSearchParams(location.search).get('ind');
   if(dl&&BF_MAP[dl]){ sel.value=dl; sel.dispatchEvent(new Event('change')); }
 })();
+// D4(외부 FB①-2·본판 이식): 로드 시점에 보안 3문항을 진단 흐름에서 분리 — 진단 전에는 보이지 않아야 한다
+relocateSecBlock();
 </script>
 </body>
 </html>
