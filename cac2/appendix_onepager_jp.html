@@ -45,6 +45,13 @@
   .badge{display:inline-block;font-size:9px;font-weight:800;border-radius:9px;padding:1px 7px;margin-left:5px}
   .badge.on{background:var(--mint-l);color:var(--mint)} .badge.gate{background:var(--gold-l);color:#8a6d0e}
   .honest{background:#f1f5f9;border-left:3px solid var(--sub);border-radius:6px;padding:9px 12px;font-size:11px;color:var(--ink);margin-top:6px}
+  /* ケア・ジャーニーのステッパー(2026-07-21): 有償ゲート(PoC)とその後のサブスクケアを視覚的な段階として分離 */
+  .jn{flex:1 1 150px;border-radius:9px;padding:7px 10px;font-size:10.5px;line-height:1.4;border:1px solid}
+  .jn .jt{font-size:11px;font-weight:800;margin-bottom:2px}
+  .jn.free{background:var(--mint-l);border-color:var(--mint-b)} .jn.free .jt{color:var(--mint)}
+  .jn.pay{background:var(--gold-l);border-color:var(--gold);border-width:2px} .jn.pay .jt{color:#8a6d0e}
+  .jn.sub{background:#f0faf8;border-color:var(--mint-b)} .jn.sub .jt{color:var(--mint)}
+  .jn.data{background:#f1f5f9;border-color:var(--line)} .jn.data .jt{color:var(--sub)}
   .cta{margin-top:15px;background:var(--mint);color:#fff;border-radius:11px;padding:14px 18px}
   .cta .ch{font-size:13px;font-weight:800;margin-bottom:7px}
   .cta a{color:#fff;font-weight:700;text-decoration:underline;word-break:break-all}
@@ -53,8 +60,8 @@
   .cta .mk{font-size:14px}
   .foot{margin-top:12px;border-top:1px solid var(--line);padding-top:8px;font-size:10px;color:var(--sub)}
   @page{size:A4;margin:10mm}
-  /* 1ページ固定: zoom 0.95(余裕 約36px・2026-07-21 再測定)。旧 0.90 は下部余白が過大(141px)だった — 可読性向上のため文字を5.5%拡大。本文追加時は再測定のこと。 */
-  @media print{body{background:#fff;padding:0;font-size:11.5px;line-height:1.4;zoom:.95}.sheet{border:none;padding:6mm 6mm;max-width:none}h2{margin:10px 0 5px}h1{margin-bottom:0}.sub{margin:3px 0 9px;padding-bottom:7px}.key,.honest{padding:9px 12px}ul li{padding:1px 0}.cards,.flow,.two,.lane,.cta,.key{page-break-inside:avoid}.cta{padding:11px 16px;background:#0c7b6e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  /* 1ページ固定: zoom 0.98(余裕 約58px・2026-07-21 再測定)。ケア・ジャーニーのステッパー化+セキュリティ軸で本文が圧縮され余裕増 → 可読性のため文字拡大。本文追加時は再測定。 */
+  @media print{body{background:#fff;padding:0;font-size:11.5px;line-height:1.4;zoom:.98}.sheet{border:none;padding:6mm 6mm;max-width:none}h2{margin:10px 0 5px}h1{margin-bottom:0}.sub{margin:3px 0 9px;padding-bottom:7px}.key,.honest{padding:9px 12px}ul li{padding:1px 0}.cards,.flow,.two,.lane,.cta,.key{page-break-inside:avoid}.cta{padding:11px 16px;background:#0c7b6e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -82,20 +89,24 @@
     <div class="nd"><b>印刷1枚</b>社内回覧＝リーダー説得の「数字」</div>
   </div>
 
-  <h2>無料(今すぐ体験) → 有償(高度化後に目指す) — 診断は無料トリガー</h2>
-  <div class="two">
-    <div class="col abs"><div class="ct">無料 · 今すぐ稼働中</div>
-      <ul><li>約1分で<b>「自社のAIコストがどこで漏れるか」</b>をざっくり把握 (連絡先0)</li><li>無駄の金額レンジ + 今やることTop3</li><li>社内共有用に1枚印刷 (一度のスナップショット)</li></ul></div>
-    <div class="col cre"><div class="ct">有償 · ケアのジャーニー (検証中・📐)</div>
-      <ul><li><b>集中ケアPoC(参考価格 約16万/26万円・📐)</b> — 弱点軸2+の企業向け・90日改善設計の入口 = <b>初の有償ゲート(支払意思の検証)</b></li><li>集中ケア(90日定額)→<b>定期検診サブスク</b> — 常時モニタリング・処方・再処方の循環</li><li>業種ベンチのデータ購読 = <b>長期(後行・標本ゲート)</b> — ケア顧客の再診断データが供給エンジン</li></ul></div>
-  </div>
-  <div class="honest">★ 一言 = 「無料 = 検診(ざっくり漏れの把握) / <b>有償 = 検診→集中ケア→定期検診</b>のケア・ジャーニー」。新規事業の本体 = 診断→ケアの循環が蓄積する<b>業種ベンチ・データ</b>(長期・実行は本業=再販・構築・導入・ISが下支え)。モデルは借りられても、<b>判断基準と学習曲線は会社の中に積み上がるべき</b>もの — その蓄積装置がこの循環です(📐)。</div>
-
-  <h2>ソリューション・アーキテクチャ — 3レーン <span class="h2-note">⚠️ 有償機能は現在販売していません (ゲート前・検証中)</span></h2>
+  <h2>無料検診 → 有償ケア・ジャーニー <span class="h2-note">💳 = 初の有償ゲート(支払意思の検証) · 以降はサブスク</span></h2>
   <div class="flow">
-    <div class="lane"><div class="lt">製品レーン<span class="badge on">稼働</span></div>業種選択 → 約1分無料診断 → 結果 → 実行接続</div>
+    <div class="jn free"><div class="jt">① 無料検診</div>約1分・連絡先0 — どこで漏れているか + 今やることTop3 (無料トリガー)</div>
+    <span class="arw">→</span>
+    <div class="jn pay"><div class="jt">💳 ② 集中ケアPoC</div><b>初の有償 · 参考価格 約16万/26万円(📐)</b> — 弱点軸2+向け・90日改善設計の入口</div>
+    <span class="arw">→</span>
+    <div class="jn sub"><div class="jt">③ 定期検診サブスク</div>常時モニタリング・処方・再処方の<b>循環</b> (継続収益)</div>
+    <span class="arw">→</span>
+    <div class="jn data"><div class="jt">④ 業種ベンチ蓄積</div>ケア再診断データが供給エンジン — 長期・後行(📐)</div>
+  </div>
+  <div class="honest">★ 診断は<b>無料トリガー</b> — 収益は<b>②から</b>(PoC=一度の有償入口 / ③=継続サブスク)。新規事業の本体 = 循環が蓄積する<b>業種ベンチ・データ</b>(実行は本業=再販・構築・ISが下支え)。▸ このジャーニー = <b>デモ結果画面「深掘り分析 経路B」</b>と同一構造。</div>
+
+  <h2>ソリューション・アーキテクチャ — 3配管 + クロスセル軸 <span class="h2-note">⚠️ 有償機能は現在販売していません (ゲート前・検証中)</span></h2>
+  <div class="flow">
+    <div class="lane"><div class="lt">製品レーン<span class="badge on">稼働</span></div>業種選択 → 約1分無料診断 → 結果 → <b>深掘り分析 経路B</b>接続</div>
     <div class="lane"><div class="lt">データ複利の配管<span class="badge gate">配管=稼働・ベンチ=ゲート</span></div>匿名データが貯まり業種ベンチになる</div>
     <div class="lane"><div class="lt">検証ガバナンス<span class="badge on">稼働（ドッグフーディング）</span></div>8原則を自分自身に適用し自動検証</div>
+    <div class="lane" style="border-style:solid;border-color:var(--gold-b);background:var(--gold-l)"><div class="lt" style="color:#8a6d0e">🛡 セキュリティ軸 — 拡張可能<span class="badge gate">JP未適用・拡張タスク</span></div>本JP版はコスト診断のみ。<b>本社セキュリティ・ソリューション</b>の接続でクロスセル軸を追加可能(KR版で先行実装・📐)</div>
   </div>
 
   <div class="cta">
