@@ -45,6 +45,13 @@
   .badge{display:inline-block;font-size:9px;font-weight:800;border-radius:9px;padding:1px 7px;margin-left:5px}
   .badge.on{background:var(--mint-l);color:var(--mint)} .badge.gate{background:var(--gold-l);color:#8a6d0e}
   .honest{background:#f1f5f9;border-left:3px solid var(--sub);border-radius:6px;padding:9px 12px;font-size:11px;color:var(--ink);margin-top:6px}
+  /* 케어 여정 스테퍼(외부 FB③ 서면 반영·2026-07-21): 유상 게이트(PoC)와 이후 구독 케어를 시각 단계로 분리 */
+  .jn{flex:1 1 150px;border-radius:9px;padding:7px 10px;font-size:10.5px;line-height:1.4;border:1px solid}
+  .jn .jt{font-size:11px;font-weight:800;margin-bottom:2px}
+  .jn.free{background:var(--mint-l);border-color:var(--mint-b)} .jn.free .jt{color:var(--mint)}
+  .jn.pay{background:var(--gold-l);border-color:var(--gold);border-width:2px} .jn.pay .jt{color:#8a6d0e}
+  .jn.sub{background:#f0faf8;border-color:var(--mint-b)} .jn.sub .jt{color:var(--mint)}
+  .jn.data{background:#f1f5f9;border-color:var(--line)} .jn.data .jt{color:var(--sub)}
   .cta{margin-top:15px;background:var(--mint);color:#fff;border-radius:11px;padding:14px 18px}
   .cta .ch{font-size:13px;font-weight:800;margin-bottom:7px}
   .cta a{color:#fff;font-weight:700;text-decoration:underline;word-break:break-all}
@@ -53,8 +60,8 @@
   .cta .mk{font-size:14px}
   .foot{margin-top:12px;border-top:1px solid var(--line);padding-top:8px;font-size:10px;color:var(--sub)}
   @page{size:A4;margin:10mm}
-  /* 1장 고정: print CSS 적용 상태에서 A4 사용영역(1047px) 대비 3.4% 초과 → zoom 0.92(여유 약 60px). 본문 증설 시 재측정 필요. */
-  @media print{body{background:#fff;padding:0;font-size:11.5px;zoom:.92}.sheet{border:none;padding:8mm 7mm;max-width:none}.cards,.flow,.two,.lane,.cta,.key{page-break-inside:avoid}.cta{background:#0c7b6e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  /* 1장 고정: zoom 0.96(여유 약 51px·2026-07-21 재측정). 케어 여정 스테퍼+보안 축 개편으로 본문이 오히려 압축됨(구 2박스→스테퍼) → 가독성 위해 글자 확대. 본문 증설 시 재측정. */
+  @media print{body{background:#fff;padding:0;font-size:11.5px;zoom:.96}.sheet{border:none;padding:8mm 7mm;max-width:none}.cards,.flow,.two,.lane,.cta,.key{page-break-inside:avoid}.cta{background:#0c7b6e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -82,20 +89,24 @@
     <div class="nd"><b>인쇄 1장</b>사내 회람=리더 설득용 숫자</div>
   </div>
 
-  <h2>무료(지금 체험) → 유료(고도화 후 지향) — 진단은 무료 트리거</h2>
-  <div class="two">
-    <div class="col abs"><div class="ct">무료 · 지금 가동 중</div>
-      <ul><li>약 1분에 <b>「우리 AI 비용이 어디서 새는지」</b> 대략 파악 (연락처 0)</li><li>낭비 금액 레인지 + 지금 할 일 Top3</li><li>사내 공유용 1장 인쇄 (한 번 찍는 스냅샷)</li></ul></div>
-    <div class="col cre"><div class="ct">유료 · 케어 여정 (검증 중·📐)</div>
-      <ul><li><b>집중케어 PoC(정찰 150/250만원·📐)</b> — 약점 축 2+ 기업 대상·90일 개선 설계 입구 = <b>첫 유상 게이트(지불 의사 검증)</b></li><li>집중케어(90일 정액)→<b>정기검진 구독</b> — 상시 모니터링·처방·재처방 순환</li><li>업종 벤치 데이터 구독 = <b>장기(후행·표본 게이트)</b> — 케어 고객 재진단 데이터가 공급 엔진</li></ul></div>
-  </div>
-  <div class="honest">★ 한 줄 = 「무료 = 검진(대략 어디가 새는지) / <b>유료 = 검진→집중케어→정기검진</b>의 케어 여정」. 신규 사업의 본체 = 진단→케어 순환이 쌓는 <b>업종 벤치 데이터</b>(장기·실행은 본업=리셀·구축·도입·IS가 뒷받침). 모델은 빌릴 수 있어도, <b>판단 기준과 학습곡선은 회사 안에 쌓여야</b> 합니다 — 그 축적 장치가 이 순환입니다(📐).</div>
-
-  <h2>솔루션 아키텍처 — 3레인 <span class="h2-note">⚠️ 유료 기능은 현재 판매하지 않습니다 (게이트 전·검증 중)</span></h2>
+  <h2>무료 검진 → 유료 케어 여정 <span class="h2-note">💳 = 첫 유상 게이트(지불 의사 검증) · 이후는 구독</span></h2>
   <div class="flow">
-    <div class="lane"><div class="lt">제품 레인<span class="badge on">가동</span></div>업종 선택 → 약 1분 무료 진단 → 결과 → 실행 연결</div>
+    <div class="jn free"><div class="jt">① 무료 검진</div>약 1분·연락처 0 — 어디서 새는지 + 지금 할 일 Top3 (무료 트리거)</div>
+    <span class="arw">→</span>
+    <div class="jn pay"><div class="jt">💳 ② 집중케어 PoC</div><b>첫 유상 · 참고가 150/250만원(📐)</b> — 약점 축 2+ 대상·90일 개선 설계 입구</div>
+    <span class="arw">→</span>
+    <div class="jn sub"><div class="jt">③ 정기검진 구독</div>상시 모니터링·처방·재처방 <b>순환</b> (반복 수익)</div>
+    <span class="arw">→</span>
+    <div class="jn data"><div class="jt">④ 업종 벤치 축적</div>케어 재진단 데이터가 공급 엔진 — 장기·후행(📐)</div>
+  </div>
+  <div class="honest">★ 진단은 <b>무료 트리거</b> — 수익은 <b>②부터</b>(PoC=일회 유상 진입 / ③=반복 구독). 신규 사업 본체 = 순환이 쌓는 <b>업종 벤치 데이터</b>(실행은 본업=리셀·구축·IS 뒷받침). ▸ 이 여정 = <b>데모 결과화면 「심층분석 경로 B」</b>와 동일 구조.</div>
+
+  <h2>솔루션 아키텍처 — 3배관 + 크로스셀 축 <span class="h2-note">⚠️ 유료 기능은 현재 판매하지 않습니다 (게이트 전·검증 중)</span></h2>
+  <div class="flow">
+    <div class="lane"><div class="lt">제품 레인<span class="badge on">가동</span></div>업종 선택 → 약 1분 무료 진단 → 결과 → <b>심층분석 경로 B</b> 연결</div>
     <div class="lane"><div class="lt">데이터 복리 배관<span class="badge gate">배관 가동·벤치=게이트</span></div>익명 데이터가 쌓여 업종 벤치가 됨</div>
     <div class="lane"><div class="lt">검증 거버넌스<span class="badge on">가동(도그푸딩)</span></div>8원칙을 우리 자신에게 적용해 자동 검증</div>
+    <div class="lane" style="border-style:solid;border-color:var(--gold-b);background:var(--gold-l)"><div class="lt" style="color:#8a6d0e">🛡 보안 축 — 크로스셀 확장<span class="badge gate">KR 실장·연동 예정</span></div>비용 진단을 <b>입구</b>로 → 파트너 연동 취약점 스캔까지 <b>축 확장</b> (제3자 수익 신레인·📐)</div>
   </div>
 
   <div class="cta">
