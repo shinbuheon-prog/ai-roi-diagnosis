@@ -94,6 +94,8 @@
   .bf-quick .tastelink{background:none;border:none;color:var(--mint-700);font-weight:700;cursor:pointer;text-decoration:underline;font-size:12px;padding:0}
   .leak-hook{background:var(--goldL);border:1.5px solid var(--gold);border-radius:12px;padding:12px 15px;margin-top:14px;font-size:13px;line-height:1.6}
   .leak-hook .lh-num{font-size:19px;font-weight:800;color:#8a6d0e}
+  /* 외부 FB①-1 반영(D2 동기·2026-07-21): 「실측 아님」이 장문에 묻힘 → 수치 앞 배지로 시각 격상 */
+  .est-badge{display:inline-block;font-size:10.5px;font-weight:800;color:#8a6d0e;background:#fff;border:1.5px solid var(--gold);border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:2px;letter-spacing:.02em}
   .leak-hook.muted{background:#f4f6f6;border-color:var(--line);color:var(--sub);font-size:12px}
   .need-h{font-size:14px;font-weight:700;margin-top:14px}
   .need-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
@@ -469,7 +471,7 @@
     </div>
 
     <div class="improve">
-      <h3>④ 지금 할 일 Top 3 — 약한 곳부터, 쉬운 말로</h3>
+      <h3 id="todoHead">④ 지금 할 일 Top 3 — 약한 곳부터, 쉬운 말로</h3>
       <div id="todoList"></div>
       <div style="font-size:10.5px;color:var(--sub);margin-top:8px">※ 순서는 이번 응답에서 약한 축 순(📐 참고). 자세한 8개 항목 점수는 위 「상세 데이터 보기」에서.</div>
     </div>
@@ -578,30 +580,31 @@
 // 평이 렌즈 라벨(고객 언어) — 정식 축 명칭 노출은 8원칙 legend(접이식) 한 곳만 허용(계약·Codex v7-7)
 const LENS_PLAIN={A:'비용 가시화',B:'건당 비용',C:'우선순위',D:'모델 비교',E:'경량 기본',F:'위험 분리',G:'모델 교체',H:'회사 규칙'};
 const AXES = [
+  /* 쉬운 말 패스(외부 FB 2건 수렴 반영·2026-07-21): 쉬운 말=본문·전문어=괄호로 역전. KR만 적용·JP=상세 유지(국가별 밀도 차별화 1호). 의미·채점 불변. + B/D/E/F stale 정합(PR#93·#95 미적용분 해소) */
   {k:"A", name:"지출 분해", d:"AI 비용이 어디에 얼마 쓰이는지 보이나요?", q:"AI 비용을 어떻게 파악하나요?",
-   o:[["전혀 측정 안 함",0],["월 총액만 봄",2],["작업/팀별 분해",3.5],["작업×성공률까지 분해",5]],
-   leak:"어디서 새는지 모름 → 최적화 불가", imp:"지출을 공급자·제품·팀·워크플로 단위로 분해(구독/API 분리·비용 대장)"},
+   o:[["전혀 측정 안 함",0],["월 총액만 봄",2],["업무/팀별로 나눠서 봄",3.5],["업무별로, 성공률까지 나눠서 봄",5]],
+   leak:"어디서 새는지 모르면 줄일 수도 없음", imp:"AI 지출을 서비스·팀·업무별로 나눈 목록(비용 대장)부터 만들기"},
   {k:"B", name:"작업 단위", d:"성과를 「건당 비용」으로 재고 있나요?", q:"AI의 가치를 어떻게 보나요?",
-   o:[["안 따짐",0],["호출 수만",2],["성공 작업 수",3.5],["성공당 비용(단위경제)",5]],
-   leak:"ROI 측정 불가 → 투자 정당화 못 함", imp:"비용=시도×비용 / 가치=성공×가치로 단위경제화"},
-  {k:"C", name:"집중점", d:"효과가 큰 업무부터 쓰고 있나요?", q:"가장 비싼 AI 워크플로를 아나요?",
-   o:[["모름",0],["대충 감",2],["Top 몇 개 인지",3.5],["상위 비용 정량 추적",5]],
-   leak:"엉뚱한 데 최적화 → 노력 낭비", imp:"Top 비용 워크플로부터 측정·최적화"},
-  {k:"D", name:"벤치", d:"모델의 품질·가격을 비교해보고 고르나요?", q:"더 저렴한(경량) 모델과 성능·비용을 비교(벤치마크)하나요?",
-   o:[["안 함",0],["가끔 감으로",2],["일부만 비교",3.5],["정답 세트(골든셋)로 정량 비교",5]],
-   leak:"비싼 모델 남용 → 과지출", imp:"정답 세트(골든셋)로 모델별 품질·비용 비교"},
-  {k:"E", name:"기본값", d:"평소 작업은 저렴한 모델이 기본인가요?", q:"루틴 작업의 기본 모델은?",
-   o:[["전부 최고급",0],["감으로 통일",2],["루틴=중급",3.5],["루틴=검증된 경량",5]],
-   leak:"단순 작업에 고비용 모델", imp:"루틴은 경량 디폴트(품질 게이트 통과 시)"},
-  {k:"F", name:"예외 라우팅", d:"위험한 작업만 골라 신중하게 다루나요?", q:"고위험 작업을 어떻게 다루나요?",
-   o:[["구분 없음",0],["감으로",2],["일부 고급",3.5],["고위험=고급+교차검증",5]],
-   leak:"품질 누수 또는 과지출", imp:"모호·전략·고위험 태스크는 의도적 승급 경로(고급+교차검증)"},
-  {k:"G", name:"재가격화", d:"새 모델이 나오면 갈아탈지 재검토하나요?", q:"신모델 출시 때 모델 배정을 재검토(재가격화)하나요?",
-   o:[["안 바꿈",0],["가끔",2],["검토는 함",3.5],["주기적 재배정",5]],
-   leak:"구가격·구모델에 묶임", imp:"신모델 출시=자동 업그레이드가 아니라 비용 최적화 계기(배정표 재가격화)"},
-  {k:"H", name:"중앙 게이트", d:"회사 차원의 사용 규칙·기록이 있나요?", q:"AI 모델 호출을 조직 차원에서 통제하나요?",
-   o:[["팀마다 제각각·통제 없음",0],["권고 수준만",2],["일부 팀·용도만 통제",3.5],["전원 단일 게이트로 중앙 통제",5]],
-   leak:"분산 호출 → 통제·비용 불능", imp:"모델 호출을 단일 배정표로 중앙 통제"},
+   o:[["안 따짐",0],["호출 수만",2],["성공 작업 수",3.5],["성공 1건당 비용으로 계산",5]],
+   leak:"투자 대비 효과를 설명 못 함", imp:"비용은 「시도 횟수×사용량(토큰)×단가」로, 가치는 「성공 건수×건당 가치」로 세기"},
+  {k:"C", name:"집중점", d:"효과가 큰 업무부터 쓰고 있나요?", q:"AI 비용이 가장 많이 드는 업무를 아나요?",
+   o:[["모름",0],["대충 감",2],["Top 몇 개 인지",3.5],["비용 상위 업무를 숫자로 추적",5]],
+   leak:"엉뚱한 곳부터 손대 노력 낭비", imp:"돈이 가장 많이 드는 업무부터 재고 개선"},
+  {k:"D", name:"벤치", d:"모델의 품질·가격을 비교해보고 고르나요?", q:"더 저렴한 모델과 품질·비용을 비교해보나요?",
+   o:[["안 함",0],["가끔 감으로",2],["일부만 비교",3.5],["정답지를 만들어 점수로 비교",5]],
+   leak:"비싼 모델 남용 → 과지출", imp:"정답지(골든셋)로 모델별 품질·총비용 비교 — 단가가 아니라 총비용으로"},
+  {k:"E", name:"기본값", d:"평소 작업은 저렴한 모델이 기본인가요?", q:"반복되는 일상 작업엔 어떤 모델을 쓰나요?",
+   o:[["전부 최고급",0],["감으로 통일",2],["일상 작업=중간 등급",3.5],["일상 작업=검증된 저렴한 모델",5]],
+   leak:"간단한 일에도 비싼 모델 사용", imp:"한 번에 끝나는 일=저렴한 모델 기본 / 여러 번 주고받는 일=총사용량 재보고 결정"},
+  {k:"F", name:"예외 라우팅", d:"위험하거나 정답이 안 정해진 작업만 골라 신중하게 다루나요?", q:"위험하거나 처음 해보는 일은 어떻게 다루나요?",
+   o:[["구분 없음",0],["감으로",2],["일부만 신중히",3.5],["위험·새로운 일=좋은 모델+이중 확인",5]],
+   leak:"품질 사고 또는 과지출", imp:"애매하거나 중요한 일만 골라 좋은 모델+이중 확인으로 처리"},
+  {k:"G", name:"재가격화", d:"새 모델이 나오면 갈아탈지 재검토하나요?", q:"새 모델이 나왔을 때 어떻게 하나요?",
+   o:[["안 바꿈",0],["가끔",2],["검토는 함",3.5],["정기적으로 재검토·교체",5]],
+   leak:"옛 모델·옛 가격에 묶여 손해", imp:"새 모델이 나올 때마다 「갈아탈까?」를 정기 점검으로 만들기"},
+  {k:"H", name:"중앙 게이트", d:"회사 차원의 사용 규칙·기록이 있나요?", q:"누가·무엇에·어떤 모델을 쓸지 회사 규칙이 있나요?",
+   o:[["팀마다 제각각·규칙 없음",0],["권고 수준만",2],["일부 팀·용도만 관리",3.5],["전원이 회사 공통 창구·규칙으로 사용",5]],
+   leak:"각자 따로 사용 → 비용·품질 관리 불가", imp:"회사 공통 규칙표 하나로 누가·뭘 쓰는지 관리"},
 ];
 
 let answers = new Array(8).fill(null);
@@ -1024,7 +1027,7 @@ function diagnose(){
     const yr=SPEND_MID[spendSel]*12;
     const lo=fmt(Math.round(yr*rr[0]/100)), hi=fmt(Math.round(yr*rr[1]/100));
     lh.className='leak-hook'; lh.style.display='block';
-    lh.innerHTML='💸 연간 누수 여지 추정(📐가설): <span class="lh-num">약 '+lo+'~'+hi+'원</span> — 입력하신 월 지출 밴드 중앙값×현재 점수대의 가설 누수율('+rr[0]+'~'+rr[1]+'%)로 계산한 <b>참고 범위</b>입니다(자기응답 기반·실측 아님). 8원칙 보완으로 줄일 여지가 있는 금액대입니다. <b>실제 청구서·사용 로그 기준 확정은 실측 진단에서.</b>';
+    lh.innerHTML='💸 연간 누수 여지 추정(📐가설): <span class="est-badge">추정값 · 실측 아님</span><span class="lh-num">약 '+lo+'~'+hi+'원</span> — 입력하신 월 지출 밴드 중앙값×현재 점수대의 가설 누수율('+rr[0]+'~'+rr[1]+'%)로 계산한 <b>참고 범위</b>입니다(자기응답 기반·실측 아님). 8원칙 보완으로 줄일 여지가 있는 금액대입니다. <b>실제 청구서·사용 로그 기준 확정은 실측 진단에서.</b>';
     leakLine='연간 약 '+lo+'~'+hi+'원 범위(📐 가설·자기응답 기반·실측 아님)';
   } else {
     lh.className='leak-hook muted'; lh.style.display='block';
@@ -1055,10 +1058,23 @@ function diagnose(){
     F:{act:'작업을 위험도 3단계로 나누세요 — 일상은 AI 자동, 중요한 건 사람이 확인, 치명적인 건 사람이 최종 결정',why:'전부 조심하면 비싸고, 전부 방치하면 위험합니다'},
     G:{act:'새 모델이 나오면 「갈아탈까?」 검토를 정기 일정으로 만드세요',why:'구형 모델을 계속 쓰면 같은 품질을 비싸게 삽니다'},
     H:{act:'회사 차원의 AI 사용 규칙(누가·무엇을·어떤 모델로)을 한 장으로 정하세요',why:'각자 따로 쓰면 비용도 위험도 관리가 안 됩니다'}};
-  const weakest = AXES.map((a,i)=>({a,s:answers[i]})).sort((x,y)=>x.s-y.s).slice(0,3);
+  const sortedAx = AXES.map((a,i)=>({a,s:answers[i]})).sort((x,y)=>x.s-y.s);
+  const weakest = sortedAx.slice(0,3);
   const whenLabel=['지금','다음','그다음'];
+  // 외부 FB①-3 반영(D1 동기·2026-07-21): 최저축도 고득점이면 「약한 곳 Top3」는 자기모순 → 유지·재점검 안내로 대체(보안판=보안 배너와 자연 연결)
+  if(sortedAx[0].s>=4){
+    document.getElementById('todoHead').textContent='④ 지금 할 일 — 이미 상위 수준입니다';
+    document.getElementById('todoList').innerHTML=
+      '<div class="todo-step"><div class="todo-n">✓</div><div><span class="todo-when">유지</span> <span class="todo-tag">8원칙 전 축 '+sortedAx[0].s+'/5 이상</span>'
+      +'<div class="todo-act">지금 구조를 그대로 유지하시고, <b>신모델 출시·조직 변화 시점에 재점검</b>하세요(원칙 G·H).</div>'
+      +'<div class="todo-why">왜: 이 단계에서 비용 축을 더 깎기보다, <b>기준이 흔들리는 시점을 놓치지 않는 것</b>이 이득이 큽니다</div></div></div>'
+      +'<div class="todo-step"><div class="todo-n">+</div><div><span class="todo-when">다음</span> <span class="todo-tag">축 확장</span>'
+      +'<div class="todo-act">비용 축이 갖춰졌다면 <b>아래 AI 보안 점검(3문항)</b>으로 범위를 넓히는 것을 권합니다.</div>'
+      +'<div class="todo-why">왜: 비용 통제가 된 조직의 다음 병목은 대개 <b>비용 밖</b>에 있습니다</div></div></div>';
+  } else {
   document.getElementById('todoList').innerHTML = weakest.map((x,i)=>
     `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${LENS_PLAIN[x.a.k]||x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">왜: ${PLAIN[x.a.k].why}</div></div></div>`).join('');
+  }
 
   // 📌 한눈 요약(외부 FB F2 반영 2026-07-13): 결론·첫 행동·누수 범위를 결과 최상단 1블록으로
   const km=document.getElementById('keyMsg');
