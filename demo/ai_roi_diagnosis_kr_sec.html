@@ -1284,7 +1284,7 @@ const BF_MAP = {
     t.innerHTML='<div class="tq">Q. '+AXES[0].q+'</div><div class="topts">'+AXES[0].o.map((o,j)=>'<div class="topt" data-j="'+j+'" data-s="'+o[1]+'">'+o[0]+'</div>').join('')+'</div><div id="tfb"></div>';
     t.querySelectorAll('.topt').forEach(el=>el.addEventListener('click',()=>{
       const j=+el.dataset.j, s=+el.dataset.s;
-      document.getElementById('tfb').innerHTML='<div class="tfb">'+TASTE_FB[j]+'<br><button type="button" class="bf-cta" style="margin-top:8px" id="tgo">이어서 — 나머지 7문항으로 전체 그림 ↓</button></div>';
+      document.getElementById('tfb').innerHTML='<div class="tfb">'+TASTE_FB[j]+'<br><button type="button" class="bf-cta" style="margin-top:8px" id="tgo">이어서 나머지 7문항으로 이동 (약 50초) ↓</button></div>';
       document.getElementById('tgo').addEventListener('click',()=>{
         const opt=document.querySelector('.opts[data-qi="0"]');
         if(opt&&opt.children[j]) pick(0,j,s,opt.children[j]);
