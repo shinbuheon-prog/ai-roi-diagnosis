@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>応募付録H — BMフロー・シミュレーション(AI-Scan)</title>
+<!-- マスキング準拠(応募者特定情報なし)。正直性: 収益はゲート前・全て📐・N=3。付録F(静的アーキ)と役割分離=本書は動的フロー。JP文書。 -->
+<style>
+  :root{--mint:#0c7b6e;--mint-l:#e6f4f2;--mint-b:#b6e0d9;--gold:#b88d00;--gold-l:#fef9e6;--gold-b:#eadfae;--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--blue:#1d4e89;--blue-l:#eef4fb;--rose:#b83280;--rose-l:#fdf2f8;--rose-b:#f0c4dd}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Segoe UI","Noto Sans JP",sans-serif;color:var(--ink);background:#f8fafc;line-height:1.5;padding:18px;font-size:12px}
+  .sheet{max-width:900px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 26px}
+  h1{font-size:18px;border-bottom:3px solid var(--mint);padding-bottom:8px;margin-bottom:4px}
+  h1 .em{color:var(--mint)}
+  .sub{font-size:10.5px;color:var(--sub);margin-bottom:10px;line-height:1.5}
+  h2{font-size:12.5px;font-weight:800;margin:13px 0 6px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  h2::before{content:"";width:4px;height:13px;background:var(--mint);border-radius:2px}
+  .h2n{margin-left:auto;font-size:9.5px;font-weight:600;color:var(--sub)}
+  .flow{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin:3px 0}
+  .nd{border-radius:9px;padding:7px 10px;font-size:10.5px;line-height:1.38;border:1px solid;flex:1 1 120px}
+  .nd .t{font-size:11px;font-weight:800;margin-bottom:1px;display:block}
+  .nd.free{background:var(--mint-l);border-color:var(--mint-b)} .nd.free .t{color:var(--mint)}
+  .nd.pay{background:var(--gold-l);border-color:var(--gold);border-width:2px} .nd.pay .t{color:#8a6d0e}
+  .nd.sub{background:#f0faf8;border-color:var(--mint-b)} .nd.sub .t{color:var(--mint)}
+  .nd.data{background:#f1f5f9;border-color:var(--line)} .nd.data .t{color:var(--sub)}
+  .nd.blue{background:var(--blue-l);border-color:#dbe7f5} .nd.blue .t{color:var(--blue)}
+  .nd.self{background:#fff;border-color:var(--mint-b);border-style:dashed} .nd.self .t{color:var(--mint)}
+  .arw{align-self:center;color:var(--sub);font-weight:800;font-size:13px}
+  .brc{align-self:center;color:var(--sub);font-weight:800;font-size:11px;padding:0 2px}
+  .lane{border:1px dashed var(--line);border-radius:10px;padding:9px 11px;margin-top:6px}
+  .lane .lt{font-size:10px;font-weight:800;color:var(--sub);letter-spacing:.04em;margin-bottom:5px}
+  .badge{display:inline-block;font-size:8.5px;font-weight:800;border-radius:9px;padding:1px 7px;margin-left:5px}
+  .badge.on{background:var(--mint-l);color:var(--mint)} .badge.gate{background:var(--gold-l);color:#8a6d0e} .badge.p{background:var(--rose-l);color:var(--rose)}
+  .fly{background:var(--blue-l);border:1px solid #dbe7f5;border-radius:10px;padding:9px 12px;font-size:10.5px;line-height:1.5;margin-top:3px}
+  .fly b{color:var(--blue)}
+  .axes{display:flex;gap:8px;flex-wrap:wrap;margin-top:3px}
+  .ax{flex:1 1 175px;border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:10.5px;line-height:1.42}
+  .ax .at{font-size:11px;font-weight:800;margin-bottom:2px}
+  .ax.a1{background:#fbfbfc} .ax.a1 .at{color:var(--ink)}
+  .ax.a2{background:var(--mint-l);border-color:var(--mint-b)} .ax.a2 .at{color:var(--mint)}
+  .ax.a3{background:var(--gold-l);border-color:var(--gold-b)} .ax.a3 .at{color:#8a6d0e}
+  .link{background:var(--rose-l);border-left:3px solid var(--rose);border-radius:6px;padding:8px 11px;font-size:10.5px;line-height:1.5;margin-top:6px}
+  .link b{color:var(--rose)}
+  .foot{margin-top:12px;border-top:1px solid var(--line);padding-top:7px;font-size:9.5px;color:var(--sub);line-height:1.5}
+  @page{size:A4;margin:10mm}
+  @media print{body{background:#fff;padding:0;font-size:11.5px}.sheet{border:none;padding:8mm 6mm;max-width:none}.flow,.lane,.fly,.axes,.link{page-break-inside:avoid}.nd.pay,.badge.gate,.badge.p{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1><span class="em">付録H</span> — BMフロー・シミュレーション</h1>
+  <div class="sub">診断1件が<b>収益・データ・拡張</b>へどう広がるかの動的フロー。付録F(静的アーキテクチャ=構造)と対をなす=本書は<b>経路(ジャーニー)</b>。⚠️ 収益は全てゲート前・<b>N=3・全指標📐</b>(誇張ではなく設計図)。金額は参考値(未確定)。</div>
+
+  <h2>① 流入 → 無料診断 → 結果 → 分岐 <span class="h2n">稼働中(結果まで) / ゲート後(有償)</span></h2>
+  <div class="flow">
+    <div class="nd blue"><span class="t">流入</span>ワンページャー・デモ・セミナー接点<br><b>?src=</b> で経路別に計測</div>
+    <span class="arw">→</span>
+    <div class="nd free"><span class="t">無料診断</span>約1分・8問<br><b>PII 0</b>(連絡先・社名なし)</div>
+    <span class="arw">→</span>
+    <div class="nd free"><span class="t">結果</span>スコア・漏れ箇所<br>今やることTop3</div>
+    <span class="brc">⟨分岐⟩</span>
+    <div class="nd self"><span class="t">経路A(無料)</span>セルフ改善→90日後<br>無料再診断で確認</div>
+  </div>
+  <div class="flow" style="margin-top:5px">
+    <div class="nd" style="flex:0 0 auto;background:transparent;border:none;color:var(--sub);font-weight:800;align-self:center">結果 →</div>
+    <div class="nd pay"><span class="t">💳 経路B ② 集中ケアPoC</span><b>初の有償ゲート</b>・参考価格 約16万/26万円<br>弱点軸2+向け・90日改善設計の入口(支払意思の検証)</div>
+  </div>
+
+  <h2>② 収益の3層ルーティング(経路Bの先) <span class="h2n">L1=現収益 / L2・L3=ゲート後・📐</span></h2>
+  <div class="flow">
+    <div class="nd pay"><span class="t">💳 PoC(一度)</span>集中ケア入口<br>=支払意思の検証</div>
+    <span class="arw">→</span>
+    <div class="nd sub"><span class="t">定期検診サブスク</span>常時モニタリング<br>処方・再処方の<b>継続収益</b></div>
+    <span class="arw">→</span>
+    <div class="nd blue"><span class="t">本業クロスセル</span>AWS構築・導入・教育<br>IS代行(本業カタログ)<span class="badge on">L1現収益</span></div>
+    <span class="arw">+</span>
+    <div class="nd" style="background:var(--rose-l);border-color:var(--rose-b)"><span class="t" style="color:var(--rose)">🛡 セキュリティ軸</span>脆弱性スキャン<br>パートナー/本社solution<span class="badge p">クロスセル</span></div>
+  </div>
+
+  <h2>③ データ・フライホイール(循環=堀の源泉) <span class="h2n">配管=稼働 / ベンチ公開=標本ゲート(N≥300)</span></h2>
+  <div class="fly">
+    <b>ケア再診断</b>(匿名・band+スコアのみ) → <b>業種×規模ベンチ蓄積</b> → <b>診断品質↑</b>(相対比較が可能に) → <b>訴求力↑</b> → <b>流入↑</b> → 再び診断 …
+    <br>★ この循環が回るほど後発が時間を巻き戻して複製できない<b>蓄積資産</b>になる(⚠️現 N=3・moatではない・汚染防御=付録F/収集段階・📐)。モデルは借りられても<b>判断基準と学習曲線は会社の中に</b>積み上がる — その装置がこの循環。
+  </div>
+
+  <h2>④ 拡張の3軸(スケール) <span class="h2n">全て設計・ゲート後・📐</span></h2>
+  <div class="axes">
+    <div class="ax a1"><div class="at">🏢 法人複製</div>本社 / CMKR / 海外法人版を<b>ノーbuildで複製</b>。エンジン(8原則+採点ルール)は共通、ラベルだけ差替(=付録C enum固定の実証)</div>
+    <div class="ax a2"><div class="at">🌏 言語密度</div>同一ロジックで画面密度を国別に最適化 — <b>KR=簡潔・JP=詳細</b>(日韓ブリッジ運用知識。デモで実行第1・2号)</div>
+    <div class="ax a3"><div class="at">🛡 診断軸</div>コスト軸を入口に<b>軸を増設</b> — セキュリティ(KR先行実装)/委任ガバナンス/知識残存(6レンズ・ロードマップ・ゲート後)</div>
+  </div>
+
+  <div class="link">▸ <b>ワンページャー↔デモ↔本書の連動</b>:ワンページャーの「ケア・ジャーニー(①→💳②→③→④)」= デモ結果画面の<b>「深掘り分析 経路B」</b>= 本書②の収益ルーティング。3資産が<b>同一のBMを異なる粒度</b>で示す(要約→体験→設計図)。</div>
+
+  <div class="foot">AI-Scan · Classmethod(日本語版)/ Classmethod Korea連携 · 付録H(BMフロー) — 付録F(静的アーキ)と対 · 収益・拡張は全てゲート前の設計(N=3・📐)であり達成主張ではない · 金額=参考値(未確定) · 2026-07</div>
+</div>
+</body>
+</html>
