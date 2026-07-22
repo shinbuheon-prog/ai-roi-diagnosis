@@ -449,7 +449,15 @@
 
     <div id="keyMsg" style="display:none;margin-top:10px;border:2px solid var(--gold);background:#fffdf5;border-radius:12px;padding:12px 14px"></div>
     <!-- 외부 FB②(신뢰성) 반영·2026-07-21: 결과의 신뢰 수준을 정직하게 명시 — 사다리(자기응답→실측)의 현 위치 -->
-    <div style="margin-top:8px;font-size:11px;color:var(--sub);background:#f8fafc;border:1px dashed var(--line);border-radius:8px;padding:7px 11px">🔍 <b>이 결과의 신뢰 수준</b>: 자기응답 기반 <b>1차 스크리닝</b>(방향 파악용·추정) — 더 정밀하게 보려면 실제 청구서·사용 로그로 확인하는 <b>실측 진단(아래 경로 B)</b>이 다음 단계입니다.</div>
+    <div id="trustLine" style="margin-top:8px;font-size:11px;color:var(--sub);background:#f8fafc;border:1px dashed var(--line);border-radius:8px;padding:7px 11px">🔍 <b>이 결과의 신뢰 수준</b>: 자기응답 기반 <b>1차 스크리닝</b>(방향 파악용·추정) — 더 정밀하게 보려면 실제 청구서·사용 로그로 확인하는 <b>실측 진단(아래 경로 B)</b>이 다음 단계입니다.</div>
+    <!-- 심층 옵트인(§11 실험 4안 가동·2026-07-21): 점수·적재 불변·페이지 안에서만·선택률은 로컬 로그 계측 -->
+    <div id="deepOpt" style="margin-top:8px;border:1px solid var(--mint-b);background:#f0faf8;border-radius:10px;padding:9px 12px">
+      <div style="font-size:12px;font-weight:800;color:var(--mint)">🔬 더 정밀하게 보고 싶다면 — 추가 5문항 (선택·약 40초)</div>
+      <div style="font-size:10.5px;color:var(--sub);margin:2px 0 6px">기본 점수는 바뀌지 않습니다 · 축별 <b>세부 처방</b>이 더해지고 신뢰 수준이 「확장 스크리닝」으로 올라갑니다 · 연락처 불요</div>
+      <button type="button" class="bf-ghost" id="deepStart">추가 5문항 시작 ▾</button>
+      <div id="deepQs" style="display:none"></div>
+      <div id="deepRes" style="display:none"></div>
+    </div>
 
 
 
@@ -1317,6 +1325,39 @@ const BF_MAP = {
 })();
 // D4(외부 FB①-2·본판 이식): 로드 시점에 보안 3문항을 진단 흐름에서 분리 — 진단 전에는 보이지 않아야 한다
 relocateSecBlock();
+// ── 심층 옵트인(§11 실험 4안 가동·2026-07-21·마케팅 FB 신뢰성 대응) ──
+// 점수·적재·결과코드 불변(채점/recordDiagnosis 무접촉·C3 계약 무영향)·응답은 전송 0(페이지 안에서만)·선택률=로컬 로그(deep_optin)
+const DEEP_QS=[
+ {k:'A',q:'지난달 AI 청구서·사용 명세를 직접 확인하셨나요?',o:['확인함','일부만','못 봄'],
+  t:['실측 습관이 이미 있습니다 — 심층분석(경로 B)로 바로 이어질 수 있는 상태입니다.','전체 명세(구독+API)를 한 곳에 모아보는 것부터 시작하세요.','다음 달 청구서부터 15분만 들여보세요 — 실측의 첫걸음입니다.']},
+ {k:'A',q:'지출에서 「정액 구독」과 「사용량 과금」의 비중을 아시나요?',o:['안다','대략','모른다'],
+  t:['비중을 아는 조직은 모델 교체(G) 판단이 빠릅니다.','대략이라도 좋습니다 — 다음은 월별 추이를 기록하는 것입니다.','구독/종량 분리가 지출 분해(A)의 최소 단위입니다.']},
+ {k:'B',q:'같은 작업을 다시 시키는 비율(재시도·재생성)을 아시나요?',o:['안다','대략','모른다'],
+  t:['재시도율을 알면 「시도×사용량×단가」 관리가 가능합니다.','감이 있다면 실패가 잦은 업무 1개만 기록해보세요.','재시도는 숨은 비용의 단골 — 성공 1건당 비용(B)이 안 보이는 원인입니다.']},
+ {k:'H',q:'AI 비용을 챙기는 담당(사람·팀)이 정해져 있나요?',o:['있다','겸무·임시','없다'],
+  t:['담당이 있으면 회사 규칙(H)이 실제로 돌아갑니다.','겸무라도 월 1회 점검 루틴이 있으면 충분히 작동합니다.','담당 부재가 「각자 사용 → 관리 불가」(H)의 뿌리입니다.']},
+ {k:'G',q:'최근 3개월 내 모델·플랜 변경(또는 검토)을 했나요?',o:['했다','검토만','없다'],
+  t:['정기 재검토가 이미 습관 — 신모델 출시 때마다 이득을 봅니다.','검토 기록이 있다면 다음은 「갈아탈 기준」을 정하는 것입니다.','3개월 무변경은 옛 가격에 묶였을 신호(G)일 수 있습니다.']}
+];
+(function(){
+ const st=document.getElementById('deepStart'); if(!st) return;
+ st.addEventListener('click',()=>{
+  st.style.display='none';
+  const box=document.getElementById('deepQs'); box.style.display='block';
+  box.innerHTML=DEEP_QS.map((d,i)=>`<div style="margin:6px 0;font-size:11.5px"><b>D${i+1}.</b> ${d.q}<span style="display:flex;gap:12px;margin-top:3px;flex-wrap:wrap">${d.o.map((o,j)=>`<label style="display:flex;gap:4px;align-items:center;font-size:11px;cursor:pointer"><input type="radio" name="dq${i}" value="${j}">${o}</label>`).join('')}</span></div>`).join('')
+   +'<button type="button" class="bf-cta" id="deepDone" style="margin-top:6px">확장 결과 보기</button>';
+  document.getElementById('deepDone').addEventListener('click',()=>{
+   const ans=DEEP_QS.map((_,i)=>{const el=document.querySelector('input[name="dq'+i+'"]:checked');return el?+el.value:null;});
+   if(ans.includes(null)){ alert('5문항 모두 선택해주세요.'); return; }
+   const res=document.getElementById('deepRes'); res.style.display='block';
+   res.innerHTML='<div style="font-size:11.5px;font-weight:800;color:var(--mint);margin-bottom:4px">🔬 확장 진단 — 축별 세부 처방</div>'
+    +ans.map((a,i)=>`<div style="font-size:11px;padding:2px 0">· <b>[${DEEP_QS[i].k}]</b> ${DEEP_QS[i].t[a]}</div>`).join('')
+    +'<div style="font-size:10.5px;color:var(--sub);margin-top:5px">※ 기본 8축 점수는 변하지 않습니다 · 이 응답은 이 페이지 안에서만 사용되며 어디에도 전송되지 않습니다</div>';
+   const tl=document.getElementById('trustLine'); if(tl) tl.innerHTML='🔍 <b>이 결과의 신뢰 수준</b>: 자기응답 기반 <b>확장 스크리닝(13문항)</b> — 방향+세부 확인까지 완료. 다음 단계는 청구서·로그 기반 <b>실측 진단(아래 경로 B)</b>입니다.';
+   try{const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]');L.push({type:'deep_optin',ts:Date.now()});localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200)));}catch(e){}
+  });
+ });
+})();
 </script>
 </body>
 </html>

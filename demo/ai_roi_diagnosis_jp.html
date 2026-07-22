@@ -404,7 +404,15 @@
 
     <div id="keyMsg" style="display:none;margin-top:10px;border:2px solid var(--gold);background:#fffdf5;border-radius:12px;padding:12px 14px"></div>
     <!-- 外部FB②(信頼性)反映・2026-07-21: 結果の信頼水準を正直に明示 — はしご(自己回答→実測)の現在地 -->
-    <div style="margin-top:8px;font-size:11px;color:var(--sub);background:#f8fafc;border:1px dashed var(--line);border-radius:8px;padding:7px 11px">🔍 <b>この結果の信頼水準</b>: 自己回答ベースの<b>1次スクリーニング</b>(方向把握用・推定) — より精密に見るには、実際の請求書・利用ログで確認する<b>実測診断(下の経路B)</b>が次のステップです。</div>
+    <div id="trustLine" style="margin-top:8px;font-size:11px;color:var(--sub);background:#f8fafc;border:1px dashed var(--line);border-radius:8px;padding:7px 11px">🔍 <b>この結果の信頼水準</b>: 自己回答ベースの<b>1次スクリーニング</b>(方向把握用・推定) — より精密に見るには、実際の請求書・利用ログで確認する<b>実測診断(下の経路B)</b>が次のステップです。</div>
+    <!-- 深掘りオプトイン(§11実験第4案の稼働・2026-07-21): スコア・蓄積は不変・このページ内のみ・選択率はローカルログで計測 -->
+    <div id="deepOpt" style="margin-top:8px;border:1px solid var(--mint-b);background:#f0faf8;border-radius:10px;padding:9px 12px">
+      <div style="font-size:12px;font-weight:800;color:var(--mint)">🔬 より精密に見たい方へ — 追加5問 (任意・約40秒)</div>
+      <div style="font-size:10.5px;color:var(--sub);margin:2px 0 6px">基本スコアは変わりません · 軸別の<b>詳細処方</b>が追加され、信頼水準が「拡張スクリーニング」に上がります · 連絡先不要</div>
+      <button type="button" class="bf-ghost" id="deepStart">追加5問を始める ▾</button>
+      <div id="deepQs" style="display:none"></div>
+      <div id="deepRes" style="display:none"></div>
+    </div>
 
 
 
@@ -1042,6 +1050,39 @@ const BF_MAP = {
 ['b_ind','b_size','b_aws'].forEach(id=>document.getElementById(id).addEventListener('change',saveDraft));
 // 印刷時に8チーム・アーキテクチャを展開 — 社内共有・伝達の価値↑(2026-07-15)
 window.addEventListener('beforeprint',function(){var a=document.querySelector('details.arch');if(a)a.setAttribute('open','');});
+// ── 深掘りオプトイン(§11実験第4案の稼働・2026-07-21・マーケFB信頼性対応) ──
+// スコア・蓄積・結果コード不変(採点/recordDiagnosis 無接触・C3契約に無影響)・回答は送信0(ページ内のみ)・選択率=ローカルログ(deep_optin)
+const DEEP_QS=[
+ {k:'A',q:'先月のAI請求書・利用明細をご自身で確認しましたか?',o:['確認した','一部だけ','見ていない'],
+  t:['実測の習慣が既にあります — 深掘り分析(経路B)へそのまま進める状態です。','全明細(サブスク+API)を一箇所に集めて見ることから始めましょう。','来月の請求書から15分だけ — 実測の第一歩です。']},
+ {k:'A',q:'支出のうち「定額サブスク」と「従量課金」の割合を把握していますか?',o:['把握している','ざっくり','わからない'],
+  t:['割合を把握している組織はモデル入替(G)の判断が速いです。','ざっくりでも十分 — 次は月別推移の記録です。','サブスク/従量の分離が支出分解(A)の最小単位です。']},
+ {k:'B',q:'同じ作業をやり直させる割合(リトライ・再生成)を把握していますか?',o:['把握している','ざっくり','わからない'],
+  t:['リトライ率が分かれば「試行×使用量×単価」の管理が可能です。','感覚があるなら、失敗が多い業務1つだけ記録してみてください。','リトライは隠れコストの常連 — 成功1件あたりコスト(B)が見えない原因です。']},
+ {k:'H',q:'AIコストを見る担当(人・チーム)は決まっていますか?',o:['いる','兼務・暫定','いない'],
+  t:['担当がいれば会社ルール(H)が実際に回ります。','兼務でも月1回の点検ルーティンがあれば十分機能します。','担当不在が「各自バラバラ → 管理不能」(H)の根です。']},
+ {k:'G',q:'直近3ヶ月でモデル・プランの変更(または検討)をしましたか?',o:['した','検討のみ','していない'],
+  t:['定期的な見直しが既に習慣 — 新モデルのたびに得をします。','検討記録があるなら、次は「乗り換え基準」を決めることです。','3ヶ月間の無変更は、旧価格に縛られているサイン(G)かもしれません。']}
+];
+(function(){
+ const st=document.getElementById('deepStart'); if(!st) return;
+ st.addEventListener('click',()=>{
+  st.style.display='none';
+  const box=document.getElementById('deepQs'); box.style.display='block';
+  box.innerHTML=DEEP_QS.map((d,i)=>`<div style="margin:6px 0;font-size:11.5px"><b>D${i+1}.</b> ${d.q}<span style="display:flex;gap:12px;margin-top:3px;flex-wrap:wrap">${d.o.map((o,j)=>`<label style="display:flex;gap:4px;align-items:center;font-size:11px;cursor:pointer"><input type="radio" name="dq${i}" value="${j}">${o}</label>`).join('')}</span></div>`).join('')
+   +'<button type="button" class="bf-cta" id="deepDone" style="margin-top:6px">拡張結果を見る</button>';
+  document.getElementById('deepDone').addEventListener('click',()=>{
+   const ans=DEEP_QS.map((_,i)=>{const el=document.querySelector('input[name="dq'+i+'"]:checked');return el?+el.value:null;});
+   if(ans.includes(null)){ alert('5問すべて選択してください。'); return; }
+   const res=document.getElementById('deepRes'); res.style.display='block';
+   res.innerHTML='<div style="font-size:11.5px;font-weight:800;color:var(--mint);margin-bottom:4px">🔬 拡張診断 — 軸別の詳細処方</div>'
+    +ans.map((a,i)=>`<div style="font-size:11px;padding:2px 0">· <b>[${DEEP_QS[i].k}]</b> ${DEEP_QS[i].t[a]}</div>`).join('')
+    +'<div style="font-size:10.5px;color:var(--sub);margin-top:5px">※ 基本8軸のスコアは変わりません · この回答はこのページ内でのみ使用され、どこにも送信されません</div>';
+   const tl=document.getElementById('trustLine'); if(tl) tl.innerHTML='🔍 <b>この結果の信頼水準</b>: 自己回答ベースの<b>拡張スクリーニング(13問)</b> — 方向+詳細確認まで完了。次のステップは請求書・ログに基づく<b>実測診断(下の経路B)</b>です。';
+   try{const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]');L.push({type:'deep_optin',ts:Date.now()});localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200)));}catch(e){}
+  });
+ });
+})();
 </script>
 </body>
 </html>
