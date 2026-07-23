@@ -243,6 +243,13 @@
   #ptBanner .pt-c{margin-top:7px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
   #ptBanner .pt-btn{border:1px solid var(--gold);background:#fff;border-radius:16px;padding:4px 13px;font-size:11px;font-weight:700;color:#8a6d0e;cursor:pointer}
   #ptBanner .pt-note{font-size:10px;color:var(--sub)}
+  /* 레인 B: 완주 베네핏 트랙 — 요청이 아니라 베네핏(PII 0 유지·페이지는 안내만) */
+  #bnBanner{display:none;margin-top:10px;border:1px solid var(--mint-300);background:linear-gradient(180deg,var(--mint-50),#fff);border-radius:10px;padding:10px 13px}
+  #bnBanner .bn-h{font-size:12px;font-weight:800;color:var(--mint-700);margin-bottom:4px}
+  #bnBanner .bn-b{font-size:11.5px;line-height:1.6;color:var(--ink)}
+  #bnBanner .bn-c{margin-top:7px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  #bnBanner .bn-btn{border:1px solid var(--mint-500);background:#fff;border-radius:16px;padding:4px 13px;font-size:11px;font-weight:700;color:var(--mint-700);cursor:pointer}
+  #bnBanner .bn-note{font-size:10px;color:var(--sub)}
   /* FB6: 단계형 뷰 — 진단 시작 시 설명 접힘(설명→진단→결과 역할 분리·1파일 내 페이지 전환 감각) */
   #introFold{display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--mint-50);border:1px dashed var(--mint-300);border-radius:9px;padding:7px 12px;margin:2px 0 14px;font-size:11.5px;color:var(--sub)}
   #introFold button{border:1px solid var(--mint-300);background:#fff;border-radius:16px;padding:4px 12px;font-size:11px;cursor:pointer;color:var(--mint-700);font-weight:600;flex:0 0 auto}
@@ -527,6 +534,8 @@
 
     <div style="font-size:10.5px;color:var(--sub);margin-top:8px">※ 위 점수는 <b>자기응답 기반 데모 샘플</b>(실측·외부검증 아님).</div>
 
+      <div id="bnBanner"><div class="bn-h">🎁 진단을 끝까지 봐주셔서 감사합니다 — 체험 키트</div><div class="bn-b">여기서 <b>그냥 나가셔도 됩니다</b>(연락처를 받지 않습니다). 다만 원하시면, <b>AI 회의록 도구의 팀 체험 계정</b>을 안내해 드릴 수 있습니다 — 회의 기록·다국어 번역·요약을 팀 단위로 써보는 키트입니다(파트너 제공·수량 한정·📐).</div><div class="bn-c"><button type="button" class="bn-btn" id="bnCta">체험 키트 안내받기</button><span class="bn-note">※ 이 페이지는 <b>안내만</b> 합니다 — 신청은 클래스메소드코리아 채널로 접수됩니다</span></div></div>
+
     <div class="journey" id="journeyBlock" style="display:none;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px rgba(20,70,64,.05);page-break-inside:avoid"></div>
     <div class="route none" id="routeBadge"></div>
     <div class="ankete-cta" id="deepCta" style="display:none;border-color:var(--gold)">
@@ -792,11 +801,13 @@ const PARTNER = {
   reportSampleImg: "", // 실제 진단 리포트 샘플 이미지 URL(대외 공개본·자료 회수 후)
   demoVideoUrl:    "", // 데모 영상 URL(자료 회수 후)
   intakeUrl:       "", // 파트너 인바운드 접수 URL(CTO 확인 후)·빈값이면 CMK 메일 경유(명분·attribution)
-  tiers: [           // 유료 전환 구조(1회 무료 → 유료)·자료 회수 후 조정·가격 미기입
-    {n:"1회 무료 스캔",  d:"공개 서비스 링크만으로 취약점 리포트 1회", free:true},
-    {n:"SaaS",          d:"상시 진단·가드레일(차단·마스킹·감사) 구독"},
-    {n:"On-premise",    d:"내부망 설치형 — 데이터 미유출 요건"},
-    {n:"Professional",  d:"전문 컨설팅·정밀 진단(POC~프로젝트)"}
+  // ⚠️ 슬롯 공석(2026-07-23) — 구 파트너 논의 종료. 아래는 「이 축에서 통상 필요한 제공 형태」의 일반 구성이며
+  //    특정 벤더의 상품 라인업이 아니다. 트랙 확정(본사 솔루션 또는 신규 파트너) 시 실제 라인업으로 교체.
+  tiers: [
+    {n:"1회 진단",      d:"현 상태 점검 — 1회성 리포트", free:true},
+    {n:"상시 모니터링",  d:"지속 점검·가드레일 운영(구독형)"},
+    {n:"설치형",        d:"데이터 외부 반출 불가 요건 대응"},
+    {n:"전문 컨설팅",    d:"정밀 진단·개선 프로젝트"}
   ]
 };
 const PNAME = PARTNER.name || "보안 실행 트랙(본사 솔루션·전문 파트너)";
@@ -1044,6 +1055,18 @@ function diagnose(){
     if(c&&!c.dataset.on){ c.dataset.on='1'; c.addEventListener('click',()=>{
       try{ localStorage.setItem('partner_g_optin', String(Date.now())); }catch(e){}
       c.textContent='감사합니다 ✓ 상담 시 안내드립니다'; c.disabled=true; c.style.opacity=.75;
+    }); }
+  })();
+
+  // 레인 B: 완주 베네핏 — 진단을 요청이 아니라 베네핏으로 닫는다(PII 0·안내만)
+  (function(){
+    if(!new URLSearchParams(location.search).has('partner')) return;   // 게이트: 공개 본판 미노출
+    const b=document.getElementById('bnBanner'); if(!b) return;
+    b.style.display='block';                                            // 조건: 진단 완주(축 조건 없음)
+    const c=document.getElementById('bnCta');
+    if(c&&!c.dataset.on){ c.dataset.on='1'; c.addEventListener('click',()=>{
+      try{ localStorage.setItem('benefit_kit_optin', String(Date.now())); }catch(e){}
+      c.textContent='감사합니다 ✓ 안내 채널로 연결해 드립니다'; c.disabled=true; c.style.opacity=.75;
     }); }
   })();
 
