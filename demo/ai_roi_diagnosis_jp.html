@@ -228,6 +228,11 @@
   .intro-steps .step-chip{background:var(--mint-50);border:1px solid var(--mint-300);border-radius:20px;padding:5px 12px;font-size:11.5px;font-weight:600;color:var(--mint-700)}
   .intro-steps .step-arw{color:var(--mint-500);font-weight:700}
   .intro-cta{font-size:12.5px;color:var(--sub);background:var(--mint-50);border-left:3px solid var(--mint-500);border-radius:8px;padding:9px 13px}
+  /* FB6: 단계형 뷰 — 진단 시작 시 설명 접힘(설명→진단→결과 역할 분리·1파일 내 페이지 전환 감각) */
+  #introFold{display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--mint-50);border:1px dashed var(--mint-300);border-radius:9px;padding:7px 12px;margin:2px 0 14px;font-size:11.5px;color:var(--sub)}
+  #introFold button{border:1px solid var(--mint-300);background:#fff;border-radius:16px;padding:4px 12px;font-size:11px;cursor:pointer;color:var(--mint-700);font-weight:600;flex:0 0 auto}
+  body.stepmode section.intro{display:none}
+  body.stepmode #introFold{display:flex}
   /* benchmark-first 進入(Phase 1・公開リサーチ シード) */
   .bfirst{border:1.5px solid var(--mint-300);background:linear-gradient(180deg,var(--mint-50),#fff);border-radius:13px;padding:14px 16px;margin-bottom:15px}
   .bfirst .bf-h{font-size:14.5px;font-weight:800;color:var(--mint-700);margin-bottom:3px}
@@ -381,6 +386,8 @@
       </div>
       <div class="intro-cta">下の8問から始めてください — <b>正解はなく、現在の状態だけ</b>伺います(約1分・<b>職種を問いません</b>: 経営・営業・企画・エンジニアのどなたでも)。終わると<b>スコア · 漏れている箇所 · 今やることTop3</b>がすぐ表示されます — 連絡先の入力なしでそのままお持ち帰りください。</div>
     </section>
+
+    <div id="introFold"><span>📖 説明・業界データは折りたたみました — 下の8問にご回答ください(約1分)</span><button type="button" id="introFoldBtn">説明をもう一度見る</button></div>
 
     <h2><span class="n">Q</span> AI活用状況の診断(8問)</h2>
     <div id="questions"></div>
@@ -1020,8 +1027,13 @@ const BF_MAP = {
     card.classList.add('on');
     if(src.value!==sel.value){ src.value=sel.value; try{saveDraft();}catch(e){} }
   });
+  // FB6: 段階ビュー — 開始と同時に説明を折りたたみ「自分が入力する場所」を明確に(別ページ遷移の感覚を1ファイルで再現)
+  const setStep=on=>document.body.classList.toggle('stepmode',on);
+  document.getElementById('introFoldBtn').addEventListener('click',()=>{setStep(false);const s=document.querySelector('section.intro');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});});
+  document.querySelector('.btn-go').addEventListener('click',()=>setStep(true));
   document.getElementById('bf_cta').addEventListener('click',()=>{
-    const q=document.getElementById('questions')||document.querySelector('#survey h2');
+    setStep(true);
+    const q=document.querySelector('#survey h2')||document.getElementById('questions');
     if(q) q.scrollIntoView({behavior:'smooth',block:'start'});
   });
   // 共有ディープリンク: ネットワーキングで「御社の業種リンク」をそのまま渡せる拡散ループ
