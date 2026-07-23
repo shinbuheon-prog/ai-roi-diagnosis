@@ -270,6 +270,16 @@
   .bn-cards{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
   .bn-cards .bc{flex:1;min-width:145px;background:#fff;border:1px solid var(--mint-100);border-radius:9px;padding:8px 10px;font-size:11px;line-height:1.5}
   .bn-cards .bc b{display:block;font-size:11.5px;color:var(--mint-700);margin-bottom:2px}
+  /* ICP 매칭 근거 — 「왜 이 안내가 보이는가」(정밀 타겟 설계의 가시화) */
+  .match-why{margin-top:9px;background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+  .match-why .mw-h{font-size:11px;font-weight:800;color:var(--ink);margin-bottom:5px}
+  .match-why .mw-b{font-size:9.5px;font-weight:800;border-radius:5px;padding:2px 7px;margin-left:4px}
+  .match-why .mw-b.core{background:var(--mint-l);color:var(--mint)}
+  .match-why .mw-b.near{background:#f1f5f9;color:var(--sub)}
+  .match-why .mw-r{display:flex;gap:6px;flex-wrap:wrap}
+  .match-why .mw-c{font-size:10.5px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:3px 9px;line-height:1.4}
+  .match-why .mw-c i{font-style:normal;color:var(--sub);margin-right:4px}
+  .match-why .mw-n{font-size:10px;color:var(--sub);margin-top:6px;line-height:1.5}
   /* FB6: 단계형 뷰 — 진단 시작 시 설명 접힘(설명→진단→결과 역할 분리·1파일 내 페이지 전환 감각) */
   #introFold{display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--mint-50);border:1px dashed var(--mint-300);border-radius:9px;padding:7px 12px;margin:2px 0 14px;font-size:11.5px;color:var(--sub)}
   #introFold button{border:1px solid var(--mint-300);background:#fff;border-radius:16px;padding:4px 12px;font-size:11px;cursor:pointer;color:var(--mint-700);font-weight:600;flex:0 0 auto}
@@ -533,7 +543,7 @@
       <div class="radar-wrap" style="margin:10px 14px 12px">
         <svg class="radar" id="radar" viewBox="0 0 300 300" role="img" aria-label="8원칙 진단 레이더 차트"></svg>
         <div class="axis-list" id="axisList"></div>
-        <div id="ptBanner"><div class="pt-h">🔁 G(재가격화) 축 — 이 축의 <span style="font-weight:800">실행 트랙</span></div><div class="pt-why"><div class="pw-r"><span class="pw-n">1</span><span>더 싸거나 더 좋은 모델이 나와도 <b>갈아타지 못하고 있습니다</b>.</span></div><div class="pw-a">↓ 왜 못 갈아탈까요?</div><div class="pw-r"><span class="pw-n">2</span><span>AI가 사내 문서를 찾아보게 하려고 만든 <b>「검색용 색인」</b>이 있습니다. 모델을 바꾸면 이 색인을 <b>처음부터 다시 만들어야</b> 합니다 — 그 비용과 기간이 부담이라 그대로 두게 됩니다.</span></div><div class="pw-a">↓ 그래서 생기는 일</div><div class="pw-r"><span class="pw-n">3</span><span><b>옛 모델·옛 단가에 묶입니다.</b> 이것이 G(재가격화) 축이 낮게 나온 이유입니다.</span></div></div><div class="pt-ba"><div class="ba-c ba-now"><div class="ba-l">지금</div>모델을 바꾸려면 <b>색인 전체를 다시 구축</b><br>→ 비용·기간 부담 → 교체 보류</div><div class="ba-x">→</div><div class="ba-c ba-aft"><div class="ba-l">실행 트랙 적용 후</div>색인을 <b>자사가 계속 보유</b><br>→ <b>모델만 갈아끼우면 됨</b> → 최신 성능·최신 단가로 이동</div></div><div class="pt-money">💡 <b>이게 왜 돈 문제인가</b> — 새 모델이 더 싸져도 갈아타지 못하면, <b>그 차액은 매달 계속 나갑니다</b>. 「한 번 못 바꾼 것」이 아니라 <b>매달 반복되는 손실</b>이라는 점이 이 축의 핵심입니다.</div><div class="pt-b" style="margin-top:8px">이 부분을 푸는 <b>전문 파트너 트랙</b>(자사 전용 색인 구축·내부 색인 서버 운영)을 상담 시 안내해 드릴 수 있습니다 — 파트너 제공·희망하실 때만.</div><div class="pt-c"><button type="button" class="pt-btn" id="ptCta">관심 있습니다 (상담 시 안내)</button><span class="pt-note">※ 연락처 수집 없음 · 이 선택은 이 페이지 안에서만 기록됩니다</span></div></div>
+        <div id="ptBanner"><div class="pt-h">🔁 G(재가격화) 축 — 이 축의 <span style="font-weight:800">실행 트랙</span></div><div class="pt-why"><div class="pw-r"><span class="pw-n">1</span><span>더 싸거나 더 좋은 모델이 나와도 <b>갈아타지 못하고 있습니다</b>.</span></div><div class="pw-a">↓ 왜 못 갈아탈까요?</div><div class="pw-r"><span class="pw-n">2</span><span>AI가 사내 문서를 찾아보게 하려고 만든 <b>「검색용 색인」</b>이 있습니다. 모델을 바꾸면 이 색인을 <b>처음부터 다시 만들어야</b> 합니다 — 그 비용과 기간이 부담이라 그대로 두게 됩니다.</span></div><div class="pw-a">↓ 그래서 생기는 일</div><div class="pw-r"><span class="pw-n">3</span><span><b>옛 모델·옛 단가에 묶입니다.</b> 이것이 G(재가격화) 축이 낮게 나온 이유입니다.</span></div></div><div class="pt-ba"><div class="ba-c ba-now"><div class="ba-l">지금</div>모델을 바꾸려면 <b>색인 전체를 다시 구축</b><br>→ 비용·기간 부담 → 교체 보류</div><div class="ba-x">→</div><div class="ba-c ba-aft"><div class="ba-l">실행 트랙 적용 후</div>색인을 <b>자사가 계속 보유</b><br>→ <b>모델만 갈아끼우면 됨</b> → 최신 성능·최신 단가로 이동</div></div><div class="pt-money">💡 <b>이게 왜 돈 문제인가</b> — 새 모델이 더 싸져도 갈아타지 못하면, <b>그 차액은 매달 계속 나갑니다</b>. 「한 번 못 바꾼 것」이 아니라 <b>매달 반복되는 손실</b>이라는 점이 이 축의 핵심입니다.</div><div class="pt-b" style="margin-top:8px">이 부분을 푸는 <b>전문 파트너 트랙</b>(자사 전용 색인 구축·내부 색인 서버 운영)을 상담 시 안내해 드릴 수 있습니다 — 파트너 제공·희망하실 때만.</div><div id="ptWhy"></div><div class="pt-c"><button type="button" class="pt-btn" id="ptCta">관심 있습니다 (상담 시 안내)</button><span class="pt-note">※ 연락처 수집 없음 · 이 선택은 이 페이지 안에서만 기록됩니다</span></div></div>
       </div>
     </details>
     <!-- 인쇄(PDF)에서만 보이는 사내 공유용 구성: 화면의 접이식(레이더)·첫 화면 업종 벤치는 인쇄 제외라 별도 합성 -->
@@ -555,7 +565,7 @@
 
     <div style="font-size:10.5px;color:var(--sub);margin-top:8px">※ 위 점수는 <b>자기응답 기반 데모 샘플</b>(실측·외부검증 아님).</div>
 
-      <div id="bnBanner"><div class="bn-h">🎁 안내드린 팀 체험 키트 — AI 회의록 도구</div><div class="bn-b"><b>회의록을 사람이 쓰지 않아도 되는 도구</b>입니다. 팀 단위로 직접 써보실 수 있는 체험 계정을 안내해 드립니다.</div><div class="bn-cards"><div class="bc"><b>⏱ 회의록 작성 시간</b>회의가 끝나면 <b>정리된 기록이 이미 나와 있습니다</b> — 따로 쓰는 시간이 사라집니다</div><div class="bc"><b>🌐 일본어·영어 회의</b>통역 없이 <b>한국어로 바로 기록</b> — 해외 파트너 미팅에서 놓치는 말이 줄어듭니다</div><div class="bc"><b>👥 팀 공유</b>참석하지 못한 팀원도 <b>같은 기록</b>을 봅니다 — 「누가 뭘 하기로 했는지」가 남습니다</div></div><div class="bn-c"><button type="button" class="bn-btn" id="bnCta">체험 키트 안내받기</button><span class="bn-note">※ 이 페이지는 <b>안내만</b> 합니다 — 신청은 클래스메소드코리아 채널로 접수됩니다</span></div></div>
+      <div id="bnBanner"><div class="bn-h">🎁 안내드린 팀 체험 키트 — AI 회의록 도구</div><div class="bn-b"><b>회의록을 사람이 쓰지 않아도 되는 도구</b>입니다. 팀 단위로 직접 써보실 수 있는 체험 계정을 안내해 드립니다.</div><div class="bn-cards"><div class="bc"><b>⏱ 회의록 작성 시간</b>회의가 끝나면 <b>정리된 기록이 이미 나와 있습니다</b> — 따로 쓰는 시간이 사라집니다</div><div class="bc"><b>🌐 일본어·영어 회의</b>통역 없이 <b>한국어로 바로 기록</b> — 해외 파트너 미팅에서 놓치는 말이 줄어듭니다</div><div class="bc"><b>👥 팀 공유</b>참석하지 못한 팀원도 <b>같은 기록</b>을 봅니다 — 「누가 뭘 하기로 했는지」가 남습니다</div></div><div id="bnWhy"></div><div class="bn-c"><button type="button" class="bn-btn" id="bnCta">체험 키트 안내받기</button><span class="bn-note">※ 이 페이지는 <b>안내만</b> 합니다 — 신청은 클래스메소드코리아 채널로 접수됩니다</span></div></div>
 
     <div class="journey" id="journeyBlock" style="display:none;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px rgba(20,70,64,.05);page-break-inside:avoid"></div>
     <div class="route none" id="routeBadge"></div>
@@ -741,7 +751,7 @@ function renderJourney(answers){
       +'<div style="margin-top:4px;font-size:11px;color:var(--mint-700)">🎁 <b>플랜 도입 특전(설계)</b>: STEP 4 정기검진 = 케어 도입 고객에게 <b>GAS 모니터링 무료 구축</b>(고객 소유·세팅 지원) — 이후 <b>셀프 운영 월 0원</b>(단독 판매 아님)</div></div>';
 }
 // 본사 기준 컨텍스트(2026-07-03): 규모(1-6)·업종(15)·AWS도입상황(8)
-function ctx(){ return {ind:document.getElementById('b_ind').value, size:+document.getElementById('b_size').value||0, aws:document.getElementById('b_aws').value}; }
+function ctx(){ return {ind:document.getElementById('b_ind').value, size:+document.getElementById('b_size').value||0, aws:document.getElementById('b_aws').value, spend:document.getElementById('b_spend').value}; }
 const AWS_HOT=['direct','agent','m3','m6'];   // 도입완료 or 반년 내 = 핫
 const AWS_WARM=['y1','y1p','review','other']; // 1년+·검토 중(시기 미정) or AWS外(TAM) = 너처링
 function sqlVerdict(){
@@ -751,9 +761,40 @@ function sqlVerdict(){
   if(AWS_WARM.includes(c.aws)) return {tier:'MQL', ...c};
   return {tier:'none', ...c};                 // 예정 없음
 }
+
+// ── ICP 정밀 매칭(2026-07-23) ─────────────────────────────────────────────
+// 목적: 파트너 트랙 안내를 「전원 노출」이 아니라 「대상에게만」 — 무차별 리퍼럴을 구조로 차단.
+// 정본: strategy/2026-07-22_ICP타겟설계_고객화여정_웨비나3요소.md (ICP v1 / Negative ICP)
+// ⚠️ 판정은 자기응답 band 기반(PII 0)·설계 가설(📐)이며 실측 검증 전.
+const IND_LABEL={IT_NET:'IT·인터넷',AD:'광고·미디어',GAME:'게임·엔터',FOOD:'식품·외식',RETAIL:'소매',ELEC:'전기·정밀',AUTO:'자동차·기계',ENERGY:'에너지·자원',LOGI:'운수·물류',TRAVEL:'여행·접객',FIN:'금융',CONST:'건설·부동산',MED:'의료·헬스케어',EDU:'교육·연구기관',PUBLIC:'공공서비스'};
+const SIZE_LABEL={1:'1-19명',2:'20-99명',3:'100-499명',4:'500-999명',5:'1000-9999명',6:'10,000명+'};
+const SPEND_LABEL={na:'파악 안 됨',s1:'월 50만원 미만',s2:'월 50~200만원',s3:'월 200~1,000만원',s4:'월 1,000만원 이상'};
+function icpFit(){
+  const c=ctx();
+  // Negative ICP — 제외 사유가 있으면 트랙 안내를 하지 않는다(파트너 리드 품질 보증)
+  if(c.ind==='PUBLIC')      return {fit:'out', why:'공공 부문 — 예산·입찰 구동으로 본 트랙의 대상이 아닙니다'};
+  if(c.size>=5)             return {fit:'out', why:'대규모 조직 — 전담 조직 보유 가능성이 높아 본 트랙의 대상이 아닙니다'};
+  if(c.aws==='none_plan')   return {fit:'out', why:'도입 예정 없음 — 도입 後 비용 렌즈의 대상이 아닙니다'};
+  // 코어 조건(ICP v1): 규모 20~499명대 + 지출 규모가 관리 가치가 있는 구간
+  const sizeCore  = (c.size===2||c.size===3);
+  const spendCore = (c.spend==='s2'||c.spend==='s3'||c.spend==='s4');
+  if(sizeCore && spendCore) return {fit:'core', why:'규모·AI 지출 구간이 본 트랙의 코어 대상과 일치합니다'};
+  if(sizeCore || spendCore) return {fit:'near', why:'일부 조건이 대상 구간과 일치합니다(참고용 안내)'};
+  return {fit:'near', why:'참고용 안내입니다'};
+}
+// 매칭 근거 표시 — 「왜 이 안내가 보이는가」를 사용자에게 되돌려 보여준다(신규 수집 0)
+function matchWhyHtml(axisNote){
+  const c=ctx(), f=icpFit();
+  const chip=(l,v)=>v?('<span class="mw-c"><i>'+l+'</i>'+v+'</span>'):'';
+  return '<div class="match-why"><div class="mw-h">🎯 이 안내가 표시된 이유 — <b>귀사 응답 기준 매칭</b>'
+    +' <span class="mw-b '+f.fit+'">'+(f.fit==='core'?'코어 대상':'참고 대상')+'</span></div>'
+    +'<div class="mw-r">'+chip('업종',IND_LABEL[c.ind]||'')+chip('규모',SIZE_LABEL[c.size]||'')
+    +chip('월 AI 지출',SPEND_LABEL[c.spend]||'')+(axisNote?('<span class="mw-c"><i>진단 축</i>'+axisNote+'</span>'):'')+'</div>'
+    +'<div class="mw-n">'+f.why+' · <b>공공·대규모 조직·미도입 기업에는 이 안내가 표시되지 않습니다</b>(무차별 안내 차단·📐 설계 가설)</div></div>';
+}
 function renderRoute(){
   const v=sqlVerdict(), el=document.getElementById('routeBadge');
-  if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>상담 연결 적합</b> — AWS 도입 상황·규모로 볼 때 전문팀 상담이 유익한 단계입니다. 상담은 아래 <b>「심층 분석 신청」</b> 창구에서. <span style="font-weight:400">(자기응답 기반 자동 판정·데모·연락처 비수집)</span>'; }
+  if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>상담 연결 적합</b> — <b>AWS 도입 상황</b>(도입 완료·반년 내)으로 볼 때 전문팀 상담이 유익한 단계입니다. 상담은 아래 <b>「심층 분석 신청」</b> 창구에서. <span style="font-weight:400">(자기응답 기반 자동 판정·데모·연락처 비수집)</span>'; }
   else if(v.tier==='MQL'){ el.className='route mql'; el.innerHTML='🟡 <b>정보 제공 단계(MQL)</b> — 지금은 영업 연결 없이, 약점 개선 정보를 먼저 받아보시는 게 적합합니다(무차별 영업 연결 차단).'; }
   else { el.className='route none'; el.innerHTML='⚪ 기업 정보 미입력 — 위 항목(규모·업종·AWS 도입상황)을 입력하시면 상담 적합 여부를 자동 안내합니다.'; }
 }
@@ -774,7 +815,7 @@ function recordDiagnosis(pct, code){
   const v=sqlVerdict();
   const q=new URLSearchParams(location.search);
   const lp=q.get('v')||''; const pilot=hashPilot((q.get('pilot')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,16)); // sanitize→해시(영문 기업명도 불투명화·PII 차단)
-  const p={id:(code||uid()), src:SRC, industry:c.ind||'', size_band:c.size, aws_status:c.aws||'',
+  const p={id:(code||uid()), src:SRC, industry:c.ind||'', size_band:c.size, aws_status:c.aws||'', spend_band:c.spend||'', icp_fit:icpFit().fit,
     axis_A:answers[0],axis_B:answers[1],axis_C:answers[2],axis_D:answers[3],axis_E:answers[4],axis_F:answers[5],axis_G:answers[6],axis_H:answers[7],
     total_pct:pct, sql_flag:v.tier, lp_variant:lp, pilot_id:pilot};
   try{ const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]'); L.push(p); localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200))); }catch(e){}
@@ -1072,10 +1113,13 @@ function diagnose(){
   // 파트너 트랙(G축) — 상호 동의 전 익명 표기·?partner= 지정 시에만 노출
   (function(){
     const q=new URLSearchParams(location.search);
-    if(!q.has('partner')) return;              // 게이트: 파라미터 없으면 공개 본판에 일절 노출 안 함
-    if(!(answers[6]<=2)) return;               // 조건: G축(재가격화)이 빨간 축일 때만
     const b=document.getElementById('ptBanner'); if(!b) return;
+    b.style.display='none';                    // 재진단 대비: 매번 숨김에서 시작(조건 미충족 시 남지 않도록)
+    if(!q.has('partner')) return;              // 게이트: 파라미터 없으면 공개 본판에 일절 노출 안 함
+    if(!(answers[6]<=2)) return;               // 조건1(동적 신호): G축(재가격화)이 빨간 축
+    if(icpFit().fit==='out') return;           // 조건2(정적 프로필): Negative ICP면 안내하지 않음 — 무차별 리퍼럴 차단
     b.style.display='block';
+    const gw=document.getElementById('ptWhy'); if(gw) gw.innerHTML=matchWhyHtml('G(재가격화) '+answers[6]+'/5');
     const c=document.getElementById('ptCta');
     if(c&&!c.dataset.on){ c.dataset.on='1'; c.addEventListener('click',()=>{
       try{ localStorage.setItem('partner_g_optin', String(Date.now())); }catch(e){}
@@ -1085,9 +1129,12 @@ function diagnose(){
 
   // 레인 B: 완주 베네핏 — 진단을 요청이 아니라 베네핏으로 닫는다(PII 0·안내만)
   (function(){
-    if(!new URLSearchParams(location.search).has('partner')) return;   // 게이트: 공개 본판 미노출
     const b=document.getElementById('bnBanner'); if(!b) return;
+    b.style.display='none';                                             // 재진단 대비: 매번 숨김에서 시작
+    if(!new URLSearchParams(location.search).has('partner')) return;   // 게이트: 공개 본판 미노출
+    if(icpFit().fit==='out') return;                                    // Negative ICP면 안내하지 않음(리퍼럴 품질 보증)
     b.style.display='block';                                            // 조건: 진단 완주(축 조건 없음)
+    const bw=document.getElementById('bnWhy'); if(bw) bw.innerHTML=matchWhyHtml('');
     const c=document.getElementById('bnCta');
     if(c&&!c.dataset.on){ c.dataset.on='1'; c.addEventListener('click',()=>{
       try{ localStorage.setItem('benefit_kit_optin', String(Date.now())); }catch(e){}

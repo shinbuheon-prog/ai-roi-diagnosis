@@ -812,9 +812,10 @@ function diagnose(){
 
   // レーンB: 完走ベネフィット — 依頼ではなくベネフィットで診断を閉じる(PII 0・案内のみ)
   (function(){
-    if(!new URLSearchParams(location.search).has('partner')) return;   // 게이트: 공개 본판 미노출
     const b=document.getElementById('bnBanner'); if(!b) return;
-    b.style.display='block';                                            // 조건: 진단 완주(축 조건 없음)
+    b.style.display='none';                                             // 再診断に備え毎回「非表示」から開始
+    if(!new URLSearchParams(location.search).has('partner')) return;   // ゲート: 公開版には表示しない
+    b.style.display='block';                                            // 条件: 診断の完走(軸条件なし)
     const c=document.getElementById('bnCta');
     if(c&&!c.dataset.on){ c.dataset.on='1'; c.addEventListener('click',()=>{
       try{ localStorage.setItem('benefit_kit_optin', String(Date.now())); }catch(e){}

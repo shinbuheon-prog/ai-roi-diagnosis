@@ -61,7 +61,7 @@
   .foot{margin-top:12px;border-top:1px solid var(--line);padding-top:8px;font-size:10px;color:var(--sub)}
   @page{size:A4;margin:10mm}
   /* 1장 고정: zoom 0.96(여유 약 51px·2026-07-21 재측정). 케어 여정 스테퍼+보안 축 개편으로 본문이 오히려 압축됨(구 2박스→스테퍼) → 가독성 위해 글자 확대. 본문 증설 시 재측정. */
-  @media print{body{background:#fff;padding:0;font-size:11.5px;zoom:.96}.sheet{border:none;padding:8mm 7mm;max-width:none}.cards,.flow,.two,.lane,.cta,.key{page-break-inside:avoid}.cta{background:#0c7b6e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  @media print{body{background:#fff;padding:0;font-size:11.5px;zoom:.90}.sheet{border:none;padding:8mm 7mm;max-width:none}.cards,.flow,.two,.lane,.cta,.key{page-break-inside:avoid}.cta{background:#0c7b6e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -74,6 +74,7 @@
     <p>저희는 이 진단을 <b>신규사업으로 검토</b>하고 있습니다. 「지금 이렇게 진행하는 방향이 맞는지」에 대한 <b>여러분의 솔직한(특히 비판적인) 피드백이 방향을 정합니다.</b> 데모를 약 1분 체험하신 뒤 <b>짧은 피드백</b>을 부탁드립니다. 완성품이 아니라 <b>검증 중인 가설(프리프로덕트)</b>이라, 지적일수록 큰 도움이 됩니다.</p>
   </div>
 
+    <div style="font-size:10.5px;line-height:1.6;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-bottom:7px"><b>AI-Scan의 3중 역할</b> — ① <b>세일즈 후킹</b>(연락처 없이 상담 가치를 먼저 증명) ② <b>파트너 리퍼럴 채널</b>(적합 고객에게만 파트너 솔루션 연결 = 신규 수익) ③ <b>ICP 정밀 유입</b>(업종·규모·지출·8축 점수로 자격화된 상담만 유입). <span style="color:var(--sub)">진단은 팔지 않습니다 — 수익은 ②·③이 만드는 실행 단계에서.</span></div>
   <h2>왜 지금 — 문제</h2>
   <div class="cards">
     <div class="card"><div class="big">98%</div><div class="cl">FinOps 조직이 AI 지출을 관리 (2년 전 31%) = 담론→예산 항목</div><div class="src">FinOps Foundation 2026 (n=1,192)</div></div>
@@ -106,7 +107,7 @@
     <div class="lane"><div class="lt">제품 레인<span class="badge on">가동</span></div>업종 선택 → 약 1분 무료 진단 → 결과 → <b>심층분석 경로 B</b> 연결</div>
     <div class="lane"><div class="lt">데이터 복리 배관<span class="badge gate">배관 가동·벤치=게이트</span></div>익명 데이터가 쌓여 업종 벤치가 됨</div>
     <div class="lane"><div class="lt">검증 거버넌스<span class="badge on">가동(도그푸딩)</span></div>8원칙을 우리 자신에게 적용해 자동 검증</div>
-    <div class="lane" style="border-style:solid;border-color:var(--gold-b);background:var(--gold-l)"><div class="lt" style="color:#8a6d0e">🛡 보안 축 — 크로스셀 확장<span class="badge gate">KR 실장·연동 예정</span></div>비용 진단을 <b>입구</b>로 → 파트너 연동 취약점 스캔까지 <b>축 확장</b> (제3자 수익 신레인·📐)</div>
+        <div class="lane" style="border-style:solid;border-color:var(--gold-b);background:var(--gold-l)"><div class="lt" style="color:#8a6d0e">🤝 파트너 리퍼럴 레인 — <b>신규 수익</b><span class="badge gate">설계·파일럿 협의 중(📐)</span></div>진단 결과 + 기업 컨텍스트(업종·규모·AI 지출)로 <b>ICP 적합 여부를 자동 판정</b> → 적합한 곳에만 파트너 솔루션 트랙을 안내(<b>공공·대규모·미도입은 안내 제외</b> = 무차별 리퍼럴 차단). 성약 시 <b>리퍼럴·리셀 수익</b> — 본업 매출과 별개 레인.</div>
   </div>
 
   <div class="cta">
