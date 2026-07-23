@@ -228,6 +228,13 @@
   .intro-steps .step-chip{background:var(--mint-50);border:1px solid var(--mint-300);border-radius:20px;padding:5px 12px;font-size:11.5px;font-weight:600;color:var(--mint-700)}
   .intro-steps .step-arw{color:var(--mint-500);font-weight:700}
   .intro-cta{font-size:12.5px;color:var(--sub);background:var(--mint-50);border-left:3px solid var(--mint-500);border-radius:8px;padding:9px 13px}
+  /* パートナートラックバナー(G軸) — ?partner= 指定時のみ表示・相互同意前は匿名表記 */
+  #ptBanner{display:none;margin-top:10px;border:1px solid var(--gold);background:#fffdf5;border-radius:10px;padding:10px 13px}
+  #ptBanner .pt-h{font-size:12px;font-weight:800;color:#8a6d0e;margin-bottom:4px}
+  #ptBanner .pt-b{font-size:11.5px;line-height:1.6;color:var(--ink)}
+  #ptBanner .pt-c{margin-top:7px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  #ptBanner .pt-btn{border:1px solid var(--gold);background:#fff;border-radius:16px;padding:4px 13px;font-size:11px;font-weight:700;color:#8a6d0e;cursor:pointer}
+  #ptBanner .pt-note{font-size:10px;color:var(--sub)}
   /* FB6: 단계형 뷰 — 진단 시작 시 설명 접힘(설명→진단→결과 역할 분리·1파일 내 페이지 전환 감각) */
   #introFold{display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--mint-50);border:1px dashed var(--mint-300);border-radius:9px;padding:7px 12px;margin:2px 0 14px;font-size:11.5px;color:var(--sub)}
   #introFold button{border:1px solid var(--mint-300);background:#fff;border-radius:16px;padding:4px 12px;font-size:11px;cursor:pointer;color:var(--mint-700);font-weight:600;flex:0 0 auto}
@@ -453,6 +460,7 @@
       <div class="radar-wrap" style="margin:10px 14px 12px">
         <svg class="radar" id="radar" viewBox="0 0 300 300" role="img" aria-label="8原則 診断レーダーチャート"></svg>
         <div class="axis-list" id="axisList"></div>
+        <div id="ptBanner"><div class="pt-h">🔁 G(再価格化)軸 — 乗り換えを妨げるコストがある場合</div><div class="pt-b">新しいモデルに乗り換えられない理由が<b>埋め込み・検索インデックスの再構築コスト</b>である場合、自社専用の埋め込み構築、または社内埋め込みサーバー運用によって<b>移行コストを下げる専門パートナートラック</b>をご相談時にご案内できます(パートナー提供・ご希望の場合のみ)。</div><div class="pt-c"><button type="button" class="pt-btn" id="ptCta">関心があります(相談時に案内)</button><span class="pt-note">※ 連絡先の収集なし · この選択はこのページ内にのみ記録されます</span></div></div>
       </div>
     </details>
     <!-- 印刷(PDF)でのみ表示する社内共有用の合成: 画面の折りたたみ(レーダー)・入口の業種ベンチは印刷対象外のため別途構成 -->
@@ -758,6 +766,20 @@ function diagnose(){
     const lo = answers[i]<=2;
     return `<div class="axis-item"><span>${a.k}. ${LENS_PLAIN[a.k]||a.name}</span><span class="${lo?'lo':''}"><b>${answers[i]}</b>/5</span><div class="axis-d">${a.d}</div></div>`;
   }).join('');
+
+  // パートナートラック(G軸) — 相互同意前は匿名表記・?partner= 指定時のみ表示
+  (function(){
+    const q=new URLSearchParams(location.search);
+    if(!q.has('partner')) return;              // ゲート: パラメータがなければ公開版には一切表示しない
+    if(!(answers[6]<=2)) return;               // 条件: G軸(再価格化)が赤い軸のときのみ
+    const b=document.getElementById('ptBanner'); if(!b) return;
+    b.style.display='block';
+    const c=document.getElementById('ptCta');
+    if(c&&!c.dataset.on){ c.dataset.on='1'; c.addEventListener('click',()=>{
+      try{ localStorage.setItem('partner_g_optin', String(Date.now())); }catch(e){}
+      c.textContent='ありがとうございます ✓ ご相談時にご案内します'; c.disabled=true; c.style.opacity=.75;
+    }); }
+  })();
 
   // 印刷(PDF)1枚 社内共有用: 8項目スコア + 業種の活用パターンを印刷専用に合成(画面の折りたたみ・入口ベンチは印刷対象外)
   const paEl=document.getElementById('printAxes');
