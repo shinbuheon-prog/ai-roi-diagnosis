@@ -25,7 +25,7 @@
 ## 3. 워크플로
 - **github-over-notion**: commit→push 우선, Notion 자동저장 생략(명시 요청 시 즉시).
 - **데모 수정 후**: 오버플로 0·콘솔 0 검증(preview_eval DOM 측정 / 스크린샷 타임아웃 시 eval). KR 통화 ¥ 잔재 0·noindex 점검.
-- **원페이저 수정 후(HTML=마스터)**: `cac2/appendix_onepager_*.html` 변경 시 **PDF 재생성·동시 커밋 필수**(Chrome headless `--print-background`). **1페이지 유지 확인**(zoom 계수 KR .92/JP .95 — 2026-07-21 재측정·본문 증설 시 재측정). 근거: 2026-07-20 사고 — PDF가 gitignore 밖이라 5일간 stale(「30초」·구 BM 잔존)이 아무 게이트에도 안 걸림. 예외 규칙으로 추적 전환됨.
+- **원페이저 수정 후(HTML=마스터)**: `cac2/appendix_onepager_*.html` 변경 시 **PDF 재생성·동시 커밋 필수**(Chrome headless `--print-background`). **1페이지 유지 확인**(zoom 계수 KR .90/JP .94 — 2026-07-23 재측정〔3중 역할·리퍼럴 레인 증설 반영〕·본문 증설 시 재측정). 근거: 2026-07-20 사고 — PDF가 gitignore 밖이라 5일간 stale(「30초」·구 BM 잔존)이 아무 게이트에도 안 걸림. 예외 규칙으로 추적 전환됨.
 - **문서 수정 후(커밋 전 게이트)**: `python scripts/roi_honesty_guard.py` 통과(exit 0). 실측 상태변화 시 stale·과장·통화 드리프트 자동 검출(자가 정직성 레이어 도그푸딩·수동 grep이 3번 놓친 층). CANONICAL FACTS 갱신 시 가드 패턴도 함께 갱신.
 - **교차벤더 검증**: 제출 전·수치·데모·스펙은 Codex 교차검증(REFUTE-first) 통과 권장(`codex_tasks/`). Codex는 오너가 OpenAI CLI로 실행.
 - **정직성 3계층**: 자가(톤)→Codex(사실값)→오너(도메인). 보존경계(샘플 라벨·heritage 이력) 무지성 치환 금지.
