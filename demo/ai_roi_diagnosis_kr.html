@@ -250,6 +250,26 @@
   #bnBanner .bn-c{margin-top:7px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
   #bnBanner .bn-btn{border:1px solid var(--mint-500);background:#fff;border-radius:16px;padding:4px 13px;font-size:11px;font-weight:700;color:var(--mint-700);cursor:pointer}
   #bnBanner .bn-note{font-size:10px;color:var(--sub)}
+  /* G축 트랙 — 인과 3단 + Before/After 시각화(오너 FB: 「뭐가 좋은지 와닿지 않는다」) */
+  .pt-why{margin-top:8px;background:#fff;border:1px solid #eadfae;border-radius:9px;padding:9px 11px}
+  .pt-why .pw-r{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.55}
+  .pt-why .pw-n{flex:0 0 auto;width:17px;height:17px;border-radius:50%;background:#8a6d0e;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .pt-why .pw-a{color:#b88d00;font-weight:800;font-size:10.5px;margin:3px 0 3px 26px}
+  .pt-ba{display:flex;gap:8px;align-items:stretch;margin-top:9px;flex-wrap:wrap}
+  .pt-ba .ba-c{flex:1;min-width:150px;border-radius:9px;padding:8px 10px;font-size:11px;line-height:1.5}
+  .pt-ba .ba-now{background:#fdf2f2;border:1px solid #f0c9c9}
+  .pt-ba .ba-aft{background:var(--mint-50);border:1px solid var(--mint-300)}
+  .pt-ba .ba-l{font-size:9.5px;font-weight:800;margin-bottom:3px}
+  .pt-ba .ba-now .ba-l{color:#b91c1c} .pt-ba .ba-aft .ba-l{color:var(--mint-700)}
+  .pt-ba .ba-x{align-self:center;color:#b88d00;font-weight:800}
+  .pt-money{margin-top:8px;background:#fffdf5;border-left:3px solid var(--gold);border-radius:7px;padding:7px 10px;font-size:11px;line-height:1.55;color:var(--ink)}
+  /* 체험 키트 — 진단 전 예고(teaser) + 결과 수령·베네핏 카드 */
+  #kitTeaser{margin-top:10px;border:1px dashed var(--mint-300);background:var(--mint-50);border-radius:10px;padding:9px 13px}
+  #kitTeaser .kt-h{font-size:12px;font-weight:800;color:var(--mint-700);margin-bottom:3px}
+  #kitTeaser .kt-b{font-size:11.5px;line-height:1.55;color:var(--ink)}
+  .bn-cards{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+  .bn-cards .bc{flex:1;min-width:145px;background:#fff;border:1px solid var(--mint-100);border-radius:9px;padding:8px 10px;font-size:11px;line-height:1.5}
+  .bn-cards .bc b{display:block;font-size:11.5px;color:var(--mint-700);margin-bottom:2px}
   /* FB6: 단계형 뷰 — 진단 시작 시 설명 접힘(설명→진단→결과 역할 분리·1파일 내 페이지 전환 감각) */
   #introFold{display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--mint-50);border:1px dashed var(--mint-300);border-radius:9px;padding:7px 12px;margin:2px 0 14px;font-size:11.5px;color:var(--sub)}
   #introFold button{border:1px solid var(--mint-300);background:#fff;border-radius:16px;padding:4px 12px;font-size:11px;cursor:pointer;color:var(--mint-700);font-weight:600;flex:0 0 auto}
@@ -416,6 +436,7 @@
         </div>
         <div class="rp-note">※ 위는 예시 값 — 실제 결과는 당신의 응답으로 계산됩니다(약 1분·연락처 0).</div>
       </div>
+      <div id="kitTeaser" style="display:none"><div class="kt-h">🎁 진단을 마치시면 — <b>팀 체험 키트</b>를 안내해 드립니다</div><div class="kt-b">AI 회의록 도구(회의가 끝나면 정리된 기록이 이미 나와 있는 도구)의 <b>팀 체험 계정</b>입니다. 진단에서는 <b>연락처를 받지 않습니다</b> — 키트를 원하실 때만 별도로 안내받으시면 됩니다(파트너 제공·수량 한정·📐).</div></div>
       <div class="intro-cta">아래 8문항으로 시작하세요 — <b>정답은 없고, 현재 상태만</b> 물어봅니다(약 1분·<b>직군 무관</b>: 경영·영업·기획·엔지니어 누구나). 끝나면 <b>점수 · 새는 곳 · 지금 할 일 Top3</b>가 바로 나옵니다 — 연락처 입력 없이 그대로 가져가시면 됩니다.</div>
     </section>
 
@@ -512,7 +533,7 @@
       <div class="radar-wrap" style="margin:10px 14px 12px">
         <svg class="radar" id="radar" viewBox="0 0 300 300" role="img" aria-label="8원칙 진단 레이더 차트"></svg>
         <div class="axis-list" id="axisList"></div>
-        <div id="ptBanner"><div class="pt-h">🔁 G(재가격화) 축 — 이 축의 <span style="font-weight:800">실행 트랙</span></div><div class="pt-b">새 모델로 갈아타지 못하는 이유가 <b>임베딩·검색 인덱스 재구축 비용</b>이라면, 자사 전용 임베딩 구축 또는 내부 임베딩 서버 운영으로 <b>전환 비용을 낮추는 전문 파트너 트랙</b>을 상담 시 안내해 드릴 수 있습니다(파트너 제공·희망하실 때만).</div><div class="pt-c"><button type="button" class="pt-btn" id="ptCta">관심 있습니다 (상담 시 안내)</button><span class="pt-note">※ 연락처 수집 없음 · 이 선택은 이 페이지 안에서만 기록됩니다</span></div></div>
+        <div id="ptBanner"><div class="pt-h">🔁 G(재가격화) 축 — 이 축의 <span style="font-weight:800">실행 트랙</span></div><div class="pt-why"><div class="pw-r"><span class="pw-n">1</span><span>더 싸거나 더 좋은 모델이 나와도 <b>갈아타지 못하고 있습니다</b>.</span></div><div class="pw-a">↓ 왜 못 갈아탈까요?</div><div class="pw-r"><span class="pw-n">2</span><span>AI가 사내 문서를 찾아보게 하려고 만든 <b>「검색용 색인」</b>이 있습니다. 모델을 바꾸면 이 색인을 <b>처음부터 다시 만들어야</b> 합니다 — 그 비용과 기간이 부담이라 그대로 두게 됩니다.</span></div><div class="pw-a">↓ 그래서 생기는 일</div><div class="pw-r"><span class="pw-n">3</span><span><b>옛 모델·옛 단가에 묶입니다.</b> 이것이 G(재가격화) 축이 낮게 나온 이유입니다.</span></div></div><div class="pt-ba"><div class="ba-c ba-now"><div class="ba-l">지금</div>모델을 바꾸려면 <b>색인 전체를 다시 구축</b><br>→ 비용·기간 부담 → 교체 보류</div><div class="ba-x">→</div><div class="ba-c ba-aft"><div class="ba-l">실행 트랙 적용 후</div>색인을 <b>자사가 계속 보유</b><br>→ <b>모델만 갈아끼우면 됨</b> → 최신 성능·최신 단가로 이동</div></div><div class="pt-money">💡 <b>이게 왜 돈 문제인가</b> — 새 모델이 더 싸져도 갈아타지 못하면, <b>그 차액은 매달 계속 나갑니다</b>. 「한 번 못 바꾼 것」이 아니라 <b>매달 반복되는 손실</b>이라는 점이 이 축의 핵심입니다.</div><div class="pt-b" style="margin-top:8px">이 부분을 푸는 <b>전문 파트너 트랙</b>(자사 전용 색인 구축·내부 색인 서버 운영)을 상담 시 안내해 드릴 수 있습니다 — 파트너 제공·희망하실 때만.</div><div class="pt-c"><button type="button" class="pt-btn" id="ptCta">관심 있습니다 (상담 시 안내)</button><span class="pt-note">※ 연락처 수집 없음 · 이 선택은 이 페이지 안에서만 기록됩니다</span></div></div>
       </div>
     </details>
     <!-- 인쇄(PDF)에서만 보이는 사내 공유용 구성: 화면의 접이식(레이더)·첫 화면 업종 벤치는 인쇄 제외라 별도 합성 -->
@@ -534,7 +555,7 @@
 
     <div style="font-size:10.5px;color:var(--sub);margin-top:8px">※ 위 점수는 <b>자기응답 기반 데모 샘플</b>(실측·외부검증 아님).</div>
 
-      <div id="bnBanner"><div class="bn-h">🎁 진단을 끝까지 봐주셔서 감사합니다 — 체험 키트</div><div class="bn-b">여기서 <b>그냥 나가셔도 됩니다</b>(연락처를 받지 않습니다). 다만 원하시면, <b>AI 회의록 도구의 팀 체험 계정</b>을 안내해 드릴 수 있습니다 — 회의 기록·다국어 번역·요약을 팀 단위로 써보는 키트입니다(파트너 제공·수량 한정·📐).</div><div class="bn-c"><button type="button" class="bn-btn" id="bnCta">체험 키트 안내받기</button><span class="bn-note">※ 이 페이지는 <b>안내만</b> 합니다 — 신청은 클래스메소드코리아 채널로 접수됩니다</span></div></div>
+      <div id="bnBanner"><div class="bn-h">🎁 안내드린 팀 체험 키트 — AI 회의록 도구</div><div class="bn-b"><b>회의록을 사람이 쓰지 않아도 되는 도구</b>입니다. 팀 단위로 직접 써보실 수 있는 체험 계정을 안내해 드립니다.</div><div class="bn-cards"><div class="bc"><b>⏱ 회의록 작성 시간</b>회의가 끝나면 <b>정리된 기록이 이미 나와 있습니다</b> — 따로 쓰는 시간이 사라집니다</div><div class="bc"><b>🌐 일본어·영어 회의</b>통역 없이 <b>한국어로 바로 기록</b> — 해외 파트너 미팅에서 놓치는 말이 줄어듭니다</div><div class="bc"><b>👥 팀 공유</b>참석하지 못한 팀원도 <b>같은 기록</b>을 봅니다 — 「누가 뭘 하기로 했는지」가 남습니다</div></div><div class="bn-c"><button type="button" class="bn-btn" id="bnCta">체험 키트 안내받기</button><span class="bn-note">※ 이 페이지는 <b>안내만</b> 합니다 — 신청은 클래스메소드코리아 채널로 접수됩니다</span></div></div>
 
     <div class="journey" id="journeyBlock" style="display:none;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px rgba(20,70,64,.05);page-break-inside:avoid"></div>
     <div class="route none" id="routeBadge"></div>
@@ -761,8 +782,11 @@ function recordDiagnosis(pct, code){
 }
 
 // D4 — 외부 FB①-2 반영(본판 이식·2026-07-21): 보안 3문항을 진단 흐름에서 분리, 결과 하단 배너로 재배치
+// ⚠️ 보안 축 = 트랙 슬롯 공석으로 보류(2026-07-23) — 화면에서 숨김. 자산·코드는 보존하며 트랙 확정 시 true로 복귀.
+const SEC_ENABLED = false;
 function relocateSecBlock(){
   const sb=document.getElementById('secblock'), sp=document.getElementById('secPanel');
+  if(!SEC_ENABLED){ if(sb) sb.style.display='none'; if(sp) sp.style.display='none'; return; }
   if(!sb||!sp||document.getElementById('secBanner')) return;
   sb.style.display='none';
   const b=document.createElement('div');
@@ -1034,9 +1058,11 @@ function diagnose(){
 
   drawRadar(answers);
   // D4: 재배치는 로드 시 완료됨 — 여기서는 결과 하단 배너만 노출(보안 문항을 아직 안 열었을 때)
-  const _sb=document.getElementById('secBanner');
-  if(_sb && document.getElementById('secblock').style.display==='none') _sb.style.display='block';
-  renderSec();
+  if(SEC_ENABLED){
+    const _sb=document.getElementById('secBanner');
+    if(_sb && document.getElementById('secblock').style.display==='none') _sb.style.display='block';
+    renderSec();
+  }
 
   document.getElementById('axisList').innerHTML = AXES.map((a,i)=>{
     const lo = answers[i]<=2;
@@ -1396,6 +1422,11 @@ const BF_MAP = {
 })();
 // D4(외부 FB①-2·본판 이식): 로드 시점에 보안 3문항을 진단 흐름에서 분리 — 진단 전에는 보이지 않아야 한다
 relocateSecBlock();
+  // 체험 키트 예고(진단 전) — 완주 동기를 사전에 제시(오너 FB: 순서 변경)
+  (function(){
+    if(!new URLSearchParams(location.search).has('partner')) return;
+    const k=document.getElementById('kitTeaser'); if(k) k.style.display='block';
+  })();
 // ── 심층 옵트인(§11 실험 4안 가동·2026-07-21·마케팅 FB 신뢰성 대응) ──
 // 점수·적재·결과코드 불변(채점/recordDiagnosis 무접촉·C3 계약 무영향)·응답은 전송 0(페이지 안에서만)·선택률=로컬 로그(deep_optin)
 const DEEP_QS=[
