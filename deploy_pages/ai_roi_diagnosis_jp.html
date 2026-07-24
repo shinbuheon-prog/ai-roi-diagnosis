@@ -210,6 +210,23 @@
   .stat-cards.s4{grid-template-columns:1fr 1fr;margin-bottom:10px}
   .stat-cards.s4 .lbl b{display:block;margin-bottom:2px}
   .go-strip{background:var(--goldL);border:1.5px solid var(--gold);border-radius:10px;padding:9px 13px;font-size:13px;margin-bottom:14px;text-align:center}
+  /* 金額ブリッジ — 「自社の支出と結びつかない」FB対応(Room821代表・2026-07-24) */
+  .mbridge{margin-top:10px;background:var(--goldL);border:1.5px solid var(--gold);border-radius:10px;padding:10px 12px}
+  .mbridge .mb-h{font-size:12px;font-weight:800;color:#8a6d0e;margin-bottom:7px}
+  .mbridge .mb-opts{display:flex;gap:6px;flex-wrap:wrap}
+  .mbridge .mb-opts button{border:1px solid #e0c86a;background:#fff;border-radius:16px;padding:5px 12px;font-size:11.5px;cursor:pointer;color:var(--ink);transition:.12s}
+  .mbridge .mb-opts button:hover{background:#fffdf5}
+  .mbridge .mb-opts button.on{background:#8a6d0e;color:#fff;border-color:#8a6d0e;font-weight:700}
+  .mbridge .mb-out{display:none;margin-top:9px;background:#fff;border:1px solid #eadfae;border-radius:9px;padding:10px 12px}
+  .mbridge .mb-out.on{display:block}
+  .mbridge .mb-big{font-size:19px;font-weight:800;color:#b91c1c;line-height:1.25}
+  .mbridge .mb-sub{font-size:11.5px;color:var(--ink);margin-top:4px;line-height:1.55}
+  .mbridge .mb-note{font-size:10px;color:var(--sub);margin-top:6px;line-height:1.5}
+  .mkt-fold{margin-bottom:12px;border:1px solid var(--line);border-radius:9px;background:#fbfcfd}
+  .mkt-fold>summary{cursor:pointer;padding:8px 12px;font-size:11.5px;font-weight:700;color:var(--sub);list-style:none}
+  .mkt-fold>summary::-webkit-details-marker{display:none}
+  .mkt-fold[open]>summary{border-bottom:1px solid var(--line)}
+  .mkt-fold .mkt-in{padding:10px 12px}
   .todo-step{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dotted var(--line)}
   .todo-step:last-child{border-bottom:none}
   .todo-n{width:30px;height:30px;border-radius:50%;background:var(--mint-700);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px}
@@ -397,6 +414,16 @@
           <div class="bf-check" id="bf_check"></div>
           <div class="bf-you">💡 <b>御社は違うかもしれません</b> — 上記は業種の一般的な傾向にすぎず、8原則どの軸も開かれています。<b>実際どこが引っかかるかは約1分診断で</b>ご確認ください。</div>
           <div class="bf-samp">📐 上記は<b>公開リサーチ・業界観察ベースの一般傾向</b>です(当社実測・固定の正解ではありません)。診断データが貯まるほど、<b>実際の企業の匿名比較ベンチへ発展</b>します。</div>
+          <div class="mbridge">
+            <div class="mb-h">💸 では自社ではいくらか — 月のAI支出をお選びください</div>
+            <div class="mb-opts">
+              <button type="button" data-s="5">月5万円未満</button>
+              <button type="button" data-s="12">月5〜20万円</button>
+              <button type="button" data-s="60">月20〜100万円</button>
+              <button type="button" data-s="150">月100万円以上</button>
+            </div>
+            <div class="mb-out" id="mbOut"></div>
+          </div>
           <div class="bf-actions">
             <button type="button" class="bf-cta" id="bf_cta">御社は実際どう? 約1分診断 ↓</button>
             <button type="button" class="bf-ghost" id="bf_taste_btn">🤏 まず1問だけ (3秒)</button>
@@ -407,12 +434,14 @@
         <div class="bf-taste" id="bf_taste" style="display:none"></div>
       </div>
       <div class="intro-hook" style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap"><span>AIはもう使っている。では — <b>コストがどこに・いくら漏れているか</b>、見えていますか?</span><span style="font-size:10px;font-weight:400;color:var(--sub);line-height:1.4">※ カード出典=公開値の原文引用 · AI-Scanの実測ではありません</span></div>
+      <details class="mkt-fold"><summary>📊 市場データ4件 — 公開統計で見る背景 ▾ <span style="font-weight:400">(ご覧にならなくても診断に支障はありません)</span></summary><div class="mkt-in">
       <div class="stat-cards s4">
         <div class="stat-card"><div class="num">98%</div><div class="lbl"><b>ほぼすべての企業がAIコスト管理を課題に</b>使うのは簡単になったのに、管理はまだ誰もできていません</div><div class="src" style="text-align:center;line-height:1.5;margin-top:8px"><b>FinOps Foundation 2026</b> · クラウドコスト運用(FinOps)の国際標準化を担う非営利団体</div></div>
         <div class="stat-card"><div class="num">$2.52T</div><div class="lbl"><b>2026 世界のAI支出 — 急増</b>支出が大きくなるほど、漏れる金額も大きくなります</div><div class="src" style="text-align:center;line-height:1.5;margin-top:8px"><b>Gartner 2026</b> · 世界最大手のITリサーチ・アドバイザリー企業</div></div>
         <div class="stat-card"><div class="num">49.7%</div><div class="lbl"><b>日本企業の生成AI活用はまだ半分</b>導入の有無より「うまく使えているか」が次の勝負どころです</div><div class="src" style="text-align:center;line-height:1.5;margin-top:8px"><b>総務省 R7白書</b> · 日本政府(総務省)情報通信白書の公式統計</div></div>
         <div class="stat-card"><div class="num">+26%</div><div class="lbl"><b>SW開発の生産性向上の余地</b>うまく使えばこれだけ — 問題はコスト対効果の証明です</div><div class="src" style="text-align:center;line-height:1.5;margin-top:8px"><b>Stanford AI Index 2026</b> · スタンフォード大学HAI研究所の年次AI指標レポート</div></div>
       </div>
+      </div></details>
       <div style="font-size:13px;color:var(--ink);margin-bottom:10px;text-align:center"><b>ROIは導入(PoC)ではなく運用で決まります</b> — コストを先に測る側が先行します。</div>
       <div class="go-strip">⏱ <b>約1分・無料・連絡先ゼロ</b> — 営業電話なしで、下の8問からすぐ確認できます ↓</div>
       <div class="intro-steps">
@@ -1118,6 +1147,22 @@ const BF_MAP = {
   const setStep=on=>document.body.classList.toggle('stepmode',on);
   document.getElementById('introFoldBtn').addEventListener('click',()=>{setStep(false);const s=document.querySelector('section.intro');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});});
   document.querySelector('.btn-go').addEventListener('click',()=>setStep(true));
+  // 💸 金額ブリッジ(Room821代表FB・2026-07-24): 「統計が自社の支出と結びつかない」→ 支出バンドを押すと漏れの目安を金額で
+  // アンカー=公開統計(Flexera 2026 クラウド無駄29%)・当社実測ではない(📐)。診断前のフック専用・適載0。
+  (function(){
+    const box=document.querySelector('.mbridge'); if(!box) return;
+    box.querySelectorAll('.mb-opts button').forEach(b=>b.addEventListener('click',()=>{
+      box.querySelectorAll('.mb-opts button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      const m=+b.dataset.s, lo=Math.round(m*0.20), hi=Math.round(m*0.29);
+      const out=document.getElementById('mbOut');
+      out.className='mb-out on';
+      out.innerHTML='<div class="mb-big">月およそ '+lo.toLocaleString()+'万〜'+hi.toLocaleString()+'万円</div>'
+        +'<div class="mb-sub">公開統計で見ると<b>これだけ漏れている可能性があります</b> — 年間<b>およそ '+(lo*12).toLocaleString()+'万〜'+(hi*12).toLocaleString()+'万円</b>。<br>'
+        +'問題は<b>「自社はどこで漏れているか」</b>です — それは下の8問でご確認ください。</div>'
+        +'<div class="mb-note">※ クラウド・AI支出の無駄の比率20〜29%(公開統計アンカー・Flexera 2026など) × お選びのバンド中央値で計算した<b>参考推定</b>です(📐 AI-Scanの実測ではありません・連絡先非収集)。</div>';
+    }));
+  })();
   document.getElementById('bf_cta').addEventListener('click',()=>{
     setStep(true);
     const q=document.querySelector('#survey h2')||document.getElementById('questions');
