@@ -529,7 +529,7 @@
         <div style="margin-top:8px;font-size:11.5px;color:var(--ink)">✉️ <b>ケアプラン・PoC・モニタリングのご相談もこの窓口ひとつで</b> <span style="font-size:10.5px;color:var(--sub)">(申込の連絡先は対応のみに使用・ベンチ集計に含めません)</span></div></div>
       <div style="margin-top:4px;font-size:10.5px;color:var(--sub)">改善実行〜<b>AWSインフラ・生成AI導入・クラウド支援</b>まで拡張のご相談が可能 · チーム・部署・全社の集計ダッシュボード準備中(ご相談時にお知らせください) · 本診断は本業(クラウド・AIコンサルティング)へつなぐ入口です。</div>
       <div style="text-align:center;margin-top:12px">
-        <a class="ac-btn" id="deepBtn" href="#" target="_blank" rel="noopener" style="background:var(--mint-700)">📮 お問い合わせフォームから相談する (classmethod.jp/inquiry) →</a>
+        <a class="ac-btn" id="deepBtn" href="#" target="_blank" rel="noopener" onclick="copyRefJP()" style="background:var(--mint-700)">📮 この結果で相談する →</a><div style="text-align:center;margin-top:6px;font-size:10.5px;color:var(--sub)">押すと<b>classmethod.jp/inquiry</b>へ移動します(別タブ) · 同時に<b>参照コードをコピー</b>します — フォームに貼り付けてください(結果復元用・個人情報なし)</div><div style="margin-top:8px;text-align:center"><button type="button" id="jpRefBtn" onclick="copyRefJP(this)" style="background:none;border:1px solid var(--line);border-radius:16px;padding:6px 14px;font-size:11px;color:var(--sub);cursor:pointer">📋 参照コードだけコピー</button></div><pre id="jpRef" style="display:none;white-space:pre-wrap;word-break:break-all;background:#f7faf9;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px;font-size:10.5px;color:var(--ink)"></pre>
         <span id="deepAlt" style="display:none;font-size:12px;color:var(--mint-700);font-weight:700">申込窓口は準備中 — 名刺交換・ご案内した担当者に上の「結果レポートを保存」<b>PDF</b>をお渡しいただければ繋がります。</span>
       </div>
     </div>
@@ -675,6 +675,14 @@ const DEEP_URL = "https://classmethod.jp/inquiry/";
 {const dc=document.getElementById('deepCta');dc.style.display='block';const db=document.getElementById('deepBtn');
  if(DEEP_URL){db.href=DEEP_URL;}
  else{db.style.display='none';const da=document.getElementById('deepAlt');if(da)da.style.display='inline-block';}} // 売上入口の常時表示(v4・窓口未開設時は代替案内)
+// 参照コードのクリップボードコピー(warm handoff・JP) — フォームに貼り付ける用
+function copyRefJP(btn){
+  const code = window._jpRef || '';
+  if(!code) return true;
+  const done = ()=>{ if(btn){ const o=btn.textContent; btn.textContent='コピーしました ✓'; setTimeout(()=>{btn.textContent=o;},2000);} };
+  (navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(done).catch(()=>{ const rp=document.getElementById('jpRef'); if(rp) rp.style.display='block'; });
+  return true;
+}
 function uid(){ return 'rd-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); }
 // pilot_id 비가역 불투명화(PII 차단·djb2). 오너는 동일 알고로 코호트 코드 해시해 매핑.
 function hashPilot(s){ if(!s) return ''; let h=5381; for(let i=0;i<s.length;i++){ h=((h<<5)+h+s.charCodeAt(i))>>>0; } return 'h'+h.toString(36); }
@@ -955,7 +963,9 @@ function diagnose(){
   const resCode=['AIS2',refCode,(c.ind||'-'),(c.size||'-'),(AWSC[c.aws]||'-'),
     answers.map(v=>IDX[v]).join(''),pct,sqlVerdict().tier,
     (new URLSearchParams(location.search).get('v')||'-')].join('|');
-  // 結果コードUIは削除(2026-07-09) — コードは内部生成のみ(GAS積載・KR相談メール自動添付用)
+  // 結果コード = warm handoffのペイロード(業種・規模・8軸)。JP=お問い合わせフォームへ手動貼付のため画面に保持(個人情報なし)
+  window._jpRef = resCode;
+  { const rp=document.getElementById('jpRef'); if(rp) rp.textContent = resCode; }
   renderRoute();
   document.getElementById('survey').style.display='none';
   document.getElementById('report').style.display='block';
