@@ -29,7 +29,7 @@
 |---|---|---|---|
 | ① Claude 분리 후보 탐지 | `scripts/codex_trigger_scan.py` | git diff를 고정 규칙(위험 경로×위험 토큰)으로 스캔→후보 출력/JSON | advisory(exit 0) |
 | ② 상태·기한 관리 | `codex_tasks/pending.json` + `scripts/codex_ledger.py` | pending→executed→(corrections_required\|accepted)→closed 상태머신·기한 | — |
-| ③ 미실행 고위험 제출 차단 | `scripts/codex_ledger.py --gate` (+ CI `.github/workflows/verify.yml`) | 고위험(high) 미해결·기한초과·결과없음이면 **exit 1** · PR마다 CI 실행 | ✅(required 지정 시 머지 차단) |
+| ③ 미실행 고위험 제출 차단 | `scripts/codex_ledger.py --gate` · **`build_submission.py` 내장 게이트** · CI `verify.yml` | 고위험 미해결이면 **제출본 생성 exit 1**(음성 테스트 확인) · PR마다 CI 실행 | ✅ 제출 차단 실작동 |
 
 **실행 예**:
 ```bash
@@ -92,9 +92,12 @@ python scripts/codex_ledger.py validate                         # result_path �
 
 ## 8. 남은 한계 (정직)
 
-- CI 워크플로 `.github/workflows/verify.yml` 존재(PR마다 honesty guard·contract·`codex_ledger --gate`
-  실행·경로필터 없음=skipped 회피). **그러나 branch protection의 required status check 「지정」은 저장소
-  설정(오너 1회 작업) 전까지 미적용** → 지정 전에는 여전히 우회 가능(자가 점검 수준).
+- **branch protection required check는 현 플랜에서 불가**(2026-07-24 확인: private+무료 → GitHub이
+  "Upgrade to Pro or make public" 403). 따라서 GitHub 서버측 「머지 차단」은 미적용. 대신 **실질 강제는
+  로컬**: ①`build_submission.py` 내장 게이트(제출본 생성 시 exit 1·조건③ 정위치) ②pre-commit 훅 3종
+  (honesty·contract·confidential). CI `verify.yml`은 PR마다 **실행·표시**(시각 신호)하나 required 지정은
+  플랜 잠금이라 물리 차단 아님 → 오너가 red PR 미머지(규율). 서버측 강제가 필요하면 public 전환 또는
+  Pro 업그레이드(오너 판단·전략문서 노출 트레이드오프).
 - 패턴 SET same-model 편향 잔존(§1).
 - 효과 데이터 0(§7). 감사 추적성은 인정되나 「결론보다 유용」은 미측정.
 - 근거: `_results/codex_routine_v1_results.md`(A/B 20라운드·NIST AI RMF·GitHub 문서 반영).

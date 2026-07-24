@@ -11,8 +11,11 @@
 """
 import argparse
 import io
+import os
 import re
+import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 # 개인 특정 패턴(출력물에 있으면 FAIL). 법인 공용 채널은 허용.
@@ -129,6 +132,15 @@ def main():
         sys.exit(selftest())
     if not args.src:
         ap.error("입력 파일 필요 (또는 --selftest)")
+    # ── Codex 제출 게이트(루틴 v2 조건③): 미해결 고위험 교차검증이 있으면 제출본 생성 차단 ──
+    _here = Path(__file__).resolve().parent
+    _g = subprocess.run(
+        [sys.executable, str(_here / "codex_ledger.py"), "--gate"],
+        env={**os.environ, "CODEX_TODAY": date.today().isoformat()},
+    )
+    if _g.returncode != 0:
+        print("🔴 제출본 생성 차단: Codex 교차검증 미해결(고위험). 해소 후 재실행 — codex_tasks/ROUTINE.md §4.")
+        sys.exit(1)
     src = Path(args.src)
     dst = Path(args.out) if args.out else Path("cac2/submission") / (src.stem + "_제출본.md")
     sys.exit(build(src, dst))
