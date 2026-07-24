@@ -257,6 +257,17 @@
   .pt-money{margin-top:8px;background:#fffdf5;border-left:3px solid var(--gold);border-radius:7px;padding:7px 10px;font-size:11px;line-height:1.55;color:var(--ink)}
   /* warm handoff — 진단 결과가 함께 전달(콜드 상담 대비 차별) */
   .pt-warm{margin-top:7px;background:var(--mint-50);border:1px solid var(--mint-300);border-radius:7px;padding:7px 10px;font-size:11px;line-height:1.55;color:var(--ink)}
+  /* 파트너 트랙 박스 — Schift(G축) 베네핏 카드화(Tiro와 시각 대칭) */
+  .pt-track{margin-top:9px;background:#fffdf5;border:1.5px solid #e0c86a;border-radius:10px;padding:10px 12px}
+  .pt-track-h{font-size:11.5px;font-weight:800;color:#8a6d0e;margin-bottom:7px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .pt-badge{font-size:9px;font-weight:800;background:#8a6d0e;color:#fff;border-radius:10px;padding:2px 9px;letter-spacing:.02em}
+  .pt-cards{display:flex;gap:7px;flex-wrap:wrap}
+  .pt-cards .pc{flex:1;min-width:130px;background:#fff;border:1px solid #eadfae;border-left:3px solid #d4a72c;border-radius:8px;padding:8px 10px;font-size:11px;line-height:1.5}
+  .pt-cards .pc b{display:block;font-size:11.5px;color:#8a6d0e;margin-bottom:2px}
+  .pt-track-note{font-size:10px;color:var(--sub);margin-top:7px;line-height:1.5}
+  /* Tiro 배지·카드 좌측 강조(파트너 제공 시각화 통일) */
+  #bnBanner .bn-badge{font-size:9px;font-weight:800;background:var(--mint-700);color:#fff;border-radius:10px;padding:2px 9px;letter-spacing:.02em;margin-left:6px;vertical-align:middle}
+  .bn-cards .bc{border-left:3px solid var(--mint-500)}
   #kitTeaser{margin-top:10px;border:1px dashed var(--mint-300);background:var(--mint-50);border-radius:10px;padding:9px 13px}
   #kitTeaser .kt-h{font-size:12px;font-weight:800;color:var(--mint-700);margin-bottom:3px}
   #kitTeaser .kt-b{font-size:11.5px;line-height:1.55;color:var(--ink)}
@@ -489,7 +500,7 @@
       <div class="radar-wrap" style="margin:10px 14px 12px">
         <svg class="radar" id="radar" viewBox="0 0 300 300" role="img" aria-label="8原則 診断レーダーチャート"></svg>
         <div class="axis-list" id="axisList"></div>
-        <div id="ptBanner"><div class="pt-h">🔁 G(再価格化)軸 — この軸の<span style="font-weight:800">実行トラック</span></div><div class="pt-why"><div class="pw-r"><span class="pw-n">1</span><span>より安く、より高性能なモデルが出ても<b>乗り換えられていません</b>。</span></div><div class="pw-a">↓ なぜ乗り換えられないのか</div><div class="pw-r"><span class="pw-n">2</span><span>AIに社内文書を探させるために作った<b>「検索用の索引」</b>があります。モデルを変えるとこの索引を<b>一から作り直す</b>必要があり、その費用と期間が負担でそのままになります。</span></div><div class="pw-a">↓ その結果</div><div class="pw-r"><span class="pw-n">3</span><span><b>古いモデル・古い単価に縛られます。</b> これがG(再価格化)軸が低く出た理由です。</span></div></div><div class="pt-ba"><div class="ba-c ba-now"><div class="ba-l">現在</div>モデルを変えるには<b>索引を全て再構築</b><br>→ 費用・期間の負担 → 乗り換え保留</div><div class="ba-x">→</div><div class="ba-c ba-aft"><div class="ba-l">実行トラック適用後</div>索引は<b>自社が保有し続ける</b><br>→ <b>モデルだけ差し替え</b> → 最新の性能・単価へ</div></div><div class="pt-money">💡 <b>これがなぜコストの問題か</b> — 新しいモデルが安くなっても乗り換えられなければ、<b>その差額は毎月出続けます</b>。「一度変えられなかった」ではなく<b>毎月繰り返される損失</b>である点がこの軸の要点です。</div><div class="pt-b" style="margin-top:8px">この部分を解く<b>専門パートナートラック</b>(自社専用の索引構築・社内索引サーバー運用)をご相談時にご案内できます — パートナー提供・ご希望の場合のみ。</div><div class="pt-warm">🔗 ご相談に進まれると<b>診断結果(業種・規模・弱点軸)が一緒に引き継がれます</b> — 一から説明し直す必要なく、<b>スコープが定まった状態で開始</b>します(連絡先はご相談申込時にご本人が入力・この診断では収集しません)。</div><div class="pt-c"><button type="button" class="pt-btn" id="ptCta">関心があります(相談時に案内)</button><span class="pt-note">※ 連絡先の収集なし · この選択はこのページ内にのみ記録されます</span></div></div>
+        <div id="ptBanner"><div class="pt-h">🔁 G(再価格化)軸 — この軸の<span style="font-weight:800">実行トラック</span></div><div class="pt-why"><div class="pw-r"><span class="pw-n">1</span><span>より安く、より高性能なモデルが出ても<b>乗り換えられていません</b>。</span></div><div class="pw-a">↓ なぜ乗り換えられないのか</div><div class="pw-r"><span class="pw-n">2</span><span>AIに社内文書を探させるために作った<b>「検索用の索引」</b>があります。モデルを変えるとこの索引を<b>一から作り直す</b>必要があり、その費用と期間が負担でそのままになります。</span></div><div class="pw-a">↓ その結果</div><div class="pw-r"><span class="pw-n">3</span><span><b>古いモデル・古い単価に縛られます。</b> これがG(再価格化)軸が低く出た理由です。</span></div></div><div class="pt-ba"><div class="ba-c ba-now"><div class="ba-l">現在</div>モデルを変えるには<b>索引を全て再構築</b><br>→ 費用・期間の負担 → 乗り換え保留</div><div class="ba-x">→</div><div class="ba-c ba-aft"><div class="ba-l">実行トラック適用後</div>索引は<b>自社が保有し続ける</b><br>→ <b>モデルだけ差し替え</b> → 最新の性能・単価へ</div></div><div class="pt-money">💡 <b>これがなぜコストの問題か</b> — 新しいモデルが安くなっても乗り換えられなければ、<b>その差額は毎月出続けます</b>。「一度変えられなかった」ではなく<b>毎月繰り返される損失</b>である点がこの軸の要点です。</div><div class="pt-track"><div class="pt-track-h">🤝 この軸を解く実行パートナートラック<span class="pt-badge">パートナー提供</span></div><div class="pt-cards"><div class="pc"><b>🔧 自社専用の索引構築</b>ドメイン・言語に合わせ<b>自社が保有</b></div><div class="pc"><b>🖥️ 社内索引サーバー</b>外部再構築なしで<b>モデルだけ交換</b></div><div class="pc"><b>💰 移行コスト ↓</b>毎月漏れていた<b>差額を回収</b></div></div><div class="pt-track-note">ご希望の場合のみご案内 · パートナー実名は案内段階で · 現在はコスト診断のみ(連絡先非収集)</div></div><div class="pt-warm">🔗 ご相談に進まれると<b>診断結果(業種・規模・弱点軸)が一緒に引き継がれます</b> — 一から説明し直す必要なく、<b>スコープが定まった状態で開始</b>します(連絡先はご相談申込時にご本人が入力・この診断では収集しません)。</div><div class="pt-c"><button type="button" class="pt-btn" id="ptCta">関心があります(相談時に案内)</button><span class="pt-note">※ 連絡先の収集なし · この選択はこのページ内にのみ記録されます</span></div></div>
       </div>
     </details>
     <!-- 印刷(PDF)でのみ表示する社内共有用の合成: 画面の折りたたみ(レーダー)・入口の業種ベンチは印刷対象外のため別途構成 -->
@@ -511,7 +522,7 @@
 
     <div style="font-size:10.5px;color:var(--sub);margin-top:8px">※ 上記スコアは<b>自己回答ベースのデモサンプル</b>(実測・外部検証ではない)。</div>
 
-      <div id="bnBanner"><div class="bn-h">🎁 ご案内していたチーム体験キット — AI議事録ツール</div><div class="bn-b"><b>議事録を人が書かなくてよくなるツール</b>です。チーム単位でお試しいただける体験アカウントをご案内します。</div><div class="bn-cards"><div class="bc"><b>⏱ 議事録を書く時間</b>会議が終わると<b>整理された記録がすでに出来ています</b> — 書く時間そのものがなくなります</div><div class="bc"><b>🌐 日本語・英語の会議</b>通訳なしで<b>そのまま記録</b> — 海外パートナーとの打ち合わせで聞き逃しが減ります</div><div class="bc"><b>👥 チーム共有</b>参加できなかったメンバーも<b>同じ記録</b>を見られます — 「誰が何をするか」が残ります</div></div><div class="bn-c"><button type="button" class="bn-btn" id="bnCta">体験キットの案内を受け取る</button><span class="bn-note">※ このページは<b>ご案内のみ</b>です — お申し込みはクラスメソッドの窓口で受け付けます</span></div></div>
+      <div id="bnBanner"><div class="bn-h">🎁 ご案内していたチーム体験キット — AI議事録ツール<span class="bn-badge">パートナー提供</span></div><div class="bn-b"><b>議事録を人が書かなくてよくなるツール</b>です。チーム単位でお試しいただける体験アカウントをご案内します。</div><div class="bn-cards"><div class="bc"><b>⏱ 議事録を書く時間</b>会議が終わると<b>整理された記録がすでに出来ています</b> — 書く時間そのものがなくなります</div><div class="bc"><b>🌐 日本語・英語の会議</b>通訳なしで<b>そのまま記録</b> — 海外パートナーとの打ち合わせで聞き逃しが減ります</div><div class="bc"><b>👥 チーム共有</b>参加できなかったメンバーも<b>同じ記録</b>を見られます — 「誰が何をするか」が残ります</div></div><div class="bn-c"><button type="button" class="bn-btn" id="bnCta">体験キットの案内を受け取る</button><span class="bn-note">※ このページは<b>ご案内のみ</b>です — お申し込みはクラスメソッドの窓口で受け付けます</span></div></div>
 
     <div class="journey" id="journeyBlock" style="display:none;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px rgba(20,70,64,.05);page-break-inside:avoid"></div>
     <div class="route none" id="routeBadge"></div>
