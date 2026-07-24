@@ -218,6 +218,24 @@
   .stat-cards.s4{grid-template-columns:1fr 1fr;margin-bottom:10px}
   .stat-cards.s4 .lbl b{display:block;margin-bottom:2px}
   .go-strip{background:var(--goldL);border:1.5px solid var(--gold);border-radius:10px;padding:9px 13px;font-size:13px;margin-bottom:14px;text-align:center}
+  /* 금액 브릿지 — 「내 지출과 연결」(Room821 대표 FB·2026-07-24) */
+  .mbridge{margin-top:10px;background:var(--goldL);border:1.5px solid var(--gold);border-radius:10px;padding:10px 12px}
+  .mbridge .mb-h{font-size:12px;font-weight:800;color:#8a6d0e;margin-bottom:7px}
+  .mbridge .mb-opts{display:flex;gap:6px;flex-wrap:wrap}
+  .mbridge .mb-opts button{border:1px solid #e0c86a;background:#fff;border-radius:16px;padding:5px 12px;font-size:11.5px;cursor:pointer;color:var(--ink);transition:.12s}
+  .mbridge .mb-opts button:hover{background:#fffdf5}
+  .mbridge .mb-opts button.on{background:#8a6d0e;color:#fff;border-color:#8a6d0e;font-weight:700}
+  .mbridge .mb-out{display:none;margin-top:9px;background:#fff;border:1px solid #eadfae;border-radius:9px;padding:10px 12px}
+  .mbridge .mb-out.on{display:block}
+  .mbridge .mb-big{font-size:19px;font-weight:800;color:#b91c1c;line-height:1.25}
+  .mbridge .mb-sub{font-size:11.5px;color:var(--ink);margin-top:4px;line-height:1.55}
+  .mbridge .mb-note{font-size:10px;color:var(--sub);margin-top:6px;line-height:1.5}
+  /* 시장 통계 접기 — 텍스트 압박 해소 */
+  .mkt-fold{margin-bottom:12px;border:1px solid var(--line);border-radius:9px;background:#fbfcfd}
+  .mkt-fold>summary{cursor:pointer;padding:8px 12px;font-size:11.5px;font-weight:700;color:var(--sub);list-style:none}
+  .mkt-fold>summary::-webkit-details-marker{display:none}
+  .mkt-fold[open]>summary{border-bottom:1px solid var(--line)}
+  .mkt-fold .mkt-in{padding:10px 12px}
   .todo-step{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dotted var(--line)}
   .todo-step:last-child{border-bottom:none}
   .todo-n{width:30px;height:30px;border-radius:50%;background:var(--mint-700);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px}
@@ -426,6 +444,16 @@
           </details>
           <div class="bf-you">💡 <b>당신 회사는 다를 수 있습니다</b> — 위는 업종의 일반 경향일 뿐, 8원칙 어느 축이든 열려 있습니다. <b>실제로 어디가 걸리는지는 약 1분 진단으로</b> 확인하세요.</div>
           <div class="bf-samp">📐 위 내용은 <b>공개 리서치·업계 관찰 기반의 일반 경향</b>입니다(우리 실측·고정 정답 아님). 진단 데이터가 쌓일수록 <b>실제 기업들의 익명 비교 벤치로 발전</b>합니다.</div>
+          <div class="mbridge">
+            <div class="mb-h">💸 그래서 우리 돈으로 얼마인가 — 월 AI 지출을 골라보세요</div>
+            <div class="mb-opts">
+              <button type="button" data-s="50">월 50만원 미만</button>
+              <button type="button" data-s="125">월 50~200만원</button>
+              <button type="button" data-s="600">월 200~1,000만원</button>
+              <button type="button" data-s="1500">월 1,000만원 이상</button>
+            </div>
+            <div class="mb-out" id="mbOut"></div>
+          </div>
           <div class="bf-actions">
             <button type="button" class="bf-cta" id="bf_cta">우리 회사는 실제로? 약 1분 진단 ↓</button>
             <button type="button" class="bf-ghost" id="bf_taste_btn">🤏 일단 1문항만 (3초)</button>
@@ -436,12 +464,14 @@
         <div class="bf-taste" id="bf_taste" style="display:none"></div>
       </div>
       <div class="intro-hook" style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap"><span>AI는 이미 쓰고 있다. 그런데 — <b>비용이 어디에·얼마나 새는지</b> 보이시나요?</span><span style="font-size:10px;font-weight:400;color:var(--sub);line-height:1.4">※ 카드 출처=공개값 원문 인용 · AI-Scan 실측 아님</span></div>
+      <details class="mkt-fold"><summary>📊 시장 데이터 4건 — 공개 통계로 보는 배경 ▾ <span style="font-weight:400">(안 보셔도 진단에는 지장 없습니다)</span></summary><div class="mkt-in">
       <div class="stat-cards s4">
         <div class="stat-card"><div class="num">98%</div><div class="lbl"><b>거의 모든 기업이 AI 비용 관리를 과제로</b>쓰기는 쉬워졌지만, 관리는 아직 아무도 못 하고 있습니다</div><div class="src" style="text-align:center;line-height:1.5;margin-top:8px"><b>FinOps Foundation 2026</b> · 클라우드 비용운영(FinOps) 국제 표준화 비영리단체</div></div>
         <div class="stat-card"><div class="num">$2.52T</div><div class="lbl"><b>2026 세계 AI 지출 — 급증</b>지출이 커질수록, 새는 금액도 함께 커집니다</div><div class="src" style="text-align:center;line-height:1.5;margin-top:8px"><b>Gartner 2026</b> · 세계 최대 IT 리서치·자문 기관</div></div>
         <div class="stat-card"><div class="num">49.7%</div><div class="lbl"><b>일본 기업 생성AI 활용은 아직 절반</b>도입 여부보다 「제대로 쓰는가」가 다음 승부처입니다</div><div class="src" style="text-align:center;line-height:1.5;margin-top:8px"><b>총무성 R7 백서</b> · 일본 정부(총무성) 정보통신백서 공식 통계</div></div>
         <div class="stat-card"><div class="num">+26%</div><div class="lbl"><b>SW개발 생산성 향상 여지</b>잘 쓰면 이만큼 — 문제는 비용 대비 효과의 증명입니다</div><div class="src" style="text-align:center;line-height:1.5;margin-top:8px"><b>Stanford AI Index 2026</b> · 스탠퍼드대 HAI 연구소 연례 AI 지표 보고서</div></div>
       </div>
+      </div></details>
       <div style="font-size:13px;color:var(--ink);margin-bottom:10px;text-align:center"><b>ROI는 도입(PoC)이 아니라 운영에서 갈립니다</b> — 비용을 먼저 측정하는 쪽이 앞서갑니다.</div>
       <div class="go-strip">⏱ <b>약 1분·무료·연락처 0</b> — 영업 전화 없이, 아래 8문항으로 바로 확인하세요 ↓</div>
       <div class="intro-steps">
@@ -1439,6 +1469,22 @@ const BF_MAP = {
   const setStep=on=>document.body.classList.toggle('stepmode',on);
   document.getElementById('introFoldBtn').addEventListener('click',()=>{setStep(false);const s=document.querySelector('section.intro');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});});
   document.querySelector('.btn-go').addEventListener('click',()=>setStep(true));
+  // 💸 금액 브릿지(Room821 대표 FB·2026-07-24): 「통계가 내 지출과 연결 안 된다」 → 지출 밴드 클릭 시 낭비 추정을 금액으로
+  // 앵커=공개 통계(Flexera 2026 클라우드 낭비 29%)·우리 실측 아님(📐). 진단 전 후킹 전용·적재 0.
+  (function(){
+    const box=document.querySelector('.mbridge'); if(!box) return;
+    box.querySelectorAll('.mb-opts button').forEach(b=>b.addEventListener('click',()=>{
+      box.querySelectorAll('.mb-opts button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      const m=+b.dataset.s, lo=Math.round(m*0.20), hi=Math.round(m*0.29);
+      const out=document.getElementById('mbOut');
+      out.className='mb-out on';
+      out.innerHTML='<div class="mb-big">월 약 '+lo.toLocaleString()+'만~'+hi.toLocaleString()+'만원</div>'
+        +'<div class="mb-sub">공개 통계 기준으로 보면 <b>이만큼이 새고 있을 수 있습니다</b> — 연간 <b>약 '+(lo*12).toLocaleString()+'만~'+(hi*12).toLocaleString()+'만원</b>.<br>'
+        +'문제는 <b>「우리는 어디서 새는가」</b>입니다 — 그건 아래 8문항으로 확인하세요.</div>'
+        +'<div class="mb-note">※ 클라우드·AI 지출의 낭비 비율 20~29%(공개 통계 앵커·Flexera 2026 등) × 선택하신 밴드 중앙값으로 계산한 <b>참고 추정</b>입니다(📐 AI-Scan 실측 아님·연락처 미수집).</div>';
+    }));
+  })();
   document.getElementById('bf_cta').addEventListener('click',()=>{
     setStep(true);
     const q=document.querySelector('#survey h2')||document.getElementById('questions');
