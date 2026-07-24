@@ -1,0 +1,16 @@
+{
+  "_doc": "codex_trigger_scan 위험 규칙 외부화 — same-model 편향 완화(패턴을 Claude 하드코딩이 아니라 팀이 정의) + 재사용. 이 파일이 없으면 스크립트 내장 기본값 사용(하위호환).",
+  "_maintainer": "패턴 SET은 오너/Codex가 주기 검토(ROUTINE §1). 프로젝트 도메인이 바뀌면 여기만 고친다.",
+  "risk_paths": [
+    "demo/", "deploy_pages/", "strategy/", "cac2/", "product/",
+    "scripts/roi_", "CLAUDE.md", "PROJECT_CONTEXT.md"
+  ],
+  "risk_tokens": [
+    "\\d[\\d,\\.]*\\s*(%|원|엔|万|万円|배|건|명|점)", "\\$\\d", "¥\\d",
+    "실측", "달성", "검증", "효과", "해소", "보증", "계약", "합의", "수익", "정확도",
+    "전환", "CVR", "churn", "ROI", "절감", "손익분기", "벤치", "토큰비",
+    "icpFit", "starter", "core", "fit:'", "score", "gate", "route", "SPEND_MID",
+    "실제 제품", "함께 판다", "확실한", "동시에 고객", "실행 엔진", "파트너"
+  ],
+  "high_risk_classes": ["demo_logic", "submission_argument", "canonical", "bm_spec"]
+}

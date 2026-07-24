@@ -21,13 +21,13 @@
 | **오너** | 제외 승인·도메인 판정·최종 수용 | 유일한 기억장치/스케줄러 되기(ledger가 대체) |
 
 ⚠️ **same-model 잔존**: 후보 탐지 패턴 SET은 Claude가 저술 → 위험을 「제거」가 아니라 「적용을
-결정론화」한 것(패턴 자체의 편향은 남음). 오너/Codex가 패턴 갱신을 주기 검토해 완화.
+결정론화」한 것(패턴 자체의 편향은 남음). 오너/Codex가 패턴 갱신을 주기 검토해 완화. 패턴은 `codex_tasks/trigger_config.json`에 외부화(팀이 도메인별로 정의·Claude 하드코딩 회피). 타 저장소 도입용 재사용 템플릿=`templates/codex-crossverify-gate/`.
 
 ## 2. 결정론 3종 (최소 생존 조건 구현)
 
 | 조건(Codex) | 스크립트 | 동작 | 차단? |
 |---|---|---|---|
-| ① Claude 분리 후보 탐지 | `scripts/codex_trigger_scan.py` | git diff를 고정 규칙(위험 경로×위험 토큰)으로 스캔→후보 출력/JSON | advisory(exit 0) |
+| ① Claude 분리 후보 탐지 | `scripts/codex_trigger_scan.py` (규칙=`codex_tasks/trigger_config.json` 외부화·없으면 내장 기본값) | git diff를 고정 규칙(위험 경로×위험 토큰)으로 스캔→후보 출력/JSON | advisory(exit 0) |
 | ② 상태·기한 관리 | `codex_tasks/pending.json` + `scripts/codex_ledger.py` | pending→executed→(corrections_required\|accepted)→closed 상태머신·기한 | — |
 | ③ 미실행 고위험 제출 차단 | `scripts/codex_ledger.py --gate` · **`build_submission.py` 내장 게이트** · CI `verify.yml` | 고위험 미해결이면 **제출본 생성 exit 1**(음성 테스트 확인) · PR마다 CI 실행 | ✅ 제출 차단 실작동 |
 
