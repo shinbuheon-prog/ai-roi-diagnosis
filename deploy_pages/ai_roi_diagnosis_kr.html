@@ -829,10 +829,11 @@ function icpFit(){
   // Negative ICP — 제외 사유가 있으면 트랙 안내를 하지 않는다(파트너 리드 품질 보증)
   if(c.ind==='PUBLIC')      return {fit:'out', why:'공공 부문 — 예산·입찰 구동으로 본 트랙의 대상이 아닙니다'};
   if(c.size>=5)             return {fit:'out', why:'대규모 조직 — 전담 조직 보유 가능성이 높아 본 트랙의 대상이 아닙니다'};
-  // AI 도입 前(스타터): AWS 도입 예정 없음 + AI 지출도 미미 = 아직 쓸 게 없는 단계.
-  // ⚠️ AWS≠AI: 지출이 있으면(클라우드 무관 AI 사용) 도입 前으로 보지 않고 일반 판정으로.
-  if(c.aws==='none_plan' && (c.spend===''||c.spend==='na'||c.spend==='s1'))
-                            return {fit:'starter', why:'AI 도입 前 단계 — 비용 최적화보다 먼저 「도입 상담·체험」이 맞습니다'};
+  // 도입 초기 추정(스타터): AWS 예정 없음 + 지출 미기재/최소(s1). ⚠️ Codex REFUTE 정정(2026-07-24):
+  //  ①'na'(파악 안 됨)는 제외 — 「미미」가 아니라 「미추적」이라 오히려 비용 진단 코어 대상(일반 판정으로).
+  //  ②AWS≠AI: 지출이 s2+면 일반 판정(단 공공·규모5+는 지출 무관 out). ③'미도입 단정' 아님 = 휴리스틱 추정(📐).
+  if(c.aws==='none_plan' && (c.spend===''||c.spend==='s1'))
+                            return {fit:'starter', why:'AI 도입 초기로 추정(AWS 예정 없음·지출 최소) — 비용 최적화보다 「도입 상담·체험」이 먼저(휴리스틱·📐)'};
   // 코어 조건(ICP v1): 규모 20~499명대 + 지출 규모가 관리 가치가 있는 구간
   const sizeCore  = (c.size===2||c.size===3);
   const spendCore = (c.spend==='s2'||c.spend==='s3'||c.spend==='s4');
