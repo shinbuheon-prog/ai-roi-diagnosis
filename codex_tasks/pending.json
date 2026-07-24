@@ -91,6 +91,19 @@
       "result_path": "_results/codex_h2h3_honesty_results.md",
       "owner_decision": "corrections_required→accepted(H2 단계 분리·H3 창출 P&L 게이트 0/3 보정)",
       "closed_at": "2026-07-25"
+    },
+    {
+      "id": "2026-07-25_s2_compare",
+      "trigger_reason": "응모서 §7 인접 경쟁 카테고리 대비표 신설(카테고리 레벨·실명 0)",
+      "task_path": "codex_tasks/2026-07-25_S2_인접경쟁대비표_REFUTE.md",
+      "risk_class": "submission_argument",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-07-25",
+      "due_at": "2026-07-28",
+      "result_path": null,
+      "owner_decision": null,
+      "closed_at": null
     }
   ]
 }
