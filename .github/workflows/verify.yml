@@ -1,0 +1,49 @@
+name: Verify (PR gate)
+
+# Codex 루틴 REFUTE(2026-07-24) 조건③ 「로컬 게이트→CI 승격」:
+# 모든 PR에서 정직성·구조계약·Codex 교차검증 게이트를 강제한다. 경로 필터 없음 →
+# 항상 실행(skipped=성공 취급 회피). ⚠️ 이 job을 branch protection의 required status
+# check로 지정해야 「통과 전 머지 불가」가 된다(그 지정은 오너의 저장소 설정 1회 작업).
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # trigger_scan 의 diff range 용
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # ── 차단 게이트: 하나라도 실패하면 PR 머지 불가(required 지정 시) ──
+      - name: 정직성 가드 (stale·과장·통화 드리프트)
+        run: python scripts/roi_honesty_guard.py
+
+      - name: 구조 계약 체크 (C1~C5)
+        run: python scripts/roi_contract_check.py
+
+      - name: Codex 상태-결과 정합 (executed=result_path+고정4종)
+        run: python scripts/codex_ledger.py validate
+
+      - name: Codex 제출 게이트 (고위험 미해결 0)
+        run: |
+          CODEX_TODAY=$(date +%F) python scripts/codex_ledger.py --gate
+
+      # ── advisory(비차단): 이 PR diff의 교차검증 후보를 로그로 남김 ──
+      - name: Codex 트리거 후보 탐지 (advisory)
+        continue-on-error: true
+        run: |
+          python scripts/codex_trigger_scan.py --range origin/${{ github.base_ref }}...HEAD
