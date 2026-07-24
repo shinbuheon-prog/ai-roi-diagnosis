@@ -21,19 +21,28 @@ try:
 except Exception:
     pass
 
-# 위험 경로(glob 접두) — 이 경로의 변경은 후보 심사 대상
-RISK_PATHS = ('demo/', 'deploy_pages/', 'strategy/', 'cac2/', 'product/',
-              'scripts/roi_', 'CLAUDE.md', 'PROJECT_CONTEXT.md')
-# 표시층 순수 변경(제외 후보) — 그러나 위험 토큰이 함께면 제외 취소
-DISPLAY_ONLY_HINT = ('zoom:', 'font-size', 'padding', 'margin', 'color:', 'letter-spacing')
-# 위험 토큰 — 계약·성과·수치·로직 자격을 격상/변경할 수 있는 의미 토큰(카피 포함)
-RISK_TOKENS = [
-    r'\d[\d,\.]*\s*(%|원|엔|万|万円|배|건|명|점|токен)', r'\$\d', r'¥\d',
+# ── 위험 규칙: 외부 config(codex_tasks/trigger_config.json) 우선, 없으면 내장 기본값 ──
+# same-model 편향 완화 = 패턴 SET을 Claude 하드코딩이 아니라 팀이 정의(ROUTINE §1).
+_DEFAULT_PATHS = ('demo/', 'deploy_pages/', 'strategy/', 'cac2/', 'product/',
+                  'scripts/roi_', 'CLAUDE.md', 'PROJECT_CONTEXT.md')
+_DEFAULT_TOKENS = [
+    r'\d[\d,\.]*\s*(%|원|엔|万|万円|배|건|명|점)', r'\$\d', r'¥\d',
     '실측', '달성', '검증', '효과', '해소', '보증', '계약', '합의', '수익', '정확도',
     '전환', 'CVR', 'churn', 'ROI', '절감', '손익분기', '벤치', '토큰비',
     'icpFit', 'starter', 'core', "fit:'", 'score', 'gate', 'route', 'SPEND_MID',
     '실제 제품', '함께 판다', '확실한', '동시에 고객', '실행 엔진', '파트너',
 ]
+_DEFAULT_HIGH = ('demo_logic', 'submission_argument', 'canonical', 'bm_spec')
+
+_cfg_path = os.path.join(os.path.dirname(__file__), '..', 'codex_tasks', 'trigger_config.json')
+try:
+    _cfg = json.load(open(_cfg_path, encoding='utf-8'))
+    RISK_PATHS = tuple(_cfg.get('risk_paths') or _DEFAULT_PATHS)
+    RISK_TOKENS = _cfg.get('risk_tokens') or _DEFAULT_TOKENS
+    HIGH_CLASSES = tuple(_cfg.get('high_risk_classes') or _DEFAULT_HIGH)
+except Exception:
+    RISK_PATHS, RISK_TOKENS, HIGH_CLASSES = _DEFAULT_PATHS, _DEFAULT_TOKENS, _DEFAULT_HIGH
+
 RISK_RE = re.compile('|'.join(RISK_TOKENS))
 
 # 고위험 클래스(결과 없으면 제출 차단 대상 — codex_ledger 게이트가 참조)
