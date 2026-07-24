@@ -78,6 +78,19 @@
       "result_path": "_results/codex_palantir_anon_results.md",
       "owner_decision": "corrections_required→accepted(프리미엄 일반화 제거·게이트 잔재 익명 프레임화)",
       "closed_at": "2026-07-25"
+    },
+    {
+      "id": "2026-07-25_h2h3_honesty",
+      "trigger_reason": "응모서 3파일 H2(파일럿 확보→논의)·H3(창출본체 단정→설계·검증전) 라벨 보정",
+      "task_path": "codex_tasks/2026-07-25_H2H3_정직성보정_REFUTE.md",
+      "risk_class": "submission_argument",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-07-25",
+      "due_at": "2026-07-28",
+      "result_path": null,
+      "owner_decision": null,
+      "closed_at": null
     }
   ]
 }
