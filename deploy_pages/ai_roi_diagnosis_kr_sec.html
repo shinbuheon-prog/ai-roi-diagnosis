@@ -585,18 +585,19 @@
         <div style="margin-top:8px;font-size:11.5px;color:var(--ink)">✉️ <b>케어플랜·PoC·모니터링 상담도 이 창구 하나로</b> <span style="font-size:10.5px;color:var(--sub)">(신청 연락처는 대응에만 사용·벤치 미포함)</span></div></div>
       <div style="margin-top:4px;font-size:10.5px;color:var(--sub)">개선 실행 ~ <b>AWS 인프라·생성AI 도입·클라우드 지원</b>까지 확장 상담 가능 · 팀·부서·전사 집계 대시보드 준비 중(상담 시 문의) · 본 진단은 본업(클라우드·AI 컨설팅) 연결의 입구입니다.</div>
       <div style="margin-top:12px;border-top:1px dashed var(--line);padding-top:11px">
-        <div style="font-size:11.5px;color:var(--ink);text-align:center;margin-bottom:4px">✉️ <b>메일 앱 없이 신청</b> — 진단 결과를 복사해 메일 <b>본문</b>에 붙여넣고, 아래 주소로 보내주세요</div>
-        <div style="font-size:12px;text-align:center;margin-bottom:9px">받는 사람 <b style="color:var(--mint-700)">info@classmethod.kr</b></div>
+        <div style="font-size:11.5px;color:var(--ink);text-align:center;margin-bottom:9px">📮 아래 버튼을 누르면 <b>진단 결과가 담긴 메일</b>이 열립니다 — <b>회사명·상담 요청 사항</b>만 채워 보내주세요</div>
         <div style="text-align:center">
-          <button type="button" onclick="copyMail(this)" class="ac-btn" style="background:var(--mint-700);font-size:12.5px;padding:9px 18px">📋 진단 결과 내보내기 (상담 요청)</button>
+          <a id="deepBtn" href="#" target="_blank" rel="noopener" class="ac-btn" style="background:var(--mint-700);font-size:13px;padding:11px 22px;display:inline-block">✉️ 이 결과로 상담 요청하기 →</a>
+          <span id="deepAlt" style="display:none;font-size:12px;color:var(--mint-700);font-weight:700">신청 창구 준비 중 — 명함 교환·안내받은 담당자에게 위 「결과 리포트 저장」 <b>PDF</b>를 전달하시면 이어집니다.</span>
         </div>
-        <details style="margin-top:9px;font-size:11.5px;color:var(--sub)">
-          <summary style="cursor:pointer;color:var(--mint-700);font-weight:600">▸ 복사될 내용 미리보기</summary>
+        <div style="text-align:center;margin-top:6px;font-size:10.5px;color:var(--sub)">누르면 <b>info@classmethod.kr</b>로 전달됩니다 · 참조 코드는 <b>결과 자동 복원용·개인정보 없음</b></div>
+        <div style="text-align:center;margin-top:9px">
+          <button type="button" onclick="copyMail(this)" style="background:none;border:1px solid var(--line);border-radius:16px;padding:6px 14px;font-size:11px;color:var(--sub);cursor:pointer">📋 메일 앱이 없으신가요? → 결과 복사(웹메일에 붙여넣기)</button>
+        </div>
+        <details style="margin-top:8px;font-size:11px;color:var(--sub)">
+          <summary style="cursor:pointer;color:var(--mint-700);font-weight:600">▸ 전달될 내용 미리보기</summary>
           <pre id="deepPreview" style="white-space:pre-wrap;word-break:break-all;background:#f7faf9;border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin-top:6px;font-size:11px;line-height:1.6;color:var(--ink);font-family:inherit"></pre>
         </details>
-        <div style="margin-top:7px;font-size:11px;color:var(--sub);text-align:center">붙여넣은 뒤 <b>회사명·상담 요청 사항</b>만 채워 보내주세요 · 참조 코드는 <b>결과 자동 복원용·개인정보 없음</b>(삭제 마세요)</div>
-        <div style="text-align:center;margin-top:8px"><a id="deepBtn" href="#" target="_blank" rel="noopener" style="font-size:11px;color:var(--sub);text-decoration:underline">메일 앱이 열려도 괜찮으면 앱으로 바로 열기</a>
-        <span id="deepAlt" style="display:none;font-size:11px;color:var(--mint-700)">신청 창구 준비 중 — 명함 교환·안내받은 담당자에게 위 「결과 리포트 저장」 <b>PDF</b>를 전달하시면 이어집니다.</span></div>
       </div>
     </div>
 
