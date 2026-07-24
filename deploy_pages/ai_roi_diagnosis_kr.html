@@ -625,14 +625,14 @@
       <div class="ac-h">🔬 실제 청구서 기준 심층 분석 — 경로 B(PoC → 집중케어) 진입 상담</div>
       <div class="acx">💬 <b>「그런 것도 AI로 된다고요?」</b> — 상담에서는 비용 진단에 그치지 않고, 귀사가 생각하지 못했던 <b>AI 적용처까지 역으로 제안</b>합니다(생각 못 한 업무일수록 효과가 큽니다).</div>
       <div class="ac-d"><b>자가진단(자기응답)은 방향만 잡아줍니다</b> — 실제 절감액·누수 지점은 <b>청구서·사용 로그</b>가 있어야 나옵니다. 심층 분석은 그 <b>실측 단계</b>입니다. 목표는 일괄 삭감이 아니라 — <b>성과가 쌓이는 업무는 지키고, 새는 곳만 줄이는 것</b>입니다.
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px">
+        <details style="margin-top:9px"><summary style="cursor:pointer;font-size:11.5px;color:var(--mint-700);font-weight:700">▸ 어떻게 진행되나 · 신청 전 안내 보기</summary><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
           <div style="flex:1.3;min-width:230px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px"><div style="font-size:10.5px;font-weight:800;color:var(--mint-700);margin-bottom:6px">어떻게 진행되나</div>
             <div style="display:flex;gap:7px;align-items:flex-start;margin-bottom:5px"><span style="flex:none;width:18px;height:18px;border-radius:50%;background:var(--mint-600);color:#fff;font-size:10.5px;font-weight:800;text-align:center;line-height:18px">1</span><div style="font-size:11.5px;line-height:1.5;color:var(--ink)"><b>상담 신청</b> — 진단 요약(점수·참조코드)이 <b>메일 본문에 미리 담깁니다</b></div></div>
             <div style="display:flex;gap:7px;align-items:flex-start;margin-bottom:5px"><span style="flex:none;width:18px;height:18px;border-radius:50%;background:var(--mint-600);color:#fff;font-size:10.5px;font-weight:800;text-align:center;line-height:18px">2</span><div style="font-size:11.5px;line-height:1.5;color:var(--ink)"><b>실제 AI 요금·사용 내역 공유</b>(동의 하) — <span style="color:var(--mint-700)">여기부터 실측</span></div></div>
             <div style="display:flex;gap:7px;align-items:flex-start"><span style="flex:none;width:18px;height:18px;border-radius:50%;background:#b88d00;color:#fff;font-size:10.5px;font-weight:800;text-align:center;line-height:18px">3</span><div style="font-size:11.5px;line-height:1.5;color:var(--ink)"><b>분석 리포트 3종</b> — 에이전트 비용 시뮬 · 인프라 누수 감사 · 도입 통제 로드맵</div></div>
           </div>
           <div style="flex:1;min-width:200px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px"><div style="font-size:10.5px;font-weight:800;color:var(--mint-700);margin-bottom:6px">신청 전 안내</div><div style="font-size:11.5px;line-height:1.7;color:var(--ink)">· 신청=결제 아님 <span style="color:var(--sub)">(진단은 계속 무료)</span><br>· 성과 보장이 아닌 <b>가시성·통제·우선순위화</b><br>· <b>회사명·상담 요청 사항을 채워서 보내주세요</b></div></div>
-        </div>
+        </div></details>
         <div style="margin-top:8px;font-size:11.5px;color:var(--ink)">✉️ <b>케어플랜·PoC·모니터링 상담도 이 창구 하나로</b> <span style="font-size:10.5px;color:var(--sub)">(신청 연락처는 대응에만 사용·벤치 미포함)</span></div></div>
       <div style="margin-top:4px;font-size:10.5px;color:var(--sub)">개선 실행 ~ <b>AWS 인프라·생성AI 도입·클라우드 지원</b>까지 확장 상담 가능 · 팀·부서·전사 집계 대시보드 준비 중(상담 시 문의) · 본 진단은 본업(클라우드·AI 컨설팅) 연결의 입구입니다.</div>
       <div style="margin-top:12px;border-top:1px dashed var(--line);padding-top:11px">
@@ -796,11 +796,11 @@ function renderJourney(answers){
     +'<div style="margin-top:10px;border:1.5px solid var(--mint-300);background:#fff;border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.6">🆓 <b>경로 A — 셀프 개선(무료)</b>: ④ 지금 할 일 Top3 직접 실행 → <b>90일 후 무료 재진단</b>으로 확인. <b>이 경로만으로 충분한 기업도 많습니다.</b></div>'
     // 경로 B — 전문 지원 단일 본체(PoC→집중케어·설계). 정기검진=케어 도입 특전(단독 판매 아님·갭 해소 2026-07-16)
     +'<div style="margin-top:8px;border:1.5px solid #e0c86a;background:#fffdf5;border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.6">🔥 <b>경로 B — 전문 지원: PoC → 집중케어(설계)</b> <span style="font-size:10.5px;color:var(--sub)">'+(care?'빨간 축 '+reds.length+'개('+reds.join('·')+') — 귀사 결과 기준 적합':'기초 양호 — 필요 시 선택(권유 아님)')+'</span>'
-      +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">'
+      +'<details style="margin-top:8px"><summary style="cursor:pointer;font-size:11.5px;color:#8a6d0e;font-weight:700">▸ 진행 방식·참고 가격(📐 가설) 보기</summary><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">'
         +'<div style="flex:1.2;min-width:200px;background:#fff;border:1px solid #eadfae;border-radius:9px;padding:9px 11px"><div style="font-size:10.5px;font-weight:800;color:#8a6d0e;margin-bottom:4px">진행 방식</div><div style="font-size:11.5px;line-height:1.7">· 플랜 전 <b>맞춤 상담</b>(범위·목표 합의)<br>· 주차별 처방 <b>전문가 대행</b><br>· 종료 시 <b>재진단 전후 비교</b> 검증</div></div>'
         +'<div style="flex:1;min-width:168px;background:#fff;border:1px solid #eadfae;border-radius:9px;padding:9px 11px"><div style="font-size:10.5px;font-weight:800;color:#8a6d0e;margin-bottom:4px">베이직 (📐 가설)</div><div style="font-size:11.5px;line-height:1.7">PoC <b>150만원</b>(약 16만엔)<br>이어서 희망 시 <b>＋케어 60일 450만원</b><br><span style="color:var(--sub);font-size:11px">= 총 600만원(약 63만엔)</span></div></div>'
         +'<div style="flex:1;min-width:168px;background:#fff;border:1px solid #eadfae;border-radius:9px;padding:9px 11px"><div style="font-size:10.5px;font-weight:800;color:#8a6d0e;margin-bottom:4px">스탠다드 (📐 가설)</div><div style="font-size:11.5px;line-height:1.7">PoC <b>250만원</b>(약 26만엔)<br>이어서 희망 시 <b>＋케어 90일 650만원</b><br><span style="color:var(--sub);font-size:11px">= 총 900만원(약 94만엔)</span></div></div>'
-      +'</div>'
+      +'</div></details>'
       +'<div style="margin-top:6px;font-size:10.5px;color:var(--sub)"><b>PoC만으로 종료 가능</b> — 케어는 PoC에서 효과 검증 후 <b>희망 고객에 한해</b> 진행 · 가격=📐 가설(<b>게시=판매 아님</b>·가설 검증용·비관계사 유상 PoC로만 확정)</div>'
       +'<div style="margin-top:4px;font-size:11px;color:var(--mint-700)">🎁 <b>플랜 도입 특전(설계)</b>: STEP 4 정기검진 = 케어 도입 고객에게 <b>GAS 모니터링 무료 구축</b>(고객 소유·세팅 지원) — 이후 <b>셀프 운영 월 0원</b>(단독 판매 아님)</div></div>';
 }
@@ -1169,7 +1169,7 @@ function diagnose(){
     const q=new URLSearchParams(location.search);
     const b=document.getElementById('ptBanner'); if(!b) return;
     b.style.display='none';                    // 재진단 대비: 매번 숨김에서 시작(조건 미충족 시 남지 않도록)
-    if(!q.has('partner')) return;              // 게이트: 파라미터 없으면 공개 본판에 일절 노출 안 함
+    // 공개판 상시 적용(2026-07-24 오너 지시) — 실명은 여전히 PARTNER 설정 뒤(동의 후)·표기는 익명
     if(!(answers[6]<=2)) return;               // 조건1(동적 신호): G축(재가격화)이 빨간 축
     if(icpFit().fit==='out') return;           // 조건2(정적 프로필): Negative ICP면 안내하지 않음 — 무차별 리퍼럴 차단
     b.style.display='block';
@@ -1185,7 +1185,7 @@ function diagnose(){
   (function(){
     const b=document.getElementById('bnBanner'); if(!b) return;
     b.style.display='none';                                             // 재진단 대비: 매번 숨김에서 시작
-    if(!new URLSearchParams(location.search).has('partner')) return;   // 게이트: 공개 본판 미노출
+    // 공개판 상시 적용(2026-07-24 오너 지시·익명 표기 유지)
     if(icpFit().fit==='out') return;                                    // Negative ICP면 안내하지 않음(리퍼럴 품질 보증)
     b.style.display='block';                                            // 조건: 진단 완주(축 조건 없음)
     const bw=document.getElementById('bnWhy'); if(bw) bw.innerHTML=matchWhyHtml('');
@@ -1541,7 +1541,7 @@ const BF_MAP = {
 relocateSecBlock();
   // 체험 키트 예고(진단 전) — 완주 동기를 사전에 제시(오너 FB: 순서 변경)
   (function(){
-    if(!new URLSearchParams(location.search).has('partner')) return;
+    // 공개판 상시 적용(2026-07-24 오너 지시)
     const k=document.getElementById('kitTeaser'); if(k) k.style.display='block';
   })();
 // ── 심층 옵트인(§11 실험 4안 가동·2026-07-21·마케팅 FB 신뢰성 대응) ──
