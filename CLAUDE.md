@@ -25,7 +25,7 @@
 ## 3. 워크플로
 - **github-over-notion**: commit→push 우선, Notion 자동저장 생략(명시 요청 시 즉시).
 - **데모 수정 후**: 오버플로 0·콘솔 0 검증(preview_eval DOM 측정 / 스크린샷 타임아웃 시 eval). KR 통화 ¥ 잔재 0·noindex 점검.
-- **원페이저·브리핑 수정 후(HTML=마스터)**: `cac2/appendix_onepager_*.html`(1페이지) · `cac2/bm_brief_2p_{kr,jp}.html`(2페이지·zoom KR .82/JP .78 — 폰트 확대·쉬운 말·강점 띠판 2026-07-24) 변경 시 **PDF 재생성·동시 커밋 필수**(Chrome headless `--print-background`). **1페이지 유지 확인**(zoom 계수 KR .88/JP .92 — 2026-07-24 재측정〔벤치-first·금액 추정 스텝 증설 반영〕·본문 증설 시 재측정). 근거: 2026-07-20 사고 — PDF가 gitignore 밖이라 5일간 stale(「30초」·구 BM 잔존)이 아무 게이트에도 안 걸림. 예외 규칙으로 추적 전환됨.
+- **원페이저·브리핑 수정 후(HTML=마스터)**: `cac2/appendix_onepager_*.html`(1페이지) · `cac2/bm_brief_2p_{kr,jp}.html`(2페이지·zoom KR .79/JP .76 — 파트너 BM Codex REFUTE 정직 라벨 증설 후 재측정 2026-07-24〔구 .82/.78〕) 변경 시 **PDF 재생성·동시 커밋 필수**(Chrome headless `--print-background`). **1페이지 유지 확인**(zoom 계수 KR .88/JP .92 — 2026-07-24 재측정〔벤치-first·금액 추정 스텝 증설 반영〕·본문 증설 시 재측정). 근거: 2026-07-20 사고 — PDF가 gitignore 밖이라 5일간 stale(「30초」·구 BM 잔존)이 아무 게이트에도 안 걸림. 예외 규칙으로 추적 전환됨.
 - **문서 수정 후(커밋 전 게이트)**: `python scripts/roi_honesty_guard.py` 통과(exit 0). 실측 상태변화 시 stale·과장·통화 드리프트 자동 검출(자가 정직성 레이어 도그푸딩·수동 grep이 3번 놓친 층). CANONICAL FACTS 갱신 시 가드 패턴도 함께 갱신.
 - **교차벤더 검증(루틴화·2026-07-24)**: 수치·데모 로직·BM 스펙·응모서 논거 변경 머지 시 Codex REFUTE-first 태스크 **자동 생성**(트리거 기반·표시층 제외) → 오너가 OpenAI CLI 실행 → **판정+토론 과정+변경점** 보존. 정본=[`codex_tasks/ROUTINE.md`](codex_tasks/ROUTINE.md). Claude는 태스크 생성까지·실행은 오너(SPOF 방지).
 - **정직성 3계층**: 자가(톤)→Codex(사실값)→오너(도메인). 보존경계(샘플 라벨·heritage 이력) 무지성 치환 금지.
