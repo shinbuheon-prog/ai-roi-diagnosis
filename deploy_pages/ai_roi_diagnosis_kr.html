@@ -236,6 +236,12 @@
   .mkt-fold>summary::-webkit-details-marker{display:none}
   .mkt-fold[open]>summary{border-bottom:1px solid var(--line)}
   .mkt-fold .mkt-in{padding:10px 12px}
+  /* 섹션 밴드 — 「어디를 보고 있는가」를 항상 명시(Room821 대표 FB: 섹션 뚜렷하게) */
+  .sec-band{display:flex;align-items:center;gap:9px;margin:18px 0 10px;padding:9px 13px;border-radius:10px;background:linear-gradient(90deg,var(--mint-700),var(--mint-500));color:#fff;font-size:13px;font-weight:800;letter-spacing:.01em}
+  .sec-band .sb-n{flex:0 0 auto;background:rgba(255,255,255,.22);border-radius:7px;padding:2px 9px;font-size:11px}
+  .sec-band .sb-s{font-weight:400;font-size:11px;opacity:.9}
+  /* 역제안 후킹(상담 가치) */
+  .acx{margin-top:6px;background:var(--mint-50);border-left:3px solid var(--mint-500);border-radius:7px;padding:7px 10px;font-size:12px;line-height:1.55;color:var(--ink)}
   .todo-step{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dotted var(--line)}
   .todo-step:last-child{border-bottom:none}
   .todo-n{width:30px;height:30px;border-radius:50%;background:var(--mint-700);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px}
@@ -424,6 +430,7 @@
 
   <section id="survey">
     <section class="intro">
+      <div class="sec-band"><span class="sb-n">STEP 1</span>업종 벤치마크 <span class="sb-s">— 남들은 어디서 새는가·우리 돈으론 얼마인가</span></div>
       <div class="bfirst">
         <div class="bf-h">🔍 먼저, 우리 업종은 어디쯤?</div>
         <div class="bf-sub">내 정보를 넣기 전에 — 업종을 고르면 <b>그 업종의 AI 비용·활용 인사이트</b>를 먼저 봅니다.</div>
@@ -495,6 +502,7 @@
 
     <div id="introFold"><span>📖 설명·업계 데이터는 접어두었습니다 — 아래 8문항에 응답해 주세요(약 1분)</span><button type="button" id="introFoldBtn">설명 다시 보기</button></div>
 
+    <div class="sec-band"><span class="sb-n">STEP 2</span>약 1분 진단 <span class="sb-s">— 우리는 어디서 새는가 (8문항·연락처 0)</span></div>
     <h2><span class="n">Q</span> AI 활용 현황 진단 (8문항)</h2>
     <div id="questions"></div>
     <div class="bant" id="secblock" style="border-color:#b88d00;background:#fffdf5">
@@ -549,6 +557,7 @@
 
   <section id="report">
     <div class="print-only" style="font-size:11px;color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px">AI-Scan · AI 운영 ROI 진단(8원칙) · Classmethod Korea · ai-scan-402.pages.dev</div>
+    <div class="sec-band"><span class="sb-n">STEP 3</span>결과 리포트 <span class="sb-s">— 점수·새는 곳·지금 할 일 Top3</span></div>
     <h2><span class="n">★</span> 진단 리포트</h2>
     <div class="score-hero">
       <div><div class="big" id="totalScore">–</div><div class="grade" id="grade"></div></div>
@@ -614,6 +623,7 @@
     <div class="route none" id="routeBadge"></div>
     <div class="ankete-cta" id="deepCta" style="display:none;border-color:var(--gold)">
       <div class="ac-h">🔬 실제 청구서 기준 심층 분석 — 경로 B(PoC → 집중케어) 진입 상담</div>
+      <div class="acx">💬 <b>「그런 것도 AI로 된다고요?」</b> — 상담에서는 비용 진단에 그치지 않고, 귀사가 생각하지 못했던 <b>AI 적용처까지 역으로 제안</b>합니다(생각 못 한 업무일수록 효과가 큽니다).</div>
       <div class="ac-d"><b>자가진단(자기응답)은 방향만 잡아줍니다</b> — 실제 절감액·누수 지점은 <b>청구서·사용 로그</b>가 있어야 나옵니다. 심층 분석은 그 <b>실측 단계</b>입니다. 목표는 일괄 삭감이 아니라 — <b>성과가 쌓이는 업무는 지키고, 새는 곳만 줄이는 것</b>입니다.
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px">
           <div style="flex:1.3;min-width:230px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px"><div style="font-size:10.5px;font-weight:800;color:var(--mint-700);margin-bottom:6px">어떻게 진행되나</div>
