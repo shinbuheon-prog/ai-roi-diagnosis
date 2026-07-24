@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI-Scan BMブリーフィング (2枚) — 設計構造 · 収益 · パートナー連携</title>
+<style>
+  :root{
+    --mint-700:#0c7b6e; --mint-500:#16a394; --mint-300:#7fd3c7; --mint-100:#d6efea; --mint-50:#e8f7f4;
+    --gold:#E8C547; --gold-b:#e0c86a; --goldL:#fbf6e3; --ink:#1d2b2a; --sub:#5a6b69; --line:#d8e6e3; --warn:#c0563a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;color:var(--ink);line-height:1.65;background:#fff;zoom:.84}
+  .page{max-width:900px;margin:0 auto;padding:34px 38px}
+  .pg2{page-break-before:always}
+  .eyebrow{font-size:11px;letter-spacing:.12em;color:var(--mint-700);font-weight:800}
+  h1{font-size:23px;margin:6px 0 4px;letter-spacing:-.01em}
+  .lead{font-size:13px;color:var(--sub)}
+  h2{font-size:15.5px;margin:26px 0 12px;display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--mint-100);padding-bottom:7px}
+  h2 .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--mint-500);color:#fff;font-size:12px;font-weight:800;flex:0 0 auto}
+  .one{background:var(--mint-700);color:#fff;border-radius:12px;padding:16px 20px;font-size:14.5px;font-weight:700;margin-top:16px;line-height:1.75}
+  .one b{color:var(--gold)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:12px;line-height:1.7}
+  .card .ct{font-size:12.5px;font-weight:800;color:var(--mint-700);margin-bottom:7px}
+  .card.gold{border-color:var(--gold-b);background:var(--goldL)}
+  .card.gold .ct{color:#8a6d0e}
+  .flow{display:flex;gap:9px;align-items:stretch;flex-wrap:wrap;margin-top:4px}
+  .fn{flex:1;min-width:130px;border:1px solid var(--line);border-radius:11px;padding:12px 13px;font-size:11.5px;line-height:1.65;background:#fbfcfd}
+  .fn b{display:block;font-size:12px;color:var(--mint-700);margin-bottom:4px}
+  .fn.pay{background:var(--goldL);border-color:var(--gold-b)}
+  .fn.pay b{color:#8a6d0e}
+  .arw{align-self:center;color:var(--mint-500);font-weight:800;flex:0 0 auto}
+  .chain{background:var(--mint-50);border:1px solid var(--mint-300);border-radius:11px;padding:13px 16px;font-size:13px;font-weight:700;color:var(--mint-700);text-align:center;line-height:2}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .note{font-size:10.5px;color:var(--sub);margin-top:9px;line-height:1.6}
+  .honest{margin-top:20px;border-top:1.5px solid var(--line);padding-top:10px;font-size:10.5px;color:var(--sub);line-height:1.65}
+  table{width:100%;border-collapse:collapse;font-size:12px;margin-top:2px}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.65}
+  th{background:var(--mint-50);font-size:11.5px;color:var(--mint-700)}
+  td b{color:var(--ink)}
+  .tag{display:inline-block;font-size:9.5px;font-weight:800;border-radius:8px;padding:1px 8px;background:var(--mint-100);color:var(--mint-700);vertical-align:1px}
+  .tag.g{background:var(--goldL);color:#8a6d0e;border:1px solid var(--gold-b)}
+  .fly{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;background:#fbfcfd;border:1px solid var(--line);border-radius:12px;padding:14px 12px}
+  .fly .fnode{background:#fff;border:1.5px solid var(--mint-300);border-radius:20px;padding:7px 14px;font-size:11.5px;font-weight:700;color:var(--mint-700);line-height:1.4}
+  .fly .fnode small{display:block;font-weight:400;font-size:9.5px;color:var(--sub)}
+  .fly .fa{color:var(--mint-500);font-weight:800}
+  .fly .loopback{width:100%;text-align:center;font-size:11px;color:var(--mint-500);font-weight:800;margin-top:2px}
+  .vision{margin-top:10px;background:linear-gradient(90deg,var(--mint-700),var(--mint-500));color:#fff;border-radius:11px;padding:13px 17px;font-size:12.5px;line-height:1.7}
+  .vision b{color:var(--gold)}
+  @media print{.page{padding:20px 26px}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ PAGE 1 — 設計構造 ═══════════ -->
+<div class="page">
+  <div class="eyebrow">AI-SCAN BM BRIEFING · 1/2 — 設計構造</div>
+  <h1>無料診断を入口に、収益は実行で</h1>
+  <p class="lead">Classmethod · 2026-07 · パートナー共有用の要約(2枚) · 📐=仮説(実測前)</p>
+
+  <div class="one">約1分の無料診断(連絡先0)が<b>有資格の顧客</b>をつくり、収益は診断ではなく<b>その次の実行段階</b>で発生します。診断は売りません。</div>
+
+  <h2><span class="n">1</span> AI-Scanの3つの役割</h2>
+  <div class="cards">
+    <div class="card"><div class="ct">① セールスの入口</div>連絡先なしで相談価値を<b>先に示す</b> — 業種ベンチ → 無駄の目安金額 → 8問 → 処方Top3。</div>
+    <div class="card gold"><div class="ct">② パートナー・リファラル ★新規収益</div>弱点軸に<b>実行トラックをマッピング</b> — 適合先にのみ案内 → 成約時はリファラル・リセール収益。</div>
+    <div class="card"><div class="ct">③ ICPによる精密な流入</div>業種・規模・支出・8軸で<b>適合を自動判定</b> — 公共・大規模・未導入は案内対象外。</div>
+  </div>
+
+  <h2><span class="n">2</span> 獲得ファネル — 大量アウトバウンドなしで</h2>
+  <div class="flow">
+    <div class="fn"><b>発掘</b>イベント・コミュニティのネットワーキングに「無料診断の特典」をクッションに</div><span class="arw">→</span>
+    <div class="fn"><b>育成</b>弱点に基づく改善提案 — 「クラスメソッドなら」の信頼形成</div><span class="arw">→</span>
+    <div class="fn pay"><b>転換</b>本業(AWS・Claude Enterprise) + パートナー実行トラック</div>
+  </div>
+
+  <h2><span class="n">3</span> 顧客ジャーニー — 無料からサブスクまで</h2>
+  <div class="flow">
+    <div class="fn"><b>① 無料検診</b>約1分・PII 0 — 漏れ箇所 + 今やることTop3</div><span class="arw">→</span>
+    <div class="fn pay"><b>💳 ② 集中ケアPoC</b>初の有償ゲート — <u>実行=パートナープランのバンドル(協議中・📐)</u></div><span class="arw">→</span>
+    <div class="fn"><b>③ 定期検診サブスク</b>モニタリング・再処方の循環(継続収益・📐)</div><span class="arw">→</span>
+    <div class="fn"><b>④ 業種ベンチ蓄積</b>匿名データの複利(📐)</div>
+  </div>
+  <div class="note">※ 診断後の経路は常に2択 — A 無料セルフ改善 / B 専門支援(勧誘ではない・基礎良好な企業には「必要時に選択」と表記)。</div>
+
+  <h2><span class="n">4</span> 蓄積がつくる堀 — データ・フライホイール · ビジョン</h2>
+  <div class="fly">
+    <span class="fnode">診断の流入<small>無料・PII 0</small></span><span class="fa">→</span>
+    <span class="fnode">匿名の蓄積<small>業種・規模bandのみ</small></span><span class="fa">→</span>
+    <span class="fnode">業種ベンチ精密↑<small>「他社との比較」が可能に</small></span><span class="fa">→</span>
+    <span class="fnode">訴求力↑<small>診断の価値が上がる</small></span><span class="fa">→</span>
+    <span class="fnode">流入・再診断↑<small>パートナーリードも拡大</small></span>
+    <span class="loopback">↻ 回るほど、後発が時間を巻き戻して複製できない資産に</span>
+  </div>
+  <div class="vision">🧭 <b>ビジョン</b> — 「企業AIの<b>コスト・運用ガバナンス</b>」の標準診断となり、蓄積された匿名ベンチが製品になる。ベンチ公開=標本ゲート(N≥300)以降 · 現標本は初期段階(📐) — だからこそ<b>今は入口(診断)と実行(パートナー)の循環を先に完成させる</b>局面。</div>
+
+  <div class="honest">📐 表記はすべて仮説(実測・契約前) · 価格は掲示=販売ではありません · 本書は社内・パートナー共有用(顧客配布用ではありません)。</div>
+</div>
+
+<!-- ═══════════ PAGE 2 — 収益構造 · パートナー連携 ═══════════ -->
+<div class="page pg2">
+  <div class="eyebrow">AI-SCAN BM BRIEFING · 2/2 — 収益構造 · パートナー連携</div>
+  <h1>パートナーと共にワーキングする収益構造</h1>
+  <p class="lead">有償段階の実行をパートナーが担う — 「紹介」ではなく<b>製品実体の供給</b>へつながる構造。</p>
+
+  <h2><span class="n">5</span> 収益3層 — 診断はトリガー、実行が稼ぐ</h2>
+  <table>
+    <tr><th style="width:22%">層</th><th>内容</th><th style="width:26%">性格</th></tr>
+    <tr><td><b>L1 クロスセル</b></td><td>AWS・Members・Claude Enterprise導入</td><td>本業売上(即効の乗数)</td></tr>
+    <tr><td><b>L2 プロジェクト・サブスク</b></td><td>集中ケアPoC → 定期検診サブスク</td><td>新規単独P&amp;L(📐)</td></tr>
+    <tr><td><b>L3 パートナー連携</b> <span class="tag g">新規</span></td><td>リファラル・リセール + 実行バンドル + 逆方向(パートナーのクラウド移管)</td><td>新規レーン・双方向(📐)</td></tr>
+  </table>
+  <div class="note">※ 新規事業の成立基準 = 本業売上0を仮定してもL2+L3が開発・運用費を超えるか(BEPルール)。</div>
+
+  <h2><span class="n">6</span> パートナー2レーン — 性格の異なる二つの接合</h2>
+  <div class="duo">
+    <div class="card gold"><div class="ct">レーンA — 処方の実行トラック <span class="tag g">実行エンジン</span></div>診断の<b>弱点軸</b>に紐づく(例: モデル移行コスト)。PoC・集中ケアの<b>実行デリバリー = パートナープランのバンドル</b> — PoC期間中はプランを同梱・パートナーが構築を担当。収益=リファラルシェア + 共同クロージングの対価。</div>
+    <div class="card"><div class="ct">レーンB — 完走ベネフィットのトラック</div>診断の<b>完走行為</b>に紐づく。「依頼ではなくベネフィット」 — 体験キットの案内でPII 0の弱点(プッシュ再訪不能)をプルで解消。完走+自発申込 = 二重に有資格化されたリード。</div>
+  </div>
+
+  <h2><span class="n">7</span> シナジーの循環 — なぜ双方に残るのか</h2>
+  <div class="chain">無料診断(有資格化・PII 0) → warm handoff(診断結果を同梱) → パートナー実行(PoCバンドル → サブスク) → 収益シェア + 逆方向リセール ↻</div>
+  <div class="duo" style="margin-top:12px">
+    <div class="card"><div class="ct">当方が出すもの (CMKR)</div>PII-freeの<b>有資格リード</b>(スコープ済みの相談) · <b>日本接点・通訳での共同クロージング</b> · AWSインフラ・本業の実行力 · 逆方向リセールの窓口</div>
+    <div class="card gold"><div class="ct">パートナーが出すもの</div><b>有償段階の実行デリバリー</b>(構築・伴走型導入) · 無料体験キット(機能開放型) · リファラルコード(双方に利得)</div>
+  </div>
+  <div class="note">🧭 <b>計測の言語まで収斂</b> — 当方のB軸「成功1件あたりのコスト」 ↔ パートナーの「正答1件あたりのコスト(Cost-of-Pass)」。同じ指標で語れるパートナーのため、診断→実行の接合が自然です。</div>
+
+  <h2><span class="n">8</span> リード品質の保証 — リファラルが続く理由</h2>
+  <div class="cards">
+    <div class="card"><div class="ct">1次 自動判定</div>公共・大規模・未導入 = <b>案内自体を遮断</b>(icpFit・実装済・デモで実動作)</div>
+    <div class="card"><div class="ct">2次 信号マッチング</div>弱点軸・文書の散在・多言語会議など<b>パートナー別のfit信号</b>でレーンを配定</div>
+    <div class="card"><div class="ct">3次 実費ゲート</div>日本の共同クロージング(通訳同席)は<b>コア適合のみ</b> — 無差別な送客は双方の損失</div>
+  </div>
+
+  <div class="honest">⚠️ 誠実性: パートナーのバンドル・収益シェアは<b>口頭合意・未契約(MOU前)</b>の段階 — プラン・期間・料率は協議後に確定 · 転換率・収益数値はすべて未実測(📐) · パートナー実名は相互同意後に表記(現在は匿名) — 2026-07-24 · Classmethod Korea</div>
+</div>
+
+</body>
+</html>

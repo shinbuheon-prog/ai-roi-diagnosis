@@ -15,6 +15,7 @@ _artifacts/
 # 규칙: HTML(cac2/appendix_onepager_*.html) 수정 시 PDF 재생성·동시 커밋.
 !deploy_pages/AI-Scan_Onepager_KR.pdf
 !deploy_pages/AI-Scan_BM_Brief_KR.pdf
+!deploy_pages/AI-Scan_BM_Brief_JP.pdf
 !deploy_pages/AI-Scan_Onepager_JP.pdf
 
 # 의존·캐시
