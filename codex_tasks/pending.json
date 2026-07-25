@@ -117,6 +117,19 @@
       "result_path": "_results/codex_asset_propagation_results.md",
       "owner_decision": "corrections_required→accepted(태그 주변 완료형 제거·KR/JP·demo/deploy 동기화)",
       "closed_at": "2026-07-25"
+    },
+    {
+      "id": "2026-07-25_onepager_brief_split",
+      "trigger_reason": "원페이저 KR/JP 파트너 레인 축약+브리프 포인터(역할 분리·중복 제거·오너 C)",
+      "task_path": "codex_tasks/2026-07-25_원페이저_브리프_역할분리_REFUTE.md",
+      "risk_class": "submission_argument",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-07-25",
+      "due_at": "2026-07-28",
+      "result_path": null,
+      "owner_decision": null,
+      "closed_at": null
     }
   ]
 }
