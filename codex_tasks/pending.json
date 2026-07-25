@@ -195,6 +195,17 @@
       "result_path": "_results/codex_pricing_propagate_results.md",
       "owner_decision": "corrections_required→accepted(정찰제 잔재 전파·PoC 정찰 유지·BEP 동기화·foldchip PASS)",
       "closed_at": "2026-07-25"
+    },
+    {
+      "id": "2026-07-25_result_default",
+      "trigger_reason": "결과화면 디폴트 재정의(③시장비교 접기·④할일Top3 노출) — 오너 UX 결정",
+      "task_path": "codex_tasks/2026-07-25_결과화면_디폴트재정의_REFUTE.md",
+      "risk_class": "demo_logic",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-07-25",
+      "due_at": "2026-07-28",
+      "note": "trigger_scan=0(순수 표시 어포던스·advisory). 선례(result_reorder 접기) 일치 위해 등록. 정적DOM 검증: mbench_collapsed=true·todo_outside_details=true·mbLens_exists=true·태그균형·콘솔0."
     }
   ]
 }

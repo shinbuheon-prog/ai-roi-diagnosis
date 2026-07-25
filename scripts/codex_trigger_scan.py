@@ -59,7 +59,9 @@ def risk_class(path, added, removed):
 
 
 def git(*args):
-    return subprocess.run(['git', *args], capture_output=True, text=True, encoding='utf-8').stdout
+    r = subprocess.run(['git', *args], capture_output=True, text=True,
+                       encoding='utf-8', errors='replace')
+    return r.stdout or ''
 
 
 def main():
