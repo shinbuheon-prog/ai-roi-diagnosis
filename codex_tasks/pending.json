@@ -137,12 +137,12 @@
       "task_path": "codex_tasks/2026-07-25_퍼널_내부최적화_REFUTE.md",
       "risk_class": "submission_argument",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-07-25",
       "due_at": "2026-07-28",
-      "result_path": null,
-      "owner_decision": null,
-      "closed_at": null
+      "result_path": "_results/codex_funnel_internal_results.md",
+      "owner_decision": "corrections_required→accepted(설계형 쉬운말·PDF 링크·공개 퍼널 복제 제거)",
+      "closed_at": "2026-07-25"
     }
   ]
 }
