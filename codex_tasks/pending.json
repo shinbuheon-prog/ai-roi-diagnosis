@@ -163,12 +163,12 @@
       "task_path": "codex_tasks/2026-07-25_결과화면_재배치_용어_REFUTE.md",
       "risk_class": "demo_logic",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-07-25",
       "due_at": "2026-07-28",
-      "result_path": null,
-      "owner_decision": null,
-      "closed_at": null
+      "result_path": "_results/codex_result_reorder_results.md",
+      "owner_decision": "accepted(PASS·코드수정 없음·DOM/ID/pt-fold/정본매핑/동기화 검증)",
+      "closed_at": "2026-07-25"
     }
   ]
 }
