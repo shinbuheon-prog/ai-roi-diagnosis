@@ -104,6 +104,19 @@
       "result_path": "_results/codex_s2_compare_results.md",
       "owner_decision": "corrections_required→accepted(카테고리 허수아비 제거·moat 하향·실명 잔재 익명화)",
       "closed_at": "2026-07-25"
+    },
+    {
+      "id": "2026-07-25_asset_propagation",
+      "trigger_reason": "파생 자산(부록A JP·브리프 KR/JP·퍼널 KR/JP) 라벨을 H2·H3·S2 정정에 정합 전파",
+      "task_path": "codex_tasks/2026-07-25_파생자산_정합전파_REFUTE.md",
+      "risk_class": "submission_argument",
+      "high": true,
+      "status": "closed",
+      "created_at": "2026-07-25",
+      "due_at": "2026-07-28",
+      "result_path": "_results/codex_asset_propagation_results.md",
+      "owner_decision": "corrections_required→accepted(태그 주변 완료형 제거·KR/JP·demo/deploy 동기화)",
+      "closed_at": "2026-07-25"
     }
   ]
 }
