@@ -143,6 +143,19 @@
       "result_path": "_results/codex_funnel_internal_results.md",
       "owner_decision": "corrections_required→accepted(설계형 쉬운말·PDF 링크·공개 퍼널 복제 제거)",
       "closed_at": "2026-07-25"
+    },
+    {
+      "id": "2026-07-25_cta_bm_framing",
+      "trigger_reason": "데모 주 CTA(deepBtn) 문구 BM 프레이밍 변경(외부 UX 비평 반영·무료상담 기각·개선상담 채택)",
+      "task_path": "codex_tasks/2026-07-25_주CTA_BM프레이밍_REFUTE.md",
+      "risk_class": "demo_logic",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-07-25",
+      "due_at": "2026-07-28",
+      "result_path": null,
+      "owner_decision": null,
+      "closed_at": null
     }
   ]
 }
