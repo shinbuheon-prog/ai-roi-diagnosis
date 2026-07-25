@@ -511,13 +511,6 @@
     <!-- 外部FB②(信頼性)反映・2026-07-21: 結果の信頼水準を正直に明示 — はしご(自己回答→実測)の現在地 -->
     <div id="trustLine" style="margin-top:8px;font-size:11px;color:var(--sub);background:#f8fafc;border:1px dashed var(--line);border-radius:8px;padding:7px 11px">🔍 <b>この結果の信頼水準</b>: 自己回答ベースの<b>1次スクリーニング</b>(方向把握用・推定) — より精密に見るには、実際の請求書・利用ログで確認する<b>実測診断(下の経路B)</b>が次のステップです。</div>
     <!-- 深掘りオプトイン(§11実験第4案の稼働・2026-07-21): スコア・蓄積は不変・このページ内のみ・選択率はローカルログで計測 -->
-    <div id="deepOpt" style="margin-top:8px;border:1px solid var(--mint-b);background:#f0faf8;border-radius:10px;padding:9px 12px">
-      <div style="font-size:12px;font-weight:800;color:var(--mint)">🔬 より精密に見たい方へ — 追加5問 (任意・約40秒)</div>
-      <div style="font-size:10.5px;color:var(--sub);margin:2px 0 6px">基本スコアは変わりません · 軸別の<b>詳細処方</b>が追加され、信頼水準が「拡張スクリーニング」に上がります · 連絡先不要</div>
-      <button type="button" class="bf-ghost" id="deepStart">追加5問を始める ▾</button>
-      <div id="deepQs" style="display:none"></div>
-      <div id="deepRes" style="display:none"></div>
-    </div>
 
 
 
@@ -538,9 +531,16 @@
       <div class="radar-wrap" style="margin:10px 14px 12px">
         <svg class="radar" id="radar" viewBox="0 0 300 300" role="img" aria-label="8原則 診断レーダーチャート"></svg>
         <div class="axis-list" id="axisList"></div>
-        <div id="ptBanner"><div class="pt-h">🔁 G(再価格化)軸 — この軸の<span style="font-weight:800">実行トラック</span></div><div class="pt-why"><div class="pw-r"><span class="pw-n">1</span><span>より安く、より高性能なモデルが出ても<b>乗り換えられていません</b>。</span></div><div class="pw-a">↓ なぜ乗り換えられないのか</div><div class="pw-r"><span class="pw-n">2</span><span>AIに社内文書を探させるために作った<b>「検索用の索引」</b>があります。モデルを変えるとこの索引を<b>一から作り直す</b>必要があり、その費用と期間が負担でそのままになります。</span></div><div class="pw-a">↓ その結果</div><div class="pw-r"><span class="pw-n">3</span><span><b>古いモデル・古い単価に縛られます。</b> これがG(再価格化)軸が低く出た理由です。</span></div></div><div class="pt-ba"><div class="ba-c ba-now"><div class="ba-l">現在</div>モデルを変えるには<b>索引を全て再構築</b><br>→ 費用・期間の負担 → 乗り換え保留</div><div class="ba-x">→</div><div class="ba-c ba-aft"><div class="ba-l">実行トラック適用後</div>索引は<b>自社が保有し続ける</b><br>→ <b>モデルだけ差し替え</b> → 最新の性能・単価へ</div></div><div class="pt-money">💡 <b>これがなぜコストの問題か</b> — 新しいモデルが安くなっても乗り換えられなければ、<b>その差額は毎月出続けます</b>。「一度変えられなかった」ではなく<b>毎月繰り返される損失</b>である点がこの軸の要点です。</div><div class="pt-track"><div class="pt-track-h">🤝 この軸を解く実行パートナートラック<span class="pt-badge">パートナー提供</span></div><div class="pt-cards"><div class="pc"><b>🔧 自社専用の索引構築</b>ドメイン・言語に合わせ<b>自社が保有</b></div><div class="pc"><b>🖥️ 社内索引サーバー</b>外部再構築なしで<b>モデルだけ交換</b></div><div class="pc"><b>💰 移行コスト ↓</b>毎月漏れていた<b>差額を回収</b></div></div><div class="pt-track-note">ご希望の場合のみご案内 · パートナー実名は案内段階で · 現在はコスト診断のみ(連絡先非収集)</div></div><div class="pt-warm">🔗 ご相談をお申し込みになると<b>診断サマリー(業種・規模・弱点軸・参照コード)が申込メールに一緒に記載されます</b> — 一から説明し直す必要なく、<b>スコープが定まった状態で開始</b>します(パートナーへは相談段階でご案内・連絡先はご本人が入力・この診断では収集しません)。</div><div class="pt-c"><button type="button" class="pt-btn" id="ptCta">関心があります(相談時に案内)</button><span class="pt-note">※ 連絡先の収集なし · この選択はこのページ内にのみ記録されます</span></div></div>
+        <div id="ptBanner"><div class="pt-h">🔁 モデル乗り換え(G)軸 — この軸の<span style="font-weight:800">実行トラック</span></div><details class="pt-fold"><summary style="cursor:pointer;font-weight:700;color:var(--warn);font-size:11.5px;margin-bottom:6px;list-style:none">▸ なぜ乗り換えられないのか · 詳しく</summary><div class="pt-why"><div class="pw-r"><span class="pw-n">1</span><span>より安く、より高性能なモデルが出ても<b>乗り換えられていません</b>。</span></div><div class="pw-a">↓ なぜ乗り換えられないのか</div><div class="pw-r"><span class="pw-n">2</span><span>AIに社内文書を探させるために作った<b>「検索用の索引」</b>があります。モデルを変えるとこの索引を<b>一から作り直す</b>必要があり、その費用と期間が負担でそのままになります。</span></div><div class="pw-a">↓ その結果</div><div class="pw-r"><span class="pw-n">3</span><span><b>古いモデル・古い単価に縛られます。</b> これがモデル乗り換え(G)軸が低く出た理由です。</span></div></div><div class="pt-ba"><div class="ba-c ba-now"><div class="ba-l">現在</div>モデルを変えるには<b>索引を全て再構築</b><br>→ 費用・期間の負担 → 乗り換え保留</div><div class="ba-x">→</div><div class="ba-c ba-aft"><div class="ba-l">実行トラック適用後</div>索引は<b>自社が保有し続ける</b><br>→ <b>モデルだけ差し替え</b> → 最新の性能・単価へ</div></div></details><div class="pt-money">💡 <b>これがなぜコストの問題か</b> — 新しいモデルが安くなっても乗り換えられなければ、<b>その差額は毎月出続けます</b>。「一度変えられなかった」ではなく<b>毎月繰り返される損失</b>である点がこの軸の要点です。</div><div class="pt-track"><div class="pt-track-h">🤝 この軸を解く実行パートナートラック<span class="pt-badge">パートナー提供</span></div><div class="pt-cards"><div class="pc"><b>🔧 自社専用の索引構築</b>ドメイン・言語に合わせ<b>自社が保有</b></div><div class="pc"><b>🖥️ 社内索引サーバー</b>外部再構築なしで<b>モデルだけ交換</b></div><div class="pc"><b>💰 移行コスト ↓</b>毎月漏れていた<b>差額を回収</b></div></div><div class="pt-track-note">ご希望の場合のみご案内 · パートナー実名は案内段階で · 現在はコスト診断のみ(連絡先非収集)</div></div><div class="pt-warm">🔗 ご相談をお申し込みになると<b>診断サマリー(業種・規模・弱点軸・参照コード)が申込メールに一緒に記載されます</b> — 一から説明し直す必要なく、<b>スコープが定まった状態で開始</b>します(パートナーへは相談段階でご案内・連絡先はご本人が入力・この診断では収集しません)。</div><div class="pt-c"><button type="button" class="pt-btn" id="ptCta">関心があります(相談時に案内)</button><span class="pt-note">※ 連絡先の収集なし · この選択はこのページ内にのみ記録されます</span></div></div>
       </div>
     </details>
+    <div id="deepOpt" style="margin-top:8px;border:1px solid var(--mint-b);background:#f0faf8;border-radius:10px;padding:9px 12px">
+      <div style="font-size:12px;font-weight:800;color:var(--mint)">🔬 より精密に見たい方へ — 追加5問 (任意・約40秒)</div>
+      <div style="font-size:10.5px;color:var(--sub);margin:2px 0 6px">基本スコアは変わりません · 軸別の<b>詳細処方</b>が追加され、信頼水準が「拡張スクリーニング」に上がります · 連絡先不要</div>
+      <button type="button" class="bf-ghost" id="deepStart">追加5問を始める ▾</button>
+      <div id="deepQs" style="display:none"></div>
+      <div id="deepRes" style="display:none"></div>
+    </div>
     <!-- 印刷(PDF)でのみ表示する社内共有用の合成: 画面の折りたたみ(レーダー)・入口の業種ベンチは印刷対象外のため別途構成 -->
     <div class="print-only" id="printAxes" style="margin-top:12px;border:1px solid #ddd;border-radius:8px;padding:8px 12px;page-break-inside:avoid"></div>
     <div class="print-only" id="printBench" style="margin-top:8px;border:1px solid #ddd;border-radius:8px;padding:8px 12px;page-break-inside:avoid"></div>
