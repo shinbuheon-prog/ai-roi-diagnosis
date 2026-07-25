@@ -169,6 +169,19 @@
       "result_path": "_results/codex_result_reorder_results.md",
       "owner_decision": "accepted(PASS·코드수정 없음·DOM/ID/pt-fold/정본매핑/동기화 검증)",
       "closed_at": "2026-07-25"
+    },
+    {
+      "id": "2026-07-25_pricing_flex",
+      "trigger_reason": "결과화면 가격 유연화(PoC→효과검증→집중케어 별도협의)+화살표→칩 UI",
+      "task_path": "codex_tasks/2026-07-25_가격유연화_화살표UI_REFUTE.md",
+      "risk_class": "demo_logic",
+      "high": true,
+      "status": "closed",
+      "created_at": "2026-07-25",
+      "due_at": "2026-07-28",
+      "result_path": "_results/codex_pricing_flex_results.md",
+      "owner_decision": "CONFLICT(집중케어 정찰제 vs 맞춤견적 오너 결정 필요·summary 열림상태 보완 권고)",
+      "closed_at": "2026-07-25"
     }
   ]
 }
