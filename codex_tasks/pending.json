@@ -189,12 +189,12 @@
       "task_path": "codex_tasks/2026-07-25_가격정합전파_칩토글_REFUTE.md",
       "risk_class": "bm_spec",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-07-25",
       "due_at": "2026-07-28",
-      "result_path": null,
-      "owner_decision": null,
-      "closed_at": null
+      "result_path": "_results/codex_pricing_propagate_results.md",
+      "owner_decision": "corrections_required→accepted(정찰제 잔재 전파·PoC 정찰 유지·BEP 동기화·foldchip PASS)",
+      "closed_at": "2026-07-25"
     }
   ]
 }
