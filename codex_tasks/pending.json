@@ -150,12 +150,12 @@
       "task_path": "codex_tasks/2026-07-25_주CTA_BM프레이밍_REFUTE.md",
       "risk_class": "demo_logic",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-07-25",
       "due_at": "2026-07-28",
-      "result_path": null,
-      "owner_decision": null,
-      "closed_at": null
+      "result_path": "_results/codex_cta_bm_results.md",
+      "owner_decision": "corrections_required→accepted(개선 실행(PoC) 명시·JP 조사 보정·22요소 경합 지적 기각)",
+      "closed_at": "2026-07-25"
     }
   ]
 }
