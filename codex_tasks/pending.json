@@ -223,6 +223,17 @@
       "result_path": "_results/codex_result_layout_results.md",
       "owner_decision": "accepted(PASS·추가5문항은 기본점수 불변 계약·실브라우저 후속)",
       "closed_at": "2026-07-26"
+    },
+    {
+      "id": "2026-07-27_pathB_schift_kit",
+      "trigger_reason": "경로B PoC 실행주체 분리(Schift 대행·협의중)+팀체험키트 획득 프레임 — 오너 결정",
+      "task_path": "codex_tasks/2026-07-27_경로B_Schift대행_팀키트획득_REFUTE.md",
+      "risk_class": "bm_spec",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-07-27",
+      "due_at": "2026-07-30",
+      "note": "Schift 익명·협의중 라벨·Tiro 실명 미노출·무료체험 개방형·bn-note 즉석발급 방어. 3파일 동기·honesty/contract OK·콘솔0."
     }
   ]
 }
