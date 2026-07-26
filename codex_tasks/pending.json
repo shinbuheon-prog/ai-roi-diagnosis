@@ -209,6 +209,20 @@
       "result_path": "_results/codex_result_default_results.md",
       "owner_decision": "accepted(PASS·소스 수정 없음·실브라우저/보조기기 후속)",
       "closed_at": "2026-07-26"
+    },
+    {
+      "id": "2026-07-26_result_layout",
+      "trigger_reason": "결과화면 STEP3 핵심/상세 분리 대재배치(레이더·추가5문항·시장·체험키트 하단 접이식 이동) — 오너 UX 결정",
+      "task_path": "codex_tasks/2026-07-26_결과화면_핵심상세분리_REFUTE.md",
+      "risk_class": "demo_logic",
+      "high": true,
+      "status": "closed",
+      "created_at": "2026-07-26",
+      "due_at": "2026-07-29",
+      "note": "trigger_scan 중위험 감지(블록 이동 diff). 정적검증: chain 문서순서 true·todo/cta details 밖·radar/mbench/bn 접힘·태그균형 KR12/JP10/KRsec12·deploy diff0·콘솔0(3파일).",
+      "result_path": "_results/codex_result_layout_results.md",
+      "owner_decision": "accepted(PASS·추가5문항은 기본점수 불변 계약·실브라우저 후속)",
+      "closed_at": "2026-07-26"
     }
   ]
 }
