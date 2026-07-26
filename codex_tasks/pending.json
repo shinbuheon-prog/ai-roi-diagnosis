@@ -202,10 +202,13 @@
       "task_path": "codex_tasks/2026-07-25_결과화면_디폴트재정의_REFUTE.md",
       "risk_class": "demo_logic",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-07-25",
       "due_at": "2026-07-28",
-      "note": "trigger_scan=0(순수 표시 어포던스·advisory). 선례(result_reorder 접기) 일치 위해 등록. 정적DOM 검증: mbench_collapsed=true·todo_outside_details=true·mbLens_exists=true·태그균형·콘솔0."
+      "note": "trigger_scan=0(순수 표시 어포던스·advisory). 선례(result_reorder 접기) 일치 위해 등록. 정적DOM 검증: mbench_collapsed=true·todo_outside_details=true·mbLens_exists=true·태그균형·콘솔0.",
+      "result_path": "_results/codex_result_default_results.md",
+      "owner_decision": "accepted(PASS·소스 수정 없음·실브라우저/보조기기 후속)",
+      "closed_at": "2026-07-26"
     }
   ]
 }
