@@ -216,10 +216,13 @@
       "task_path": "codex_tasks/2026-07-26_결과화면_핵심상세분리_REFUTE.md",
       "risk_class": "demo_logic",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-07-26",
       "due_at": "2026-07-29",
-      "note": "trigger_scan 중위험 감지(블록 이동 diff). 정적검증: chain 문서순서 true·todo/cta details 밖·radar/mbench/bn 접힘·태그균형 KR12/JP10/KRsec12·deploy diff0·콘솔0(3파일)."
+      "note": "trigger_scan 중위험 감지(블록 이동 diff). 정적검증: chain 문서순서 true·todo/cta details 밖·radar/mbench/bn 접힘·태그균형 KR12/JP10/KRsec12·deploy diff0·콘솔0(3파일).",
+      "result_path": "_results/codex_result_layout_results.md",
+      "owner_decision": "accepted(PASS·추가5문항은 기본점수 불변 계약·실브라우저 후속)",
+      "closed_at": "2026-07-26"
     }
   ]
 }
