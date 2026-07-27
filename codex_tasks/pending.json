@@ -265,6 +265,17 @@
       "result_path": "_results/codex_critique_selfcheck_results.md",
       "owner_decision": "corrections_required→accepted(명칭·수익·인용·Phase2·검증 경계 정합)",
       "closed_at": "2026-07-27"
+    },
+    {
+      "id": "2026-07-27_demo_edge",
+      "trigger_reason": "데모 엣지 3점 블록(독자성 논거·비평#3 대응)+프레젠테이션 디자인 고도화",
+      "task_path": "codex_tasks/2026-07-27_데모_엣지3점_비평반영_REFUTE.md",
+      "risk_class": "demo_logic",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-07-27",
+      "due_at": "2026-07-30",
+      "note": "엣지=교차벤더/검증실행/데이터복리·전부 📐·FinOps 인접 인정. 주CTA 위·3파일 대칭·deploy diff0·콘솔0. 프레젠테이션 CSS만(텍스트 불변)."
     }
   ]
 }

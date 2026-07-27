@@ -401,7 +401,15 @@
   .dogfold[open]{padding-bottom:11px}
   .dogfold .govbar{margin:2px 14px 0}
   .dogfold>.note-mini,.dogfold>.p8-legend{margin-left:14px;margin-right:14px}
-.foldchip{list-style:none}.foldchip::-webkit-details-marker{display:none}.foldchip::before{content:"＋ ";font-weight:800}details[open]>.foldchip::before{content:"－ ";font-weight:800}.foldchip:focus-visible{outline:2px solid var(--mint-500);outline-offset:2px}</style>
+.foldchip{list-style:none}.foldchip::-webkit-details-marker{display:none}.foldchip::before{content:"＋ ";font-weight:800}details[open]>.foldchip::before{content:"－ ";font-weight:800}.foldchip:focus-visible{outline:2px solid var(--mint-500);outline-offset:2px}  .edge{margin-top:14px;border:1px solid var(--mint-b);background:#f0faf8;border-radius:12px;padding:14px 16px}
+  .edge-h{font-size:13.5px;font-weight:800;color:var(--mint-700);margin-bottom:10px}
+  .edge-h span{font-weight:400;font-size:10.5px;color:var(--sub)}
+  .edge-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .ec{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:11.5px;line-height:1.5;color:var(--ink)}
+  .ec b{display:block;font-size:12.5px;color:var(--mint-700);margin-bottom:4px}
+  .edge-note{font-size:10.5px;color:var(--sub);margin-top:9px;line-height:1.55}
+  @media (max-width:640px){.edge-cards{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -600,6 +608,15 @@
 
     <div class="journey" id="journeyBlock" style="display:none;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px rgba(20,70,64,.05);page-break-inside:avoid"></div>
     <div class="route none" id="routeBadge"></div>
+    <div class="edge">
+      <div class="edge-h">왜 AI-Scan인가 — 3가지 엣지 <span>(전부 검증 전 가설·📐)</span></div>
+      <div class="edge-cards">
+        <div class="ec"><b>🔗 교차벤더 한 장</b>AWS·Claude·SaaS 비용을 한 화면에서 — 단일 벤더 도구는 자기 것만 봅니다.</div>
+        <div class="ec"><b>🛠 진단 → 2~4주 검증 실행</b>진단에 그치지 않고 개선을 적용해 전후 비용을 검증합니다(집중케어 PoC).</div>
+        <div class="ec"><b>📈 업종 벤치 데이터 복리</b>진단이 쌓일수록 익명 업종 비교가 정밀해집니다(현 공개 리서치 기반).</div>
+      </div>
+      <div class="edge-note">📐 독자성은 8원칙 자체가 아니라 이 3가지 실행에서 — 비용 배분·이상 탐지 등은 FinOps·LLM 관측 도구와 겹칩니다(인정). 차별점 = 교차벤더·검증 실행·데이터 복리(검증 전 가설).</div>
+    </div>
     <div class="ankete-cta" id="deepCta" style="display:none;border-color:var(--gold)">
       <div class="ac-h">🔬 실제 청구서 기준 심층 분석 — 경로 B(PoC → 효과검증 → 집중케어) 진입 상담</div>
       <div class="acx">💬 <b>「그런 것도 AI로 된다고요?」</b> — 상담에서는 비용 진단에 그치지 않고, 귀사가 생각하지 못했던 <b>AI 적용처까지 역으로 제안</b>합니다(생각 못 한 업무일수록 효과가 큽니다).</div>
