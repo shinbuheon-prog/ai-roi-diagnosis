@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI-Scan — 비즈니스 모델 브리프 (프레젠테이션)</title>
+<style>
+  :root{
+    --ink:#12332e;--sub:#5b726c;--line:#e2ebe8;--bg:#f4f7f6;
+    --m50:#f0faf8;--m100:#dcf3ee;--m300:#a9ddd0;--m500:#3fae93;--m600:#2f9a80;--m700:#1f7a63;--m900:#0f4436;
+    --gold:#d9b038;--goldL:#fbf5e2;--goldD:#8a6d0e;--warn:#c2410c;--warnL:#fdf0e8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Malgun Gothic','Segoe UI',sans-serif;color:var(--ink);background:var(--bg);padding:22px 0}
+  .deck{display:flex;flex-direction:column;align-items:center;gap:22px}
+  .slide{position:relative;width:96%;max-width:1120px;aspect-ratio:16/9;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(20,70,64,.06);padding:44px 54px;overflow:hidden;display:flex;flex-direction:column}
+  .stag{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;background:var(--m700);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;padding:5px 13px;border-radius:20px}
+  .snum{position:absolute;top:40px;right:52px;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.05em}
+  h1{font-size:38px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+  h2{font-size:29px;font-weight:800;line-height:1.25;margin:16px 0 4px;letter-spacing:-.01em}
+  .lead{font-size:15px;color:var(--sub);line-height:1.6;max-width:82%}
+  .fill{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .foot{font-size:11.5px;color:var(--sub);line-height:1.55;border-top:1px dashed var(--line);padding-top:10px;margin-top:auto}
+  .foot b{color:var(--warn)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+  .card{background:var(--m50);border:1px solid var(--m300);border-radius:12px;padding:16px 18px}
+  .card .k{font-size:13px;font-weight:800;color:var(--m700);margin-bottom:6px}
+  .card .v{font-size:13.5px;line-height:1.55}
+  .grid8{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+  .ax{border:1px solid var(--line);border-left:3px solid var(--m500);border-radius:0 8px 8px 0;padding:9px 12px}
+  .ax b{font-size:13px;color:var(--m900)}
+  .ax span{display:block;font-size:11.5px;color:var(--sub);margin-top:2px;line-height:1.45}
+  .steps{display:flex;gap:10px;margin-top:18px;align-items:stretch}
+  .step{flex:1;background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px 15px;position:relative}
+  .step .n{width:26px;height:26px;border-radius:50%;background:var(--m600);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+  .step .t{font-size:13.5px;font-weight:800;margin-bottom:3px}
+  .step .d{font-size:11.5px;color:var(--sub);line-height:1.45}
+  .arw{align-self:center;color:var(--m500);font-size:22px;font-weight:800}
+  table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--m50);color:var(--m700);font-size:12px;font-weight:800}
+  td .st{font-size:11px;font-weight:800;padding:2px 8px;border-radius:10px;white-space:nowrap}
+  .st.ok{background:var(--m100);color:var(--m700)} .st.mid{background:var(--goldL);color:var(--goldD)} .st.zero{background:var(--warnL);color:var(--warn)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+  .pane{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .pane.k1{border-top:3px solid var(--m500)} .pane.k2{border-top:3px solid var(--gold)}
+  .pane h3{font-size:15px;margin-bottom:8px}
+  .pane .badge{font-size:10.5px;font-weight:800;padding:2px 9px;border-radius:10px;background:var(--goldL);color:var(--goldD)}
+  .pane ul{margin:8px 0 0 0;list-style:none} .pane li{font-size:12.5px;line-height:1.7;padding-left:14px;position:relative} .pane li::before{content:"·";position:absolute;left:2px;color:var(--m500);font-weight:800}
+  .toc{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;margin-top:22px}
+  .toc div{display:flex;gap:12px;align-items:baseline;font-size:15px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .toc .tn{font-size:13px;font-weight:800;color:var(--m500);min-width:26px}
+  .toc .tt{font-weight:700}.toc .ts{font-size:12px;color:var(--sub);margin-left:auto}
+  .cover{background:linear-gradient(135deg,var(--m900),var(--m700));color:#fff;border:none}
+  .cover .stag{background:rgba(255,255,255,.16)}
+  .cover h1{color:#fff;font-size:44px;margin-top:14px}
+  .cover .lead{color:rgba(255,255,255,.88);max-width:74%;font-size:16px}
+  .cover .foot{color:rgba(255,255,255,.72);border-top-color:rgba(255,255,255,.2)}
+  .cover .foot b{color:#ffd7c2}
+  .kick{font-size:14px;font-weight:800;letter-spacing:.18em;color:var(--m300)}
+  @media print{
+    body{background:#fff;padding:0}
+    .deck{gap:0}
+    .slide{width:100%;max-width:none;border:none;border-radius:0;box-shadow:none;break-after:page;aspect-ratio:auto;height:100vh;padding:6vh 7vw}
+  }
+  @page{size:A4 landscape;margin:0}
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <section class="slide cover">
+    <span class="stag">AI-SCAN · BUSINESS MODEL BRIEF</span>
+    <span class="snum" style="color:rgba(255,255,255,.7)">01 / 11</span>
+    <div class="fill">
+      <div class="kick">AI 비용·운영 거버넌스 진단</div>
+      <h1>새는 곳을 먼저 보이게,<br>필요한 고객만 실행으로.</h1>
+      <p class="lead">연락처 없이 약 1분. 기업의 AI 운영 비용과 약점을 8원칙으로 진단하는 B2B SaaS형 입구입니다. 무료 진단은 팔지 않습니다 — 수익은 진단 다음의 도입·프로젝트·실행에서 검증합니다.</p>
+    </div>
+    <div class="foot">Classmethod Korea · 2026-07 · 내부 검토용 초안 · <b>고객 수요·계약·매출 N=0 · 게이트 진입 전</b> · 📐 = 가설/샘플/미실측</div>
+  </section>
+
+  <section class="slide">
+    <span class="stag">CONTENTS</span><span class="snum">02 / 11</span>
+    <div class="fill">
+      <h2>이 문서가 담는 것</h2>
+      <div class="toc">
+        <div><span class="tn">01</span><span class="tt">문제</span><span class="ts">비용이 안 보인다</span></div>
+        <div><span class="tn">06</span><span class="tt">페이즈 설계</span><span class="ts">한국 먼저·일본 조건부</span></div>
+        <div><span class="tn">02</span><span class="tt">솔루션</span><span class="ts">8원칙 진단</span></div>
+        <div><span class="tn">07</span><span class="tt">파트너 연계</span><span class="ts">실행은 파트너</span></div>
+        <div><span class="tn">03</span><span class="tt">작동 방식</span><span class="ts">1분·연락처 0</span></div>
+        <div><span class="tn">08</span><span class="tt">검증 현황</span><span class="ts">실측 vs 가설</span></div>
+        <div><span class="tn">04</span><span class="tt">수익 구조</span><span class="ts">실행의 세 층</span></div>
+        <div><span class="tn">09</span><span class="tt">기대효과·다음 단계</span><span class="ts">가시성·통제</span></div>
+        <div><span class="tn">05</span><span class="tt">— </span><span class="ts"></span></div>
+      </div>
+    </div>
+    <div class="foot">숫자 라벨은 섹션 순서입니다. 모든 수치·효과는 실측과 가설(📐)을 분리해 표기합니다.</div>
+  </section>
+
+  <section class="slide">
+    <span class="stag">01 · PROBLEM</span><span class="snum">03 / 11</span>
+    <div class="fill">
+      <h2>AI는 도입했는데,<br>비용이 어디서 새는지 보이시나요?</h2>
+      <p class="lead">청구 총액은 보여도, 어떤 작업·모델·예외 처리에서 비용이 커지는지 — 무엇부터 바꿔야 하는지는 한눈에 드러나지 않습니다.</p>
+      <div class="cards">
+        <div class="card"><div class="k">가시성 — 어디서 새는가</div><div class="v">모델·팀·작업이 섞인 총액만으로는 비용 원인을 분해하기 어렵습니다.</div></div>
+        <div class="card"><div class="k">판단 — 무엇을 바꿀까</div><div class="v">저가 모델 전환·캐시·라우팅 등 대안의 우선순위가 불분명합니다.</div></div>
+        <div class="card"><div class="k">운영 — 다시 나빠지지 않을까</div><div class="v">한 번 줄여도, 재측정·통제·학습으로 이어지는 루프가 없으면 되돌아갑니다.</div></div>
+      </div>
+    </div>
+    <div class="foot">AI가 스스로 보고하는 비용값과 실제 측정된 비용은 다를 수 있습니다 — 그래서 AI-Scan은 자기응답이 아니라 청구서·로그 기반 실측을 지향합니다(현 데모=자가진단 참고값 · 📐).</div>
+  </section>
+
+  <section class="slide">
+    <span class="stag">02 · SOLUTION</span><span class="snum">04 / 11</span>
+    <div class="fill">
+      <h2>AI 운영을 여덟 축으로 나눠,<br>막히는 곳부터 개선합니다</h2>
+      <p class="lead">8원칙(A~H)으로 약점을 찾고, 바꿀 순서를 제안합니다. 「보이게 → 바꾸게 → 지키게」의 흐름입니다.</p>
+      <div class="grid8">
+        <div class="ax"><b>A · 지출 분해</b><span>모델·팀·업무별로 비용을 나눕니다</span></div>
+        <div class="ax"><b>B · 작업 단위화</b><span>비용을 실제 작업·성공 단위에 연결</span></div>
+        <div class="ax"><b>C · 집중점</b><span>고비용·고빈도 작업부터 찾습니다</span></div>
+        <div class="ax"><b>D · 벤치</b><span>모델·대안을 같은 기준으로 비교</span></div>
+        <div class="ax"><b>E · 기본값</b><span>경량 모델·캐시를 기본 선택으로</span></div>
+        <div class="ax"><b>F · 예외 라우팅</b><span>어려운 작업만 사람·상위 모델로</span></div>
+        <div class="ax"><b>G · 재가격화</b><span>성과·패턴에 맞춰 모델을 다시 고름</span></div>
+        <div class="ax"><b>H · 통제 중앙화</b><span>예산·권한·로그를 중앙 게이트로</span></div>
+      </div>
+    </div>
+    <div class="foot">보이게 = A·C·D · 바꾸게 = E·F·G · 지키게 = B·H. 8원칙은 자체 개발 프레임이며, 진단 정확도·효과는 실 진단(게이트) 후 실측합니다(현재 📐).</div>
+  </section>
+
+  <section class="slide">
+    <span class="stag">03 · HOW IT WORKS</span><span class="snum">05 / 11</span>
+    <div class="fill">
+      <h2>입력 부담은 낮게,<br>결과는 다음 행동까지</h2>
+      <p class="lead">연락처를 남기지 않고, 업종 비교에서 시작해 점수·약점·지금 할 일까지 한 흐름으로 확인합니다.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div class="t">업종 벤치</div><div class="d">업종·규모 구간의 공개/샘플 비교로 문제 인식</div></div>
+        <div class="arw">→</div>
+        <div class="step"><div class="n">2</div><div class="t">8문항 진단</div><div class="d">A~H 운영 원칙을 자기응답으로 점검(약 1분)</div></div>
+        <div class="arw">→</div>
+        <div class="step"><div class="n">3</div><div class="t">결과 요약</div><div class="d">총점·약점·비용 누수 추정치를 가시화</div></div>
+        <div class="arw">→</div>
+        <div class="step"><div class="n">4</div><div class="t">할 일 Top3</div><div class="d">우선순위 + 자가개선/전문지원 경로 제시</div></div>
+      </div>
+      <div class="cards" style="grid-template-columns:1fr 1fr;margin-top:14px">
+        <div class="card"><div class="k">무료 경로 — 스스로 개선</div><div class="v">진단 결과와 Top3로 조직이 직접 기본값·라우팅·통제를 손봅니다.</div></div>
+        <div class="card" style="background:var(--goldL);border-color:var(--gold)"><div class="k" style="color:var(--goldD)">선택 경로 — 전문 지원(협의 중)</div><div class="v">결과 코드를 기준으로 개선 상담·무료 적합성 점검을 거쳐 실행 여부를 판단합니다.</div></div>
+      </div>
+    </div>
+    <div class="foot">비용 누수 추정치는 공개 통계 앵커 × 선택 밴드 중앙값 기반 <b>참고 추정(📐)</b>이며 AI-Scan 실측이 아닙니다 · 연락처 비수집.</div>
+  </section>
+
+  <section class="slide">
+    <span class="stag">04 · REVENUE ARCHITECTURE</span><span class="snum">06 / 11</span>
+    <div class="fill">
+      <h2>진단은 트리거,<br>수익은 실행의 세 층에서</h2>
+      <p class="lead">무료 진단을 직접 유료화하지 않습니다. 현재의 수익 실현 구조와 신규사업 가설을 분리해서 봅니다.</p>
+      <table>
+        <tr><th style="width:10%">층</th><th style="width:32%">실행 상품</th><th style="width:30%">수익 역할</th><th style="width:28%">상태</th></tr>
+        <tr><td><b>L1</b> 크로스셀</td><td>AWS·Members·Claude Enterprise 도입</td><td>기존 엔진의 전환·마진 승수</td><td><span class="st ok">경로 존재 · 증분 효과 📐</span></td></tr>
+        <tr><td><b>L2</b> 프로젝트</td><td>맞춤 AI 구축·거버넌스 컨설팅·상시 관리</td><td>프로젝트 피 + recurring 후보</td><td><span class="st mid">수요·단가 📐</span></td></tr>
+        <tr><td><b>L3</b> 실행 대행</td><td>AI 에이전트 × 오프쇼어 IS · 파트너 실행</td><td>고정+성과 기반 또는 소개/재판매</td><td><span class="st zero">미계약 · 매출 0</span></td></tr>
+      </table>
+    </div>
+    <div class="foot">현금 실현 렌즈: L1·L2는 본업 레버리지(실현성)를, L3는 신규 창출 가설을 담습니다. 단가·전환율은 전부 📐 · L3 파트너는 협의 중(미계약).</div>
+  </section>
+
+  <section class="slide">
+    <span class="stag">05 · PHASE DESIGN</span><span class="snum">07 / 11</span>
+    <div class="fill">
+      <h2>한국 주도로 먼저,<br>일본은 조건부 연계</h2>
+      <p class="lead">두 페이즈는 나뉘어 있습니다. 응모·사업 본체는 한국법인이 단독으로 완결하고, 일본 본사 연계는 별도·조건부입니다.</p>
+      <div class="two">
+        <div class="pane k1">
+          <h3>Phase 1 — 한국 주도 <span class="badge" style="background:var(--m100);color:var(--m700)">응모 본체</span></h3>
+          <ul>
+            <li>Classmethod Korea 단독 주도</li>
+            <li>AI-Scan = 파트너 솔루션 <b>리셀링 리드 퍼널</b></li>
+            <li>본업(AWS 클라우드·Claude Enterprise 문의) 시너지</li>
+            <li>별도 리소스 없이 파일럿으로 수익화 모색</li>
+          </ul>
+        </div>
+        <div class="pane k2">
+          <h3>Phase 2 — 일본 연계 <span class="badge">조건부</span></h3>
+          <ul>
+            <li>일본 본사 니즈 확인·연계 방향 확정 <b>시에만</b></li>
+            <li>일본어 버전·현지 접점 연계 확산</li>
+            <li><b>본사와 씽크 맞춰 진행하는 전제가 아님</b></li>
+            <li>페이즈가 나뉨 — 응모 본체와 별개</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot">「한일 브릿지」(일본진출 한국기업 대상 오프쇼어 = CMKR 100%·본사 무관)는 Phase 1에 속합니다. 「일본 본사 합동」만 Phase 2(조건부)입니다.</div>
+  </section>
+
+  <section class="slide">
+    <span class="stag">06 · PARTNER</span><span class="snum">08 / 11</span>
+    <div class="fill">
+      <h2>진단·연결은 우리가,<br>실행은 전문 파트너가</h2>
+      <p class="lead">실행 리스크는 파트너가 먼저 흡수하고, 우리는 입구·데이터·연결을 쥡니다. 넘어온 고객은 무료 적합성 점검부터 시작합니다.</p>
+      <div class="two">
+        <div class="pane k1">
+          <h3>Classmethod Korea</h3>
+          <ul>
+            <li>진단(AI-Scan) · 입구 · 단일 상담 창구</li>
+            <li>데이터 복리 · 본업(AWS·Claude) 연결</li>
+            <li>우선순위 · 전후 검증</li>
+          </ul>
+        </div>
+        <div class="pane k2">
+          <h3>전문 실행 파트너 <span class="badge">협의 중 · 미계약</span></h3>
+          <ul>
+            <li><b>무료 적합성 점검</b>(부적합 시 중단 — 실패 PoC로 퍼널 신뢰 훼손 방지)</li>
+            <li>PoC 구축 · 실행</li>
+            <li>구독 제품 제공</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot">파트너 실명·수수료·가격은 협의 중이라 이 문서에서는 익명·구조만 표기합니다. 귀속 = 진단 결과 코드 → 리퍼럴 코드 연동(설계).</div>
+  </section>
+
+  <section class="slide">
+    <span class="stag">07 · EVIDENCE</span><span class="snum">09 / 11</span>
+    <div class="fill">
+      <h2>실측과 가설을<br>분리해서 말합니다</h2>
+      <p class="lead">정직성이 이 사업의 엣지입니다. 지금 확인된 것과, 아직 가설인 것을 섞지 않습니다.</p>
+      <div class="two">
+        <div class="pane k1">
+          <h3>실측된 것 <span class="badge" style="background:var(--m100);color:var(--m700)">확인</span></h3>
+          <ul>
+            <li>토큰 비용 실측 (샘플 기준)</li>
+            <li>공개 데모 동작(KR/JP) · 콘솔 0</li>
+            <li>자동 검증 훅 22건 · 교차벤더 감사 이력</li>
+            <li>파일럿 응답 샘플(소수)</li>
+          </ul>
+        </div>
+        <div class="pane k2">
+          <h3>아직 가설 <span class="badge">📐 · 게이트 전</span></h3>
+          <ul>
+            <li>고객 수요 · 계약 · 매출 = <b>N=0</b></li>
+            <li>전환율 · 단가 · 진단 정확도</li>
+            <li>파트너 실행 가격·역할(미계약)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot">현 단계 = 게이트 진입 전(GO/NO-GO 판정 불가). 각 Gate는 경성 지표(가격 공개 후 미팅 수락률·소액 유료 파일럿 등)로 정의합니다.</div>
+  </section>
+
+  <section class="slide">
+    <span class="stag">08 · IMPACT</span><span class="snum">10 / 11</span>
+    <div class="fill">
+      <h2>성과 보장이 아니라,<br>가시성 · 통제 · 우선순위</h2>
+      <p class="lead">AI-Scan이 약속하는 것은 「얼마 아낀다」가 아니라, <b>어디서 새는지 보이게 하고, 무엇부터 바꿀지 정하게 하고, 다시 나빠지지 않게 지키는</b> 운영 능력입니다.</p>
+      <div class="cards">
+        <div class="card"><div class="k">보이게 (Visibility)</div><div class="v">비용 원인을 축별로 분해해 「어디서 새는가」를 드러냅니다.</div></div>
+        <div class="card"><div class="k">통제 (Control)</div><div class="v">예산·권한·라우팅을 중앙 게이트로 묶어 재발을 막습니다.</div></div>
+        <div class="card"><div class="k">우선순위 (Priority)</div><div class="v">할 일 Top3로 「무엇부터」를 정해 실행으로 잇습니다.</div></div>
+      </div>
+    </div>
+    <div class="foot">위 효과의 정량 크기(절감률·ROI 등)는 실 진단·파일럿 이후 실측 대상이며, 현재는 전부 가설(📐)입니다. 성과를 수치로 보장하지 않습니다.</div>
+  </section>
+
+  <section class="slide">
+    <span class="stag">09 · NEXT</span><span class="snum">11 / 11</span>
+    <div class="fill">
+      <h2>작게 시작하고,<br>경성 지표로 다음 단계를 엽니다</h2>
+      <p class="lead">지금은 증거를 쌓는 단계입니다. 각 게이트를 「이름」이 아니라 실측 지표로 통과하며 투자·확장을 단계별로 엽니다.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div class="t">응모·1차 심사</div><div class="d">공개 데모·피치·3인+ 피드백 <b style="color:var(--m700)">← 지금</b></div></div>
+        <div class="arw">→</div>
+        <div class="step"><div class="n">2</div><div class="t">고객 반응·가설 정밀화</div><div class="d">가격 공개 후 미팅 수락률 · 소액 유료 파일럿</div></div>
+        <div class="arw">→</div>
+        <div class="step"><div class="n">3</div><div class="t">MVP·컨시어지</div><div class="d">월 recurring 의향 · 테스트 조직 유치</div></div>
+        <div class="arw">→</div>
+        <div class="step"><div class="n">4</div><div class="t">확장 〔Phase 2·조건부〕</div><div class="d">일본 본사 니즈 확인 시 연계</div></div>
+      </div>
+    </div>
+    <div class="foot">Classmethod Korea · 무료 진단 입구 → 실행 수익 · 문의는 단일 상담 창구로 · 이 문서는 내부 검토용 초안(미계약·N=0·📐)입니다.</div>
+  </section>
+
+</div>
+</body>
+</html>
