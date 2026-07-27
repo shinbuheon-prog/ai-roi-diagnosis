@@ -265,6 +265,21 @@
       "result_path": "_results/codex_critique_selfcheck_results.md",
       "owner_decision": "corrections_required→accepted(명칭·수익·인용·Phase2·검증 경계 정합)",
       "closed_at": "2026-07-27"
+    },
+    {
+      "id": "2026-07-27_demo_edge",
+      "trigger_reason": "데모 엣지 3점 블록(독자성 논거·비평#3 대응)+프레젠테이션 디자인 고도화",
+      "task_path": "codex_tasks/2026-07-27_데모_엣지3점_비평반영_REFUTE.md",
+      "risk_class": "demo_logic",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-07-27",
+      "due_at": "2026-07-30",
+      "note": "REFUTED→수정 후 PASS. 경쟁 폄하 제거, 교차벤더=설계·PoC=협의중/미계약·가치루프=미가동으로 카드별 하향. 3파일 대칭·deploy diff0·주CTA 앞·프레젠테이션 비CSS 텍스트 불변.",
+      "status": "closed",
+      "result_path": "_results/codex_demo_edge_results.md",
+      "owner_decision": "corrections_required→accepted(설계·미계약·미가동 라벨 및 경쟁 비교 완화)",
+      "closed_at": "2026-07-27"
     }
   ]
 }
