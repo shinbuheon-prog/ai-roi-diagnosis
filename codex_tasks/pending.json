@@ -244,10 +244,13 @@
       "task_path": "codex_tasks/2026-07-27_페이즈분리_한국주도_일본Phase2_REFUTE.md",
       "risk_class": "submission_argument",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-07-27",
       "due_at": "2026-07-30",
-      "note": "§1 선언블록+Gate4/§11-6/확장/JP판 Phase2 라벨 6곳. 한일브릿지≠본사합동 구분·Phase1 완결 정직성·제출본 KR/JP 미정합(Codex 후 build_submission 재생성)·데모 무수정."
+      "note": "REFUTED→수정 후 PASS. 한일브릿지는 Phase1 유지하되 B-4의 HQ 혼입 제거, 단독완결은 N=0·미계약인 독립검증 가설로 완화, KR/JP 제출본 동기화.",
+      "result_path": "_results/codex_phase_split_results.md",
+      "owner_decision": "corrections_required→accepted(브릿지 Phase1 고정·완결 과장 제거·제출본 동기화)",
+      "closed_at": "2026-07-27"
     }
   ]
 }
