@@ -251,6 +251,20 @@
       "result_path": "_results/codex_phase_split_results.md",
       "owner_decision": "corrections_required→accepted(브릿지 Phase1 고정·완결 과장 제거·제출본 동기화)",
       "closed_at": "2026-07-27"
+    },
+    {
+      "id": "2026-07-27_critique_selfcheck",
+      "trigger_reason": "외부 비평 반영(셀프체크 재정의·수익모델 초점화·검증 이원화) — 응모서 §2-8/§8+프레젠테이션",
+      "task_path": "codex_tasks/2026-07-27_외부비평반영_셀프체크_수익초점_REFUTE.md",
+      "risk_class": "submission_argument",
+      "high": true,
+      "status": "closed",
+      "created_at": "2026-07-27",
+      "due_at": "2026-07-30",
+      "note": "REFUTED→수정 후 PASS. 무료 표시명=성숙도 셀프체크, Phase1 유료상품=집중케어 PoC 하나, 나머지 확장 강등, 인접 실명·수치 전면 논거 제거, Phase2 축소, 제품/사업 검증 분리.",
+      "result_path": "_results/codex_critique_selfcheck_results.md",
+      "owner_decision": "corrections_required→accepted(명칭·수익·인용·Phase2·검증 경계 정합)",
+      "closed_at": "2026-07-27"
     }
   ]
 }

@@ -74,9 +74,9 @@
     <span class="stag">AI-SCAN · BUSINESS MODEL BRIEF</span>
     <span class="snum" style="color:rgba(255,255,255,.7)">01 / 11</span>
     <div class="fill">
-      <div class="kick">AI 비용·운영 거버넌스 진단</div>
-      <h1>새는 곳을 먼저 보이게,<br>필요한 고객만 실행으로.</h1>
-      <p class="lead">연락처 없이 약 1분. 기업의 AI 운영 비용과 약점을 8원칙으로 진단하는 B2B SaaS형 입구입니다. 무료 진단은 팔지 않습니다 — 수익은 진단 다음의 도입·프로젝트·실행에서 검증합니다.</p>
+      <div class="kick">AI 운영 성숙도 셀프체크 → 유료 집중케어</div>
+      <h1>약한 곳을 먼저 보이게,<br>필요한 고객만 실행으로.</h1>
+      <p class="lead">연락처 없이 약 1분. 기업의 AI 운영 상태를 8원칙으로 점검하는 <b>성숙도 셀프체크</b>입니다. 셀프체크는 팔지 않습니다 — 수익은 그다음 <b>유료 집중케어 PoC</b>에서 검증합니다(비용 실측은 유료 적합성 점검 단계).</p>
     </div>
     <div class="foot">Classmethod Korea · 2026-07 · 내부 검토용 초안 · <b>고객 수요·계약·매출 N=0 · 게이트 진입 전</b> · 📐 = 가설/샘플/미실측</div>
   </section>
@@ -92,7 +92,7 @@
         <div><span class="tn">07</span><span class="tt">파트너 연계</span><span class="ts">실행은 파트너</span></div>
         <div><span class="tn">03</span><span class="tt">작동 방식</span><span class="ts">1분·연락처 0</span></div>
         <div><span class="tn">08</span><span class="tt">검증 현황</span><span class="ts">실측 vs 가설</span></div>
-        <div><span class="tn">04</span><span class="tt">수익 구조</span><span class="ts">실행의 세 층</span></div>
+        <div><span class="tn">04</span><span class="tt">수익모델</span><span class="ts">유료 PoC 하나</span></div>
         <div><span class="tn">09</span><span class="tt">기대효과·다음 단계</span><span class="ts">가시성·통제</span></div>
         <div><span class="tn">05</span><span class="tt">— </span><span class="ts"></span></div>
       </div>
@@ -130,7 +130,7 @@
         <div class="ax"><b>H · 통제 중앙화</b><span>예산·권한·로그를 중앙 게이트로</span></div>
       </div>
     </div>
-    <div class="foot">보이게 = A·C·D · 바꾸게 = E·F·G · 지키게 = B·H. 8원칙은 자체 개발 프레임이며, 진단 정확도·효과는 실 진단(게이트) 후 실측합니다(현재 📐).</div>
+    <div class="foot">8원칙이 다루는 영역(비용 배분·이상 탐지·모델 벤치·라우팅·통제)은 <b>FinOps·LLM 관측 도구와 겹칩니다</b> — 독자성은 원칙 자체가 아니라 AWS·Claude·SaaS를 <b>한 번에 다루는 교차벤더 실행 프로토콜</b>에서 찾으며, 이는 아직 검증 전 가설(📐)입니다.</div>
   </section>
 
   <section class="slide">
@@ -141,9 +141,9 @@
       <div class="steps">
         <div class="step"><div class="n">1</div><div class="t">업종 벤치</div><div class="d">업종·규모 구간의 공개/샘플 비교로 문제 인식</div></div>
         <div class="arw">→</div>
-        <div class="step"><div class="n">2</div><div class="t">8문항 진단</div><div class="d">A~H 운영 원칙을 자기응답으로 점검(약 1분)</div></div>
+        <div class="step"><div class="n">2</div><div class="t">8문항 셀프체크</div><div class="d">A~H 운영 원칙을 자기응답으로 점검(약 1분)</div></div>
         <div class="arw">→</div>
-        <div class="step"><div class="n">3</div><div class="t">결과 요약</div><div class="d">총점·약점·비용 누수 추정치를 가시화</div></div>
+        <div class="step"><div class="n">3</div><div class="t">결과 요약</div><div class="d">운영 성숙도 점수·약점을 가시화(비용 누수는 참고 추정)</div></div>
         <div class="arw">→</div>
         <div class="step"><div class="n">4</div><div class="t">할 일 Top3</div><div class="d">우선순위 + 자가개선/전문지원 경로 제시</div></div>
       </div>
@@ -156,18 +156,22 @@
   </section>
 
   <section class="slide">
-    <span class="stag">04 · REVENUE ARCHITECTURE</span><span class="snum">06 / 11</span>
+    <span class="stag">04 · REVENUE MODEL</span><span class="snum">06 / 11</span>
     <div class="fill">
-      <h2>진단은 트리거,<br>수익은 실행의 세 층에서</h2>
-      <p class="lead">무료 진단을 직접 유료화하지 않습니다. 현재의 수익 실현 구조와 신규사업 가설을 분리해서 봅니다.</p>
-      <table>
-        <tr><th style="width:10%">층</th><th style="width:32%">실행 상품</th><th style="width:30%">수익 역할</th><th style="width:28%">상태</th></tr>
-        <tr><td><b>L1</b> 크로스셀</td><td>AWS·Members·Claude Enterprise 도입</td><td>기존 엔진의 전환·마진 승수</td><td><span class="st ok">경로 존재 · 증분 효과 📐</span></td></tr>
-        <tr><td><b>L2</b> 프로젝트</td><td>맞춤 AI 구축·거버넌스 컨설팅·상시 관리</td><td>프로젝트 피 + recurring 후보</td><td><span class="st mid">수요·단가 📐</span></td></tr>
-        <tr><td><b>L3</b> 실행 대행</td><td>AI 에이전트 × 오프쇼어 IS · 파트너 실행</td><td>고정+성과 기반 또는 소개/재판매</td><td><span class="st zero">미계약 · 매출 0</span></td></tr>
-      </table>
+      <h2>Phase 1 수익모델은<br>단 하나 — 유료 집중케어 PoC</h2>
+      <p class="lead">무료 셀프체크는 팔지 않습니다. 검증할 유료 상품을 하나로 좁힙니다: <b>2~4주 AI 비용·운영 집중케어 PoC</b>. 고객·상품이 하나로 명확해야 사업성을 검증할 수 있습니다.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div class="t">무료 셀프체크</div><div class="d">약 1분 자기응답·연락처 0 — 운영 성숙도 점수·약점</div></div>
+        <div class="arw">→</div>
+        <div class="step"><div class="n">2</div><div class="t">무료 적합성 점검</div><div class="d">청구서·로그로 실측 가능성 확인(부적합 시 중단)</div></div>
+        <div class="arw">→</div>
+        <div class="step" style="border:1.5px solid var(--gold);background:var(--goldL)"><div class="n" style="background:var(--goldD)">3</div><div class="t">유료 집중케어 PoC</div><div class="d"><b>여기서 처음 과금</b> · 2~4주 개선 적용 + 전후 비용 검증</div></div>
+      </div>
+      <div class="cards" style="grid-template-columns:1fr;margin-top:14px">
+        <div class="card" style="background:#fbfdfc"><div class="k">PoC 전환이 확인된 뒤 여는 확장 (지금은 강조하지 않음)</div><div class="v">본업 크로스셀(AWS·Claude Enterprise 도입) · 정기검진 구독 · 파트너 리퍼럴 — <b>전부 PoC 성공 이후의 확장 가설(📐)</b>이며, 지금 단계의 수익 주장이 아닙니다.</div></div>
+      </div>
     </div>
-    <div class="foot">현금 실현 렌즈: L1·L2는 본업 레버리지(실현성)를, L3는 신규 창출 가설을 담습니다. 단가·전환율은 전부 📐 · L3 파트너는 협의 중(미계약).</div>
+    <div class="foot">외부 비평 반영(2026-07-27): 「상품을 다 붙였다」 인상을 피하기 위해 Phase 1을 <b>유료 PoC 하나</b>로 좁힘 · PoC 단가·공수·공헌이익은 미산정(📐) · 파트너는 협의 중(미계약).</div>
   </section>
 
   <section class="slide">
@@ -182,7 +186,7 @@
             <li>Classmethod Korea 단독 주도</li>
             <li>AI-Scan = 파트너 솔루션 <b>리셀링 리드 퍼널</b></li>
             <li>본업(AWS 클라우드·Claude Enterprise 문의) 시너지</li>
-            <li>별도 리소스 없이 파일럿으로 수익화 모색</li>
+            <li>최소 리소스로 파일럿(1건 공수·공헌이익 미산정·📐)</li>
           </ul>
         </div>
         <div class="pane k2">
@@ -229,29 +233,30 @@
   <section class="slide">
     <span class="stag">07 · EVIDENCE</span><span class="snum">09 / 11</span>
     <div class="fill">
-      <h2>실측과 가설을<br>분리해서 말합니다</h2>
-      <p class="lead">정직성이 이 사업의 엣지입니다. 지금 확인된 것과, 아직 가설인 것을 섞지 않습니다.</p>
+      <h2>제품이 되는 것과,<br>사업이 되는 것은 다릅니다</h2>
+      <p class="lead">두 증거를 섞지 않습니다. 지금 있는 것은 <b>제품 검증</b>이고, 아직 없는 것은 <b>사업 검증</b>입니다 — 이 구분이 이 문서의 정직성입니다.</p>
       <div class="two">
         <div class="pane k1">
-          <h3>실측된 것 <span class="badge" style="background:var(--m100);color:var(--m700)">확인</span></h3>
+          <h3>제품 검증 <span class="badge" style="background:var(--m100);color:var(--m700)">있음</span></h3>
           <ul>
-            <li>토큰 비용 실측 (샘플 기준)</li>
-            <li>공개 데모 동작(KR/JP) · 콘솔 0</li>
-            <li>자동 검증 훅 22건 · 교차벤더 감사 이력</li>
-            <li>파일럿 응답 샘플(소수)</li>
+            <li>공개 데모 동작(KR/JP) · 콘솔 0 <span style="color:var(--sub)">— 만들 수 있다</span></li>
+            <li>자동 검증 훅 22건 <span style="color:var(--sub)">— 코드·문서 품질</span></li>
+            <li>교차벤더 감사 이력 <span style="color:var(--sub)">— 논리 검수</span></li>
+            <li>토큰 실행원가 샘플 <span style="color:var(--sub)">— 진단 원가 일부</span></li>
           </ul>
         </div>
         <div class="pane k2">
-          <h3>아직 가설 <span class="badge">📐 · 게이트 전</span></h3>
+          <h3>사업 검증 <span class="badge">아직 없음 · N=0</span></h3>
           <ul>
-            <li>고객 수요 · 계약 · 매출 = <b>N=0</b></li>
-            <li>전환율 · 단가 · 진단 정확도</li>
-            <li>파트너 실행 가격·역할(미계약)</li>
+            <li><b>고객이 문제로 인식하는가</b> — 미확인</li>
+            <li><b>가격 공개 후 상담·유료 지불</b> — 0건</li>
+            <li>자가진단 점수 ↔ 청구서 실측 일치 — 미검증</li>
+            <li>파일럿 1건 공수·공헌이익 — 미산정</li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="foot">현 단계 = 게이트 진입 전(GO/NO-GO 판정 불가). 각 Gate는 경성 지표(가격 공개 후 미팅 수락률·소액 유료 파일럿 등)로 정의합니다.</div>
+    <div class="foot">토큰비 건당 소액은 <b>고객획득비·영업공수·컨설팅 원가</b>에 비하면 사업성 판단에 미치는 영향이 작습니다 · 다음 게이트 = <b>유료 파일럿 1건</b>(문서보다 이것이 사업 검증을 끌어올립니다).</div>
   </section>
 
   <section class="slide">
@@ -283,7 +288,7 @@
         <div class="step"><div class="n">4</div><div class="t">확장 〔Phase 2·조건부〕</div><div class="d">일본 본사 니즈 확인 시 연계</div></div>
       </div>
     </div>
-    <div class="foot">Classmethod Korea · 무료 진단 입구 → 실행 수익 · 문의는 단일 상담 창구로 · 이 문서는 내부 검토용 초안(미계약·N=0·📐)입니다.</div>
+    <div class="foot">Classmethod Korea · 무료 성숙도 셀프체크 → 유료 PoC 검증 · 문의는 단일 상담 창구로 · 이 문서는 내부 검토용 초안(미계약·N=0·📐)입니다.</div>
   </section>
 
 </div>
