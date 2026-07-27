@@ -272,13 +272,27 @@
       "task_path": "codex_tasks/2026-07-27_데모_엣지3점_비평반영_REFUTE.md",
       "risk_class": "demo_logic",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-07-27",
       "due_at": "2026-07-30",
       "note": "REFUTED→수정 후 PASS. 경쟁 폄하 제거, 교차벤더=설계·PoC=협의중/미계약·가치루프=미가동으로 카드별 하향. 3파일 대칭·deploy diff0·주CTA 앞·프레젠테이션 비CSS 텍스트 불변.",
-      "status": "closed",
       "result_path": "_results/codex_demo_edge_results.md",
       "owner_decision": "corrections_required→accepted(설계·미계약·미가동 라벨 및 경쟁 비교 완화)",
+      "closed_at": "2026-07-27"
+    },
+    {
+      "id": "2026-07-27_demo_refine4",
+      "trigger_reason": "데모 오너 피드백 4건(맞춤견적·협업합의 라벨·엣지간결·deepCta 위계)",
+      "task_path": "codex_tasks/2026-07-27_데모_가격정정_라벨_엣지간결_CTA위계_REFUTE.md",
+      "risk_class": "demo_logic",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-07-27",
+      "due_at": "2026-07-30",
+      "note": "REFUTED→수정 후 PASS. 협업=방향합의/계약미체결 분리, 가격 미확정 사유·견적시점 공개, edge note N<5 복구. 본업 연결 접기·details13/11/13·deepBtn·deploy0 PASS.",
+      "status": "closed",
+      "result_path": "_results/codex_demo_refine4_results.md",
+      "owner_decision": "corrections_required→accepted(협업 계약경계·가격 투명성·N<5 복구)",
       "closed_at": "2026-07-27"
     }
   ]

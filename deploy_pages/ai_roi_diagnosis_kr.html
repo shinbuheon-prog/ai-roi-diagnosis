@@ -407,6 +407,7 @@
   .edge-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   .ec{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:11.5px;line-height:1.5;color:var(--ink)}
   .ec b{display:block;font-size:12.5px;color:var(--mint-700);margin-bottom:4px}
+  .ec-t{display:inline-block;font-weight:700;font-size:9.5px;color:var(--sub);background:#eef3f2;border-radius:6px;padding:1px 6px;margin-left:5px;vertical-align:middle}
   .edge-note{font-size:10.5px;color:var(--sub);margin-top:9px;line-height:1.55}
   @media (max-width:640px){.edge-cards{grid-template-columns:1fr}}
 </style>
@@ -611,11 +612,11 @@
     <div class="edge">
       <div class="edge-h">왜 AI-Scan인가 — 검증할 3가지 차별 후보 <span>(현재 우위·moat 아님·📐)</span></div>
       <div class="edge-cards">
-        <div class="ec"><b>🔗 교차벤더 통합 보기 (설계)</b>AWS·Claude·SaaS 비용을 함께 보는 방향을 검증합니다. 인접 도구도 멀티소스를 지원할 수 있어 단독 우위로 주장하지 않습니다.</div>
-        <div class="ec"><b>🛠 셀프체크 → 2~4주 PoC (협의 중·미계약)</b>유료 집중케어 PoC에서 실제 비용 신호와 전후 변화를 확인하는 경로 후보입니다. 고객·계약·실행 실적은 0입니다.</div>
-        <div class="ec"><b>📈 업종 벤치 가치 루프 (미가동)</b>기술 수집·리포트 갱신 파이프라인은 작동하지만, 표본 N&lt;5이며 사용→가치→재사용→지불의 복리는 미검증입니다.</div>
+        <div class="ec"><b>🔗 교차벤더 한 장 <span class="ec-t">설계</span></b>AWS·Claude·SaaS 비용을 한 화면에서 보는 방향.</div>
+        <div class="ec"><b>🛠 셀프체크 → 2~4주 PoC <span class="ec-t">방향 합의·계약 미체결</span></b>조건 협의 중인 개선·전후 비용 검증 경로.</div>
+        <div class="ec"><b>📈 업종 벤치 데이터 복리 <span class="ec-t">미가동</span></b>쌓일수록 익명 업종 비교가 정밀해집니다.</div>
       </div>
-      <div class="edge-note">📐 비용 배분·이상 탐지 등은 FinOps·LLM 관측 범주와 겹칩니다. 세 후보의 차별 효과와 moat는 아직 없으며 운영 데이터로 검증합니다.</div>
+      <div class="edge-note">📐 이상 탐지 등은 FinOps·LLM 관측과 겹칩니다 — 차별 효과·moat는 아직 없고 고객·계약 실적 0·업종 표본 N&lt;5(운영 데이터로 검증).</div>
     </div>
     <div class="ankete-cta" id="deepCta" style="display:none;border-color:var(--gold)">
       <div class="ac-h">🔬 실제 청구서 기준 심층 분석 — 경로 B(PoC → 효과검증 → 집중케어) 진입 상담</div>
@@ -629,8 +630,11 @@
           </div>
           <div style="flex:1;min-width:200px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px"><div style="font-size:10.5px;font-weight:800;color:var(--mint-700);margin-bottom:6px">신청 전 안내</div><div style="font-size:11.5px;line-height:1.7;color:var(--ink)">· 신청=결제 아님 <span style="color:var(--sub)">(진단은 계속 무료)</span><br>· 성과 보장이 아닌 <b>가시성·통제·우선순위화</b><br>· <b>회사명·상담 요청 사항을 채워서 보내주세요</b></div></div>
         </div></details>
-        <div style="margin-top:8px;font-size:11.5px;color:var(--ink)">✉️ <b>케어플랜·PoC·모니터링 상담도 이 창구 하나로</b> <span style="font-size:10.5px;color:var(--sub)">(신청 연락처는 대응에만 사용·벤치 미포함)</span></div></div>
-      <div style="margin-top:4px;font-size:10.5px;color:var(--sub)">개선 실행 ~ <b>AWS 인프라·생성AI 도입·클라우드 지원</b>까지 확장 상담 가능 · 팀·부서·전사 집계 대시보드 준비 중(상담 시 문의) · 본 진단은 본업(클라우드·AI 컨설팅) 연결의 입구입니다.</div>
+        </div>
+      <details style="margin-top:8px"><summary class="foldchip" style="cursor:pointer;display:inline-block;border:1px solid var(--line);background:#f8fafc;border-radius:16px;padding:4px 12px;font-weight:700;font-size:10.5px;list-style:none;color:var(--sub)">다른 상담(케어플랜·확장·본업 연결)도 이 창구 하나로</summary>
+      <div style="margin-top:7px;font-size:11px;color:var(--ink)">✉️ <b>케어플랜·PoC·모니터링 상담도 이 창구 하나로</b> <span style="font-size:10.5px;color:var(--sub)">(신청 연락처는 대응에만 사용·벤치 미포함)</span></div>
+      <div style="margin-top:4px;font-size:10.5px;color:var(--sub)">개선 실행 ~ <b>AWS 인프라·생성AI 도입·클라우드 지원</b>까지 확장 상담 · 집계 대시보드 준비 중 · 본업(클라우드·AI 컨설팅) 연결의 입구.</div>
+      </details>
       <div style="margin-top:12px;border-top:1px dashed var(--line);padding-top:11px">
         <div style="font-size:11.5px;color:var(--ink);text-align:center;margin-bottom:9px">📮 아래 버튼을 누르면 <b>진단 결과가 담긴 메일</b>이 열립니다 — <b>회사명·상담 요청 사항</b>만 채워 보내주세요</div>
         <div style="text-align:center">
@@ -818,9 +822,8 @@ function renderJourney(answers){
     // 경로 B — 전문 지원 단일 본체(PoC→집중케어·설계). 정기검진=케어 도입 특전(단독 판매 아님·갭 해소 2026-07-16)
     +'<div style="margin-top:8px;border:1.5px solid #e0c86a;background:#fffdf5;border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.6">🔥 <b>경로 B — 전문 지원: PoC → 효과검증 → 집중케어(설계)</b> <span style="font-size:10.5px;color:var(--sub)">'+(care?'빨간 축 '+reds.length+'개('+reds.join('·')+') — 귀사 결과 기준 적합':'기초 양호 — 필요 시 선택(권유 아님)')+'</span>'
       +'<details style="margin-top:8px"><summary class="foldchip" style="cursor:pointer;display:inline-block;border:1px solid var(--line);background:#f8fafc;border-radius:16px;padding:5px 13px;font-weight:700;font-size:11.5px;list-style:none;margin-bottom:6px;color:#8a6d0e">진행 방식·참고 가격(📐 가설)</summary><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">'
-        +'<div style="flex:1.2;min-width:200px;background:#fff;border:1px solid #eadfae;border-radius:9px;padding:9px 11px"><div style="font-size:10.5px;font-weight:800;color:#8a6d0e;margin-bottom:4px">진행 방식</div><div style="font-size:11.5px;line-height:1.7">· 플랜 전 <b>맞춤 상담</b>(범위·목표 합의)<br>· PoC·주차별 처방 = <b>전문 실행 파트너 대행 방식</b><span style="color:var(--sub)">(협의 중·미계약)</span><br>· 진단·우선순위·전후 검증·단일 창구 = <b>CMKR</b><br>· 종료 시 <b>재진단 전후 비교</b> 검증</div></div>'
-        +'<div style="flex:1;min-width:168px;background:#fff;border:1px solid #eadfae;border-radius:9px;padding:9px 11px"><div style="font-size:10.5px;font-weight:800;color:#8a6d0e;margin-bottom:4px">베이직 (📐 가설)</div><div style="font-size:11.5px;line-height:1.7">PoC <b>150만원</b>(약 16만엔)<br>→ 효과검증 후 <b>이어서 희망 시 집중케어</b><br><span style="color:var(--sub);font-size:11px">금액 별도협의(범위·기간 맞춤)</span></div></div>'
-        +'<div style="flex:1;min-width:168px;background:#fff;border:1px solid #eadfae;border-radius:9px;padding:9px 11px"><div style="font-size:10.5px;font-weight:800;color:#8a6d0e;margin-bottom:4px">스탠다드 (📐 가설)</div><div style="font-size:11.5px;line-height:1.7">PoC <b>250만원</b>(약 26만엔)<br>→ 효과검증 후 <b>이어서 희망 시 집중케어</b><br><span style="color:var(--sub);font-size:11px">금액 별도협의(범위·기간 맞춤)</span></div></div>'
+        +'<div style="flex:1.2;min-width:200px;background:#fff;border:1px solid #eadfae;border-radius:9px;padding:9px 11px"><div style="font-size:10.5px;font-weight:800;color:#8a6d0e;margin-bottom:4px">진행 방식</div><div style="font-size:11.5px;line-height:1.7">· 플랜 전 <b>맞춤 상담</b>(범위·목표 합의)<br>· PoC·주차별 처방 = <b>전문 실행 파트너 대행 방식</b><span style="color:var(--sub)">(방향 합의·계약 미체결·조건 협의 중)</span><br>· 진단·우선순위·전후 검증·단일 창구 = <b>CMKR</b><br>· 종료 시 <b>재진단 전후 비교</b> 검증</div></div>'
+        +'<div style="flex:1.6;min-width:230px;background:#fff;border:1px solid #eadfae;border-radius:9px;padding:9px 11px"><div style="font-size:10.5px;font-weight:800;color:#8a6d0e;margin-bottom:4px">유료 집중케어 PoC (📐 가설)</div><div style="font-size:11.5px;line-height:1.7"><b>무료 적합성 점검 후</b> 범위·기간에 맞춰 <b>맞춤 산정</b><br>→ 효과검증 후 이어서 희망 시 집중케어<br><span style="color:var(--sub);font-size:11px">가격 미확정 · 미팅에서 범위·기간 확인 후 견적</span></div></div>'
       +'</div></details>'
       +'<div style="margin-top:6px;font-size:10.5px;color:var(--sub)"><b>PoC만으로 종료 가능</b> — 케어는 PoC에서 효과 검증 후 <b>희망 고객에 한해</b> 진행 · 가격=📐 가설(<b>게시=판매 아님</b>·가설 검증용·비관계사 유상 PoC로만 확정)</div>'
       +'<div style="margin-top:4px;font-size:11px;color:var(--mint-700)">🎁 <b>플랜 도입 특전(설계)</b>: STEP 4 정기검진 = 케어 도입 고객에게 <b>GAS 모니터링 무료 구축</b>(고객 소유·세팅 지원) — 이후 <b>셀프 운영 월 0원</b>(단독 판매 아님)</div></div>';
