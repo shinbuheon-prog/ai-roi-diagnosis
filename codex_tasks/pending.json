@@ -314,10 +314,26 @@
       "task_path": "codex_tasks/2026-07-28_마스킹_본사자사조사_값제거_REFUTE.md",
       "risk_class": "submission_argument",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-07-28",
       "due_at": "2026-07-31",
-      "note": "본사 실명·62.1%·성숙도 값 제거→프레임만. 응모서+제출본 KR/JP 잔재0. 5,600社·AIXC 등 다른 본사 인용 전수 재점검 필요."
-    }
+      "note": "REFUTED. §3-2 프레임화는 유지 가능하나 정본·KR/JP에 443社·462社·AIXC·5,600社 및 본사/고객 실명 인용 잔존. corrections_required.",
+      "result_path": "_results/codex_masking_fix_results.md",
+      "owner_decision": "corrections_required",
+      "closed_at": "2026-07-28"
+    },
+    {
+      "id": "2026-07-28_masking_full",
+      "trigger_reason": "완전 마스킹 전수 익명화 생성 위임 — 제출물 회사명·자사조사·고객실명 제거",
+      "task_path": "codex_tasks/2026-07-28_완전마스킹_전수익명화_생성위임.md",
+      "risk_class": "submission_argument",
+      "high": true,
+      "status": "closed",
+      "created_at": "2026-07-28",
+      "due_at": "2026-07-31",
+      "note": "PASS. 제출 대상 22파일 문맥별 익명화, 정규화 금지 패턴 0, KR build_submission 재생성, demo/deploy 3쌍 동기, mailto 기능 유지. Claude/오너 최종 검수 필수.",
+      "result_path": "_results/codex_masking_full_results.md",
+      "owner_decision": "generated_pending_claude_owner_review",
+      "closed_at": "2026-07-28"    }
   ]
 }
