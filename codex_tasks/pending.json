@@ -258,10 +258,13 @@
       "task_path": "codex_tasks/2026-07-27_외부비평반영_셀프체크_수익초점_REFUTE.md",
       "risk_class": "submission_argument",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-07-27",
       "due_at": "2026-07-30",
-      "note": "명칭(셀프체크) 전수 정합·수익 PoC 하나 초점화·제품/사업 검증 이원화·FinOps 인접 정직·Phase2 축소. 제출본 KR/JP Codex 후 build_submission 재생성. 프레젠테이션 커밋 fb5872c."
+      "note": "REFUTED→수정 후 PASS. 무료 표시명=성숙도 셀프체크, Phase1 유료상품=집중케어 PoC 하나, 나머지 확장 강등, 인접 실명·수치 전면 논거 제거, Phase2 축소, 제품/사업 검증 분리.",
+      "result_path": "_results/codex_critique_selfcheck_results.md",
+      "owner_decision": "corrections_required→accepted(명칭·수익·인용·Phase2·검증 경계 정합)",
+      "closed_at": "2026-07-27"
     }
   ]
 }
