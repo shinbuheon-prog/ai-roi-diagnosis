@@ -289,7 +289,11 @@
       "status": "pending",
       "created_at": "2026-07-27",
       "due_at": "2026-07-30",
-      "note": "150/250 정찰→맞춤견적·협의중미계약→협업합의조건협의중·엣지 1문장+칩·deepCta 부차 접이식. 3파일 대칭 details13/11/13·deepBtn·deploy0·콘솔0."
+      "note": "REFUTED→수정 후 PASS. 협업=방향합의/계약미체결 분리, 가격 미확정 사유·견적시점 공개, edge note N<5 복구. 본업 연결 접기·details13/11/13·deepBtn·deploy0 PASS.",
+      "status": "closed",
+      "result_path": "_results/codex_demo_refine4_results.md",
+      "owner_decision": "corrections_required→accepted(협업 계약경계·가격 투명성·N<5 복구)",
+      "closed_at": "2026-07-27"
     }
   ]
 }
