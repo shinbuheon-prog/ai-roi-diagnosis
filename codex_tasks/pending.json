@@ -303,7 +303,11 @@
       "status": "pending",
       "created_at": "2026-07-28",
       "due_at": "2026-07-31",
-      "note": "8원칙 접이식→인트로(※샘플 위)·intro-hook 좌측 중복 제거·출처 유지. 결과화면 상단참조 무결 확인 필요. details13/11/13·구중복0·deploy0·콘솔0."
+      "note": "REFUTED→수정 후 PASS. 상단 참조·시장 헤더/출처라벨·details13/11/13·demo/deploy PASS. FinOps 98%의 전체기업 일반화를 State of FinOps 응답자 기준으로 교정.",
+      "status": "closed",
+      "result_path": "_results/codex_intro_dedup_results.md",
+      "owner_decision": "corrections_required→accepted(FinOps 모집단·동사 원문 정합 교정)",
+      "closed_at": "2026-07-28"
     }
   ]
 }
