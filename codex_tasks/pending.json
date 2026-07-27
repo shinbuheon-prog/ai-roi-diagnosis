@@ -275,7 +275,11 @@
       "status": "pending",
       "created_at": "2026-07-27",
       "due_at": "2026-07-30",
-      "note": "엣지=교차벤더/검증실행/데이터복리·전부 📐·FinOps 인접 인정. 주CTA 위·3파일 대칭·deploy diff0·콘솔0. 프레젠테이션 CSS만(텍스트 불변)."
+      "note": "REFUTED→수정 후 PASS. 경쟁 폄하 제거, 교차벤더=설계·PoC=협의중/미계약·가치루프=미가동으로 카드별 하향. 3파일 대칭·deploy diff0·주CTA 앞·프레젠테이션 비CSS 텍스트 불변.",
+      "status": "closed",
+      "result_path": "_results/codex_demo_edge_results.md",
+      "owner_decision": "corrections_required→accepted(설계·미계약·미가동 라벨 및 경쟁 비교 완화)",
+      "closed_at": "2026-07-27"
     }
   ]
 }
