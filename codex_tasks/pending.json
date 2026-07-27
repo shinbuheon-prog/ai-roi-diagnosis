@@ -300,14 +300,24 @@
       "task_path": "codex_tasks/2026-07-28_데모_인트로STEP1_중복정리_REFUTE.md",
       "risk_class": "demo_logic",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-07-28",
       "due_at": "2026-07-31",
       "note": "REFUTED→수정 후 PASS. 상단 참조·시장 헤더/출처라벨·details13/11/13·demo/deploy PASS. FinOps 98%의 전체기업 일반화를 State of FinOps 응답자 기준으로 교정.",
-      "status": "closed",
       "result_path": "_results/codex_intro_dedup_results.md",
       "owner_decision": "corrections_required→accepted(FinOps 모집단·동사 원문 정합 교정)",
       "closed_at": "2026-07-28"
+    },
+    {
+      "id": "2026-07-28_masking_fix",
+      "trigger_reason": "§3-2 본사 자사조사 실명·수치 제거(마스킹 위반·인용게이트) — critic 발견·오너 결정",
+      "task_path": "codex_tasks/2026-07-28_마스킹_본사자사조사_값제거_REFUTE.md",
+      "risk_class": "submission_argument",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-07-28",
+      "due_at": "2026-07-31",
+      "note": "본사 실명·62.1%·성숙도 값 제거→프레임만. 응모서+제출본 KR/JP 잔재0. 5,600社·AIXC 등 다른 본사 인용 전수 재점검 필요."
     }
   ]
 }
