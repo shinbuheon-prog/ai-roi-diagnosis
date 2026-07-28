@@ -345,9 +345,9 @@
       "status": "closed",
       "created_at": "2026-07-28",
       "due_at": "2026-07-31",
-      "note": "REFUTED v9: full JP rewrite substantially improves prose and numeric/currency/arithmetic gates pass, but two native phrasing defects and one Flexera respondent-population overstatement remain. corrections_required.",
-      "result_path": "_results/codex_market_size_v9_results.md",
-      "owner_decision": "corrections_required(JP native wording and Flexera respondent population need final correction; accepted condition not met)",
+      "note": "PASS v10 final: JP native full-section review, KR/JP Flexera respondent scope, 13 numeric tokens, won/yen gates, honesty labels, and representative calculations all pass.",
+      "result_path": "_results/codex_market_size_v10_results.md",
+      "owner_decision": "accepted(PASS: JP native prose, respondent scope, numeric/currency preservation, and calculations verified)",
       "closed_at": "2026-07-28"
     }
   ]
