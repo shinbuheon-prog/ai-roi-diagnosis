@@ -391,6 +391,20 @@
       "result_path": "_results/codex_pr195_v2_results.md",
       "owner_decision": "accepted(PASS: PR#195 v2 formula, query gate, L2 rationale, and regression gates verified)",
       "closed_at": "2026-07-28"
+    },
+    {
+      "id": "2026-07-28_jp_drift_cta_l2",
+      "trigger_reason": "PR #196 JP schema drift, CTA ingestion, and L2 documentation REFUTE",
+      "task_path": "_results/codex_pr196_results.md",
+      "risk_class": "data_logic",
+      "high": true,
+      "status": "closed",
+      "created_at": "2026-07-28",
+      "due_at": "2026-07-31",
+      "note": "PASS PR#196 v3: ICPV/SRCV enum alignment, diagnosis and CTA src/event_type persistence, appendix-D mirrors, exhaustive payload storage, and C6 mutation fail-closed behavior verified.",
+      "result_path": "_results/codex_pr196_v3_results.md",
+      "owner_decision": "accepted(PASS: PR#196 v3 enum, persistence, schema mirror, payload, and C6 mutation gates verified)",
+      "closed_at": "2026-07-28"
     }
   ]
 }
