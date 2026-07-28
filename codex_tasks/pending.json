@@ -363,6 +363,20 @@
       "result_path": "_results/codex_pr193_v2_results.md",
       "owner_decision": "accepted(PASS: PR#193 v2 threshold, JP copy, blob sync, and browser console gates verified)",
       "closed_at": "2026-07-28"
+    },
+    {
+      "id": "2026-07-28_demo_benchmark_flow_ui",
+      "trigger_reason": "PR #194 journey timeline, A/B step cards, and pain cards REFUTE",
+      "task_path": "_results/codex_pr194_results.md",
+      "risk_class": "demo_logic",
+      "high": true,
+      "status": "closed",
+      "created_at": "2026-07-28",
+      "due_at": "2026-07-31",
+      "note": "PASS PR#194 v2: JP route-B and process copy, honesty labels, three demo/deploy pairs, console, and 375px mobile gate verified.",
+      "result_path": "_results/codex_pr194_v2_results.md",
+      "owner_decision": "accepted(PASS: PR#194 v2 JP copy, honesty labels, blob sync, console, and mobile gates verified)",
+      "closed_at": "2026-07-28"
     }
   ]
 }
