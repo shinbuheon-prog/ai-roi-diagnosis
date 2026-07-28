@@ -345,9 +345,9 @@
       "status": "closed",
       "created_at": "2026-07-28",
       "due_at": "2026-07-31",
-      "note": "REFUTED v7: 20% no-source disclosure, currency gates, and four representative calculations pass; JP native-quality gate fails because new and residual calques remain. corrections_required.",
-      "result_path": "_results/codex_market_size_v7_results.md",
-      "owner_decision": "corrections_required(JP native rewrite incomplete; accepted condition not met)",
+      "note": "REFUTED v8: all eight targeted JP strings were replaced and currency/arithmetic gates pass, but full-section native review still finds memo-like calques and compressed phrasing. corrections_required.",
+      "result_path": "_results/codex_market_size_v8_results.md",
+      "owner_decision": "corrections_required(JP full-section native rewrite still incomplete; accepted condition not met)",
       "closed_at": "2026-07-28"
     }
   ]
