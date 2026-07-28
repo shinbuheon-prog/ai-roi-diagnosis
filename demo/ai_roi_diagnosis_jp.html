@@ -770,7 +770,7 @@ function renderJourney(answers){
       +'<div style="margin-top:4px;font-size:11px;color:var(--mint-700)">🎁 <b>プラン導入特典(設計)</b>: STEP 4 定期検診 = ケア導入企業に<b>GASモニタリングを無料構築</b>(お客様所有・設定支援) — 以後<b>セルフ運用 月0円</b>(単独販売ではありません)</div></div>';
 }
 // 本社基準コンテキスト(2026-07-03): 規模(1-6)・業種(15)・AWS導入状況(8)
-function ctx(){ return {ind:document.getElementById('b_ind').value, size:+document.getElementById('b_size').value||0, aws:document.getElementById('b_aws').value}; }
+function ctx(){ return {ind:document.getElementById('b_ind').value, size:+document.getElementById('b_size').value||0, aws:document.getElementById('b_aws').value, spend:(document.getElementById('b_spend')?document.getElementById('b_spend').value:'')}; } // spend 추가(2026-07-28): UI는 이미 있었으나 ctx 누락으로 적재되지 않아 JP 표본이 금액 집계에서 빠지던 문제 해소
 const AWS_HOT=['direct','agent','m3','m6'];
 const AWS_WARM=['y1','y1p','review','other'];
 function sqlVerdict(){
@@ -837,13 +837,42 @@ function recordDiagnosis(pct, code){
   const q=new URLSearchParams(location.search);
   const lp=q.get('v')||''; const pilot=hashPilot((q.get('pilot')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,16)); // sanitize→해시(영문 기업명도 불투명화·PII 차단)
   const d=prevDelta();
-  const p={schema_version:2, id:(code||uid()), src:SRC, industry:c.ind||'', size_band:c.size, seg_key:segKey(c.ind, c.size), aws_status:c.aws||'',
+  const p={schema_version:2, id:(code||uid()), src:SRC, industry:c.ind||'', size_band:c.size, seg_key:segKey(c.ind, c.size), aws_status:c.aws||'', spend_band:c.spend||'', icp_fit:'n/a', // icp_fit: KR 전용 기능(ICP 정밀 매칭 미구현)이므로 결측이 아닌 '미해당'으로 명시
     prev_total_pct:d.prev_total_pct, days_since_prev:d.days_since_prev,
     axis_A:answers[0],axis_B:answers[1],axis_C:answers[2],axis_D:answers[3],axis_E:answers[4],axis_F:answers[5],axis_G:answers[6],axis_H:answers[7],
     total_pct:pct, sql_flag:v.tier, lp_variant:lp, pilot_id:pilot};
   try{ const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]'); L.push(Object.assign({}, p, {ts_local:Date.now()})); localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200))); }catch(e){}
   if(GAS_URL){ try{ fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'roi_diagnosis',payload:p})}); }catch(e){} }
 }
+
+// ── Q4 전환 이벤트 계측 (2026-07-28·질문대장 Q4 선결 조건) ─────────────────
+// 「어떤 축 조합이 상담으로 이어지는가」에 답하려면 전환을 계측해야 한다.
+// PII 0 유지: 직전 진단 payload(익명·band only)에 cta 종류만 덧붙여 보낸다.
+// 연락처·기업명·자유서술·클릭 좌표는 전송하지 않는다. GAS_URL 비면 네트워크 0(로컬 기록만).
+function recordCta(kind){
+  try{
+    const L = JSON.parse(localStorage.getItem('roi_diag_log') || '[]');
+    const last = L.length ? L[L.length - 1] : null;
+    if(!last) return;                      // 진단 전 클릭은 계측 대상 아님(축 프로파일이 없음)
+    const e = {
+      schema_version: 2, type: 'cta_click', cta: kind,
+      diag_id: last.id, seg_key: last.seg_key || '', industry: last.industry || '',
+      size_band: last.size_band, spend_band: last.spend_band || '', total_pct: last.total_pct,
+      axis_A: last.axis_A, axis_B: last.axis_B, axis_C: last.axis_C, axis_D: last.axis_D,
+      axis_E: last.axis_E, axis_F: last.axis_F, axis_G: last.axis_G, axis_H: last.axis_H,
+      sql_flag: last.sql_flag || '', src: last.src || ''
+    };
+    const E = JSON.parse(localStorage.getItem('roi_cta_log') || '[]');
+    E.push(Object.assign({}, e, {ts_local: Date.now()}));
+    localStorage.setItem('roi_cta_log', JSON.stringify(E.slice(-200)));
+    if(GAS_URL){ try{ fetch(GAS_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({type:'roi_cta', payload:e})}); }catch(err){} }
+  }catch(err){}
+}
+// CTA 요소에 위임 바인딩(요소가 나중에 표시돼도 잡힌다)
+document.addEventListener('click', function(ev){
+  const t = ev.target.closest && ev.target.closest('#deepBtn, #secCta, #ptCta, #bnCta, #deepAlt');
+  if(t && t.id) recordCta(t.id);
+}, true);
 
 function renderQ(){
   const c = document.getElementById('questions');

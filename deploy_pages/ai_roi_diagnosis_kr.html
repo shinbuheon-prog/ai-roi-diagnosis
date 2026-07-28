@@ -979,6 +979,35 @@ function recordDiagnosis(pct, code){
   if(GAS_URL){ try{ fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'roi_diagnosis',payload:p})}); }catch(e){} }
 }
 
+// ── Q4 전환 이벤트 계측 (2026-07-28·질문대장 Q4 선결 조건) ─────────────────
+// 「어떤 축 조합이 상담으로 이어지는가」에 답하려면 전환을 계측해야 한다.
+// PII 0 유지: 직전 진단 payload(익명·band only)에 cta 종류만 덧붙여 보낸다.
+// 연락처·기업명·자유서술·클릭 좌표는 전송하지 않는다. GAS_URL 비면 네트워크 0(로컬 기록만).
+function recordCta(kind){
+  try{
+    const L = JSON.parse(localStorage.getItem('roi_diag_log') || '[]');
+    const last = L.length ? L[L.length - 1] : null;
+    if(!last) return;                      // 진단 전 클릭은 계측 대상 아님(축 프로파일이 없음)
+    const e = {
+      schema_version: 2, type: 'cta_click', cta: kind,
+      diag_id: last.id, seg_key: last.seg_key || '', industry: last.industry || '',
+      size_band: last.size_band, spend_band: last.spend_band || '', total_pct: last.total_pct,
+      axis_A: last.axis_A, axis_B: last.axis_B, axis_C: last.axis_C, axis_D: last.axis_D,
+      axis_E: last.axis_E, axis_F: last.axis_F, axis_G: last.axis_G, axis_H: last.axis_H,
+      sql_flag: last.sql_flag || '', src: last.src || ''
+    };
+    const E = JSON.parse(localStorage.getItem('roi_cta_log') || '[]');
+    E.push(Object.assign({}, e, {ts_local: Date.now()}));
+    localStorage.setItem('roi_cta_log', JSON.stringify(E.slice(-200)));
+    if(GAS_URL){ try{ fetch(GAS_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({type:'roi_cta', payload:e})}); }catch(err){} }
+  }catch(err){}
+}
+// CTA 요소에 위임 바인딩(요소가 나중에 표시돼도 잡힌다)
+document.addEventListener('click', function(ev){
+  const t = ev.target.closest && ev.target.closest('#deepBtn, #secCta, #ptCta, #bnCta, #deepAlt');
+  if(t && t.id) recordCta(t.id);
+}, true);
+
 // D4 — 외부 FB①-2 반영(본판 이식·2026-07-21): 보안 3문항을 진단 흐름에서 분리, 결과 하단 배너로 재배치
 // ⚠️ 보안 축 = 트랙 슬롯 공석으로 보류(2026-07-23) — 화면에서 숨김. 자산·코드는 보존하며 트랙 확정 시 true로 복귀.
 const SEC_ENABLED = false;
