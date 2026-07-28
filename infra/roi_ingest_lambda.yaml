@@ -1,8 +1,8 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: >-
-  AI-Scan roi_diagnosis ingest (STEP2) - free-tier only.
+  AI-Scan ingest (STEP2) - free-tier only. schema v2: roi_diagnosis + roi_cta.
   Lambda Function URL + DynamoDB(provisioned 5/5). GAS collector 100% 호환 인터페이스
-  (POST {type:'roi_diagnosis',payload} / GET ?action=summary). PII 0 스키마 화이트리스트.
+  (POST {type:'roi_diagnosis'|'roi_cta',payload} / GET ?action=summary). PII 0 스키마 화이트리스트.
   배포: aws cloudformation deploy --template-file infra/roi_ingest_lambda.yaml
         --stack-name roi-ingest --capabilities CAPABILITY_IAM
 
@@ -76,6 +76,21 @@ Resources:
           SQLF = {"SQL","MQL","none",""}
           LPV = {"A","B","C",""}
           AXES = ["axis_A","axis_B","axis_C","axis_D","axis_E","axis_F","axis_G","axis_H"]
+          # ── 스키마 v2 화이트리스트(2026-07-28) ──────────────────────────────
+          SPENDV = {"na","s1","s2","s3","s4",""}
+          # 데모 icpFit() 실제 반환값(코드 대조 2026-07-28). n/a = JP(ICP 매칭 미구현 기능)
+          ICPV = {"out","starter","core","near","n/a",""}
+          # 데모 SRC 화이트리스트와 1:1(유입원 태그). 미지정 기본값 = direct
+          SRCV = {"slide","share","pdf","result","checklist","mail","webinar",
+                  "community","signature","monitor","direct",""}
+          SEGV = {"TECH","CONSUMER","INDUSTRY","REGULATED","PUBLIC_EDU"}
+          CTAV = {"deepBtn","secCta","ptCta","bnCta","deepAlt",""}
+          TYPES = {"roi_diagnosis","roi_cta"}
+          def seg(v):
+              t = txt(v, 24)
+              if "|" not in t: return ""
+              a, b = t.split("|", 1)
+              return t if (a in SEGV and b in ("S","M","L")) else ""
           def resp(c, b):
               return {"statusCode": c,
                       "headers": {"Content-Type": "application/json",
@@ -107,7 +122,7 @@ Resources:
                       return resp(200, {"project": "roi-ingest (GAS compat)",
                                         "summary": {"roi_diagnosis": {"rows": n}}})
                   return resp(200, {"ok": True,
-                                    "usage": "POST {type:'roi_diagnosis',payload:{...}} | GET ?action=summary"})
+                                    "usage": "POST {type:'roi_diagnosis'|'roi_cta',payload:{...}} | GET ?action=summary"})
               if method != "POST":
                   return resp(405, {"error": "method not allowed"})
               body = event.get("body") or ""
@@ -119,8 +134,9 @@ Resources:
                   data = json.loads(body, parse_float=Decimal)
               except Exception:
                   return resp(400, {"error": "bad json"})
-              if data.get("type") != "roi_diagnosis":
-                  return resp(400, {"error": "invalid type", "valid_types": ["roi_diagnosis"]})
+              rec_type = data.get("type")
+              if rec_type not in TYPES:
+                  return resp(400, {"error": "invalid type", "valid_types": sorted(TYPES)})
               p = data.get("payload") or {}
               if not isinstance(p, dict):
                   return resp(400, {"error": "bad payload"})
@@ -128,17 +144,43 @@ Resources:
               sq = txt(p.get("sql_flag"))
               lp = txt(p.get("lp_variant"))
               aws = txt(p.get("aws_status"))
-              item = {"id": txt(p.get("id")) or "anon-" + uuid.uuid4().hex[:12],
+              sp = txt(p.get("spend_band"))
+              ic = txt(p.get("icp_fit"))
+              sr = txt(p.get("src"))
+              # CTA 이벤트는 진단 행을 덮어쓰지 않도록 별도 id로 저장(diag_id로 진단과 조인)
+              base_id = txt(p.get("id")) or txt(p.get("diag_id")) or "anon-" + uuid.uuid4().hex[:12]
+              item = {"id": (base_id + "#cta:" + txt(p.get("cta"), 12)) if rec_type == "roi_cta" else base_id,
+                      "rec_type": rec_type,
                       "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                      "schema_version": pct(p.get("schema_version")) or 1,
                       "industry": ind if ind in IND else "",
                       "aws_status": aws if aws in AWSV else "",
+                      "spend_band": sp if sp in SPENDV else "",
+                      "icp_fit": ic if ic in ICPV else "",
+                      "seg_key": seg(p.get("seg_key")),
                       "total_pct": pct(p.get("total_pct")),
                       "sql_flag": sq if sq in SQLF else "",
                       "lp_variant": lp if lp in LPV else "",
+                      "src": sr if sr in SRCV else "",
                       "pilot_id": txt(p.get("pilot_id"))}
               b = band(p.get("size_band")); item["size_band"] = b if b is not None else ""
               for k in AXES:
                   a = axis(p.get(k)); item[k] = a if a is not None else ""
+              if rec_type == "roi_cta":
+                  c = txt(p.get("cta"), 12)
+                  item["cta"] = c if c in CTAV else ""
+                  item["diag_id"] = txt(p.get("diag_id"))
+                  # 클라이언트가 payload 내부에도 type을 담는다(type:'cta_click') — 저장 계약에 포함
+                  it = txt(p.get("type"), 16)
+                  item["event_type"] = it if it == "cta_click" else ""
+              else:
+                  # L3 씨앗(재진단 델타) — 진단 레코드에만 존재
+                  item["prev_total_pct"] = pct(p.get("prev_total_pct"))
+                  d = p.get("days_since_prev")
+                  try:
+                      di = int(d); item["days_since_prev"] = di if 0 <= di <= 3650 else ""
+                  except Exception:
+                      item["days_since_prev"] = ""
               TABLE.put_item(Item=item)
               return resp(200, {"success": True, "id": item["id"]})
 

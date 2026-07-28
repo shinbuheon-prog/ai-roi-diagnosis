@@ -93,6 +93,39 @@ def main() -> int:
         else:
             ok.append(f"C5 PII 필드 0 {rel}")
 
+    # C6 적재 계약 — 클라이언트 payload 키 ⊆ 수집기(Lambda) 저장 필드
+    # 근거: 2026-07-28 사고 — 클라이언트만 스키마 v2로 올려 roi_cta가 400 거부되고
+    #       신규 필드 6종이 조용히 버려졌다. 「3곳 동시 갱신」을 사람 기억이 아니라 게이트로 강제한다.
+    lam = ROOT / "infra" / "roi_ingest_lambda.yaml"
+    demo_kr = DEMO / "ai_roi_diagnosis_kr.html"
+    if lam.exists() and demo_kr.exists():
+        src = demo_kr.read_text(encoding="utf-8")
+        lam_txt = lam.read_text(encoding="utf-8")
+        saved = set(re.findall(r'item\["(\w+)"\]', lam_txt))
+        head = lam_txt[lam_txt.find("item = {"):lam_txt.find("b = band")]
+        saved |= set(re.findall(r'"(\w+)":', head))
+        saved |= {"axis_" + c for c in "ABCDEFGH"}
+        # 클라이언트가 payload 내부에 담는 type은 수집기에서 event_type으로 저장(이름 매핑)
+        alias = {"type": "event_type"}
+        missing = []
+        for label, start, end in (("진단", "const p={schema_version:2", "};"),
+                                  ("CTA", "const e = {", "};")):
+            i = src.find(start)
+            if i < 0:
+                continue
+            keys = set(re.findall(r'(\w+)\s*:', src[i:src.find(end, i)]))
+            keys = {alias.get(k, k) for k in keys}
+            for k in sorted(keys - saved):
+                # 값 표현식에서 딸려온 토큰 제외(필드가 아님)
+                if k in ("last", "c", "d", "code", "uid", "icpFit", "answers", "ts_local"):
+                    continue
+                missing.append(f"{label}.{k}")
+        if missing:
+            fails.append("C6 적재 계약 위반 — 수집기가 저장하지 않는 payload 키: "
+                         + ", ".join(missing) + " (infra/roi_ingest_lambda.yaml 동시 갱신 필요)")
+        else:
+            ok.append(f"C6 적재 계약 (payload 키 ⊆ 수집기 저장 필드 {len(saved)}종)")
+
     print("=== 구조 계약 체크 (훅 강제·0원) ===")
     print(f"통과 {len(ok)}건" + (f" · 위반 {len(fails)}건" if fails else " · 위반 0"))
     for f in fails:
