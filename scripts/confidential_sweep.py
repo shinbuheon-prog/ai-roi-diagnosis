@@ -20,17 +20,15 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATTERN_FILE = os.path.join(ROOT, "confidential_patterns.local.txt")
 
-def main():
-    if not os.path.exists(PATTERN_FILE):
-        print("=== 기밀 스윕: 패턴 파일 없음(confidential_patterns.local.txt) — 스킵 ===")
-        return 0
-    # 패턴은 (정규식, 적용경로정규식|None) 튜플.
-    # `SCOPE:<경로정규식>` 헤더 이후의 패턴은 그 경로에만 적용된다(예: 제출물·공개물 전용).
-    # `SCOPE:*` 또는 `SCOPE:` 로 해제(이후는 전 경로 적용).
-    # 근거: 제품명 등은 내부 문서에서는 정상 표기이므로 전역 차단하면 커밋이 불가능해진다.
-    patterns = []
+# 공개 패턴(저장소 추적) — 제품명 등 기밀이 아닌 마스킹 대상. fresh checkout·CI에서도 작동해야 하므로 커밋한다.
+# 로컬 패턴(gitignored) — 고객 실명 등 저장소에 남기면 안 되는 것. 없으면 그만큼만 스킵.
+PUBLIC_PATTERN_FILE = os.path.join(ROOT, "masking_patterns.txt")
+
+
+def _load(path, patterns):
+    """패턴 파일 1개를 읽어 (정규식, 적용경로|None) 튜플로 누적."""
     scope = None
-    for line in io.open(PATTERN_FILE, encoding="utf-8"):
+    for line in io.open(path, encoding="utf-8"):
         line = line.strip()
         if not line or line.startswith("#"):
             continue
@@ -39,6 +37,20 @@ def main():
             scope = None if raw in ("", "*") else re.compile(raw)
             continue
         patterns.append((re.compile(line), scope))
+
+
+def main():
+    if not os.path.exists(PUBLIC_PATTERN_FILE) and not os.path.exists(PATTERN_FILE):
+        print("=== 기밀 스윕: 패턴 파일 없음 — 스킵 ===")
+        return 0
+    # 패턴은 (정규식, 적용경로정규식|None) 튜플.
+    # `SCOPE:<경로정규식>` 헤더 이후의 패턴은 그 경로에만 적용된다(예: 제출물·공개물 전용).
+    # `SCOPE:*` 또는 `SCOPE:` 로 해제(이후는 전 경로 적용).
+    # 근거: 제품명 등은 내부 문서에서는 정상 표기이므로 전역 차단하면 커밋이 불가능해진다.
+    patterns = []
+    for pf in (PUBLIC_PATTERN_FILE, PATTERN_FILE):
+        if os.path.exists(pf):
+            _load(pf, patterns)
     if not patterns:
         print("=== 기밀 스윕: 패턴 0건 — 스킵 ===")
         return 0
