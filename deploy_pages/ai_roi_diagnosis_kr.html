@@ -1210,7 +1210,7 @@ function diagnose(){
   (function(){
     const el=document.getElementById('swSum'); if(!el) return;
     const idx=AXES.map((a,i)=>({a,v:answers[i],i}));
-    const hi=[...idx].sort((x,y)=>y.v-x.v).slice(0,2).filter(x=>x.v>=3.5);
+    const hi=[...idx].sort((x,y)=>y.v-x.v).slice(0,2).filter(x=>x.v>=4); // 레이더 🟢강(4-5) 기준과 동일 — 중(3~3.5)을 강점으로 올리지 않는다
     const lo=[...idx].sort((x,y)=>x.v-y.v).slice(0,2).filter(x=>x.v<=2);
     if(!hi.length&&!lo.length){el.style.display='none';return;}
     el.innerHTML=(hi.length?'<div class="sw sw-s"><b>💪 지금 서 있는 축</b>'+hi.map(x=>x.a.k+' '+x.a.name).join(' · ')+'</div>':'')
