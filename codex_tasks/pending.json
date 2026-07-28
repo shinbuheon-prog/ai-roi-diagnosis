@@ -345,9 +345,9 @@
       "status": "closed",
       "created_at": "2026-07-28",
       "due_at": "2026-07-31",
-      "note": "PASS PR#191 v3: JP demo preparation block native rewrite, double-diagnosis separation, no-headcount-reduction rule, demo/deploy blob sync, and KR/JP currency gates verified.",
-      "result_path": "_results/codex_pr191_v3_results.md",
-      "owner_decision": "accepted(PASS: PR#191 v3 JP native demo copy, logic preservation, blob sync, and currency gates verified)",
+      "note": "PASS PR#192 v2: versioned masking policy fail-closed test, TAM upper-scenario consistency, proxy wording, and Fortune B/M unit-conflict disclosure all verified.",
+      "result_path": "_results/codex_pr192_v2_results.md",
+      "owner_decision": "accepted(PASS: PR#192 v2 masking gate, three-file TAM consistency, proxy labels, and KR/JP source-conflict disclosure verified)",
       "closed_at": "2026-07-28"
     }
   ]
