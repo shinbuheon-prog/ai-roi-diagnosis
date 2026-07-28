@@ -426,6 +426,16 @@
   .pg-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}
   .pg{border:1px solid var(--line,#dde5e3);background:#f8fafc;border-radius:8px;padding:7px 10px;font-size:11px;line-height:1.5;color:var(--sub,#5b6b68)}
   .pg-b{margin-top:8px;font-size:11.5px;line-height:1.6}
+  
+  /* 벤치마킹 후속(2026-07-28): 과제 카드 3열 고정(4+2 불균형 해소·모바일 1열) + 인트로 보강 블록 접이식 */
+  .pg-cards{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:720px){ .pg-cards{grid-template-columns:1fr} }
+  .intro-more{margin:10px 0 4px;border:1px solid var(--line,#dde5e3);border-radius:10px;background:#fbfdfd;padding:2px 12px}
+  .intro-more>summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--mint-700,#0c7b6e);padding:8px 0;list-style:none}
+  .intro-more>summary::-webkit-details-marker{display:none}
+  .intro-more>summary::before{content:'▸ ';color:var(--mint-500,#18a999)}
+  .intro-more[open]>summary::before{content:'▾ '}
+  .intro-more .eg-strip{margin-top:2px}
   </style>
 </head>
 <body>
@@ -435,9 +445,17 @@
     <h1>AI-Scan <span style="font-weight:400;font-size:.62em;opacity:.7">· AI運用ROI診断</span></h1>
     <p class="lead">AIコスト、年間いくら漏れているか — <b>約1分で「金額レンジ」が見えます</b><span style="font-size:12px;color:var(--sub)">(📐 自己回答ベースの推定・支出バンド選択時)</span>。</p>
     <div class="diff-badges"><span>✅ 点数ではなく金額で</span><span>✅ 連絡先ゼロ — 営業電話は来ません</span><span>✅ 入力前に業種インサイト</span></div>
-    <div class="flow-strip"><span class="fs-t">進め方は3ステップ</span><span class="fs-s"><b>01</b> まず業種ベンチを見る</span><span class="fs-a">→</span><span class="fs-s"><b>02</b> 8問 · 約1分</span><span class="fs-a">→</span><span class="fs-s"><b>03</b> 金額レンジ + 軸ごとの処方</span><a class="fs-go" href="#stepone">いま始める ↓</a></div>
+    <div class="flow-strip"><span class="fs-t">進め方は3ステップ</span><span class="fs-s"><b>01</b> まず業種ベンチを見る</span><span class="fs-a">→</span><span class="fs-s"><b>02</b> 8問 · 約1分</span><span class="fs-a">→</span><span class="fs-s"><b>03</b> 金額レンジ + 軸ごとの処方</span></div>
     <div class="pain-g"><div class="pg-h">こんな状況に、心当たりはありませんか?</div><div class="pg-cards"><span class="pg">💸 AIの費用が、どこにいくら使われているのか分からない</span><span class="pg">🧾 成果あたりのコスト(1件あたり)を計算したことがない</span><span class="pg">⚙️ 料金プランやモデルを、最初の設定のまま使っている</span><span class="pg">🚦 リスクの高いリクエストも、通常と同じ経路で処理されている</span><span class="pg">🧩 部署ごとにばらばらに導入され、全体像が見えない</span><span class="pg">📉 導入はしたものの、現場で使われているのか分からない</span></div><div class="pg-b">→ このうち<b>コスト・運用の軸</b>にあたる課題を、8原則の診断で確かめます — <b>すべて解決するという約束ではなく</b>、どこから手を付けるか<b>順番を決める</b>ことが目的です。</div></div>
-    <div class="eg-strip"><span>例)</span><span class="eg-pill">AIに月60万円使う会社</span><span class="eg-op">×</span><span class="eg-pill">ルールがまだ無い</span><span class="eg-op">→</span><span class="eg-pill hot">年108万~216万円が漏れる余地</span><span class="eg-note">📐 仮説例</span></div>
+    </header>
+
+
+
+  <section id="survey">
+    <section class="intro">
+      <div class="sec-band" id="stepone"><span class="sb-n">STEP 1</span>業種ベンチマーク <span class="sb-s">— 他社はどこで漏れているか・自社の金額では</span></div>
+      <details class="intro-more"><summary>💡 試算の例 · なぜ無料か · この診断自身への8原則の適用 — くわしく</summary>
+      <div class="eg-strip"><span>例)</span><span class="eg-pill">AIに月60万円使う会社</span><span class="eg-op">×</span><span class="eg-pill">ルールがまだ無い</span><span class="eg-op">→</span><span class="eg-pill hot">年108万~216万円が漏れる余地</span><span class="eg-note">📐 仮説例</span></div>
     <div class="eg-src">根拠: 業界調査で「クラウド支出の<b>29%は無駄</b>・AIワークロードが主因」と報告(<a href="https://www.flexera.com/about-us/press-center/flexera-finds-cloud-value-is-rising-while-ai-waste-grows" target="_blank" rel="noopener" style="color:var(--mint-700)">Flexera 2026</a>) — 本例はその幅を踏まえ、支出の<b>15~30%</b>を仮定した試算です(📐 実測ではありません)。</div>
     <details class="eg-why"><summary>💡 なぜ無料?</summary><div>私たちは構築・導入(実行)で稼ぐ会社です — 診断の入口は<b>無料・連絡先入力なし・営業電話なし</b>で運用します。</div></details>
   <details class="dogfold">
@@ -453,13 +471,7 @@
   <p class="p8-legend">📐 <b>8原則 ↔ 画面のやさしい言葉</b>: A 支出分解=<b>コスト見える化</b> · B 作業単位=<b>1件あたりコスト</b> · C 集中点=<b>優先順位</b> · D ベンチ=<b>モデル比較</b> · E デフォルト=<b>軽量が基本</b> · F 例外ルーティング=<b>リスク分離</b> · G 再価格化=<b>モデル乗り換え</b> · H 中央ゲート=<b>全社ルール</b></p>
   </details>
     <p class="note-mini">※ デモ=<b>サンプル診断ロジック</b>(自己回答の構造化・社内用・noindex)。精密診断=<b>複数AIエージェントの多角クロス検証</b>設計(Phase)。</p>
-  </header>
-
-
-
-  <section id="survey">
-    <section class="intro">
-      <div class="sec-band" id="stepone"><span class="sb-n">STEP 1</span>業種ベンチマーク <span class="sb-s">— 他社はどこで漏れているか・自社の金額では</span></div>
+      </details>
       <div class="bfirst">
         <div class="bf-h">🔍 まず、御社の業種はどのあたり?</div>
         <div class="bf-sub">自社情報を入れる前に — 業種を選ぶと<b>その業種のAIコスト・活用インサイト</b>を先に見られます。</div>

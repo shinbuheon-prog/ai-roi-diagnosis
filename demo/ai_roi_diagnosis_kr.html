@@ -453,6 +453,16 @@
   .pg-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}
   .pg{border:1px solid var(--line,#dde5e3);background:#f8fafc;border-radius:8px;padding:7px 10px;font-size:11px;line-height:1.5;color:var(--sub,#5b6b68)}
   .pg-b{margin-top:8px;font-size:11.5px;line-height:1.6}
+  
+  /* 벤치마킹 후속(2026-07-28): 과제 카드 3열 고정(4+2 불균형 해소·모바일 1열) + 인트로 보강 블록 접이식 */
+  .pg-cards{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:720px){ .pg-cards{grid-template-columns:1fr} }
+  .intro-more{margin:10px 0 4px;border:1px solid var(--line,#dde5e3);border-radius:10px;background:#fbfdfd;padding:2px 12px}
+  .intro-more>summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--mint-700,#0c7b6e);padding:8px 0;list-style:none}
+  .intro-more>summary::-webkit-details-marker{display:none}
+  .intro-more>summary::before{content:'▸ ';color:var(--mint-500,#18a999)}
+  .intro-more[open]>summary::before{content:'▾ '}
+  .intro-more .eg-strip{margin-top:2px}
   </style>
 </head>
 <body>
@@ -462,9 +472,17 @@
     <h1>AI-Scan <span style="font-weight:400;font-size:.62em;opacity:.7">· AI 운영 ROI 진단</span></h1>
     <p class="lead">AI 비용, 연간 얼마나 새고 있는가 — <b>1분이면 「금액 범위」가 보입니다</b><span style="font-size:12px;color:var(--sub)">(📐 자기응답 기반 추정·지출 밴드 선택 시)</span>.</p>
     <div class="diff-badges"><span>✅ 점수가 아니라 금액으로</span><span>✅ 연락처 0 — 영업 전화 안 옵니다</span><span>✅ 입력 전에 업종 인사이트 먼저</span></div>
-    <div class="flow-strip"><span class="fs-t">진행은 세 단계</span><span class="fs-s"><b>01</b> 업종 벤치 먼저 보고</span><span class="fs-a">→</span><span class="fs-s"><b>02</b> 8문항 · 약 1분</span><span class="fs-a">→</span><span class="fs-s"><b>03</b> 금액 범위 + 축별 처방</span><a class="fs-go" href="#stepone">지금 시작 ↓</a></div>
+    <div class="flow-strip"><span class="fs-t">진행은 세 단계</span><span class="fs-s"><b>01</b> 업종 벤치 먼저 보고</span><span class="fs-a">→</span><span class="fs-s"><b>02</b> 8문항 · 약 1분</span><span class="fs-a">→</span><span class="fs-s"><b>03</b> 금액 범위 + 축별 처방</span></div>
     <div class="pain-g"><div class="pg-h">이런 상황, 익숙하지 않으신가요?</div><div class="pg-cards"><span class="pg">💸 AI 비용이 어디에 얼마 쓰이는지 모른다</span><span class="pg">🧾 성과 대비 비용(건당)을 계산해 본 적 없다</span><span class="pg">⚙️ 요금제·모델을 처음 설정 그대로 쓰고 있다</span><span class="pg">🚦 위험한 요청과 일반 요청이 같은 경로로 처리된다</span><span class="pg">🧩 부서마다 제각각 도입해 전체 그림이 없다</span><span class="pg">📉 도입은 했는데 현장에서 쓰이는지 모른다</span></div><div class="pg-b">→ 이 중 <b>비용·운영 축</b>의 과제를 8원칙 진단이 짚어냅니다 — <b>전부 해결한다는 약속이 아니라</b>, 어디부터 손댈지 <b>순서를 정하는 것</b>이 목적입니다.</div></div>
-    <div class="eg-strip"><span>예)</span><span class="eg-pill">AI에 월 600만원 쓰는 회사</span><span class="eg-op">×</span><span class="eg-pill">규칙이 아직 없음</span><span class="eg-op">→</span><span class="eg-pill hot">연 1,080만~2,160만원이 샐 여지</span><span class="eg-note">📐 가설 예시</span></div>
+    </header>
+
+
+
+  <section id="survey">
+    <section class="intro">
+      <div class="sec-band" id="stepone"><span class="sb-n">STEP 1</span>업종 벤치마크 <span class="sb-s">— 남들은 어디서 새는가·우리 돈으론 얼마인가</span></div>
+      <details class="intro-more"><summary>💡 예시 시산 · 왜 무료인가 · 이 진단의 8원칙 자기적용 — 자세히</summary>
+      <div class="eg-strip"><span>예)</span><span class="eg-pill">AI에 월 600만원 쓰는 회사</span><span class="eg-op">×</span><span class="eg-pill">규칙이 아직 없음</span><span class="eg-op">→</span><span class="eg-pill hot">연 1,080만~2,160만원이 샐 여지</span><span class="eg-note">📐 가설 예시</span></div>
     <div class="eg-src">근거: 업계 조사에서 「클라우드 지출의 <b>29%는 낭비</b>·AI 워크로드가 주요인」으로 보고(<a href="https://www.flexera.com/about-us/press-center/flexera-finds-cloud-value-is-rising-while-ai-waste-grows" target="_blank" rel="noopener" style="color:var(--mint-700)">Flexera 2026</a>) — 본 예시는 그 폭을 감안해 지출의 <b>15~30%</b>를 가정한 시산입니다(📐 실측 아님).</div>
     <details class="eg-why"><summary>💡 왜 무료인가요?</summary><div>저희는 구축·도입(실행)에서 버는 회사입니다 — 진단 입구는 <b>무료·연락처 입력 없음·영업 전화 없음</b>으로 운영합니다.</div></details>
   <details class="dogfold">
@@ -480,13 +498,7 @@
   <p class="p8-legend">📐 <b>8원칙 ↔ 화면의 쉬운 말</b>: A 지출분해=<b>비용 가시화</b> · B 작업단위=<b>건당 비용</b> · C 집중점=<b>우선순위</b> · D 벤치=<b>모델 비교</b> · E 기본값=<b>경량 기본</b> · F 예외라우팅=<b>위험 분리</b> · G 재가격화=<b>모델 교체</b> · H 중앙게이트=<b>회사 규칙</b></p>
   </details>
     <p class="note-mini">※ 데모=<b>샘플 진단 로직</b>(자기응답 구조화·내부용·noindex). 정밀 진단=<b>여러 AI 에이전트의 다관점 교차검증</b> 설계(Phase).</p>
-  </header>
-
-
-
-  <section id="survey">
-    <section class="intro">
-      <div class="sec-band" id="stepone"><span class="sb-n">STEP 1</span>업종 벤치마크 <span class="sb-s">— 남들은 어디서 새는가·우리 돈으론 얼마인가</span></div>
+      </details>
       <div class="bfirst">
         <div class="bf-h">🔍 먼저, 우리 업종은 어디쯤?</div>
         <div class="bf-sub">내 정보를 넣기 전에 — 업종을 고르면 <b>그 업종의 AI 비용·활용 인사이트</b>를 먼저 봅니다.</div>
