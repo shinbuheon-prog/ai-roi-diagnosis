@@ -345,9 +345,9 @@
       "status": "closed",
       "created_at": "2026-07-28",
       "due_at": "2026-07-31",
-      "note": "PASS v5 final. Citation gates resolved in KR master, KR submission, and JP submission: 2023 final establishment count 6,246,489 (6.246M) and NIA attribution; stale 6.239M and KISA are absent from section 2-7-1.",
-      "result_path": "_results/codex_market_size_v5_results.md",
-      "owner_decision": "accepted(PASS: final establishment count and NIA attribution synchronized across 3 files)",
+      "note": "PASS v10 final: JP native full-section review, KR/JP Flexera respondent scope, 13 numeric tokens, won/yen gates, honesty labels, and representative calculations all pass.",
+      "result_path": "_results/codex_market_size_v10_results.md",
+      "owner_decision": "accepted(PASS: JP native prose, respondent scope, numeric/currency preservation, and calculations verified)",
       "closed_at": "2026-07-28"
     }
   ]
