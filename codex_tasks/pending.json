@@ -334,6 +334,18 @@
       "note": "PASS. 제출 대상 22파일 문맥별 익명화, 정규화 금지 패턴 0, KR build_submission 재생성, demo/deploy 3쌍 동기, mailto 기능 유지. Claude/오너 최종 검수 필수.",
       "result_path": "_results/codex_masking_full_results.md",
       "owner_decision": "generated_pending_claude_owner_review",
-      "closed_at": "2026-07-28"    }
+      "closed_at": "2026-07-28"
+    },
+    {
+      "id": "2026-07-28_market_size",
+      "trigger_reason": "응모서 §2-7-1 시장규모·유저수 추정 신설(B 정량 필수·요강 요건)",
+      "task_path": "codex_tasks/2026-07-28_시장규모_유저수_추정_REFUTE.md",
+      "risk_class": "submission_argument",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-07-28",
+      "due_at": "2026-07-31",
+      "note": "TAM/SAM/SOM+유저수 산식·규모감 📐 가정. 날조 회피(원문 확인 전 가정 라벨)·과대 주장 회피·마스킹 정합·제출본 재생성 필요."
+    }
   ]
 }
