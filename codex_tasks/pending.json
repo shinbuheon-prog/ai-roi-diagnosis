@@ -345,9 +345,9 @@
       "status": "closed",
       "created_at": "2026-07-28",
       "due_at": "2026-07-31",
-      "note": "REFUTED v8: all eight targeted JP strings were replaced and currency/arithmetic gates pass, but full-section native review still finds memo-like calques and compressed phrasing. corrections_required.",
-      "result_path": "_results/codex_market_size_v8_results.md",
-      "owner_decision": "corrections_required(JP full-section native rewrite still incomplete; accepted condition not met)",
+      "note": "REFUTED v9: full JP rewrite substantially improves prose and numeric/currency/arithmetic gates pass, but two native phrasing defects and one Flexera respondent-population overstatement remain. corrections_required.",
+      "result_path": "_results/codex_market_size_v9_results.md",
+      "owner_decision": "corrections_required(JP native wording and Flexera respondent population need final correction; accepted condition not met)",
       "closed_at": "2026-07-28"
     }
   ]
