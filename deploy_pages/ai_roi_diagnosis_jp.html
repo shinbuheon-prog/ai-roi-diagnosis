@@ -803,6 +803,31 @@ function copyRefJP(btn){
   (navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(done).catch(()=>{ const rp=document.getElementById('jpRef'); if(rp) rp.style.display='block'; });
   return true;
 }
+// ── 적재 스키마 v2 (2026-07-28) ─────────────────────────────────────────────
+// 집계 셀 축소: 업종15×규모6=90셀은 초기 N에서 전부 마스킹(k-익명성 N<5) → 대분류 5×규모 3=15셀로 시작.
+// 표본이 쌓이면 세분화(원본 industry/size_band는 그대로 적재하므로 사후 재집계 가능·비가역 손실 없음).
+const IND_MAJOR = {IT_NET:'TECH', AD:'TECH', GAME:'TECH',
+                   FOOD:'CONSUMER', RETAIL:'CONSUMER', TRAVEL:'CONSUMER',
+                   ELEC:'INDUSTRY', AUTO:'INDUSTRY', ENERGY:'INDUSTRY', LOGI:'INDUSTRY', CONST:'INDUSTRY',
+                   FIN:'REGULATED', MED:'REGULATED',
+                   EDU:'PUBLIC_EDU', PUBLIC:'PUBLIC_EDU'};
+function segKey(ind, size){
+  const im = IND_MAJOR[ind] || '';
+  const sm = !size ? '' : (size <= 2 ? 'S' : (size <= 4 ? 'M' : 'L'));   // 1-2=S(~99) / 3-4=M(100~999) / 5-6=L(1000+)
+  return (im && sm) ? im + '|' + sm : '';
+}
+// L3 씨앗 — 같은 브라우저의 직전 진단과 비교(로컬 기록 파생·서버에 식별자 미전송·PII 0).
+// 경로 A(90일 후 무료 재진단)가 실제로 돌면 여기서 전후 델타가 쌓인다.
+function prevDelta(){
+  try{
+    const L = JSON.parse(localStorage.getItem('roi_diag_log') || '[]');
+    if(!L.length) return {prev_total_pct:'', days_since_prev:''};
+    const p = L[L.length-1];
+    if(typeof p.total_pct !== 'number') return {prev_total_pct:'', days_since_prev:''};
+    const t = p.ts_local ? Math.round((Date.now() - p.ts_local) / 86400000) : '';
+    return {prev_total_pct:p.total_pct, days_since_prev:t};
+  }catch(e){ return {prev_total_pct:'', days_since_prev:''}; }
+}
 function uid(){ return 'rd-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); }
 // pilot_id 비가역 불투명화(PII 차단·djb2). 오너는 동일 알고로 코호트 코드 해시해 매핑.
 function hashPilot(s){ if(!s) return ''; let h=5381; for(let i=0;i<s.length;i++){ h=((h<<5)+h+s.charCodeAt(i))>>>0; } return 'h'+h.toString(36); }
@@ -811,10 +836,12 @@ function recordDiagnosis(pct, code){
   const v=sqlVerdict();
   const q=new URLSearchParams(location.search);
   const lp=q.get('v')||''; const pilot=hashPilot((q.get('pilot')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,16)); // sanitize→해시(영문 기업명도 불투명화·PII 차단)
-  const p={id:(code||uid()), src:SRC, industry:c.ind||'', size_band:c.size, aws_status:c.aws||'',
+  const d=prevDelta();
+  const p={schema_version:2, id:(code||uid()), src:SRC, industry:c.ind||'', size_band:c.size, seg_key:segKey(c.ind, c.size), aws_status:c.aws||'',
+    prev_total_pct:d.prev_total_pct, days_since_prev:d.days_since_prev,
     axis_A:answers[0],axis_B:answers[1],axis_C:answers[2],axis_D:answers[3],axis_E:answers[4],axis_F:answers[5],axis_G:answers[6],axis_H:answers[7],
     total_pct:pct, sql_flag:v.tier, lp_variant:lp, pilot_id:pilot};
-  try{ const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]'); L.push(p); localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200))); }catch(e){}
+  try{ const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]'); L.push(Object.assign({}, p, {ts_local:Date.now()})); localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200))); }catch(e){}
   if(GAS_URL){ try{ fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'roi_diagnosis',payload:p})}); }catch(e){} }
 }
 
