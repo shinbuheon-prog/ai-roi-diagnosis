@@ -345,7 +345,10 @@
       "status": "pending",
       "created_at": "2026-07-28",
       "due_at": "2026-07-31",
-      "note": "TAM/SAM/SOM+유저수 산식·규모감 📐 가정. 날조 회피(원문 확인 전 가정 라벨)·과대 주장 회피·마스킹 정합·제출본 재생성 필요."
+      "note": "REFUTED. 가정 라벨·마스킹·통화는 PASS이나 1차 원문 미연결, TAM 범위 재현 불가, SOM 차원 오류, 실제 유저 수 부재, JP 생성 경로 부재. corrections_required. [재작성: 정부 공식 통계 앵커(클라우드7.4조·AI6.3조·이용률28/69.5%)·차원정합·SOM수정·유저수(14.6만→1.7만→170~520社). JP §2-7-1 반영+KR/JP build_submission 재생성 필요.]",
+      "result_path": "_results/codex_market_size_results.md",
+      "owner_decision": "corrections_required",
+      "closed_at": "2026-07-28"
     }
   ]
 }
