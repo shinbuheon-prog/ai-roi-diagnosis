@@ -78,7 +78,11 @@ Resources:
           AXES = ["axis_A","axis_B","axis_C","axis_D","axis_E","axis_F","axis_G","axis_H"]
           # ── 스키마 v2 화이트리스트(2026-07-28) ──────────────────────────────
           SPENDV = {"na","s1","s2","s3","s4",""}
-          ICPV = {"hot","warm","cold","n/a",""}          # n/a = JP(ICP 매칭 미구현 기능)
+          # 데모 icpFit() 실제 반환값(코드 대조 2026-07-28). n/a = JP(ICP 매칭 미구현 기능)
+          ICPV = {"out","starter","core","near","n/a",""}
+          # 데모 SRC 화이트리스트와 1:1(유입원 태그). 미지정 기본값 = direct
+          SRCV = {"slide","share","pdf","result","checklist","mail","webinar",
+                  "community","signature","monitor","direct",""}
           SEGV = {"TECH","CONSUMER","INDUSTRY","REGULATED","PUBLIC_EDU"}
           CTAV = {"deepBtn","secCta","ptCta","bnCta","deepAlt",""}
           TYPES = {"roi_diagnosis","roi_cta"}
@@ -142,6 +146,7 @@ Resources:
               aws = txt(p.get("aws_status"))
               sp = txt(p.get("spend_band"))
               ic = txt(p.get("icp_fit"))
+              sr = txt(p.get("src"))
               # CTA 이벤트는 진단 행을 덮어쓰지 않도록 별도 id로 저장(diag_id로 진단과 조인)
               base_id = txt(p.get("id")) or txt(p.get("diag_id")) or "anon-" + uuid.uuid4().hex[:12]
               item = {"id": (base_id + "#cta:" + txt(p.get("cta"), 12)) if rec_type == "roi_cta" else base_id,
@@ -156,6 +161,7 @@ Resources:
                       "total_pct": pct(p.get("total_pct")),
                       "sql_flag": sq if sq in SQLF else "",
                       "lp_variant": lp if lp in LPV else "",
+                      "src": sr if sr in SRCV else "",
                       "pilot_id": txt(p.get("pilot_id"))}
               b = band(p.get("size_band")); item["size_band"] = b if b is not None else ""
               for k in AXES:
@@ -164,6 +170,9 @@ Resources:
                   c = txt(p.get("cta"), 12)
                   item["cta"] = c if c in CTAV else ""
                   item["diag_id"] = txt(p.get("diag_id"))
+                  # 클라이언트가 payload 내부에도 type을 담는다(type:'cta_click') — 저장 계약에 포함
+                  it = txt(p.get("type"), 16)
+                  item["event_type"] = it if it == "cta_click" else ""
               else:
                   # L3 씨앗(재진단 델타) — 진단 레코드에만 존재
                   item["prev_total_pct"] = pct(p.get("prev_total_pct"))
