@@ -535,14 +535,14 @@
         <label>Q9. AIの処理は主にどこで動いていますか?
           <select id="b_cloudenv"><option value="">選択</option><option value="cloud">パブリッククラウド中心</option><option value="onprem">オンプレミス・自社サーバー中心</option><option value="hybrid">併用</option><option value="na">把握していない</option></select>
         </label>
-        <label>Q10. いま最も詰まっているのはどこですか?
+        <label>Q10. 次の例のうち、いま最も大きなボトルネックはどれですか?
           <select id="b_bottle"><option value="">選択</option><option value="data">データがあちこちに散らばっている</option><option value="people">社内に作れる人がいない</option><option value="what">何から手を付けるか決まらない</option><option value="sec">セキュリティ・規程の確認が終わっていない</option><option value="cost">コストが見えていない</option><option value="none">特にない</option></select>
         </label>
       </div>
-      <div class="bant-note">※ <b>採点対象外・任意</b> — 8原則のスコアには反映せず、結果画面での<b>次の経路のご案内</b>にのみ使います。この2問は<b>記録していません</b>(このページ内でのみ使用)。</div>
+      <div class="bant-note">※ <b>採点対象外・任意</b> — Q10は6つの例から最も近いものを1つ選ぶ形式です。当てはまるものがない場合や複数ある場合は、回答を省略できます。8原則のスコアには反映せず、結果画面で<b>次の選択肢の候補</b>を示すためだけに使います。この2問は<b>記録していません</b>(このページ内でのみ使用)。</div>
     </div>
     <div class="bant" id="bant">
-      <div class="bant-h">📋 企業コンテキスト — 本社基準(規模・業種・クラウド利用状況)・真性ゲート用・任意</div>
+      <div class="bant-h">📋 企業コンテキスト — 本社基準(規模・業種・AWSの利用・導入状況)・適合判定用・任意</div>
       <div class="bant-grid">
         <label>業種
           <select id="b_ind"><option value="">選択</option><option value="IT_NET">IT・インターネット</option><option value="AD">広告・メディア</option><option value="GAME">ゲーム・エンタメ</option><option value="FOOD">食品・飲食</option><option value="RETAIL">小売</option><option value="ELEC">電機・精密</option><option value="AUTO">自動車・機械</option><option value="ENERGY">エネルギー・資源</option><option value="LOGI">運輸・物流</option><option value="TRAVEL">旅行・接客</option><option value="FIN">金融</option><option value="CONST">建設・不動産</option><option value="MED">医療・ヘルスケア</option><option value="EDU">教育・研究機関</option><option value="PUBLIC">公共サービス</option></select>
@@ -550,14 +550,14 @@
         <label>従業員数
           <select id="b_size"><option value="">選択</option><option value="1">1-19名</option><option value="2">20-99名</option><option value="3">100-499名</option><option value="4">500-999名</option><option value="5">1000-9999名</option><option value="6">10,000名-</option></select>
         </label>
-        <label>クラウド利用状況 <span style="font-weight:400;font-size:10px;color:var(--sub)">(AI運用費の多くはクラウド上で発生します)</span>
+        <label>AWSの利用・導入状況 <span style="font-weight:400;font-size:10px;color:var(--sub)">(ご相談経路の判定用です。一般的なクラウド実行環境は上のQ9で別に伺います)</span>
           <select id="b_aws"><option value="">選択</option><option value="direct">AWS利用中(直接契約)</option><option value="agent">AWS利用中(代理店経由)</option><option value="m3">AWS導入予定 — 3か月以内</option><option value="m6">AWS導入予定 — 半年以内</option><option value="y1">AWS導入予定 — 1年以内</option><option value="y1p">AWS導入予定 — 1年後以降</option><option value="review">AWS導入検討中(時期未定)</option><option value="none_plan">AWS導入の予定なし</option><option value="other">他のパブリッククラウドを利用中</option></select>
         </label>
         <label>月のAI支出規模(任意・推定)
           <select id="b_spend"><option value="">選択</option><option value="na">把握していない</option><option value="s1">月5万円未満</option><option value="s2">月5~20万円</option><option value="s3">月20~100万円</option><option value="s4">月100万円以上</option></select>
         </label>
       </div>
-      <div class="bant-note">※ 規模・業種・<b>クラウド利用状況</b>(本社基準)をもとに、<b>ご相談が有益な段階の企業のみ専門チームへおつなぎ</b>し、それ以外には改善情報のみ提供します(無差別な営業連絡を遮断)。自己回答ベース(デモ)。</div>
+      <div class="bant-note">※ 規模・業種・<b>AWSの利用・導入状況</b>(本社基準)をもとに、<b>ご相談が有益な段階の企業のみ専門チームへおつなぎ</b>し、それ以外には改善情報のみ提供します(無差別な営業連絡を遮断)。自己回答ベース(デモ)。</div>
     </div>
     <div class="bar" style="justify-content:center;margin-top:22px">
       <button class="btn-go" onclick="diagnose()" style="min-width:260px;font-size:15px;padding:13px 28px">ROIを診断する →</button>
@@ -799,7 +799,7 @@ function renderRoute(){
   const v=sqlVerdict(), el=document.getElementById('routeBadge');
   if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>ご相談に適した段階</b> — AWS導入状況・規模から、専門チームへのご相談が有益な段階です。ご相談は下の<b>「深掘り分析」</b>窓口から。<span style="font-weight:400">(自己回答ベースの自動判定・デモ・連絡先非収集)</span>'; }
   else if(v.tier==='MQL'){ el.className='route mql'; el.innerHTML='🟡 <b>情報提供の段階(MQL)</b> — いまは営業連絡なしで、弱点改善の情報を先にお受け取りいただくのが適切です(無差別な営業連絡を遮断)。'; }
-  else { el.className='route none'; el.innerHTML='⚪ 企業情報が未入力 — 上の項目(規模・業種・クラウド利用状況)を入力すると、ご相談の適否を自動でご案内します。'; }
+  else { el.className='route none'; el.innerHTML='⚪ 企業情報が未入力 — 上の項目(規模・業種・AWSの利用・導入状況)を入力すると、ご相談の適否を自動でご案内します。'; }
 }
 
 // データエンジン蓄積(匿名・band only・PII 0)。GAS_URL が空ならネットワーク0(ローカルのみ) — デモ無コスト維持。
@@ -963,6 +963,8 @@ function drawRadar(scores){
 }
 function diagnose(){
   if(answers.includes(null)){ alert('8問すべて選択してください。'); return; }
+  // 日次上限で早期終了しても、前回の条件付き表示が残らないよう先に初期化する。
+  ['underHook','bottleHook','yAnswer'].forEach(id=>{ const el=document.getElementById(id); if(el){ el.style.display='none'; if(id!=='yAnswer') el.innerHTML=''; } });
   // 原則 G(キャッシュ) + 原則 H(日次上限): 無料入口が自らコスト漏れを遮断
   const key = answers.join(',') + '|' + [ctx().ind,ctx().size,ctx().aws].join(',');
   const wasCached = (key === lastKey);
@@ -1000,8 +1002,8 @@ function diagnose(){
     const bs=document.getElementById('b_bottle'), cs=document.getElementById('b_cloudenv');
     const b=bs?bs.value:'', ce=cs?cs.value:'';
     const M={
-      data:['データが散らばっている','まず散らばったデータを集める整備が先に来ます — <b>実行は協業パートナー</b>が担う区間です'],
-      people:['社内に作れる人がいない','構築を任せる経路です — <b>実行は協業パートナー</b>、その先の基盤・運用は本業が引き継ぎます'],
+      data:['データが散らばっている','散在するデータを先に整えることが候補です — 実行が必要な場合は<b>協業パートナーとの連携案</b>を検討します'],
+      people:['社内に作れる人がいない','外部の構築支援が候補です — <b>協業パートナーとの連携案</b>と、その後の基盤・運用の引き継ぎは未検証です'],
       what:['何から手を付けるか決まらない','優先順位を立てる段階です — 下の<b>経路A(無料のセルフ改善)</b>から始め、詰まったらご相談へ'],
       sec:['セキュリティ・規程の確認が終わっていない','セキュリティの軸を先に整える状態です — 結果の下にある<b>セキュリティトラック</b>も併せてご覧ください'],
       cost:['コストが見えていない','まさにこの診断(8原則)が本流です — 上の処方Top 3から着手してください'],
@@ -1037,15 +1039,15 @@ function diagnose(){
     box.style.display='block';
   })();
 
-  // 過少投資の観点(2026-07-29 新設): 結果が削減一辺倒に読まれないよう、減らす所と併せて「もっと使う所」を示す。
-  // 新しい仮定・数値は追加しない — 軸C(集中点)の回答からのみ導出。金額の主張ではない(判定ではなく観点の提示)。
+  // 投資配分の観点(2026-07-29 REFUTE修正): 軸Cはコスト優先順位の可視性だけを見ており、増減は判定しない。
+
   (function(){
     const uh=document.getElementById('underHook'); if(!uh) return;
     const cIdx=AXES.findIndex(a=>a.k==='C'); if(cIdx<0) return;
     const c=answers[cIdx];
     uh.innerHTML = (c<=2)
-      ? '🌱 <b>減らす所だけでなく「もっと使う所」もあります</b> — 業務ごとのコスト優先順位がまだ数字で見えていない状態では、使いすぎだけでなく<b>戦略・新規開発領域の過少投資</b>も同時に隠れています。同じコスト台帳(軸A・C)が両方を明らかにします。'
-      : '🌱 <b>次の段階は「減らす所」と「もっと使う所」の切り分け</b> — 優先順位が見えている段階です。付加価値の低い業務の使いすぎは抑え、<b>戦略・新規開発のように成長に直結する業務はコストが高くても後押しする</b>配分が次の課題になります。';
+      ? '🌱 <b>このスコアだけでは、過剰投資か過少投資かを判断できません</b> — 軸Cから分かるのは、業務別のコスト優先順位がまだ数値で見えていないことだけです。増額・減額は、コスト台帳と<b>業務価値・成果・戦略上の優先順位</b>を照合してから判断します。'
+      : '🌱 <b>コストの優先順位が見えていても、増額・減額は別の判断です</b> — 軸Cは、コスト上位の業務を把握しているという回答だけを反映します。減らす業務と重点的に支援する業務は、<b>業務価値・成果・戦略上の優先順位</b>を実データと併せて確認して決めます。';
     uh.style.display='block';
   })();
 
@@ -1172,6 +1174,7 @@ function diagnose(){
   const km=document.getElementById('keyMsg');
   if(km){
     const w0=weakest[0];
+    const strong=sortedAx.filter(x=>x.s>=4).slice(-2).reverse();
     km.style.display='block';
     const tdL='style="border:1px solid #e6ddc2;padding:6px 9px;background:#faf6ea;font-weight:700;width:38%"';
     const tdR='style="border:1px solid #e6ddc2;padding:6px 9px"';
@@ -1179,6 +1182,7 @@ function diagnose(){
       +'<table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:8px">'
       +'<tr><td '+tdL+'>8原則 総合</td><td '+tdR+'><b>'+grade+'</b> · '+pct+'点/100 <span style="color:var(--sub);font-size:11px">('+desc+')</span></td></tr>'
       +'<tr><td '+tdL+'>最弱軸 · 最初の着手</td><td '+tdR+'><b>'+(LENS_PLAIN[w0.a.k]||w0.a.name)+'</b> '+w0.s+'/5 — '+PLAIN[w0.a.k].act+'</td></tr>'
+      +(strong.length?'<tr><td '+tdL+'>現在の強み(4点以上)</td><td '+tdR+'>'+strong.map(x=>'<b>'+(LENS_PLAIN[x.a.k]||x.a.name)+'</b> '+x.s+'/5').join(' · ')+'</td></tr>':'')
       +(leakLine?'<tr><td '+tdL+'>年間 漏れ余地</td><td '+tdR+'>'+leakLine+'</td></tr>':'')
       +'</table>'
       +'<div style="font-size:11px;color:var(--sub)">② 8原則レーダー · ③ 市場比較 · ④ 今やること Top3 — 下のレポートで ↓</div>';

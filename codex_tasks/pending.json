@@ -468,10 +468,13 @@
       "task_path": "codex_tasks/2026-07-29_과소투자관점_감축단정철회_REFUTE.md",
       "risk_class": "submission_argument",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-07-29",
       "due_at": "2026-07-31",
-      "result_path": "_results/codex_underinvest_results.md"
+      "result_path": "_results/codex_underinvest_results.md",
+      "note": "PASS after REFUTE fixes: axis-C inference bounded, unsupported staffing anecdote removed, early-return state reset, AWS enum semantics restored, optional bottleneck limits disclosed, edge claims downgraded, and summary strengths preserved.",
+      "owner_decision": "accepted(PASS: underinvestment boundary, citation gate, stale-state reset, C1/C2/C3, optional-question honesty, edge and BM framing verified)",
+      "closed_at": "2026-07-29"
     }
   ]
 }

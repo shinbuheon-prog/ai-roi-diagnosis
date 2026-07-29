@@ -565,11 +565,11 @@
         <label>Q9. AI 작업은 주로 어디서 실행되나요?
           <select id="b_cloudenv"><option value="">선택</option><option value="cloud">퍼블릭 클라우드 중심</option><option value="onprem">온프레미스·자체 서버 중심</option><option value="hybrid">혼합</option><option value="na">파악 안 됨</option></select>
         </label>
-        <label>Q10. 지금 가장 막혀 있는 곳은?
+        <label>Q10. 아래 예시 중 지금 가장 크게 막힌 곳 하나는?
           <select id="b_bottle"><option value="">선택</option><option value="data">데이터가 여기저기 흩어져 있다</option><option value="people">사내에 만들 사람이 없다</option><option value="what">무엇부터 할지 모르겠다</option><option value="sec">보안·규정 검토가 안 끝났다</option><option value="cost">비용이 불투명하다</option><option value="none">특별히 없다</option></select>
         </label>
       </div>
-      <div class="bant-note">※ <b>비채점·선택</b> — 8원칙 점수에는 반영되지 않고, 결과에서 <b>다음 경로 안내</b>에만 사용됩니다. 이 2문항은 <b>현재 적재하지 않습니다</b>(이 페이지 안에서만 사용).</div>
+      <div class="bant-note">※ <b>비채점·선택</b> — Q10은 6개 예시 중 가장 가까운 하나만 고르며, 맞는 항목이 없거나 병목이 여러 개면 건너뛸 수 있습니다. 8원칙 점수에는 반영하지 않고, 결과에서 <b>다음 경로 후보</b>를 보여주는 데만 사용합니다. 이 2문항은 <b>현재 적재하지 않습니다</b>(이 페이지 안에서만 사용).</div>
     </div>
     <div class="bant" id="secblock" style="border-color:#b88d00;background:#fffdf5">
       <div class="bant-h" style="color:#8a6d0e">🛡 AI 보안 확장 3문항 (선택) — 이 축의 실행 트랙 안내용 · 비채점 샘플</div>
@@ -599,7 +599,7 @@
       <div class="bant-note">※ 비채점·익명 — 이 3문항은 점수·적재에 포함되지 않고 <b>이 페이지 안에서만</b> 취약점 진단 안내에 사용됩니다.</div>
     </div>
     <div class="bant" id="bant">
-      <div class="bant-h">📋 기업 컨텍스트 — 본사 기준(규모·업종·클라우드 이용 상황)·진성 게이트용·선택</div>
+      <div class="bant-h">📋 기업 컨텍스트 — 본사 기준(규모·업종·AWS 이용·도입 상황)·진성 게이트용·선택</div>
       <div class="bant-grid">
         <label>업종
           <select id="b_ind"><option value="">선택</option><option value="IT_NET">IT·인터넷</option><option value="AD">광고·미디어</option><option value="GAME">게임·엔터</option><option value="FOOD">식품·외식</option><option value="RETAIL">소매</option><option value="ELEC">전기·정밀</option><option value="AUTO">자동차·기계</option><option value="ENERGY">에너지·자원</option><option value="LOGI">운수·물류</option><option value="TRAVEL">여행·접객</option><option value="FIN">금융</option><option value="CONST">건설·부동산</option><option value="MED">의료·헬스케어</option><option value="EDU">교육·연구기관</option><option value="PUBLIC">공공서비스</option></select>
@@ -607,14 +607,14 @@
         <label>종업원 수
           <select id="b_size"><option value="">선택</option><option value="1">1-19명</option><option value="2">20-99명</option><option value="3">100-499명</option><option value="4">500-999명</option><option value="5">1000-9999명</option><option value="6">10,000명+</option></select>
         </label>
-        <label>클라우드 이용 상황 <span style="font-weight:400;font-size:10px;color:var(--sub)">(AI 운영비의 상당 부분이 클라우드 위에서 발생합니다)</span>
+        <label>AWS 이용·도입 상황 <span style="font-weight:400;font-size:10px;color:var(--sub)">(상담 경로 판정용이며, 일반 클라우드 실행 환경은 위 Q9에서 별도로 묻습니다)</span>
           <select id="b_aws"><option value="">선택</option><option value="direct">AWS 이용 중(직접 계약)</option><option value="agent">AWS 이용 중(대리점 경유)</option><option value="m3">AWS 도입 예정 — 3개월 내</option><option value="m6">AWS 도입 예정 — 반년 내</option><option value="y1">AWS 도입 예정 — 1년 내</option><option value="y1p">AWS 도입 예정 — 1년 후</option><option value="review">AWS 도입 검토 중(시기 미정)</option><option value="none_plan">AWS 도입 예정 없음</option><option value="other">다른 퍼블릭 클라우드 이용 중</option></select>
         </label>
         <label>월 AI 지출 규모(선택·추정)
           <select id="b_spend"><option value="">선택</option><option value="na">파악 안 됨</option><option value="s1">월 50만원 미만</option><option value="s2">월 50~200만원</option><option value="s3">월 200~1,000만원</option><option value="s4">월 1,000만원 이상</option></select>
         </label>
       </div>
-      <div class="bant-note">※ 규모·업종·<b>클라우드 이용 상황</b>(본사 기준)을 바탕으로, <b>상담이 유익한 단계의 기업만 전문팀에 연결</b>하고 나머지는 개선 정보만 제공합니다(무차별 영업 연결 차단). 자기응답 기반(데모).</div>
+      <div class="bant-note">※ 규모·업종·<b>AWS 이용·도입 상황</b>(본사 기준)을 바탕으로, <b>상담이 유익한 단계의 기업만 전문팀에 연결</b>하고 나머지는 개선 정보만 제공합니다(무차별 영업 연결 차단). 자기응답 기반(데모).</div>
     </div>
     <div class="bar" style="justify-content:center;margin-top:22px">
       <button class="btn-go" onclick="diagnose()" style="min-width:260px;font-size:15px;padding:13px 28px">ROI 진단하기 →</button>
@@ -818,7 +818,7 @@ const AXES = [
    leak:"투자 대비 효과를 설명 못 함", imp:"비용은 「시도 횟수×사용량(토큰)×단가」로, 가치는 「성공 건수×건당 가치」로 세기"},
   {k:"C", name:"집중점", d:"효과가 큰 업무부터 쓰고 있나요?", q:"AI 비용이 가장 많이 드는 업무를 아나요?",
    o:[["모름",0],["대충 감",2],["Top 몇 개 인지",3.5],["비용 상위 업무를 숫자로 추적",5]],
-   leak:"엉뚱한 곳부터 손대 노력 낭비", imp:"돈이 가장 많이 드는 업무부터 재고 개선 — 동시에 「더 써야 할 곳」(전략·신규 개발)도 같은 표에서 확인"},
+   leak:"엉뚱한 곳부터 손대 노력 낭비", imp:"돈이 가장 많이 드는 업무부터 재고 개선 — 증액·감액 판단은 업무 가치와 성과를 별도로 확인"},
   {k:"D", name:"벤치", d:"모델의 품질·가격을 비교해보고 고르나요?", q:"더 저렴한 모델과 품질·비용을 비교해보나요?",
    o:[["안 함",0],["가끔 감으로",2],["일부만 비교",3.5],["정답지를 만들어 점수로 비교",5]],
    leak:"비싼 모델 남용 → 과지출", imp:"정답지(골든셋)로 모델별 품질·총비용 비교 — 단가가 아니라 총비용으로"},
@@ -940,7 +940,7 @@ function renderRoute(){
   const v=sqlVerdict(), el=document.getElementById('routeBadge');
   if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>상담 연결 적합</b> — <b>AWS 도입 상황</b>(도입 완료·반년 내)으로 볼 때 전문팀 상담이 유익한 단계입니다. 상담은 아래 <b>「심층 분석 신청」</b> 창구에서. <span style="font-weight:400">(자기응답 기반 자동 판정·데모·연락처 비수집)</span>'; }
   else if(v.tier==='MQL'){ el.className='route mql'; el.innerHTML='🟡 <b>정보 제공 단계(MQL)</b> — 지금은 영업 연결 없이, 약점 개선 정보를 먼저 받아보시는 게 적합합니다(무차별 영업 연결 차단).'; }
-  else { el.className='route none'; el.innerHTML='⚪ 기업 정보 미입력 — 위 항목(규모·업종·클라우드 이용 상황)을 입력하시면 상담 적합 여부를 자동 안내합니다.'; }
+  else { el.className='route none'; el.innerHTML='⚪ 기업 정보 미입력 — 위 항목(규모·업종·AWS 이용·도입 상황)을 입력하시면 상담 적합 여부를 자동 안내합니다.'; }
 }
 
 // 데이터 엔진 적재(익명·band only·PII 0). GAS_URL 비면 네트워크 0(로컬만) — 데모 무비용 유지.
@@ -1268,6 +1268,8 @@ function drawRadar(scores){
 
 function diagnose(){
   if(answers.includes(null)){ alert('8문항을 모두 선택해주세요.'); return; }
+  // 조기 종료(일일 상한)에서도 직전 결과의 조건부 블록이 잔상으로 남지 않게 먼저 초기화한다.
+  ['underHook','bottleHook','yAnswer'].forEach(id=>{ const el=document.getElementById(id); if(el){ el.style.display='none'; if(id!=='yAnswer') el.innerHTML=''; } });
   // 원칙 G(캐시) + 원칙 H(일일 캡): 무료 입구가 스스로 비용 누수를 차단
   const key = answers.join(',') + '|' + [ctx().ind,ctx().size,ctx().aws].join(',');
   const wasCached = (key === lastKey);
@@ -1306,8 +1308,8 @@ function diagnose(){
     const bs=document.getElementById('b_bottle'), cs=document.getElementById('b_cloudenv');
     const b=bs?bs.value:'', ce=cs?cs.value:'';
     const M={
-      data:['데이터가 흩어져 있다','흩어진 데이터를 먼저 모으는 정비 작업이 앞에 옵니다 — <b>실행은 협업 파트너</b>가 맡는 구간입니다'],
-      people:['사내에 만들 사람이 없다','구축을 대신 맡기는 경로입니다 — <b>실행은 협업 파트너</b>, 이후 인프라·운영은 본업이 이어받습니다'],
+      data:['데이터가 흩어져 있다','흩어진 데이터를 먼저 모으는 정비 작업이 선행 후보입니다 — 실행이 필요하면 <b>협업 파트너 연계안</b>을 검토합니다'],
+      people:['사내에 만들 사람이 없다','외부 구축 지원이 경로 후보입니다 — <b>협업 파트너 연계안</b>과 이후 인프라·운영 이관은 아직 검증 전입니다'],
       what:['무엇부터 할지 모르겠다','우선순위부터 세우는 단계입니다 — 아래 <b>경로 A(무료 셀프 개선)</b>로 시작하고, 막히면 상담으로 넘어가세요'],
       sec:['보안·규정 검토가 안 끝났다','보안 축을 먼저 정리해야 하는 상태입니다 — 결과 하단의 <b>보안 트랙</b>을 함께 보세요'],
       cost:['비용이 불투명하다','바로 이 진단(8원칙)이 본류입니다 — 위 처방 Top 3부터 손대면 됩니다'],
@@ -1343,15 +1345,15 @@ function diagnose(){
     box.style.display='block';
   })();
 
-  // 과소투자 관점(2026-07-29 신설): 결과가 절감 일변도로 읽히지 않도록, 줄일 곳과 함께 「더 쓸 곳」을 제시.
-  // 새 가정·새 수치 없음 — 축 C(집중점) 응답에서만 파생. 금액 주장 아님(판정 아님·관점 제시).
+  // 투자 배분 관점(2026-07-29 REFUTE 정정): 축 C는 비용 우선순위의 가시성만 보며 증액·감액은 판정하지 않는다.
+
   (function(){
     const uh=document.getElementById('underHook'); if(!uh) return;
     const cIdx=AXES.findIndex(a=>a.k==='C'); if(cIdx<0) return;
     const c=answers[cIdx];
     uh.innerHTML = (c<=2)
-      ? '🌱 <b>줄일 곳만이 아니라 「더 쓸 곳」도 있습니다</b> — 업무별 비용 우선순위가 아직 숫자로 보이지 않는 상태라면, 과지출뿐 아니라 <b>전략·신규 개발 영역의 과소투자</b>도 함께 가려져 있습니다. 같은 비용 대장(축 A·C)이 양쪽을 동시에 드러냅니다.'
-      : '🌱 <b>다음 단계는 「줄일 곳」과 「더 쓸 곳」의 분리</b> — 우선순위가 보이는 단계입니다. 저부가 업무의 과지출은 억제하고, <b>전략·신규 개발처럼 성장에 직결되는 업무는 비용이 높더라도 장려</b>하는 배분이 다음 과제입니다.';
+      ? '🌱 <b>이 점수만으로 과투자·과소투자를 판정할 수 없습니다</b> — 축 C가 보여주는 것은 업무별 비용 우선순위가 아직 숫자로 보이지 않는다는 점뿐입니다. 증액·감액은 비용 대장에 <b>업무 가치·성과·전략 우선순위</b>를 함께 대조한 뒤 결정해야 합니다.'
+      : '🌱 <b>비용 우선순위가 보여도 증액·감액은 별도 판단입니다</b> — 축 C는 비용 상위 업무를 알고 있다는 응답만 반영합니다. 어떤 업무를 줄이거나 더 지원할지는 <b>업무 가치·성과·전략 우선순위</b>를 실제 데이터와 함께 확인해야 합니다.';
     uh.style.display='block';
   })();
 
@@ -1475,6 +1477,7 @@ function diagnose(){
   const km=document.getElementById('keyMsg');
   if(km){
     const w0=weakest[0];
+    const strong=sortedAx.filter(x=>x.s>=4).slice(-2).reverse();
     km.style.display='block';
     const tdL='style="border:1px solid #e6ddc2;padding:6px 9px;background:#faf6ea;font-weight:700;width:38%"';
     const tdR='style="border:1px solid #e6ddc2;padding:6px 9px"';
@@ -1482,6 +1485,7 @@ function diagnose(){
       +'<table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:8px">'
       +'<tr><td '+tdL+'>8원칙 종합</td><td '+tdR+'><b>'+grade+'</b> · '+pct+'점/100 <span style="color:var(--sub);font-size:11px">('+desc+')</span></td></tr>'
       +'<tr><td '+tdL+'>최약축 · 첫 착수</td><td '+tdR+'><b>'+(LENS_PLAIN[w0.a.k]||w0.a.name)+'</b> '+w0.s+'/5 — '+PLAIN[w0.a.k].act+'</td></tr>'
+      +(strong.length?'<tr><td '+tdL+'>현재 강점(4점 이상)</td><td '+tdR+'>'+strong.map(x=>'<b>'+(LENS_PLAIN[x.a.k]||x.a.name)+'</b> '+x.s+'/5').join(' · ')+'</td></tr>':'')
       +(leakLine?'<tr><td '+tdL+'>연간 누수 여지</td><td '+tdR+'>'+leakLine+'</td></tr>':'')
       +'</table>'
       +'<div style="font-size:11px;color:var(--sub)">② 8원칙 레이더 · ③ 시장 비교 · ④ 지금 할 일 Top3 — 아래 리포트에서 ↓</div>';
