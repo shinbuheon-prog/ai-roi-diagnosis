@@ -56,6 +56,7 @@
     .score-hero,.mbench,.walls,.leak,.improve,.need-card,.leak-hook,.roi-note{box-shadow:none!important}
     .ankete-cta,.need-card,.print-only{page-break-inside:avoid}
     .print-only{display:block!important}
+    .yanswer>div{display:block!important}  /* 인쇄 시 응답 일람 펼침 */
   }
   .diff-badges{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
   .diff-badges span{font-size:11.5px;font-weight:700;color:var(--mint-700);background:var(--mint-50);border:1px solid var(--mint-300);border-radius:20px;padding:3px 10px}
@@ -107,6 +108,18 @@
   .ax-badge{flex:0 0 auto;font-size:9.5px;font-weight:800;border-radius:5px;padding:2px 7px;margin-top:1px}
   .ax-badge.b0{background:var(--mint-l);color:var(--mint)} .ax-badge.b1{background:var(--gold-l);color:#8a6d0e} .ax-badge.b2{background:#fdf2f2;color:#b91c1c}
   .dnote{font-size:10.5px;color:var(--sub);margin-top:7px}
+  .yanswer{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0;overflow:hidden}
+  .yanswer>summary{cursor:pointer;list-style:none;padding:10px 14px;font-size:12.5px;font-weight:800;color:var(--mint-700);background:var(--mint-50)}
+  .yanswer>summary::-webkit-details-marker{display:none}
+  .yanswer>summary .ya-s{font-weight:500;font-size:10.5px;color:var(--sub);margin-left:6px}
+  .ya-wrap{overflow-x:auto}
+  .ya-tb{width:100%;min-width:520px;border-collapse:collapse;font-size:11px}
+  .ya-tb th,.ya-tb td{border-top:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;line-height:1.5}
+  .ya-tb th{background:#fafcfc;font-size:10.5px;color:var(--sub);font-weight:700}
+  .ya-tb td.ya-k{white-space:nowrap;font-weight:700;color:var(--mint-700)}
+  .ya-tb td.ya-v{white-space:nowrap;font-weight:800}
+  .ya-tb td.ya-v.lo{color:var(--warn)}
+  .ya-note{font-size:10px;color:var(--sub);padding:8px 12px;border-top:1px solid var(--line);line-height:1.55}
   .under-hook{background:var(--mint-50);border:1.5px solid var(--mint-300);border-radius:12px;padding:11px 15px;margin-top:9px;font-size:12.5px;line-height:1.6;color:var(--ink)}
   .under-hook b{color:var(--mint-700)}
   .leak-hook.muted{background:#f4f6f6;border-color:var(--line);color:var(--sub);font-size:12px}
@@ -528,7 +541,7 @@
     <h2><span class="n">Q</span> AI活用状況の診断(8問)</h2>
     <div id="questions"></div>
     <div class="bant" id="bant">
-      <div class="bant-h">📋 企業コンテキスト — 本社基準(規模・業種・AWS導入状況)・真性ゲート用・任意</div>
+      <div class="bant-h">📋 企業コンテキスト — 本社基準(規模・業種・クラウド利用状況)・真性ゲート用・任意</div>
       <div class="bant-grid">
         <label>業種
           <select id="b_ind"><option value="">選択</option><option value="IT_NET">IT・インターネット</option><option value="AD">広告・メディア</option><option value="GAME">ゲーム・エンタメ</option><option value="FOOD">食品・飲食</option><option value="RETAIL">小売</option><option value="ELEC">電機・精密</option><option value="AUTO">自動車・機械</option><option value="ENERGY">エネルギー・資源</option><option value="LOGI">運輸・物流</option><option value="TRAVEL">旅行・接客</option><option value="FIN">金融</option><option value="CONST">建設・不動産</option><option value="MED">医療・ヘルスケア</option><option value="EDU">教育・研究機関</option><option value="PUBLIC">公共サービス</option></select>
@@ -536,14 +549,14 @@
         <label>従業員数
           <select id="b_size"><option value="">選択</option><option value="1">1-19名</option><option value="2">20-99名</option><option value="3">100-499名</option><option value="4">500-999名</option><option value="5">1000-9999名</option><option value="6">10,000名-</option></select>
         </label>
-        <label>AWS導入状況
-          <select id="b_aws"><option value="">選択</option><option value="direct">導入済み(直接契約)</option><option value="agent">導入済み(代理店経由)</option><option value="m3">3か月以内</option><option value="m6">半年以内</option><option value="y1">1年以内</option><option value="y1p">1年後以降</option><option value="review">導入検討中(時期未定)</option><option value="none_plan">予定していない</option><option value="other">AWS以外のパブリッククラウド利用中</option></select>
+        <label>クラウド利用状況 <span style="font-weight:400;font-size:10px;color:var(--sub)">(AI運用費の多くはクラウド上で発生します)</span>
+          <select id="b_aws"><option value="">選択</option><option value="direct">AWS利用中(直接契約)</option><option value="agent">AWS利用中(代理店経由)</option><option value="m3">AWS導入予定 — 3か月以内</option><option value="m6">AWS導入予定 — 半年以内</option><option value="y1">AWS導入予定 — 1年以内</option><option value="y1p">AWS導入予定 — 1年後以降</option><option value="review">AWS導入検討中(時期未定)</option><option value="none_plan">AWS導入の予定なし</option><option value="other">他のパブリッククラウドを利用中</option></select>
         </label>
         <label>月のAI支出規模(任意・推定)
           <select id="b_spend"><option value="">選択</option><option value="na">把握していない</option><option value="s1">月5万円未満</option><option value="s2">月5~20万円</option><option value="s3">月20~100万円</option><option value="s4">月100万円以上</option></select>
         </label>
       </div>
-      <div class="bant-note">※ 規模・業種・<b>AWS導入状況</b>(本社基準)をもとに、<b>ご相談が有益な段階の企業のみ専門チームへおつなぎ</b>し、それ以外には改善情報のみ提供します(無差別な営業連絡を遮断)。自己回答ベース(デモ)。</div>
+      <div class="bant-note">※ 規模・業種・<b>クラウド利用状況</b>(本社基準)をもとに、<b>ご相談が有益な段階の企業のみ専門チームへおつなぎ</b>し、それ以外には改善情報のみ提供します(無差別な営業連絡を遮断)。自己回答ベース(デモ)。</div>
     </div>
     <div class="bar" style="justify-content:center;margin-top:22px">
       <button class="btn-go" onclick="diagnose()" style="min-width:260px;font-size:15px;padding:13px 28px">ROIを診断する →</button>
@@ -593,6 +606,11 @@
     </div>
 
     <div style="font-size:10.5px;color:var(--sub);margin-top:8px">※ 上記スコアは<b>自己回答ベースのデモサンプル</b>(実測・外部検証ではない)。</div>
+
+    <details class="yanswer" id="yAnswer" style="display:none">
+      <summary>📋 選んだ回答 8件 <span class="ya-s">— このスコアの根拠です</span></summary>
+      <div id="yAnswerBody"></div>
+    </details>
 
 
     <div class="journey" id="journeyBlock" style="display:none;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px rgba(20,70,64,.05);page-break-inside:avoid"></div>
@@ -780,7 +798,7 @@ function renderRoute(){
   const v=sqlVerdict(), el=document.getElementById('routeBadge');
   if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>ご相談に適した段階</b> — AWS導入状況・規模から、専門チームへのご相談が有益な段階です。ご相談は下の<b>「深掘り分析」</b>窓口から。<span style="font-weight:400">(自己回答ベースの自動判定・デモ・連絡先非収集)</span>'; }
   else if(v.tier==='MQL'){ el.className='route mql'; el.innerHTML='🟡 <b>情報提供の段階(MQL)</b> — いまは営業連絡なしで、弱点改善の情報を先にお受け取りいただくのが適切です(無差別な営業連絡を遮断)。'; }
-  else { el.className='route none'; el.innerHTML='⚪ 企業情報が未入力 — 上の項目(規模・業種・AWS導入状況)を入力すると、ご相談の適否を自動でご案内します。'; }
+  else { el.className='route none'; el.innerHTML='⚪ 企業情報が未入力 — 上の項目(規模・業種・クラウド利用状況)を入力すると、ご相談の適否を自動でご案内します。'; }
 }
 
 // データエンジン蓄積(匿名・band only・PII 0)。GAS_URL が空ならネットワーク0(ローカルのみ) — デモ無コスト維持。
@@ -983,6 +1001,26 @@ function diagnose(){
     el.innerHTML=(hi.length?'<div class="sw sw-s"><b>💪 強みになっている軸</b>'+hi.map(x=>x.a.k+' '+x.a.name).join(' · ')+'</div>':'')
       +(lo.length?'<div class="sw sw-w"><b>🔧 まず改善したい軸</b>'+lo.map(x=>x.a.k+' '+x.a.name).join(' · ')+' — 下の処方と実行トラックでは、この軸を優先して取り上げています</div>':'')
     el.style.display='flex';
+  })();
+
+  // 回答一覧(2026-07-29 新設・社内からの助言を反映): スコアの根拠を目に見える形にする。
+  // 新規の収集・仮定は0 — 画面の選択状態とAXESからのみ描画(自己回答ベースというラベルを構造で示す)。
+  (function(){
+    const box=document.getElementById('yAnswer'), body=document.getElementById('yAnswerBody');
+    if(!box||!body) return;
+    const opts=document.querySelectorAll('.opts');
+    let rows='';
+    AXES.forEach(function(a,i){
+      const g=opts[i];
+      const j=g?[...g.children].findIndex(c=>c.classList.contains('sel')):-1;
+      const label=(j>=0&&a.o[j])?a.o[j][0]:'—';
+      const v=answers[i];
+      rows+='<tr><td class="ya-k">'+a.k+'. '+(LENS_PLAIN[a.k]||a.name)+'</td><td>'+a.q+'</td><td>'+label+'</td>'
+          +'<td class="ya-v'+(v<=2?' lo':'')+'">'+v+'/5</td></tr>';
+    });
+    body.innerHTML='<div class="ya-wrap"><table class="ya-tb"><tr><th>8原則の軸</th><th>設問</th><th>選んだ回答</th><th>スコア</th></tr>'+rows+'</table></div>'
+      +'<div class="ya-note">※ <b>スコアと処方は上の表の回答だけから</b>計算しています。金額レンジは、これに<b>企業コンテキストの月間支出バンド</b>を加えて算出します(外部データ・実測は使っていません)。回答を変えれば結果も変わります。</div>';
+    box.style.display='block';
   })();
 
   // 過少投資の観点(2026-07-29 新設): 結果が削減一辺倒に読まれないよう、減らす所と併せて「もっと使う所」を示す。
