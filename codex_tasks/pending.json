@@ -345,9 +345,9 @@
       "status": "closed",
       "created_at": "2026-07-28",
       "due_at": "2026-07-31",
-      "note": "PASS PR#192 v2: versioned masking policy fail-closed test, TAM upper-scenario consistency, proxy wording, and Fortune B/M unit-conflict disclosure all verified.",
-      "result_path": "_results/codex_pr192_v2_results.md",
-      "owner_decision": "accepted(PASS: PR#192 v2 masking gate, three-file TAM consistency, proxy labels, and KR/JP source-conflict disclosure verified)",
+      "note": "PASS PR#200 v3: B-3 three-year ramp, L1 contribution math, zero-actual labels, and KR/JP symmetry verified.",
+      "result_path": "_results/codex_pr200_v3_results.md",
+      "owner_decision": "accepted(PASS: PR#200 v3 ramp assumptions, L1 math, L2/L3 disclosure, and JP prose verified)",
       "closed_at": "2026-07-28"
     },
     {
