@@ -109,6 +109,8 @@
   .ax-badge{flex:0 0 auto;font-size:9.5px;font-weight:800;border-radius:5px;padding:2px 7px;margin-top:1px}
   .ax-badge.b0{background:var(--mint-l);color:var(--mint)} .ax-badge.b1{background:var(--gold-l);color:#8a6d0e} .ax-badge.b2{background:#fdf2f2;color:#b91c1c}
   .dnote{font-size:10.5px;color:var(--sub);margin-top:7px}
+  .under-hook{background:var(--mint-50);border:1.5px solid var(--mint-300);border-radius:12px;padding:11px 15px;margin-top:9px;font-size:12.5px;line-height:1.6;color:var(--ink)}
+  .under-hook b{color:var(--mint-700)}
   .leak-hook.muted{background:#f4f6f6;border-color:var(--line);color:var(--sub);font-size:12px}
   .need-h{font-size:14px;font-weight:700;margin-top:14px}
   .need-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
@@ -631,6 +633,8 @@
 
     <div class="leak-hook" id="leakHook" style="display:none"></div>
 
+    <div class="under-hook" id="underHook" style="display:none"></div>
+
     <div class="need-h">🔎 관심사별로 보면 — 우리 회사 상태</div>
     <div class="need-cards" id="needCards"></div>
     <div class="need-more">📚 업종별 활용 패턴 — 업종 풀 리포트 샘플은 아래 <b>「🖨 결과 리포트 저장·인쇄(PDF)」</b>에 <b>사내 공유용</b>으로 함께 담깁니다(별도 화면 이동 없이 리포트 안에).</div>
@@ -796,7 +800,7 @@ const AXES = [
    leak:"투자 대비 효과를 설명 못 함", imp:"비용은 「시도 횟수×사용량(토큰)×단가」로, 가치는 「성공 건수×건당 가치」로 세기"},
   {k:"C", name:"집중점", d:"효과가 큰 업무부터 쓰고 있나요?", q:"AI 비용이 가장 많이 드는 업무를 아나요?",
    o:[["모름",0],["대충 감",2],["Top 몇 개 인지",3.5],["비용 상위 업무를 숫자로 추적",5]],
-   leak:"엉뚱한 곳부터 손대 노력 낭비", imp:"돈이 가장 많이 드는 업무부터 재고 개선"},
+   leak:"엉뚱한 곳부터 손대 노력 낭비", imp:"돈이 가장 많이 드는 업무부터 재고 개선 — 동시에 「더 써야 할 곳」(전략·신규 개발)도 같은 표에서 확인"},
   {k:"D", name:"벤치", d:"모델의 품질·가격을 비교해보고 고르나요?", q:"더 저렴한 모델과 품질·비용을 비교해보나요?",
    o:[["안 함",0],["가끔 감으로",2],["일부만 비교",3.5],["정답지를 만들어 점수로 비교",5]],
    leak:"비싼 모델 남용 → 과지출", imp:"정답지(골든셋)로 모델별 품질·총비용 비교 — 단가가 아니라 총비용으로"},
@@ -1286,6 +1290,18 @@ function diagnose(){
     el.innerHTML=(hi.length?'<div class="sw sw-s"><b>💪 지금 서 있는 축</b>'+hi.map(x=>x.a.k+' '+x.a.name).join(' · ')+'</div>':'')
       +(lo.length?'<div class="sw sw-w"><b>🔧 먼저 손댈 축</b>'+lo.map(x=>x.a.k+' '+x.a.name).join(' · ')+' — 아래 처방·실행 트랙이 이 축부터 다룹니다</div>':'');
     el.style.display='flex';
+  })();
+
+  // 과소투자 관점(2026-07-29 신설): 결과가 절감 일변도로 읽히지 않도록, 줄일 곳과 함께 「더 쓸 곳」을 제시.
+  // 새 가정·새 수치 없음 — 축 C(집중점) 응답에서만 파생. 금액 주장 아님(판정 아님·관점 제시).
+  (function(){
+    const uh=document.getElementById('underHook'); if(!uh) return;
+    const cIdx=AXES.findIndex(a=>a.k==='C'); if(cIdx<0) return;
+    const c=answers[cIdx];
+    uh.innerHTML = (c<=2)
+      ? '🌱 <b>줄일 곳만이 아니라 「더 쓸 곳」도 있습니다</b> — 업무별 비용 우선순위가 아직 숫자로 보이지 않는 상태라면, 과지출뿐 아니라 <b>전략·신규 개발 영역의 과소투자</b>도 함께 가려져 있습니다. 같은 비용 대장(축 A·C)이 양쪽을 동시에 드러냅니다.'
+      : '🌱 <b>다음 단계는 「줄일 곳」과 「더 쓸 곳」의 분리</b> — 우선순위가 보이는 단계입니다. 저부가 업무의 과지출은 억제하고, <b>전략·신규 개발처럼 성장에 직결되는 업무는 비용이 높더라도 장려</b>하는 배분이 다음 과제입니다.';
+    uh.style.display='block';
   })();
 
   // D4: 재배치는 로드 시 완료됨 — 여기서는 결과 하단 배너만 노출(보안 문항을 아직 안 열었을 때)

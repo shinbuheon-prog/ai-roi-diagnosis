@@ -107,6 +107,8 @@
   .ax-badge{flex:0 0 auto;font-size:9.5px;font-weight:800;border-radius:5px;padding:2px 7px;margin-top:1px}
   .ax-badge.b0{background:var(--mint-l);color:var(--mint)} .ax-badge.b1{background:var(--gold-l);color:#8a6d0e} .ax-badge.b2{background:#fdf2f2;color:#b91c1c}
   .dnote{font-size:10.5px;color:var(--sub);margin-top:7px}
+  .under-hook{background:var(--mint-50);border:1.5px solid var(--mint-300);border-radius:12px;padding:11px 15px;margin-top:9px;font-size:12.5px;line-height:1.6;color:var(--ink)}
+  .under-hook b{color:var(--mint-700)}
   .leak-hook.muted{background:#f4f6f6;border-color:var(--line);color:var(--sub);font-size:12px}
   .need-h{font-size:14px;font-weight:700;margin-top:14px}
   .need-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
@@ -573,6 +575,8 @@
 
     <div class="leak-hook" id="leakHook" style="display:none"></div>
 
+    <div class="under-hook" id="underHook" style="display:none"></div>
+
     <div class="need-h">🔎 関心事別に見ると — 御社の状態</div>
     <div class="need-cards" id="needCards"></div>
     <div class="need-more">📚 業種別の活用パターン — 業種フルレポート(サンプル)は下の<b>「🖨 結果レポートを保存・印刷(PDF)」</b>に<b>社内共有用</b>として一緒に収まります(別画面への移動なしでレポート内に)。</div>
@@ -699,7 +703,7 @@ const AXES = [
    leak:"投資対効果を説明できない", imp:"コストは「試行回数×使用量(トークン)×単価」で、価値は「成功件数×1件あたりの価値」で数える"},
   {k:"C", name:"集中点", d:"効果の大きい業務から使えていますか?", q:"AIコストが最もかかっている業務を把握していますか?",
    o:[["不明",0],["何となく",2],["上位いくつか把握",3.5],["コスト上位の業務を数字で追跡",5]],
-   leak:"見当違いの箇所から手を付けて労力が無駄に", imp:"最もお金がかかる業務から測って改善する"},
+   leak:"見当違いの箇所から手を付けて労力が無駄に", imp:"最もお金がかかる業務から測って改善する — 同時に「もっと使うべき所」(戦略・新規開発)も同じ表で確認する"},
   {k:"D", name:"ベンチ", d:"モデルの品質・価格を比べて選んでいますか?", q:"より安価なモデルと品質・コストを比べてみていますか?",
    o:[["していない",0],["たまに感覚で",2],["一部のみ比較",3.5],["正解集を作って点数で比較",5]],
    leak:"高価なモデルの乱用 → 過剰支出", imp:"正解集(ゴールデンセット)でモデル別の品質・総コストを比較 — 単価ではなく総コストで"},
@@ -979,6 +983,18 @@ function diagnose(){
     el.innerHTML=(hi.length?'<div class="sw sw-s"><b>💪 強みになっている軸</b>'+hi.map(x=>x.a.k+' '+x.a.name).join(' · ')+'</div>':'')
       +(lo.length?'<div class="sw sw-w"><b>🔧 まず改善したい軸</b>'+lo.map(x=>x.a.k+' '+x.a.name).join(' · ')+' — 下の処方と実行トラックでは、この軸を優先して取り上げています</div>':'')
     el.style.display='flex';
+  })();
+
+  // 過少投資の観点(2026-07-29 新設): 結果が削減一辺倒に読まれないよう、減らす所と併せて「もっと使う所」を示す。
+  // 新しい仮定・数値は追加しない — 軸C(集中点)の回答からのみ導出。金額の主張ではない(判定ではなく観点の提示)。
+  (function(){
+    const uh=document.getElementById('underHook'); if(!uh) return;
+    const cIdx=AXES.findIndex(a=>a.k==='C'); if(cIdx<0) return;
+    const c=answers[cIdx];
+    uh.innerHTML = (c<=2)
+      ? '🌱 <b>減らす所だけでなく「もっと使う所」もあります</b> — 業務ごとのコスト優先順位がまだ数字で見えていない状態では、使いすぎだけでなく<b>戦略・新規開発領域の過少投資</b>も同時に隠れています。同じコスト台帳(軸A・C)が両方を明らかにします。'
+      : '🌱 <b>次の段階は「減らす所」と「もっと使う所」の切り分け</b> — 優先順位が見えている段階です。付加価値の低い業務の使いすぎは抑え、<b>戦略・新規開発のように成長に直結する業務はコストが高くても後押しする</b>配分が次の課題になります。';
+    uh.style.display='block';
   })();
 
   document.getElementById('axisList').innerHTML = AXES.map((a,i)=>{
