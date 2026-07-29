@@ -61,7 +61,7 @@
   .foot{margin-top:12px;border-top:1px solid var(--line);padding-top:8px;font-size:10px;color:var(--sub)}
   @page{size:A4;margin:10mm}
   /* 1ページ固定: zoom 0.98(余裕 約58px・2026-07-21 再測定)。ケア・ジャーニーのステッパー化+セキュリティ軸で本文が圧縮され余裕増 → 可読性のため文字拡大。本文追加時は再測定。 */
-  @media print{body{background:#fff;padding:0;font-size:11.5px;line-height:1.4;zoom:.83}.sheet{border:none;padding:6mm 6mm;max-width:none}h2{margin:10px 0 5px}h1{margin-bottom:0}.sub{margin:3px 0 9px;padding-bottom:7px}.key,.honest{padding:9px 12px}ul li{padding:1px 0}.cards,.flow,.two,.lane,.cta,.key{page-break-inside:avoid}.cta{padding:11px 16px;background:#0c7b6e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  @media print{body{background:#fff;padding:0;font-size:11.5px;line-height:1.4;zoom:.80}.sheet{border:none;padding:6mm 6mm;max-width:none}h2{margin:10px 0 5px}h1{margin-bottom:0}.sub{margin:3px 0 9px;padding-bottom:7px}.key,.honest{padding:9px 12px}ul li{padding:1px 0}.cards,.flow,.two,.lane,.cta,.key{page-break-inside:avoid}.cta{padding:11px 16px;background:#0c7b6e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -109,7 +109,7 @@
     <div class="lane"><div class="lt">検証の管理体制<span class="badge on">稼働（ドッグフーディング）</span></div>8原則を自分自身に適用し自動検証</div>
         <div class="lane" style="border-style:solid;border-color:var(--gold-b);background:var(--gold-l)"><div class="lt" style="color:#8a6d0e">🤝 パートナー紹介の流れ — <b>新規収益</b><span class="badge gate">設計・パイロット協議中(📐)</span></div>診断結果で<b>ICP適合を自動判定</b> → 適合先にのみパートナートラックを案内(公共・大規模は対象外 = 無差別な紹介の遮断)。成約時は紹介・再販売収益=本業とは別の流れ(<b>2026-07-28の打ち合わせで、進める順序と段階の構成について認識をすり合わせた・依然として未契約</b>・📐)。<b>市場規模の概算</b>: 代表 約2,900億ウォン(2,740~4,110億) = (韓国のクラウド7.4兆+AI6.3兆)×2.1%(世界のFinOps市場÷世界のクラウド支出) · 対象の上限 約14.6万社 · 優先的に狙う範囲 約1.4万社(📐・実測ではない)。▸ <b>AI未導入スターターの別案内・収益3層・パートナー2つの道・相談品質フィルターの詳細 = <a href="../deploy_pages/AI-Scan_BM_Brief_JP.pdf">BMブリーフ(2枚)</a></b>。</div>
   </div>
-    <div class="lane"><div class="lt">クラウドネイティブな構成<span class="badge gate">実装済み・未デプロイ</span></div>静的配信(<b>サーバー0台</b>) + サーバーレスの収集(Lambda・DynamoDB) + 同時実行の上限 — <b>お客様側の設置0・自動でスケール・運用費ほぼ0</b>。<span style="color:var(--sub)">当社が提供する構成を、まず自社の製品に適用(⚠️収集基盤は未デプロイ・アーキテクチャ上の性質であり負荷の実測ではない)</span></div>
+    <div class="lane"><div class="lt">クラウドネイティブな構成<span class="badge gate">実装済み・未デプロイ</span></div>静的配信(<b>サーバー0台</b>) + サーバーレスの収集(Lambda・DynamoDB) + 同時実行の上限 — <b>設置0 · リクエスト層は自動でスケール · 無料枠の範囲での運用</b>。<span style="color:var(--sub)">当社が提供する構成を、まず自社の製品に適用。⚠️収集基盤は<b>未デプロイ</b>・保存層は<b>固定容量</b>(全体が自動スケールするわけではない)・運用費は<b>無料枠を前提とした見積もり</b>(請求の実測なし)・導入実績0</span></div>
 
   <div class="cta">
     <div class="ch">デモ約1分 → フィードバック5分 · 特に「最も弱い点」を100字強でいただければ十分です</div>
