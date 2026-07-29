@@ -53,7 +53,7 @@
     /* P0(2026-07-15): 進入マーケティングヒーロー(header.top)・漏れ重複ボックス(#leakHook)を印刷非表示 */
     #survey,.dogfold,.no-print,.nurture,#deepCta,.bar,.cmp,header.top,#leakHook,.need-more{display:none!important}
     body{background:#fff;padding:10px}
-    .score-hero,.mbench,.walls,.leak,.improve,.need-card,.leak-hook,.roi-note{box-shadow:none!important}
+    .score-hero,.mbench,.walls,.leak,.improve,.need-card,.roi-note{box-shadow:none!important}
     .ankete-cta,.need-card,.print-only{page-break-inside:avoid}
     .print-only{display:block!important}
     .yanswer>div{display:block!important}  /* 인쇄 시 응답 일람 펼침 */
@@ -91,10 +91,7 @@
   .bf-quick [data-i]{background:#fff;border:1px solid var(--mint-300);color:var(--mint-700);font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px;cursor:pointer}
   .bf-quick [data-i]:hover{background:var(--mint-50)}
   .bf-quick .tastelink{background:none;border:none;color:var(--mint-700);font-weight:700;cursor:pointer;text-decoration:underline;font-size:12px;padding:0}
-  .leak-hook{background:var(--goldL);border:1.5px solid var(--gold);border-radius:12px;padding:12px 15px;margin-top:14px;font-size:13px;line-height:1.6}
-  .leak-hook .lh-num{font-size:19px;font-weight:800;color:#8a6d0e}
   /* 外部FB①-1 反映(2026-07-20): 「実測ではない」が長文に埋もれる → 数値の前にバッジで視覚的に格上げ */
-  .est-badge{display:inline-block;font-size:10.5px;font-weight:800;color:#8a6d0e;background:#fff;border:1.5px solid var(--gold);border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:2px;letter-spacing:.02em}
   /* 深掘りオプトインUI(可読性改善・2026-07-23): 設問=カード・選択肢=チップ・結果=軸バッジ+状態アイコン */
   .dq{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin:9px 0}
   .dq .dqt{font-size:12px;font-weight:700;margin-bottom:9px;line-height:1.5}
@@ -122,7 +119,6 @@
   .ya-note{font-size:10px;color:var(--sub);padding:8px 12px;border-top:1px solid var(--line);line-height:1.55}
   .under-hook{background:var(--mint-50);border:1.5px solid var(--mint-300);border-radius:12px;padding:11px 15px;margin-top:9px;font-size:12.5px;line-height:1.6;color:var(--ink)}
   .under-hook b{color:var(--mint-700)}
-  .leak-hook.muted{background:#f4f6f6;border-color:var(--line);color:var(--sub);font-size:12px}
   .need-h{font-size:14px;font-weight:700;margin-top:14px}
   .need-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
   .need-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px rgba(20,70,64,.05);text-align:center}
@@ -132,7 +128,6 @@
   .need-card .nc-score span{font-size:12px;color:var(--sub);font-weight:600}
   .need-card .nc-score.low{color:var(--warn)}
   .need-card .nc-verdict{font-size:12px;margin:2px 0 6px}
-  .need-card .nc-act{font-size:11px;color:var(--sub);line-height:1.5;border-top:1px dotted var(--line);padding-top:6px}
   .need-more{font-size:12px;color:var(--sub);margin-top:8px}
   .mb-part{background:var(--mint-50);border-radius:8px;padding:9px 12px;margin-top:8px;font-size:11.5px;color:var(--sub);line-height:1.55}
   .stat-src-note{font-size:10px;color:var(--sub);margin:-8px 0 12px;text-align:right}
@@ -382,6 +377,7 @@
   .dogfold .govbar{margin:2px 14px 0}
   .dogfold>.note-mini,.dogfold>.p8-legend{margin-left:14px;margin-right:14px}
 .foldchip{list-style:none}.foldchip::-webkit-details-marker{display:none}.foldchip::before{content:"＋ ";font-weight:800}details[open]>.foldchip::before{content:"－ ";font-weight:800}.foldchip:focus-visible{outline:2px solid var(--mint-500);outline-offset:2px}  .edge{margin-top:14px;border:1px solid var(--mint-b);background:#f0faf8;border-radius:12px;padding:14px 16px}
+  .edge>summary::-webkit-details-marker{display:none}
   .edge-h{font-size:13.5px;font-weight:800;color:var(--mint-700);margin-bottom:10px}
   .edge-h span{font-weight:400;font-size:10.5px;color:var(--sub)}
   .edge-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -397,13 +393,6 @@
   .flow-strip .fs-s{color:var(--sub,#5b6b68)}
   .flow-strip .fs-s b{color:var(--mint-700,#0c7b6e);font-weight:800;margin-right:2px}
   .flow-strip .fs-a{color:#9db8b3;font-weight:700}
-  .sw-sum{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-  .sw-sum .sw{flex:1;min-width:200px;border-radius:10px;padding:8px 12px;font-size:11.5px;line-height:1.55}
-  .sw-sum .sw-s{background:#f0faf8;border:1px solid #bfe6de}
-  .sw-sum .sw-w{background:#fff8f0;border:1px solid #f2ddb8}
-  .sw-sum .sw b{display:block;font-size:11px;margin-bottom:2px}
-  .sw-sum .sw-s b{color:var(--mint-700,#0c7b6e)}
-  .sw-sum .sw-w b{color:#8a6d0e}
   
   /* 벤치마킹 2026-07-28 2차: 원형 번호 타임라인·번호 스텝 카드·과제 카드(내용·정직 라벨 불변, UI만) */
   .jt{display:flex;position:relative;margin:4px 0 2px}
@@ -587,7 +576,6 @@
     <div id="keyMsg" style="display:none;margin-top:10px;border:2px solid var(--gold);background:#fffdf5;border-radius:12px;padding:12px 14px"></div>
     <!-- 外部FB②(信頼性)反映・2026-07-21: 結果の信頼水準を正直に明示 — はしご(自己回答→実測)の現在地 -->
     <div id="trustLine" style="margin-top:8px;font-size:11px;color:var(--sub);background:#f8fafc;border:1px dashed var(--line);border-radius:8px;padding:7px 11px">🔍 <b>この結果の信頼水準</b>: 自己回答ベースの<b>1次スクリーニング</b>(方向把握用・推定) — より精密に見るには、実際の請求書・利用ログで確認する<b>実測診断(下の経路B)</b>が次のステップです。<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)">🤝 <b>ここまではAIが出します。最終判断は人が行う設計です</b> — この画面は<b>1分で出る下書き</b>であり、金額や優先順位は<b>エンジニアが実際の請求書と現場の業務を確認したうえで確定する流れ</b>です。<span style="color:var(--sub)">現場への聞き取りをせずに作った提案は、実際の業務とずれるためです。⚠️ 有償の段階は<b>まだ運用実績がありません</b>(パイロット0件) — 上記は設計であり、最初のパイロットで実際に検証します。</span></div></div>
-    <div class="sw-sum" id="swSum" style="display:none"></div>
     <!-- 深掘りオプトイン(§11実験第4案の稼働・2026-07-21): スコア・蓄積は不変・このページ内のみ・選択率はローカルログで計測 -->
 
 
@@ -598,7 +586,6 @@
       <span style="font-size:11px;color:var(--sub)">ブラウザの印刷で「PDFに保存」を選択 — 診断画面は除き、結果だけが入ります。</span>
     </div>
 
-    <div class="leak-hook" id="leakHook" style="display:none"></div>
 
     <div class="under-hook" id="underHook" style="display:none"></div>
     <div class="under-hook" id="bottleHook" style="display:none;border-color:#eadfae;background:#fffdf5"></div>
@@ -628,8 +615,8 @@
 
     <div class="journey" id="journeyBlock" style="display:none;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px rgba(20,70,64,.05);page-break-inside:avoid"></div>
     <div class="route none" id="routeBadge"></div>
-    <div class="edge">
-      <div class="edge-h">なぜ AI-Scan か — 検証する3つの差別化候補 <span>(現在の優位・moatではない・📐)</span></div>
+    <details class="edge">
+      <summary class="edge-h" style="cursor:pointer;list-style:none">なぜ AI-Scan か — 検証中の差別化候補 3つ <span>(開いてご覧ください・現在の優位ではない・moatでもない・📐)</span></summary>
       <div style="font-size:11px;color:var(--sub);line-height:1.6;margin:-4px 0 9px">診断そのものではなく、<b>「連絡先のいらない入口 → 合う相手だけをおつなぎ → 実行はパートナー → 基盤・運用は本業」がつながるか</b>を検証しています。</div>
       <div class="edge-cards">
         <div class="ec"><b>🔗 クロスベンダーを一画面 <span class="ec-t">設計</span></b>AWS·Claude·SaaS のコストを一画面で見る方向。</div>
@@ -637,7 +624,7 @@
         <div class="ec"><b>📈 業種ベンチのデータ複利 <span class="ec-t">未稼働</span></b>貯まるほど匿名の業種比較が精緻に。</div>
       </div>
       <div class="edge-note">📐 異常検知などは FinOps·LLM可観測と重なります — 差別化効果·moatはまだ無く、顧客·契約実績0·業種標本N&lt;5(運用データで検証)。</div>
-    </div>
+    </details>
     <div class="ankete-cta" id="deepCta" style="display:none;border-color:var(--gold)">
       <div class="ac-h">🔬 実際の請求書ベースの深掘り分析 — 経路B(PoC → 効果検証 → 集中ケア) 入口のご相談</div>
       <div class="acx">💬 <b>「そんな業務までAIでできるんですか?」</b> — ご相談ではコスト診断にとどまらず、御社が思いつかなかった<b>AIの適用先まで逆にご提案</b>します(思いつかない業務ほど効果が大きいものです)。</div>
@@ -1005,17 +992,6 @@ function diagnose(){
   gradeEl.className = 'grade lv' + lv;
   document.getElementById('heroDesc').textContent = desc + ' ※本スコアはデモのサンプルロジック(自己申告ベース)・実測ではありません。実診断は8原則の軸別AIエージェントで深掘り分析(設計・順次提供)。';
   drawRadar(answers);
-  // ベンチマーキング 2026-07-28: 強み/課題の即時サマリー — 折りたたみを開かなくても上位・下位の軸が見えるように(既存answersから導出・判定ロジックは不変)
-  (function(){
-    const el=document.getElementById('swSum'); if(!el) return;
-    const idx=AXES.map((a,i)=>({a,v:answers[i],i}));
-    const hi=[...idx].sort((x,y)=>y.v-x.v).slice(0,2).filter(x=>x.v>=4); // 레이더 🟢강(4-5) 기준과 동일 — 중(3~3.5)을 강점으로 올리지 않는다
-    const lo=[...idx].sort((x,y)=>x.v-y.v).slice(0,2).filter(x=>x.v<=2);
-    if(!hi.length&&!lo.length){el.style.display='none';return;}
-    el.innerHTML=(hi.length?'<div class="sw sw-s"><b>💪 強みになっている軸</b>'+hi.map(x=>x.a.k+' '+x.a.name).join(' · ')+'</div>':'')
-      +(lo.length?'<div class="sw sw-w"><b>🔧 まず改善したい軸</b>'+lo.map(x=>x.a.k+' '+x.a.name).join(' · ')+' — 下の処方と実行トラックでは、この軸を優先して取り上げています</div>':'')
-    el.style.display='flex';
-  })();
 
   // 詰まり → 次の経路のご案内(2026-07-29 新設): 8問が「どこから漏れているか」なら、追加2問は「何が詰まっているか」。
   // 採点対象外・記録なし — スコアには影響しない。経路の案内は設計であり、実行パートナーとの契約は未締結(ラベル維持)。
@@ -1123,25 +1099,20 @@ function diagnose(){
   }
 
   // 漏れ金額換算フック(📐・自己回答・表示専用 — 結果コードに含めない・断定禁止)
-  const lh=document.getElementById('leakHook');
   const spendSel=document.getElementById('b_spend')?document.getElementById('b_spend').value:'';
   const SPEND_MID={s1:2.5,s2:12.5,s3:60,s4:150}; // 万円/月(バンド中央値・s4=保守的仮定)
   const fmt=v=>v>=10000?(Math.round(v/1000)/10)+'億':v.toLocaleString('ja-JP')+'万';
   let leakLine=''; // 📌 ひと目要約(F2)用の1行
   if(spendSel==='na'){
-    lh.className='leak-hook'; lh.style.display='block';
-    lh.innerHTML='💸 <b>AI支出がまだ把握されていません</b> — 「どこにいくら使っているか」の可視化が最初の改善です(支出分解)。支出が見えれば漏れの推定も可能になります。';
-    leakLine='支出自体が未把握 — 金額推定の前に<b>支出の可視化</b>から';
+    leakLine='支出自体が未把握 — 金額推定の前に<b>支出の可視化</b>から(原則A)';
   } else if(SPEND_MID[spendSel]){
     const rr = pct>=85?[3,8] : pct>=70?[5,12] : pct>=40?[10,20] : [15,30]; // 📐 仮説レンジ(スコア帯別)
     const yr=SPEND_MID[spendSel]*12;
     const lo=fmt(Math.round(yr*rr[0]/100*10)/10), hi=fmt(Math.round(yr*rr[1]/100*10)/10);
-    lh.className='leak-hook'; lh.style.display='block';
-    lh.innerHTML='💸 年間の漏れ余地の推定(📐仮説): <span class="est-badge">推定値 · 実測ではありません</span><span class="lh-num">約 '+lo+'~'+hi+'円</span> — ご入力の月支出バンド中央値×現在のスコア帯の仮説漏れ率('+rr[0]+'~'+rr[1]+'%)で計算した<b>参考レンジ</b>です(自己回答ベース・実測ではありません)。8原則の補完で減らせる余地のある金額帯です。<b>実際の請求書・利用ログ基準の確定は実測診断で。</b>';
-    leakLine='年間 約 '+lo+'~'+hi+'円のレンジ(📐仮説・自己回答ベース・実測ではありません)';
+    leakLine='<b>年間 約 '+lo+'~'+hi+'円</b>のレンジ <span style="font-size:10.5px;color:var(--sub)">(📐仮説・自己回答ベース・実測ではありません)</span>'
+      +'<div style="font-size:10.5px;color:var(--sub);margin-top:3px;line-height:1.5">計算式: <b>月の支出バンド中央値 × 12ヶ月 × 漏れ率 '+rr[0]+'~'+rr[1]+'%</b>(現在のスコア帯の仮説値)。実際の請求書・利用ログ基準の確定は実測診断で。</div>';
   } else {
-    lh.className='leak-hook muted'; lh.style.display='block';
-    lh.innerHTML='※ 上の企業コンテキストで<b>月のAI支出規模</b>を選ぶと、年間の漏れ余地の推定レンジ(📐)を併せて表示します。';
+    leakLine='<span style="color:var(--sub)">企業コンテキストで<b>月のAI支出規模</b>を選ぶと推定レンジ(📐)を表示します</span>';
   }
 
   // 顧客ニーズ言語への翻訳: ガバナンス・セキュリティ(H・F) / コスト(A・E・G) / 活用・成果(C・B・D)
@@ -1154,8 +1125,7 @@ function diagnose(){
     const s=n.ax.reduce((t,i)=>t+answers[i],0)/n.ax.length;
     const w=n.ax.reduce((m,i)=>answers[i]<answers[m]?i:m,n.ax[0]);
     const band=s>=4?['','よく整っています']:s>=3?['','基本はあるものの改善余地があります']:s>=2?['low','改善が必要です']:['low','脆弱です — 最優先の着手ポイント'];
-    const act=s>=4?'現状維持 — 新モデル・組織変化の際に再点検':'今やること: '+AXES[w].imp;
-    return `<div class="need-card"><div class="nc-h">${n.icon} ${n.name}</div><div class="nc-d">${n.desc}</div><div class="nc-score ${band[0]}">${Math.round(s*10)/10}<span>/5</span></div><div class="nc-verdict">${band[1]}</div><div class="nc-act">${act}</div></div>`;
+    return `<div class="need-card"><div class="nc-h">${n.icon} ${n.name}</div><div class="nc-d">${n.desc}</div><div class="nc-score ${band[0]}">${Math.round(s*10)/10}<span>/5</span></div><div class="nc-verdict">${band[1]}</div></div>`;
   }).join('');
   // ③構造: 5つの壁に畳む(経営の言葉) — A・G→壁05 / B・C・F→壁02 / E・H→壁03 / D→壁04 (壁01 人材=診断軸の範囲外)
   // 今やること Top 3 — 弱い軸をやさしい言葉(行動+理由)に翻訳 (5壁・漏れ・優先順位の3ブロック統合・2026-07-09)
