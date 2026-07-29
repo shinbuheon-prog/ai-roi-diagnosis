@@ -61,7 +61,7 @@
   .foot{margin-top:12px;border-top:1px solid var(--line);padding-top:8px;font-size:10px;color:var(--sub)}
   @page{size:A4;margin:10mm}
   /* 1장 고정: zoom 0.96(여유 약 51px·2026-07-21 재측정). 케어 여정 스테퍼+보안 축 개편으로 본문이 오히려 압축됨(구 2박스→스테퍼) → 가독성 위해 글자 확대. 본문 증설 시 재측정. */
-  @media print{body{background:#fff;padding:0;font-size:11.5px;zoom:.83}.sheet{border:none;padding:8mm 7mm;max-width:none}.cards,.flow,.two,.lane,.cta,.key{page-break-inside:avoid}.cta{background:#0c7b6e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  @media print{body{background:#fff;padding:0;font-size:11.5px;zoom:.79}.sheet{border:none;padding:8mm 7mm;max-width:none}.cards,.flow,.two,.lane,.cta,.key{page-break-inside:avoid}.cta{background:#0c7b6e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -107,6 +107,7 @@
     <div class="lane"><div class="lt">제품 흐름<span class="badge on">가동</span></div>업종 선택 → 약 1분 무료 진단 → 결과 → <b>심층분석 경로 B</b> 연결</div>
     <div class="lane"><div class="lt">데이터 복리 통로<span class="badge gate">통로 가동·벤치=게이트</span></div>익명 데이터가 쌓여 업종 벤치가 됨</div>
     <div class="lane"><div class="lt">검증 관리 체계<span class="badge on">가동(도그푸딩)</span></div>8원칙을 우리 자신에게 적용해 자동 검증</div>
+    <div class="lane"><div class="lt">클라우드 네이티브 구성<span class="badge gate">구현 완료·미배포</span></div>정적 배포(<b>서버 0대</b>) + 서버리스 수집(Lambda·DynamoDB) + 동시실행 상한 — <b>고객 설치 0·자동 확장·운영비 ≈ 0원</b>. <span style="color:var(--sub)">우리가 파는 구성을 자기 제품에 먼저 적용(⚠️수집기 미배포·아키텍처 속성이며 부하 실측 아님)</span></div>
         <div class="lane" style="border-style:solid;border-color:var(--gold-b);background:var(--gold-l)"><div class="lt" style="color:#8a6d0e">🤝 파트너 리퍼럴 레인 — <b>신규 수익</b><span class="badge gate">설계·파일럿 협의 중(📐)</span></div>진단 결과로 <b>ICP 적합 여부를 자동 판정</b> → 적합한 곳에만 파트너 트랙 안내(공공·대규모 제외 = 무차별 소개 차단). 계약 성사 시 소개·재판매 수익=본업과 별개 갈래(<b>2026-07-28 미팅에서 진행 순서·단계 구성 방향 합의·여전히 미계약</b>·📐). <b>시장 규모 개산</b>: 대표 약 2,900억원(2,740~4,110억) = (국내 클라우드 7.4조+AI 6.3조)×2.1%(세계 FinOps 시장÷세계 클라우드 지출) · 대상 상한 약 14.6만 社 · 우선 표적 약 1.4만 社(📐·실측 아님). ▸ <b>AI 미도입 스타터 별도 안내·수익 3층·파트너 2갈래·상담 품질필터 상세 = <a href="../deploy_pages/AI-Scan_BM_Brief_KR.pdf">BM 브리프(2장)</a></b>.</div>
   </div>
 
