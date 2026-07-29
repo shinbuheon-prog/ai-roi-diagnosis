@@ -127,8 +127,8 @@
       "status": "closed",
       "created_at": "2026-07-25",
       "due_at": "2026-07-28",
-      "result_path": "_results/codex_onepager_brief_split_results.md",
-      "owner_decision": "corrections_required→accepted(starter 포인터·PDF 링크·브리프 완료형 정합)",
+      "result_path": "_results/codex_pr199_v5_results.md",
+      "owner_decision": "accepted(PR#199 v5: retired price current-form 0; KR-JP symmetric; PDF-HTML synced)",
       "closed_at": "2026-07-25"
     },
     {

@@ -61,7 +61,7 @@
   .foot{margin-top:12px;border-top:1px solid var(--line);padding-top:8px;font-size:10px;color:var(--sub)}
   @page{size:A4;margin:10mm}
   /* 1장 고정: zoom 0.96(여유 약 51px·2026-07-21 재측정). 케어 여정 스테퍼+보안 축 개편으로 본문이 오히려 압축됨(구 2박스→스테퍼) → 가독성 위해 글자 확대. 본문 증설 시 재측정. */
-  @media print{body{background:#fff;padding:0;font-size:11.5px;zoom:.88}.sheet{border:none;padding:8mm 7mm;max-width:none}.cards,.flow,.two,.lane,.cta,.key{page-break-inside:avoid}.cta{background:#0c7b6e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  @media print{body{background:#fff;padding:0;font-size:11.5px;zoom:.83}.sheet{border:none;padding:8mm 7mm;max-width:none}.cards,.flow,.two,.lane,.cta,.key{page-break-inside:avoid}.cta{background:#0c7b6e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -77,9 +77,9 @@
     <div style="font-size:10.5px;line-height:1.6;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-bottom:7px"><b>AI-Scan의 3중 역할</b> — ① <b>영업 첫 관심 끌기</b>(연락처 없이 상담 가치를 먼저 증명) ② <b>파트너 소개 통로</b>(딱 맞는 고객에게만 파트너 상품 연결 = 신규 수익) ③ <b>딱 맞는 고객만 유입</b>(업종·규모·지출·8개 항목 점수로 상담 준비된 고객만 유입). <span style="color:var(--sub)">진단은 팔지 않습니다 — 수익은 ②·③이 만드는 실행 단계에서.</span></div>
   <h2>왜 지금 — 문제</h2>
   <div class="cards">
-    <div class="card"><div class="big">98%</div><div class="cl">FinOps(클라우드·AI 비용관리) 조직이 AI 지출을 관리 (2년 전 31%) = 담론→예산 항목</div><div class="src">FinOps Foundation 2026 (n=1,192)</div></div>
-    <div class="card"><div class="big">29%</div><div class="cl">낭비되는 클라우드 지출 — 5년 만 첫 증가·AI 작업에서 발생</div><div class="src">Flexera 2026 State of the Cloud</div></div>
-    <div class="card"><div class="big">0.39</div><div class="cl">AI 자기보고 비용 vs 실비용 상관(약함) → 자기보고 아닌 <b>측정</b> 필요</div><div class="src">arXiv 2026 (AI 사용량 소비)</div></div>
+    <div class="card"><div class="big">98%</div><div class="cl"><b>응답자의</b> 98%가 AI 지출을 관리한다고 답변 (2년 전 31%) = 담론→예산 항목</div><div class="src">FinOps Foundation 2026 · 해당 문항 표본 N=693(조사 전체 응답자는 1,192명) · 응답자 비율이며 전체 기업 비율 아님</div></div>
+    <div class="card"><div class="big">29%</div><div class="cl">낭비로 <b>추정</b>되는 클라우드 지출 — 5년 만 첫 증가·AI 작업에서 발생</div><div class="src">Flexera 2026 State of the Cloud(글로벌 조사·응답 기반 추정)</div></div>
+    <div class="card"><div class="big">0.39</div><div class="cl">자기보고 비용 vs 실비용 상관 <b>최대 0.39</b>(약함) — <b>프런티어 코딩 에이전트를 SWE-bench에서 측정한 조건</b> → 자기보고 아닌 <b>측정</b> 필요</div><div class="src">arXiv 2026(에이전트 토큰 소비) · 조건 한정 결과이며 일반 업무로 일반화 불가</div></div>
   </div>
 
   <h2>솔루션 — 약 1분 무료 진단</h2>
@@ -94,7 +94,7 @@
   <div class="flow">
     <div class="jn free"><div class="jt">① 무료 검진</div>약 1분·연락처 0 — 어디서 새는지 + 지금 할 일 Top3 (무료 입구(계기))</div>
     <span class="arw">→</span>
-    <div class="jn pay"><div class="jt">💳 ② PoC 효과검증</div><b>첫 유상 · 정찰 진입가 150/250만원(📐)</b> — 약점 축 2+ 대상·효과검증 후 희망 시 집중케어 범위·기간 맞춤견적 · 산정=공수×인건비+AI 지출 연동(📐)</div>
+    <div class="jn pay"><div class="jt">💳 ② PoC 효과검증</div><b>첫 유상 단계(가격 미확정)</b> — 약점 축 2+ 대상 · 무료 적합성 점검 후 범위·기간에 맞춰 <b>맞춤 산정</b> · 효과검증 후 희망 시 집중케어(산정=공수×인건비+AI 지출 연동·📐)</div>
     <span class="arw">→</span>
     <div class="jn sub"><div class="jt">③ 정기검진 구독</div>상시 모니터링·처방·재처방 <b>순환</b> (반복 수익)</div>
     <span class="arw">→</span>
@@ -107,7 +107,7 @@
     <div class="lane"><div class="lt">제품 흐름<span class="badge on">가동</span></div>업종 선택 → 약 1분 무료 진단 → 결과 → <b>심층분석 경로 B</b> 연결</div>
     <div class="lane"><div class="lt">데이터 복리 통로<span class="badge gate">통로 가동·벤치=게이트</span></div>익명 데이터가 쌓여 업종 벤치가 됨</div>
     <div class="lane"><div class="lt">검증 관리 체계<span class="badge on">가동(도그푸딩)</span></div>8원칙을 우리 자신에게 적용해 자동 검증</div>
-        <div class="lane" style="border-style:solid;border-color:var(--gold-b);background:var(--gold-l)"><div class="lt" style="color:#8a6d0e">🤝 파트너 리퍼럴 레인 — <b>신규 수익</b><span class="badge gate">설계·파일럿 협의 중(📐)</span></div>진단 결과로 <b>ICP 적합 여부를 자동 판정</b> → 적합한 곳에만 파트너 트랙 안내(공공·대규모 제외 = 무차별 소개 차단). 계약 성사 시 소개·재판매 수익=본업과 별개 갈래(협의 중·📐). ▸ <b>AI 미도입 스타터 별도 안내·수익 3층·파트너 2갈래·상담 품질필터 상세 = <a href="../deploy_pages/AI-Scan_BM_Brief_KR.pdf">BM 브리프(2장)</a></b>.</div>
+        <div class="lane" style="border-style:solid;border-color:var(--gold-b);background:var(--gold-l)"><div class="lt" style="color:#8a6d0e">🤝 파트너 리퍼럴 레인 — <b>신규 수익</b><span class="badge gate">설계·파일럿 협의 중(📐)</span></div>진단 결과로 <b>ICP 적합 여부를 자동 판정</b> → 적합한 곳에만 파트너 트랙 안내(공공·대규모 제외 = 무차별 소개 차단). 계약 성사 시 소개·재판매 수익=본업과 별개 갈래(<b>2026-07-28 미팅에서 진행 순서·단계 구성 방향 합의·여전히 미계약</b>·📐). <b>시장 규모 개산</b>: 대표 약 2,900억원(2,740~4,110억) = (국내 클라우드 7.4조+AI 6.3조)×2.1%(세계 FinOps 시장÷세계 클라우드 지출) · 대상 상한 약 14.6만 社 · 우선 표적 약 1.4만 社(📐·실측 아님). ▸ <b>AI 미도입 스타터 별도 안내·수익 3층·파트너 2갈래·상담 품질필터 상세 = <a href="../deploy_pages/AI-Scan_BM_Brief_KR.pdf">BM 브리프(2장)</a></b>.</div>
   </div>
 
   <div class="cta">

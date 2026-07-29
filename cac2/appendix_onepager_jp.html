@@ -61,7 +61,7 @@
   .foot{margin-top:12px;border-top:1px solid var(--line);padding-top:8px;font-size:10px;color:var(--sub)}
   @page{size:A4;margin:10mm}
   /* 1ページ固定: zoom 0.98(余裕 約58px・2026-07-21 再測定)。ケア・ジャーニーのステッパー化+セキュリティ軸で本文が圧縮され余裕増 → 可読性のため文字拡大。本文追加時は再測定。 */
-  @media print{body{background:#fff;padding:0;font-size:11.5px;line-height:1.4;zoom:.92}.sheet{border:none;padding:6mm 6mm;max-width:none}h2{margin:10px 0 5px}h1{margin-bottom:0}.sub{margin:3px 0 9px;padding-bottom:7px}.key,.honest{padding:9px 12px}ul li{padding:1px 0}.cards,.flow,.two,.lane,.cta,.key{page-break-inside:avoid}.cta{padding:11px 16px;background:#0c7b6e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  @media print{body{background:#fff;padding:0;font-size:11.5px;line-height:1.4;zoom:.87}.sheet{border:none;padding:6mm 6mm;max-width:none}h2{margin:10px 0 5px}h1{margin-bottom:0}.sub{margin:3px 0 9px;padding-bottom:7px}.key,.honest{padding:9px 12px}ul li{padding:1px 0}.cards,.flow,.two,.lane,.cta,.key{page-break-inside:avoid}.cta{padding:11px 16px;background:#0c7b6e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -77,9 +77,9 @@
     <div style="font-size:10.5px;line-height:1.6;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-bottom:7px"><b>AI-Scanの3つの役割</b> — ① <b>セールスの入口</b>(連絡先なしで相談価値を先に示す) ② <b>パートナー・リファラルのチャネル</b>(適合先にのみパートナー製品を接続 = 新規収益) ③ <b>ICPによる精密な流入</b>(業種・規模・支出・8軸スコアで有資格の相談のみ) 。<span style="color:var(--sub)">診断は販売しません — 収益は②・③が生む実行段階で。</span></div>
   <h2>なぜ今 — 課題</h2>
   <div class="cards">
-    <div class="card"><div class="big">98%</div><div class="cl">FinOps組織がAI支出を管理（2年前31%）= 議論→予算項目へ</div><div class="src">FinOps Foundation 2026 (n=1,192)</div></div>
-    <div class="card"><div class="big">29%</div><div class="cl">無駄なクラウド支出 — 5年ぶり初の増加・AIワークロード起因</div><div class="src">Flexera 2026 State of the Cloud</div></div>
-    <div class="card"><div class="big">0.39</div><div class="cl">AI自己申告コスト vs 実コストの相関（弱い）→ 自己申告でなく<b>計測</b>が必要</div><div class="src">arXiv 2026（エージェントのトークン消費）</div></div>
+    <div class="card"><div class="big">98%</div><div class="cl"><b>回答者の</b>98%がAI支出を管理していると回答（2年前31%）= 議論→予算項目へ</div><div class="src">FinOps Foundation 2026 · 当該設問の標本 N=693(調査全体の回答者は1,192名) · 回答者の割合であり企業全体の比率ではない</div></div>
+    <div class="card"><div class="big">29%</div><div class="cl">無駄と<b>推定</b>されるクラウド支出 — 5年ぶり初の増加・AIワークロード起因</div><div class="src">Flexera 2026 State of the Cloud(グローバル調査・回答にもとづく推定)</div></div>
+    <div class="card"><div class="big">0.39</div><div class="cl">自己申告コスト vs 実コストの相関は<b>最大でも0.39</b>（弱い）— <b>フロンティアのコーディングエージェントを対象に、SWE-benchで計測した場合の値</b> → 自己申告ではなく<b>計測</b>が必要</div><div class="src">arXiv 2026（エージェントのトークン消費）· 条件を限定した結果であり、一般業務には広げられない</div></div>
   </div>
 
   <h2>ソリューション — 約1分の無料診断</h2>
@@ -94,7 +94,7 @@
   <div class="flow">
     <div class="jn free"><div class="jt">① 無料検診</div>約1分・連絡先0 — どこで漏れているか + 今やることTop3 (無料の入口)</div>
     <span class="arw">→</span>
-    <div class="jn pay"><div class="jt">💳 ② PoC効果検証</div><b>初の有償 · 参考価格 約16万/26万円(📐)</b> — 弱点軸2+向け・効果検証後にご希望時のみ集中ケアを範囲・期間に合わせて個別見積 · 算定=工数×人件費+AI支出連動(📐)</div>
+    <div class="jn pay"><div class="jt">💳 ② PoC効果検証</div><b>初の有償段階（価格は未確定）</b> — 弱点軸2+向け · 無料の適合性チェックののち、範囲・期間に合わせて<b>個別にお見積もり</b> · 効果検証のあとご希望があれば集中ケアへ（算定=工数×人件費+AI支出連動・📐）</div>
     <span class="arw">→</span>
     <div class="jn sub"><div class="jt">③ 定期検診サブスク</div>常時モニタリング・処方・再処方の<b>循環</b> (継続収益)</div>
     <span class="arw">→</span>
@@ -107,7 +107,7 @@
     <div class="lane"><div class="lt">製品の流れ<span class="badge on">稼働</span></div>業種選択 → 約1分無料診断 → 結果 → <b>深掘り分析 経路B</b>接続</div>
     <div class="lane"><div class="lt">データ複利の通路<span class="badge gate">通路=稼働・ベンチ=ゲート</span></div>匿名データが貯まり業種ベンチになる</div>
     <div class="lane"><div class="lt">検証の管理体制<span class="badge on">稼働（ドッグフーディング）</span></div>8原則を自分自身に適用し自動検証</div>
-        <div class="lane" style="border-style:solid;border-color:var(--gold-b);background:var(--gold-l)"><div class="lt" style="color:#8a6d0e">🤝 パートナー紹介の流れ — <b>新規収益</b><span class="badge gate">設計・パイロット協議中(📐)</span></div>診断結果で<b>ICP適合を自動判定</b> → 適合先にのみパートナートラックを案内(公共・大規模は対象外 = 無差別な紹介の遮断)。成約時は紹介・再販売収益=本業とは別の流れ(協議中・📐)。▸ <b>AI未導入スターターの別案内・収益3層・パートナー2つの道・相談品質フィルターの詳細 = <a href="../deploy_pages/AI-Scan_BM_Brief_JP.pdf">BMブリーフ(2枚)</a></b>。</div>
+        <div class="lane" style="border-style:solid;border-color:var(--gold-b);background:var(--gold-l)"><div class="lt" style="color:#8a6d0e">🤝 パートナー紹介の流れ — <b>新規収益</b><span class="badge gate">設計・パイロット協議中(📐)</span></div>診断結果で<b>ICP適合を自動判定</b> → 適合先にのみパートナートラックを案内(公共・大規模は対象外 = 無差別な紹介の遮断)。成約時は紹介・再販売収益=本業とは別の流れ(<b>2026-07-28の打ち合わせで、進める順序と段階の構成について認識をすり合わせた・依然として未契約</b>・📐)。<b>市場規模の概算</b>: 代表 約2,900億ウォン(2,740~4,110億) = (韓国のクラウド7.4兆+AI6.3兆)×2.1%(世界のFinOps市場÷世界のクラウド支出) · 対象の上限 約14.6万社 · 優先的に狙う範囲 約1.4万社(📐・実測ではない)。▸ <b>AI未導入スターターの別案内・収益3層・パートナー2つの道・相談品質フィルターの詳細 = <a href="../deploy_pages/AI-Scan_BM_Brief_JP.pdf">BMブリーフ(2枚)</a></b>。</div>
   </div>
 
   <div class="cta">

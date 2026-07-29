@@ -11,7 +11,7 @@
     --gold:#E8C547; --gold-b:#e0c86a; --goldL:#fbf6e3; --ink:#1d2b2a; --sub:#5a6b69; --line:#d8e6e3; --warn:#c0563a;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);line-height:1.65;background:#fff;zoom:.79}
+  body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);line-height:1.65;background:#fff;zoom:.76}
   .page{max-width:810px;margin:0 auto;padding:28px 34px}
   .pg2{page-break-before:always}
   .eyebrow{font-size:11.5px;letter-spacing:.12em;color:var(--mint-700);font-weight:800}
@@ -55,6 +55,7 @@
   .fly .loopback{width:100%;text-align:center;font-size:12px;color:var(--mint-500);font-weight:800;margin-top:2px}
   .vision{margin-top:9px;background:linear-gradient(90deg,var(--mint-700),var(--mint-500));color:#fff;border-radius:11px;padding:12px 16px;font-size:13.5px;line-height:1.65}
   .vision b{color:var(--gold)}
+  @page{size:A4;margin:0}  /* 2026-07-28: 기본 여백 때문에 2p가 3p로 넘치던 문제 — .page 자체 padding으로 여백 처리 */
   @media print{.page{padding:20px 26px}}
 </style>
 </head>
@@ -100,7 +101,7 @@
     <span class="fnode">유입·재진단↑<small>파트너에 넘길 고객도 확대</small></span>
     <span class="loopback">↻ 돌수록 뒤늦게 따라오는 경쟁자가 복제할 수 없는 자산</span>
   </div>
-  <div class="vision">🧭 <b>비전</b> — 「기업 AI <b>비용·운영 관리</b>」의 표준 진단이 되고, 쌓인 익명 비교 데이터가 하나의 제품이 된다. 공개는 충분한 표본(300건 이상) 이후 · 지금은 초기 단계(📐) — 그래서 <b>지금은 입구(진단)와 실행(파트너)의 순환을 먼저 완성</b>하는 국면.</div>
+  <div class="vision">🧭 <b>비전</b> — 「기업 AI <b>비용·운영 관리</b>」의 표준 진단이 되고, 쌓인 익명 비교 데이터가 하나의 제품이 된다. 공개는 충분한 표본(300건 이상) 이후 · 지금은 초기 단계(📐) — 그래서 <b>지금은 입구(진단)와 실행(파트너)의 순환을 먼저 완성</b>하는 국면.</div><div class="note"><b>지금 쌓이는 것과 비어 있는 것</b>(2026-07-28 정리) — 수집 중: <b>업종·규모 구간</b>(L0)과 <b>8원칙 상태</b>(L1). 비어 있음: <b>현장 물량</b>(응대 건수·시간·인원 = L2)과 <b>전후 결과</b>(PoC 절감액 = L3). 결과 화면의 금액은 「지출 구간 × 총점별 누수율」로 내는데 <b>이 대응이 아직 실측과 대조된 적이 없다</b> — 그 검증에 L2·L3가 필요하다. L2는 실행 착수 시점에 확인하는 항목이라 <b>진단을 두 번 받게 하지 않으려고 우리 문항에 넣지 않았고</b>, 파트너 환류 구조를 협의 대상으로 둔다(미합의). 재진단 전후 비교(L3 씨앗)와 상담 클릭 계측은 <b>구현 완료·적재 대기</b>.</div>
 
   <div class="honest">📐 표기는 전부 가설(실측·계약 전) · 가격 표시는 판매가 아님 · 본 문서는 내부·파트너 공유용(고객 배포용 아님).</div>
 </div>
@@ -109,7 +110,7 @@
 <div class="page pg2">
   <div class="eyebrow">AI-SCAN BM BRIEFING · 2/2 — 수익 구조 · 파트너 연계</div>
   <h1>파트너 연계 수익 구조안</h1>
-  <p class="lead">유료 단계의 구축·운영 공백을 파트너 플랜으로 메울 수 있는지 <b>구두 논의 중</b>이다. 성립 시 제품 공급까지 묶는 후보 구조이며, 모두 미계약·실적 0이다.</p>
+  <p class="lead">유료 단계의 구축·운영 공백을 파트너 플랜으로 메울 수 있는지 <b>협의 중</b>이다(2026-07-28 미팅에서 진행 순서·단계 구성에 방향 합의). 제품 공급까지 묶는 후보 구조이며, <b>모두 미계약·실적 0</b>이다. 효과는 <b>인력을 줄이는 방식이 아니라 확보된 시간을 다른 업무로 돌리는 것</b>으로 설명한다(협의에서 정정).</p>
 
   <h2><span class="n">5</span> 수익 3층 — 진단은 계기, 돈은 실행에서</h2>
   <table>
@@ -118,11 +119,11 @@
     <tr><td><b>L2 프로젝트·구독</b></td><td>집중케어 시범 도입(PoC) → 정기검진 구독</td><td>새 사업만의 별도 손익(📐)</td></tr>
     <tr><td><b>L3 파트너 연계</b> <span class="tag g">후보</span></td><td>소개·재판매 + 실행 번들 + 역방향 이관 가설</td><td>신규 수익 후보(계약·매출 0·📐)</td></tr>
   </table>
-  <div class="note">※ 신규 사업의 성립 기준 = 본업 매출을 빼고도 새 사업 수익이 개발·운영비를 넘는가(손익분기 규칙).</div>
+  <div class="note"><b>시장 규모(개산·2026-07-28)</b> — 대표값 <b>약 2,900억원</b>(범위 2,740~4,110억). 산출 = (국내 클라우드 7.4조 + AI 6.3조) × <b>2.1%</b>. 2.1%는 「세계 FinOps 시장 $15.11B ÷ 세계 클라우드 지출 $723.4B」에서 얻은 비율이다. 진단 대상 상한 약 14.6만 社 · 우선 표적 약 1.4만 社 · 유료 PoC 전환 약 280 社(140~420). ⚠️ 분자는 민간 조사사 추정, 분모는 조사기관 전망치이며 <b>실측이 아니다</b>. 세계 비율을 국내에 적용한 것 자체가 가정이다(📐).</div><div class="note">※ 신규 사업의 성립 기준 = 본업 매출을 빼고도 새 사업 수익이 개발·운영비를 넘는가(손익분기 규칙).</div>
 
   <h2><span class="n">6</span> 파트너 두 갈래 — 성격이 다른 두 연결</h2>
   <div class="duo">
-    <div class="card gold"><div class="ct">갈래 A — 약점을 실제로 풀어줄 실행 후보 <span class="tag g">실행 엔진 후보</span></div>시범 도입(PoC)·집중케어의 구축·운영을 파트너 플랜으로 묶는 구조를 구두 논의했다. <b>성립 시</b> 실행 공백을 메울 수 있으나 플랜·기간·가격·역할은 미확정이고 공급 사례·수익은 0이다.<div class="hi a"><span class="hi-i">💡</span><span>강점 가설 — 「소개」를 넘어 제품을 함께 공급할 수 있는지 계약·파일럿으로 검증한다.</span></div></div>
+    <div class="card gold"><div class="ct">갈래 A — 약점을 실제로 풀어줄 실행 후보 <span class="tag g">실행 엔진 후보</span></div>시범 도입(PoC)·집중케어의 구축·운영을 파트너 플랜으로 묶는 구조를 구두 논의했다. <b>성립 시</b> 실행 공백을 메울 수 있으나 플랜·기간·가격·역할은 미확정이고 공급 사례·수익은 0이다. <b>2026-07-28 협의</b>에서 ①<b>한국을 먼저</b> 진행하고 일본은 다음 단계로 두는 순서 ②유상 단계가 <b>심층 진단 → 실업무 데이터 구축</b>의 2단이라는 점 ③구축은 <b>현장 프로세스 청취 → 자체 라벨링 → 외부 공개 데이터 연동 → 에이전트 구축</b> 순으로 진행되며 현장 청취를 건너뛰면 현업과 괴리된다는 점을 구두로 확인했다. 금액·기간·계약 조건은 상대 영업 정보라 기재하지 않으며 <b>여전히 미계약</b>이고, 위는 우리 실측이 아니라 상대 진술이다.<div class="hi a"><span class="hi-i">💡</span><span>강점 가설 — 「소개」를 넘어 제품을 함께 공급할 수 있는지 계약·파일럿으로 검증한다.</span></div></div>
     <div class="card"><div class="ct">갈래 B — 끝까지 마친 분께 혜택 후보</div>체험 키트를 안내하고 자발 신청을 관심 신호 후보로 시험한다. 체험 지원 오퍼는 받았지만 미계약이며 완주·신청·성약 효과는 미실측(📐).<div class="hi b"><span class="hi-i">💡</span><span>가설 — 연락처 없이도 고객의 자발 재접점을 만들 수 있는지 검증한다.</span></div></div>
   </div>
 

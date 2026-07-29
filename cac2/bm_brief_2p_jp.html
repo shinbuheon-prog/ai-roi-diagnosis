@@ -11,7 +11,7 @@
     --gold:#E8C547; --gold-b:#e0c86a; --goldL:#fbf6e3; --ink:#1d2b2a; --sub:#5a6b69; --line:#d8e6e3; --warn:#c0563a;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;color:var(--ink);line-height:1.65;background:#fff;zoom:.76}
+  body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;color:var(--ink);line-height:1.65;background:#fff;zoom:.73}
   .page{max-width:870px;margin:0 auto;padding:26px 32px}
   .pg2{page-break-before:always}
   .eyebrow{font-size:11.5px;letter-spacing:.12em;color:var(--mint-700);font-weight:800}
@@ -54,6 +54,7 @@
   .fly .loopback{width:100%;text-align:center;font-size:12px;color:var(--mint-500);font-weight:800;margin-top:2px}
   .vision{margin-top:9px;background:linear-gradient(90deg,var(--mint-700),var(--mint-500));color:#fff;border-radius:11px;padding:12px 16px;font-size:13.5px;line-height:1.65}
   .vision b{color:var(--gold)}
+  @page{size:A4;margin:0}  /* 2026-07-28: 기본 여백 때문에 2p가 3p로 넘치던 문제 — .page 자체 padding으로 여백 처리 */
   @media print{.page{padding:20px 26px}}
 </style>
 </head>
@@ -100,6 +101,7 @@
     <span class="loopback">↻ 回るほど、後から来る競合が複製できない資産に</span>
   </div>
   <div class="vision">🧭 <b>ビジョン</b> — 「企業AIの<b>コスト・運用管理</b>」の標準診断となり、貯まった匿名の比較データが一つの製品になる。公開は十分な標本(300件以上)以降 · 今は初期段階(📐) — だからこそ<b>今は入口(診断)と実行(パートナー)の循環を先に完成させる</b>局面。</div>
+  <div class="note"><b>いま貯まっているものと、空いているもの</b>(2026-07-28 整理) — 収集中: <b>業種・規模の区分</b>(L0)と<b>8原則の状態</b>(L1)。空白: <b>現場の作業量</b>(問い合わせ件数・対応時間・担当人数 = L2)と<b>前後の結果</b>(PoCでの削減額 = L3)。結果画面の金額は「支出の区分 × 総点ごとの漏れ率」で出しているが、<b>この対応づけはまだ実測と突き合わせていない</b> — その検証にL2とL3が要る。L2は実行に着手する時点で確認する項目のため、<b>診断を二度受けていただかないよう当方の設問には入れていない</b>。パートナーからの還流は協議の対象(未合意)。再診断の前後比較(L3の芽)と相談クリックの計測は<b>実装済み・蓄積待ち</b>。</div>
 
   <div class="honest">📐 表記はすべて仮説(実測・契約前) · 価格の表示は販売ではありません · 本書は社内・パートナー共有用(顧客配布用ではありません)。</div>
 </div>
@@ -108,7 +110,7 @@
 <div class="page pg2">
   <div class="eyebrow">AI-SCAN BM BRIEFING · 2/2 — 収益構造 · パートナー連携</div>
   <h1>パートナー連携の収益構造案</h1>
-  <p class="lead">有償段階の構築・運用の空白をパートナープランで埋められるかを<b>口頭協議中</b>。成立時に製品供給まで束ねる候補構造で、いずれも未契約・実績0。</p>
+  <p class="lead">有償段階の構築・運用の空白をパートナープランで埋められるかを<b>協議中</b>(2026-07-28の打ち合わせで、進める順序と段階の構成について方向性を合意)。製品供給まで束ねる候補構造で、<b>いずれも未契約・実績0</b>。効果は<b>人員を減らす形ではなく、空いた時間を他の業務に振り向けるもの</b>として説明する(協議を受けて修正)。</p>
 
   <h2><span class="n">5</span> 収益3層 — 診断はきっかけ、稼ぐのは実行</h2>
   <table>
@@ -117,11 +119,11 @@
     <tr><td><b>L2 プロジェクト・サブスク</b></td><td>集中ケア試験導入（PoC） → 定期検診サブスク</td><td>新規事業だけの別損益(📐)</td></tr>
     <tr><td><b>L3 パートナー連携</b> <span class="tag g">候補</span></td><td>紹介・再販 + 実行バンドル + 逆方向移管の仮説</td><td>新規収益候補(契約・売上0・📐)</td></tr>
   </table>
-  <div class="note">※ 新規事業の成立基準 = 本業売上を除いても新規事業の収益が開発・運用費を超えるか(損益分岐ルール)。</div>
+  <div class="note"><b>市場規模(概算・2026-07-28)</b> — 代表値 <b>約2,900億ウォン</b>(レンジ2,740~4,110億)。算出 = (韓国のクラウド7.4兆 + AI6.3兆) × <b>2.1%</b>。2.1%は「世界のFinOps市場 $15.11B ÷ 世界のクラウド支出 $723.4B」から求めた比率。診断対象の上限 約14.6万社 · 優先的に狙う範囲 約1.4万社 · 有料PoCへの転換 約280社(140~420)。⚠️ 分子は民間調査会社の推定、分母は調査機関の見通しであり<b>実測ではない</b>。世界の比率を国内に当てはめること自体が仮定(📐)。</div><div class="note">※ 新規事業の成立基準 = 本業売上を除いても新規事業の収益が開発・運用費を超えるか(損益分岐ルール)。</div>
 
   <h2><span class="n">6</span> パートナー二つの道 — 性格の異なる二つの接続</h2>
   <div class="duo">
-    <div class="card gold"><div class="ct">道A — 弱点を解く実行候補 <span class="tag g">実行エンジン候補</span></div>試験導入（PoC）・集中ケアの構築・運用をパートナープランで束ねる構造を口頭協議した。<b>成立時</b>は実行空白を埋め得るが、プラン・期間・価格・役割は未確定で、供給事例・収益は0。<div class="hi a"><span class="hi-i">💡</span><span>強み仮説 — 「紹介」を超えて製品を共同供給できるかを契約・パイロットで検証する。</span></div></div>
+    <div class="card gold"><div class="ct">道A — 弱点を解く実行候補 <span class="tag g">実行エンジン候補</span></div>試験導入（PoC）・集中ケアの構築・運用をパートナープランで束ねる構造を口頭協議した。<b>成立時</b>は実行空白を埋め得るが、プラン・期間・価格・役割は未確定で、供給事例・収益は0。<b>2026-07-28の協議</b>で、①<b>まず韓国で進め</b>、日本は次の段階とする順序 ②有償の段階が<b>踏み込んだ診断 → 実業務データによる構築</b>の二段であること ③構築は<b>現場のプロセスを聞き取る → 自社でラベリング → 外部の公開データとつなぐ → エージェントを組み上げる</b>の順で進み、聞き取りを省くと現業とかけ離れること、を口頭で確認した。金額・期間・契約条件は相手の営業情報にあたるため記載せず、<b>依然として未契約</b>であり、以上は当方の実測ではなく相手の説明である。<div class="hi a"><span class="hi-i">💡</span><span>強み仮説 — 「紹介」を超えて製品を共同供給できるかを契約・パイロットで検証する。</span></div></div>
     <div class="card"><div class="ct">道B — 完走者への特典候補</div>体験キットを案内し、自発申込を関心シグナル候補として試す。体験支援オファーは受領したが未契約で、完走・申込・成約効果は未計測(📐)。<div class="hi b"><span class="hi-i">💡</span><span>仮説 — 連絡先なしでも顧客の自発的な再接点を作れるか検証する。</span></div></div>
   </div>
 
