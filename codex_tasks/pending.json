@@ -478,7 +478,7 @@
     },
     {
       "id": "2026-07-29_step1_cta",
-      "trigger_reason": "STEP1 금액브릿지·CTA3버튼·외부채널 안내 삭제(JS 핸들러·계산로직 제거=demo_logic)",
+      "trigger_reason": "STEP1 3블록 삭제(JS 핸들러·계산로직 제거) + AI 자동 색 축소·본업/리퍼럴 nextlane 신설",
       "task_path": "codex_tasks/2026-07-29_STEP1_CTA3블록_삭제_REFUTE.md",
       "risk_class": "demo_logic",
       "high": true,
