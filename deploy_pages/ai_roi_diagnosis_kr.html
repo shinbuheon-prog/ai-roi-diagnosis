@@ -229,17 +229,6 @@
   .stat-cards.s4 .lbl b{display:block;margin-bottom:2px}
   .go-strip{background:var(--goldL);border:1.5px solid var(--gold);border-radius:10px;padding:9px 13px;font-size:13px;margin-bottom:14px;text-align:center}
   /* 금액 브릿지 — 「내 지출과 연결」(Room821 대표 FB·2026-07-24) */
-  .mbridge{margin-top:10px;background:var(--goldL);border:1.5px solid var(--gold);border-radius:10px;padding:10px 12px}
-  .mbridge .mb-h{font-size:12px;font-weight:800;color:#8a6d0e;margin-bottom:7px}
-  .mbridge .mb-opts{display:flex;gap:6px;flex-wrap:wrap}
-  .mbridge .mb-opts button{border:1px solid #e0c86a;background:#fff;border-radius:16px;padding:5px 12px;font-size:11.5px;cursor:pointer;color:var(--ink);transition:.12s}
-  .mbridge .mb-opts button:hover{background:#fffdf5}
-  .mbridge .mb-opts button.on{background:#8a6d0e;color:#fff;border-color:#8a6d0e;font-weight:700}
-  .mbridge .mb-out{display:none;margin-top:9px;background:#fff;border:1px solid #eadfae;border-radius:9px;padding:10px 12px}
-  .mbridge .mb-out.on{display:block}
-  .mbridge .mb-big{font-size:19px;font-weight:800;color:#b91c1c;line-height:1.25}
-  .mbridge .mb-sub{font-size:11.5px;color:var(--ink);margin-top:4px;line-height:1.55}
-  .mbridge .mb-note{font-size:10px;color:var(--sub);margin-top:6px;line-height:1.5}
   /* 시장 통계 접기 — 텍스트 압박 해소 */
   .mkt-fold{margin-bottom:12px;border:1px solid var(--line);border-radius:9px;background:#fbfcfd}
   .mkt-fold>summary{cursor:pointer;padding:8px 12px;font-size:11.5px;font-weight:700;color:var(--sub);list-style:none}
@@ -363,9 +352,6 @@
   .bf-detail[open] summary{margin-bottom:8px}
   .bf-cta{display:inline-block;background:var(--mint-600);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:9px;cursor:pointer;border:none}
   .bf-cta:hover{background:var(--mint-700)}
-  .bf-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  .bf-ghost{display:inline-block;background:#fff;color:var(--mint-700);font-size:12px;font-weight:700;padding:8px 13px;border-radius:9px;cursor:pointer;border:1.5px solid var(--mint-300)}
-  .bf-ghost:hover{background:var(--mint-50)}
   .bf-taste{margin-top:10px;background:#fff;border:1.5px solid var(--gold);border-radius:10px;padding:11px 13px}
   .bf-taste .tq{font-size:13px;font-weight:700;margin-bottom:8px}
   .bf-taste .topts{display:flex;flex-direction:column;gap:6px}
@@ -374,8 +360,6 @@
   .bf-taste .tfb{margin-top:9px;font-size:12.5px;line-height:1.6;background:var(--goldL);border-radius:8px;padding:9px 11px}
   .tk-copy{font-size:11px;padding:3px 10px;border-radius:8px;border:1px solid var(--mint-300);background:#fff;color:var(--mint-700);cursor:pointer}
   .tk-copy:hover{background:var(--mint-50)}
-  .bf-more{font-size:11.5px;color:var(--sub);margin-top:10px}
-  .bf-more a{color:var(--mint-700);font-weight:600}
   /* 답변 2×2 그리드 (여백 축소·임팩트) */
   .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .opt{align-items:center}
@@ -506,22 +490,6 @@
           </details>
           <div class="bf-you">💡 <b>당신 회사는 다를 수 있습니다</b> — 위는 업종의 일반 경향일 뿐, 8원칙 어느 축이든 열려 있습니다. <b>실제로 어디가 걸리는지는 약 1분 진단으로</b> 확인하세요.</div>
           <div class="bf-samp">📐 위 내용은 <b>공개 리서치·업계 관찰 기반의 일반 경향</b>입니다(우리 실측·고정 정답 아님). 진단 데이터가 쌓일수록 <b>실제 기업들의 익명 비교 벤치로 발전</b>합니다.</div>
-          <div class="mbridge">
-            <div class="mb-h">💸 그래서 우리 돈으로 얼마인가 — 월 AI 지출을 골라보세요</div>
-            <div class="mb-opts">
-              <button type="button" data-s="50">월 50만원 미만</button>
-              <button type="button" data-s="125">월 50~200만원</button>
-              <button type="button" data-s="600">월 200~1,000만원</button>
-              <button type="button" data-s="1500">월 1,000만원 이상</button>
-            </div>
-            <div class="mb-out" id="mbOut"></div>
-          </div>
-          <div class="bf-actions">
-            <button type="button" class="bf-cta" id="bf_cta">우리 회사는 실제로? 약 1분 진단 ↓</button>
-            <button type="button" class="bf-ghost" id="bf_taste_btn">🤏 일단 1문항만 (3초)</button>
-            <button type="button" class="bf-ghost" id="bf_share">🔗 이 업종 벤치마크 공유</button>
-          </div>
-          <div class="bf-more">🎓 더 깊게 보려면: <a href="#" target="_blank" rel="noopener">자사 세미나(일본어)</a> · <a href="#" target="_blank" rel="noopener">DevIO 기술블로그(일본어)</a> — 연락처가 필요한 안내는 이쪽 채널에서만 이뤄집니다.</div>
         </div>
         <div class="bf-taste" id="bf_taste" style="display:none"></div>
       </div>
@@ -1664,34 +1632,12 @@ const BF_MAP = {
   const setStep=on=>document.body.classList.toggle('stepmode',on);
   document.getElementById('introFoldBtn').addEventListener('click',()=>{setStep(false);const s=document.querySelector('section.intro');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});});
   document.querySelector('.btn-go').addEventListener('click',()=>setStep(true));
-  // 💸 금액 브릿지(Room821 대표 FB·2026-07-24): 「통계가 내 지출과 연결 안 된다」 → 지출 밴드 클릭 시 낭비 추정을 금액으로
-  // 앵커=공개 통계(Flexera 2026 클라우드 낭비 29%)·우리 실측 아님(📐). 진단 전 후킹 전용·적재 0.
-  (function(){
-    const box=document.querySelector('.mbridge'); if(!box) return;
-    box.querySelectorAll('.mb-opts button').forEach(b=>b.addEventListener('click',()=>{
-      box.querySelectorAll('.mb-opts button').forEach(x=>x.classList.remove('on'));
-      b.classList.add('on');
-      const m=+b.dataset.s, lo=Math.round(m*0.20), hi=Math.round(m*0.29);
-      const out=document.getElementById('mbOut');
-      out.className='mb-out on';
-      out.innerHTML='<div class="mb-big">월 약 '+lo.toLocaleString()+'만~'+hi.toLocaleString()+'만원</div>'
-        +'<div class="mb-sub">공개 통계 기준으로 보면 <b>이만큼이 새고 있을 수 있습니다</b> — 연간 <b>약 '+(lo*12).toLocaleString()+'만~'+(hi*12).toLocaleString()+'만원</b>.<br>'
-        +'문제는 <b>「우리는 어디서 새는가」</b>입니다 — 그건 아래 8문항으로 확인하세요.</div>'
-        +'<div class="mb-note">※ 클라우드·AI 지출의 낭비 비율 20~29%(공개 통계 앵커·Flexera 2026 등) × 선택하신 밴드 중앙값으로 계산한 <b>참고 추정</b>입니다(📐 AI-Scan 실측 아님·연락처 미수집).</div>';
-    }));
-  })();
-  document.getElementById('bf_cta').addEventListener('click',()=>{
+  // 설문으로 이동(2026-07-29: STEP1 CTA 3버튼 삭제 후 맛보기 흐름이 쓰던 스크롤 동작만 함수로 보존)
+  function goSurvey(){
     setStep(true);
     const q=document.querySelector('#survey h2')||document.getElementById('questions');
     if(q) q.scrollIntoView({behavior:'smooth',block:'start'});
-  });
-  // 공유 딥링크: 네트워킹 쿠션에서 「당신 업종 링크」를 바로 건네는 확산 고리
-  document.getElementById('bf_share').addEventListener('click',function(){
-    const v=new URLSearchParams(location.search).get('v');
-    const url=location.origin+location.pathname+'?ind='+sel.value+'&src=share'+(v?'&v='+encodeURIComponent(v):'');
-    const b=this;
-    (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='🔗 이 업종 벤치마크 공유',1600);}).catch(()=>{prompt('아래 URL을 복사하세요',url);});
-  });
+  }
   // 1문항 맛보기: 심리 장벽 약 1분→3초(문간에 발 들이기)·답은 Q1에 이월
   const TASTE_FB=[
     '시장의 많은 기업과 같은 상태입니다 — 어디서 새는지 아무도 모르는 단계. 나머지 7문항이면 전체 그림이 보입니다.',
@@ -1708,12 +1654,11 @@ const BF_MAP = {
       document.getElementById('tgo').addEventListener('click',()=>{
         const opt=document.querySelector('.opts[data-qi="0"]');
         if(opt&&opt.children[j]) pick(0,j,s,opt.children[j]);
-        document.getElementById('bf_cta').click();
+        goSurvey();
       });
     }));
     t.scrollIntoView({behavior:'smooth',block:'nearest'});
   };
-  document.getElementById('bf_taste_btn').addEventListener('click',showTaste);
   document.getElementById('bf_taste_btn2').addEventListener('click',showTaste);
   // 빠른 선택 칩: 첫 행동을 「고르기」→「누르기」로(콜드 유입 마찰 최소화)
   document.querySelectorAll('.bf-quick [data-i]').forEach(b=>b.addEventListener('click',()=>{
