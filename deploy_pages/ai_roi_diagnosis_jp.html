@@ -575,7 +575,6 @@
 
     <div id="keyMsg" style="display:none;margin-top:10px;border:2px solid var(--gold);background:#fffdf5;border-radius:12px;padding:12px 14px"></div>
     <!-- 外部FB②(信頼性)反映・2026-07-21: 結果の信頼水準を正直に明示 — はしご(自己回答→実測)の現在地 -->
-    <div id="trustLine" style="margin-top:8px;font-size:11px;color:var(--sub);background:#f8fafc;border:1px dashed var(--line);border-radius:8px;padding:7px 11px">🔍 <b>この結果の信頼水準</b>: 自己回答ベースの<b>1次スクリーニング</b>(方向把握用・推定) — より精密に見るには、実際の請求書・利用ログで確認する<b>実測診断(下の経路B)</b>が次のステップです。<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)">🤝 <b>ここまではAIが出します。最終判断は人が行う設計です</b> — この画面は<b>1分で出る下書き</b>であり、金額や優先順位は<b>エンジニアが実際の請求書と現場の業務を確認したうえで確定する流れ</b>です。<span style="color:var(--sub)">現場への聞き取りをせずに作った提案は、実際の業務とずれるためです。⚠️ 有償の段階は<b>まだ運用実績がありません</b>(パイロット0件) — 上記は設計であり、最初のパイロットで実際に検証します。</span></div></div>
     <!-- 深掘りオプトイン(§11実験第4案の稼働・2026-07-21): スコア・蓄積は不変・このページ内のみ・選択率はローカルログで計測 -->
 
 
@@ -635,7 +634,7 @@
             <div style="display:flex;gap:7px;align-items:flex-start;margin-bottom:5px"><span style="flex:none;width:18px;height:18px;border-radius:50%;background:var(--mint-600);color:#fff;font-size:10.5px;font-weight:800;text-align:center;line-height:18px">2</span><div style="font-size:11.5px;line-height:1.5;color:var(--ink)"><b>実際のAI料金・利用明細の共有</b>(同意のうえ) — <span style="color:var(--mint-700)">ここから実測</span></div></div>
             <div style="display:flex;gap:7px;align-items:flex-start"><span style="flex:none;width:18px;height:18px;border-radius:50%;background:#b88d00;color:#fff;font-size:10.5px;font-weight:800;text-align:center;line-height:18px">3</span><div style="font-size:11.5px;line-height:1.5;color:var(--ink)"><b>分析レポート3種</b> — エージェントコスト試算 · インフラ漏れ監査 · 導入統制ロードマップ</div></div>
           </div>
-          <div style="flex:1;min-width:200px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px"><div style="font-size:10.5px;font-weight:800;color:var(--mint-700);margin-bottom:6px">お申し込み前のご案内</div><div style="font-size:11.5px;line-height:1.7;color:var(--ink)">· 申込=決済ではありません <span style="color:var(--sub)">(診断は今後も無料)</span><br>· 成果保証ではなく<b>可視性・統制・優先順位づけ</b><br>· <b>会社名・ご相談内容をご記入のうえ送信ください</b></div></div>
+          <div style="flex:1;min-width:200px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px"><div style="font-size:10.5px;font-weight:800;color:var(--mint-700);margin-bottom:6px">お申し込み前のご案内</div><div style="font-size:11.5px;line-height:1.7;color:var(--ink)">· 申込=決済ではありません <span style="color:var(--sub)">(診断は今後も無料)</span><br>· ⚠️ 有償の段階は<b>まだ運用実績がありません</b> <span style="color:var(--sub)">(パイロット0件 — 上記は設計であり、最初のパイロットで検証します)</span><br>· 成果保証ではなく<b>可視性・統制・優先順位づけ</b><br>· <b>会社名・ご相談内容をご記入のうえ送信ください</b></div></div>
         </div></details>
         </div>
       <details style="margin-top:8px"><summary class="foldchip" style="cursor:pointer;display:inline-block;border:1px solid var(--line);background:#f8fafc;border-radius:16px;padding:4px 12px;font-weight:700;font-size:10.5px;list-style:none;color:var(--sub)">他のご相談(ケアプラン・拡張・本業連携)もこの窓口ひとつで</summary>
@@ -992,7 +991,7 @@ function diagnose(){
   const gradeEl=document.getElementById('grade');
   gradeEl.textContent = grade + ' / 100点満点 ' + pct + ' (デモサンプル)';
   gradeEl.className = 'grade lv' + lv;
-  document.getElementById('heroDesc').textContent = desc + ' ※本スコアはデモのサンプルロジック(自己申告ベース)・実測ではありません。実診断は8原則の軸別AIエージェントで深掘り分析(設計・順次提供)。';
+  document.getElementById('heroDesc').textContent = desc + ' この画面はAI診断の下書きです。金額や優先順位は、エンジニアが実際の現場業務を1回無料で適合性チェックしたうえで、セルフ改善または効果検証の個別相談へと進みます。';
   drawRadar(answers);
 
   // 詰まり → 次の経路のご案内(2026-07-29 新設): 8問が「どこから漏れているか」なら、追加2問は「何が詰まっているか」。
@@ -1183,7 +1182,7 @@ function diagnose(){
       +'<tr><td '+tdL+'>8原則 総合</td><td '+tdR+'><b>'+grade+'</b> · '+pct+'点/100 <span style="color:var(--sub);font-size:11px">('+desc+')</span></td></tr>'
       +'<tr><td '+tdL+'>最弱軸 · 最初の着手</td><td '+tdR+'><b>'+(LENS_PLAIN[w0.a.k]||w0.a.name)+'</b> '+w0.s+'/5 — '+PLAIN[w0.a.k].act+'</td></tr>'
       +(strong.length?'<tr><td '+tdL+'>現在の強み(4点以上)</td><td '+tdR+'>'+strong.map(x=>'<b>'+(LENS_PLAIN[x.a.k]||x.a.name)+'</b> '+x.s+'/5').join(' · ')+'</td></tr>':'')
-      +(leakLine?'<tr><td '+tdL+'>年間 漏れ余地</td><td '+tdR+'>'+leakLine+'</td></tr>':'')
+      +(leakLine?'<tr><td '+tdL+'>年間 漏れ余地の推定</td><td '+tdR+'>'+leakLine+'</td></tr>':'')
       +'</table>'
       +'<div style="font-size:11px;color:var(--sub)">② 8原則レーダー · ③ 市場比較 · ④ 今やること Top3 — 下のレポートで ↓</div>';
   }
@@ -1433,7 +1432,6 @@ const DEEP_QS=[
    res.innerHTML='<div class="drh">🔬 拡張診断 — 軸別の詳細処方 <span style="font-weight:400;color:var(--sub);font-size:10px">(✅ 良好 · 📌 次のステップ · ⚠️ 優先改善)</span></div>'
     +ans.map((a,i)=>`<div class="dri"><span class="ax-badge b${a}">${DEEP_QS[i].k}</span><span>${ICO[a]} ${DEEP_QS[i].t[a]}</span></div>`).join('')
     +'<div class="dnote">※ 基本8軸のスコアは変わりません · この回答はこのページ内でのみ使用され、どこにも送信されません</div>';
-   const tl=document.getElementById('trustLine'); if(tl) tl.innerHTML='🔍 <b>この結果の信頼水準</b>: 自己回答ベースの<b>拡張スクリーニング(13問)</b> — 方向+詳細確認まで完了。次のステップは請求書・ログに基づく<b>実測診断(下の経路B)</b>です。';
    try{const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]');L.push({type:'deep_optin',ts:Date.now()});localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200)));}catch(e){}
   });
  });
