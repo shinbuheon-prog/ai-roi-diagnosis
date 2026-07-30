@@ -55,9 +55,10 @@
     /* P0(2026-07-15): 진입 마케팅 히어로(header.top)·누수 중복 박스(#leakHook) 인쇄 숨김 */
     #survey,.dogfold,.no-print,.nurture,#deepCta,.bar,.cmp,header.top,#leakHook,.need-more{display:none!important}
     body{background:#fff;padding:10px}
-    .score-hero,.mbench,.walls,.leak,.improve,.need-card,.leak-hook,.roi-note{box-shadow:none!important}
+    .score-hero,.mbench,.walls,.leak,.improve,.need-card,.roi-note{box-shadow:none!important}
     .ankete-cta,.need-card,.print-only{page-break-inside:avoid}
     .print-only{display:block!important}
+    .yanswer>div{display:block!important}  /* 인쇄 시 응답 일람 펼침 */
   }
   .diff-badges{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
   .diff-badges span{font-size:11.5px;font-weight:700;color:var(--mint-700);background:var(--mint-50);border:1px solid var(--mint-300);border-radius:20px;padding:3px 10px}
@@ -92,10 +93,7 @@
   .bf-quick [data-i]{background:#fff;border:1px solid var(--mint-300);color:var(--mint-700);font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px;cursor:pointer}
   .bf-quick [data-i]:hover{background:var(--mint-50)}
   .bf-quick .tastelink{background:none;border:none;color:var(--mint-700);font-weight:700;cursor:pointer;text-decoration:underline;font-size:12px;padding:0}
-  .leak-hook{background:var(--goldL);border:1.5px solid var(--gold);border-radius:12px;padding:12px 15px;margin-top:14px;font-size:13px;line-height:1.6}
-  .leak-hook .lh-num{font-size:19px;font-weight:800;color:#8a6d0e}
   /* 외부 FB①-1 반영(2026-07-20): 「실측 아님」이 긴 문장에 묻힌다 → 수치 앞 배지로 시각 격상 */
-  .est-badge{display:inline-block;font-size:10.5px;font-weight:800;color:#8a6d0e;background:#fff;border:1.5px solid var(--gold);border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:2px;letter-spacing:.02em}
   /* 심층 옵트인 UI(가독성 개선·2026-07-23): 문항=카드·선택지=칩·결과=축배지+상태 아이콘 */
   .dq{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin:9px 0}
   .dq .dqt{font-size:12px;font-weight:700;margin-bottom:9px;line-height:1.5}
@@ -109,7 +107,20 @@
   .ax-badge{flex:0 0 auto;font-size:9.5px;font-weight:800;border-radius:5px;padding:2px 7px;margin-top:1px}
   .ax-badge.b0{background:var(--mint-l);color:var(--mint)} .ax-badge.b1{background:var(--gold-l);color:#8a6d0e} .ax-badge.b2{background:#fdf2f2;color:#b91c1c}
   .dnote{font-size:10.5px;color:var(--sub);margin-top:7px}
-  .leak-hook.muted{background:#f4f6f6;border-color:var(--line);color:var(--sub);font-size:12px}
+  .yanswer{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0;overflow:hidden}
+  .yanswer>summary{cursor:pointer;list-style:none;padding:10px 14px;font-size:12.5px;font-weight:800;color:var(--mint-700);background:var(--mint-50)}
+  .yanswer>summary::-webkit-details-marker{display:none}
+  .yanswer>summary .ya-s{font-weight:500;font-size:10.5px;color:var(--sub);margin-left:6px}
+  .ya-wrap{overflow-x:auto}
+  .ya-tb{width:100%;min-width:520px;border-collapse:collapse;font-size:11px}
+  .ya-tb th,.ya-tb td{border-top:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;line-height:1.5}
+  .ya-tb th{background:#fafcfc;font-size:10.5px;color:var(--sub);font-weight:700}
+  .ya-tb td.ya-k{white-space:nowrap;font-weight:700;color:var(--mint-700)}
+  .ya-tb td.ya-v{white-space:nowrap;font-weight:800}
+  .ya-tb td.ya-v.lo{color:var(--warn)}
+  .ya-note{font-size:10px;color:var(--sub);padding:8px 12px;border-top:1px solid var(--line);line-height:1.55}
+  .under-hook{background:var(--mint-50);border:1.5px solid var(--mint-300);border-radius:12px;padding:11px 15px;margin-top:9px;font-size:12.5px;line-height:1.6;color:var(--ink)}
+  .under-hook b{color:var(--mint-700)}
   .need-h{font-size:14px;font-weight:700;margin-top:14px}
   .need-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
   .need-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px rgba(20,70,64,.05);text-align:center}
@@ -119,7 +130,6 @@
   .need-card .nc-score span{font-size:12px;color:var(--sub);font-weight:600}
   .need-card .nc-score.low{color:var(--warn)}
   .need-card .nc-verdict{font-size:12px;margin:2px 0 6px}
-  .need-card .nc-act{font-size:11px;color:var(--sub);line-height:1.5;border-top:1px dotted var(--line);padding-top:6px}
   .need-more{font-size:12px;color:var(--sub);margin-top:8px}
   .mb-part{background:var(--mint-50);border-radius:8px;padding:9px 12px;margin-top:8px;font-size:11.5px;color:var(--sub);line-height:1.55}
   .stat-src-note{font-size:10px;color:var(--sub);margin:-8px 0 12px;text-align:right}
@@ -280,7 +290,6 @@
   .pt-ba .ba-now .ba-l{color:#b91c1c} .pt-ba .ba-aft .ba-l{color:var(--mint-700)}
   .pt-ba .ba-x{align-self:center;color:#b88d00;font-weight:800}
   .pt-money{margin-top:8px;background:#fffdf5;border-left:3px solid var(--gold);border-radius:7px;padding:7px 10px;font-size:11px;line-height:1.55;color:var(--ink)}
-  /* 체험 키트 — 진단 전 예고(teaser) + 결과 수령·베네핏 카드 */
   /* ICP 매칭 근거 — 「왜 이 안내가 보이는가」(정밀 타겟 설계의 가시화) */
   .match-why{margin-top:9px;background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:8px 10px}
   .match-why .mw-h{font-size:11px;font-weight:800;color:var(--ink);margin-bottom:5px}
@@ -394,6 +403,7 @@
   .dogfold .govbar{margin:2px 14px 0}
   .dogfold>.note-mini,.dogfold>.p8-legend{margin-left:14px;margin-right:14px}
 .foldchip{list-style:none}.foldchip::-webkit-details-marker{display:none}.foldchip::before{content:"＋ ";font-weight:800}details[open]>.foldchip::before{content:"－ ";font-weight:800}.foldchip:focus-visible{outline:2px solid var(--mint-500);outline-offset:2px}  .edge{margin-top:14px;border:1px solid var(--mint-b);background:#f0faf8;border-radius:12px;padding:14px 16px}
+  .edge>summary::-webkit-details-marker{display:none}
   .edge-h{font-size:13.5px;font-weight:800;color:var(--mint-700);margin-bottom:10px}
   .edge-h span{font-weight:400;font-size:10.5px;color:var(--sub)}
   .edge-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -409,13 +419,6 @@
   .flow-strip .fs-s{color:var(--sub,#5b6b68)}
   .flow-strip .fs-s b{color:var(--mint-700,#0c7b6e);font-weight:800;margin-right:2px}
   .flow-strip .fs-a{color:#9db8b3;font-weight:700}
-  .sw-sum{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-  .sw-sum .sw{flex:1;min-width:200px;border-radius:10px;padding:8px 12px;font-size:11.5px;line-height:1.55}
-  .sw-sum .sw-s{background:#f0faf8;border:1px solid #bfe6de}
-  .sw-sum .sw-w{background:#fff8f0;border:1px solid #f2ddb8}
-  .sw-sum .sw b{display:block;font-size:11px;margin-bottom:2px}
-  .sw-sum .sw-s b{color:var(--mint-700,#0c7b6e)}
-  .sw-sum .sw-w b{color:#8a6d0e}
   
   /* 벤치마킹 2026-07-28 2차: 원형 번호 타임라인·번호 스텝 카드·과제 카드(내용·정직 라벨 불변, UI만) */
   .jt{display:flex;position:relative;margin:4px 0 2px}
@@ -455,7 +458,7 @@
     <div class="eyebrow"><a href="#" target="_blank" rel="noopener" style="color:var(--mint-700);text-decoration:none">자사 한국법인</a> · AI 운영 거버넌스 &nbsp;·&nbsp; <a href="ai_roi_diagnosis_jp.html" style="color:var(--mint-700);text-decoration:underline">일본어판(자사 일본 본사) →</a></div>
     <h1>AI-Scan <span style="font-weight:400;font-size:.62em;opacity:.7">· AI 운영 ROI 진단</span></h1>
     <p class="lead">AI 비용, 연간 얼마나 새고 있는가 — <b>1분이면 「금액 범위」가 보입니다</b><span style="font-size:12px;color:var(--sub)">(📐 자기응답 기반 추정·지출 밴드 선택 시)</span>.</p>
-    <div class="diff-badges"><span>✅ 점수가 아니라 금액으로</span><span>✅ 연락처 0 — 영업 전화 안 옵니다</span><span>✅ 입력 전에 업종 인사이트 먼저</span></div>
+    <div class="diff-badges"><span>✅ 점수가 아니라 금액으로</span><span>✅ 연락처 수집 X — 영업 전화 안 옵니다</span><span>✅ 입력 전에 업종 인사이트 먼저</span></div>
     <div class="flow-strip"><span class="fs-t">진행은 세 단계</span><span class="fs-s"><b>01</b> 업종 벤치 먼저 보고</span><span class="fs-a">→</span><span class="fs-s"><b>02</b> 8문항 · 약 1분</span><span class="fs-a">→</span><span class="fs-s"><b>03</b> 금액 범위 + 축별 처방</span></div>
     <div class="pain-g"><div class="pg-h">이런 상황, 익숙하지 않으신가요?</div><div class="pg-cards"><span class="pg">💸 AI 비용이 어디에 얼마 쓰이는지 모른다</span><span class="pg">🧾 성과 대비 비용(건당)을 계산해 본 적 없다</span><span class="pg">⚙️ 요금제·모델을 처음 설정 그대로 쓰고 있다</span><span class="pg">🚦 위험한 요청과 일반 요청이 같은 경로로 처리된다</span><span class="pg">🧩 부서마다 제각각 도입해 전체 그림이 없다</span><span class="pg">📉 도입은 했는데 현장에서 쓰이는지 모른다</span></div><div class="pg-b">→ 이 중 <b>비용·운영 축</b>의 과제를 8원칙 진단이 짚어냅니다 — <b>전부 해결한다는 약속이 아니라</b>, 어디부터 손댈지 <b>순서를 정하는 것</b>이 목적입니다.</div></div>
     </header>
@@ -464,7 +467,7 @@
 
   <section id="survey">
     <section class="intro">
-      <div class="sec-band" id="stepone"><span class="sb-n">STEP 1</span>업종 벤치마크 <span class="sb-s">— 남들은 어디서 새는가·우리 돈으론 얼마인가</span></div>
+      <div class="sec-band" id="stepone"><span class="sb-n">STEP 1</span>업종 벤치마크 <span class="sb-s">— 같은 업종은 어디서 새는가 · 우리 규모라면 얼마인가</span></div>
       <details class="intro-more"><summary>💡 예시 시산 · 왜 무료인가 · 이 진단의 8원칙 자기적용 — 자세히</summary>
       <div class="eg-strip"><span>예)</span><span class="eg-pill">AI에 월 600만원 쓰는 회사</span><span class="eg-op">×</span><span class="eg-pill">규칙이 아직 없음</span><span class="eg-op">→</span><span class="eg-pill hot">연 1,080만~2,160만원이 샐 여지</span><span class="eg-note">📐 가설 예시</span></div>
     <div class="eg-src">근거: 업계 조사에서 「클라우드 지출의 <b>29%는 낭비</b>·AI 워크로드가 주요인」으로 보고(<a href="https://www.flexera.com/about-us/press-center/flexera-finds-cloud-value-is-rising-while-ai-waste-grows" target="_blank" rel="noopener" style="color:var(--mint-700)">Flexera 2026</a>) — 본 예시는 그 폭을 감안해 지출의 <b>15~30%</b>를 가정한 시산입니다(📐 실측 아님).</div>
@@ -532,7 +535,7 @@
       </div>
       </div></details>
       <div style="font-size:13px;color:var(--ink);margin-bottom:10px;text-align:center"><b>ROI는 도입(PoC)이 아니라 운영에서 갈립니다</b> — 비용을 먼저 측정하는 쪽이 앞서갑니다.</div>
-      <div class="go-strip">⏱ <b>약 1분·무료·연락처 0</b> — 영업 전화 없이, 아래 8문항으로 바로 확인하세요 ↓</div>
+      <div class="go-strip">⏱ <b>약 1분·무료·연락처 수집 X</b> — 영업 전화 없이, 아래 8문항(+선택 2문항)으로 바로 확인하세요 ↓</div>
       <div class="intro-steps">
         <span class="step-chip">① 8문항 응답 (약 1분)</span><span class="step-arw">→</span>
         <span class="step-chip">② 8원칙 약점 Top2 진단</span><span class="step-arw">→</span>
@@ -546,16 +549,28 @@
           <div class="rp-card"><span>💰 코스트</span><b class="lo">1.7/5</b><i>취약 — 우선 착수 지점</i></div>
           <div class="rp-card"><span>🎯 활용·성과</span><b>3.5/5</b><i>기본은 있으나 개선 여지</i></div>
         </div>
-        <div class="rp-note">※ 위는 예시 값 — 실제 결과는 당신의 응답으로 계산됩니다(약 1분·연락처 0).</div>
+        <div class="rp-note">※ 위는 예시 값 — 실제 결과는 당신의 응답으로 계산됩니다(약 1분·연락처 수집 X).</div>
       </div>
       <div class="intro-cta">아래 8문항으로 시작하세요 — <b>정답은 없고, 현재 상태만</b> 물어봅니다(약 1분·<b>직군 무관</b>: 경영·영업·기획·엔지니어 누구나). 끝나면 <b>점수 · 새는 곳 · 지금 할 일 Top3</b>가 바로 나옵니다 — 연락처 입력 없이 그대로 가져가시면 됩니다.</div>
     </section>
 
     <div id="introFold"><span>📖 설명·업계 데이터는 접어두었습니다 — 아래 8문항에 응답해 주세요(약 1분)</span><button type="button" id="introFoldBtn">설명 다시 보기</button></div>
 
-    <div class="sec-band"><span class="sb-n">STEP 2</span>약 1분 진단 <span class="sb-s">— 우리는 어디서 새는가 (8문항·연락처 0)</span></div>
-    <h2><span class="n">Q</span> AI 활용 현황 진단 (8문항)</h2>
+    <div class="sec-band"><span class="sb-n">STEP 2</span>약 1분 진단 <span class="sb-s">— 우리는 어디서 새는가 + 무엇이 막고 있는가 (8문항 + 선택 2문항·연락처 수집 X)</span></div>
+    <h2><span class="n">Q</span> AI 활용 현황 진단 <span style="font-size:13px;font-weight:600;color:var(--sub)">— 8문항(채점) + 선택 2문항(비채점)</span></h2>
     <div id="questions"></div>
+    <div class="bant" id="bridgeblock" style="border-color:var(--mint-300);background:var(--mint-50)">
+      <div class="bant-h" style="color:var(--mint-700)">🔌 추가 2문항 (선택) — <b>무엇이 막고 있는가</b> · 비채점</div>
+      <div class="bant-grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 14px">
+        <label>Q9. AI 작업은 주로 어디서 실행되나요?
+          <select id="b_cloudenv"><option value="">선택</option><option value="cloud">퍼블릭 클라우드 중심</option><option value="onprem">온프레미스·자체 서버 중심</option><option value="hybrid">혼합</option><option value="na">파악 안 됨</option></select>
+        </label>
+        <label>Q10. 아래 예시 중 지금 가장 크게 막힌 곳 하나는?
+          <select id="b_bottle"><option value="">선택</option><option value="data">데이터가 여기저기 흩어져 있다</option><option value="people">사내에 만들 사람이 없다</option><option value="what">무엇부터 할지 모르겠다</option><option value="sec">보안·규정 검토가 안 끝났다</option><option value="cost">비용이 불투명하다</option><option value="none">특별히 없다</option></select>
+        </label>
+      </div>
+      <div class="bant-note">※ <b>비채점·선택</b> — Q10은 6개 예시 중 가장 가까운 하나만 고르며, 맞는 항목이 없거나 병목이 여러 개면 건너뛸 수 있습니다. 8원칙 점수에는 반영하지 않고, 결과에서 <b>다음 경로 후보</b>를 보여주는 데만 사용합니다. 이 2문항은 <b>현재 적재하지 않습니다</b>(이 페이지 안에서만 사용).</div>
+    </div>
     <div class="bant" id="secblock" style="border-color:#b88d00;background:#fffdf5">
       <div class="bant-h" style="color:#8a6d0e">🛡 AI 보안 확장 3문항 (선택) — 이 축의 실행 트랙 안내용 · 비채점 샘플</div>
       <div class="bant-grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 14px">
@@ -584,7 +599,7 @@
       <div class="bant-note">※ 비채점·익명 — 이 3문항은 점수·적재에 포함되지 않고 <b>이 페이지 안에서만</b> 취약점 진단 안내에 사용됩니다.</div>
     </div>
     <div class="bant" id="bant">
-      <div class="bant-h">📋 기업 컨텍스트 — 본사 기준(규모·업종·AWS 도입상황)·진성 게이트용·선택</div>
+      <div class="bant-h">📋 기업 컨텍스트 — 본사 기준(규모·업종·AWS 이용·도입 상황)·진성 게이트용·선택</div>
       <div class="bant-grid">
         <label>업종
           <select id="b_ind"><option value="">선택</option><option value="IT_NET">IT·인터넷</option><option value="AD">광고·미디어</option><option value="GAME">게임·엔터</option><option value="FOOD">식품·외식</option><option value="RETAIL">소매</option><option value="ELEC">전기·정밀</option><option value="AUTO">자동차·기계</option><option value="ENERGY">에너지·자원</option><option value="LOGI">운수·물류</option><option value="TRAVEL">여행·접객</option><option value="FIN">금융</option><option value="CONST">건설·부동산</option><option value="MED">의료·헬스케어</option><option value="EDU">교육·연구기관</option><option value="PUBLIC">공공서비스</option></select>
@@ -592,14 +607,14 @@
         <label>종업원 수
           <select id="b_size"><option value="">선택</option><option value="1">1-19명</option><option value="2">20-99명</option><option value="3">100-499명</option><option value="4">500-999명</option><option value="5">1000-9999명</option><option value="6">10,000명+</option></select>
         </label>
-        <label>AWS 도입 상황
-          <select id="b_aws"><option value="">선택</option><option value="direct">도입완료(직접계약)</option><option value="agent">도입완료(대리점 경유)</option><option value="m3">3개월 내</option><option value="m6">반년 내</option><option value="y1">1년 내</option><option value="y1p">1년 후</option><option value="review">도입 검토 중(시기 미정)</option><option value="none_plan">예정 없음</option><option value="other">AWS 외 퍼블릭클라우드 이용</option></select>
+        <label>AWS 이용·도입 상황 <span style="font-weight:400;font-size:10px;color:var(--sub)">(상담 경로 판정용이며, 일반 클라우드 실행 환경은 위 Q9에서 별도로 묻습니다)</span>
+          <select id="b_aws"><option value="">선택</option><option value="direct">AWS 이용 중(직접 계약)</option><option value="agent">AWS 이용 중(대리점 경유)</option><option value="m3">AWS 도입 예정 — 3개월 내</option><option value="m6">AWS 도입 예정 — 반년 내</option><option value="y1">AWS 도입 예정 — 1년 내</option><option value="y1p">AWS 도입 예정 — 1년 후</option><option value="review">AWS 도입 검토 중(시기 미정)</option><option value="none_plan">AWS 도입 예정 없음</option><option value="other">다른 퍼블릭 클라우드 이용 중</option></select>
         </label>
         <label>월 AI 지출 규모(선택·추정)
           <select id="b_spend"><option value="">선택</option><option value="na">파악 안 됨</option><option value="s1">월 50만원 미만</option><option value="s2">월 50~200만원</option><option value="s3">월 200~1,000만원</option><option value="s4">월 1,000만원 이상</option></select>
         </label>
       </div>
-      <div class="bant-note">※ 규모·업종·<b>AWS 도입상황</b>(본사 기준)을 바탕으로, <b>상담이 유익한 단계의 기업만 전문팀에 연결</b>하고 나머지는 개선 정보만 제공합니다(무차별 영업 연결 차단). 자기응답 기반(데모).</div>
+      <div class="bant-note">※ 규모·업종·<b>AWS 이용·도입 상황</b>(본사 기준)을 바탕으로, <b>상담이 유익한 단계의 기업만 전문팀에 연결</b>하고 나머지는 개선 정보만 제공합니다(무차별 영업 연결 차단). 자기응답 기반(데모).</div>
     </div>
     <div class="bar" style="justify-content:center;margin-top:22px">
       <button class="btn-go" onclick="diagnose()" style="min-width:260px;font-size:15px;padding:13px 28px">ROI 진단하기 →</button>
@@ -617,8 +632,6 @@
 
     <div id="keyMsg" style="display:none;margin-top:10px;border:2px solid var(--gold);background:#fffdf5;border-radius:12px;padding:12px 14px"></div>
     <!-- 외부 FB②(신뢰성) 반영·2026-07-21: 결과의 신뢰 수준을 정직하게 명시 — 사다리(자기응답→실측)의 현 위치 -->
-    <div id="trustLine" style="margin-top:8px;font-size:11px;color:var(--sub);background:#f8fafc;border:1px dashed var(--line);border-radius:8px;padding:7px 11px">🔍 <b>이 결과의 신뢰 수준</b>: 자기응답 기반 <b>1차 스크리닝</b>(방향 파악용·추정) — 더 정밀하게 보려면 실제 청구서·사용 로그로 확인하는 <b>실측 진단(아래 경로 B)</b>이 다음 단계입니다.<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)">🤝 <b>여기까지는 AI가 냅니다. 확정은 사람이 하도록 설계했습니다</b> — 이 화면은 <b>1분 만에 나오는 초안</b>이고, 금액·우선순위는 <b>엔지니어가 실제 청구서와 현장 업무를 확인한 뒤에 확정하는 흐름</b>입니다. <span style="color:var(--sub)">현장을 듣지 않고 만든 처방은 현업과 어긋나기 때문입니다. ⚠️ 유상 단계는 <b>아직 운영 실적이 없습니다</b>(파일럿 0건) — 위는 설계이며, 첫 파일럿에서 실제로 검증합니다.</span></div></div>
-    <div class="sw-sum" id="swSum" style="display:none"></div>
     <!-- 심층 옵트인(§11 실험 4안 가동·2026-07-21): 점수·적재 불변·페이지 안에서만·선택률은 로컬 로그 계측 -->
 
 
@@ -629,7 +642,9 @@
       <span style="font-size:11px;color:var(--sub)">브라우저 인쇄에서 「PDF로 저장」 선택 — 진단 화면은 빼고 결과만 담깁니다.</span>
     </div>
 
-    <div class="leak-hook" id="leakHook" style="display:none"></div>
+
+    <div class="under-hook" id="underHook" style="display:none"></div>
+    <div class="under-hook" id="bottleHook" style="display:none;border-color:#eadfae;background:#fffdf5"></div>
 
     <div class="need-h">🔎 관심사별로 보면 — 우리 회사 상태</div>
     <div class="need-cards" id="needCards"></div>
@@ -648,18 +663,24 @@
 
     <div style="font-size:10.5px;color:var(--sub);margin-top:8px">※ 위 점수는 <b>자기응답 기반 데모 샘플</b>(실측·외부검증 아님).</div>
 
+    <details class="yanswer" id="yAnswer" style="display:none">
+      <summary>📋 내가 고른 답 8개 <span class="ya-s">— 이 점수가 나온 근거입니다</span></summary>
+      <div id="yAnswerBody"></div>
+    </details>
+
 
     <div class="journey" id="journeyBlock" style="display:none;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px rgba(20,70,64,.05);page-break-inside:avoid"></div>
     <div class="route none" id="routeBadge"></div>
-    <div class="edge">
-      <div class="edge-h">왜 AI-Scan인가 — 검증할 3가지 차별 후보 <span>(현재 우위·moat 아님·📐)</span></div>
+    <details class="edge">
+      <summary class="edge-h" style="cursor:pointer;list-style:none">왜 AI-Scan인가 — 검증 중인 차별 후보 3가지 <span>(펼쳐보기 · 현재 우위·moat 아님·📐)</span></summary>
+      <div style="font-size:11px;color:var(--sub);line-height:1.6;margin:-4px 0 9px">진단 자체가 아니라 <b>「연락처 없는 입구 → 맞는 곳만 연결 → 실행은 파트너 → 인프라·운영은 본업」이 끊기지 않고 이어지는가</b>를 검증합니다.</div>
       <div class="edge-cards">
         <div class="ec"><b>🔗 교차벤더 한 장 <span class="ec-t">설계</span></b>AWS·Claude·SaaS 비용을 한 화면에서 보는 방향.</div>
-        <div class="ec"><b>🛠 셀프체크 → 2~4주 PoC <span class="ec-t">방향 합의·계약 미체결</span></b>조건 협의 중인 개선·전후 비용 검증 경로.</div>
+        <div class="ec"><b>🤝 셀프체크 → 파트너 실행 → 본업 <span class="ec-t">방향 합의·계약 미체결</span></b>진단에서 끝내지 않고 <b>실행은 협업 파트너</b>가, 그 다음 인프라·운영은 본업이 이어받는 경로(2~4주 PoC로 전후 비용 검증).</div>
         <div class="ec"><b>📈 업종 벤치 데이터 복리 <span class="ec-t">미가동</span></b>쌓일수록 익명 업종 비교가 정밀해집니다.</div>
       </div>
       <div class="edge-note">📐 이상 탐지 등은 FinOps·LLM 관측과 겹칩니다 — 차별 효과·moat는 아직 없고 고객·계약 실적 0·업종 표본 N&lt;5(운영 데이터로 검증).</div>
-    </div>
+    </details>
     <div class="ankete-cta" id="deepCta" style="display:none;border-color:var(--gold)">
       <div class="ac-h">🔬 실제 청구서 기준 심층 분석 — 경로 B(PoC → 효과검증 → 집중케어) 진입 상담</div>
       <div class="acx">💬 <b>「그런 것도 AI로 된다고요?」</b> — 상담에서는 비용 진단에 그치지 않고, 귀사가 생각하지 못했던 <b>AI 적용처까지 역으로 제안</b>합니다(생각 못 한 업무일수록 효과가 큽니다).</div>
@@ -670,7 +691,7 @@
             <div style="display:flex;gap:7px;align-items:flex-start;margin-bottom:5px"><span style="flex:none;width:18px;height:18px;border-radius:50%;background:var(--mint-600);color:#fff;font-size:10.5px;font-weight:800;text-align:center;line-height:18px">2</span><div style="font-size:11.5px;line-height:1.5;color:var(--ink)"><b>실제 AI 요금·사용 내역 공유</b>(동의 하) — <span style="color:var(--mint-700)">여기부터 실측</span></div></div>
             <div style="display:flex;gap:7px;align-items:flex-start"><span style="flex:none;width:18px;height:18px;border-radius:50%;background:#b88d00;color:#fff;font-size:10.5px;font-weight:800;text-align:center;line-height:18px">3</span><div style="font-size:11.5px;line-height:1.5;color:var(--ink)"><b>분석 리포트 3종</b> — 에이전트 비용 시뮬 · 인프라 누수 감사 · 도입 통제 로드맵</div></div>
           </div>
-          <div style="flex:1;min-width:200px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px"><div style="font-size:10.5px;font-weight:800;color:var(--mint-700);margin-bottom:6px">신청 전 안내</div><div style="font-size:11.5px;line-height:1.7;color:var(--ink)">· 신청=결제 아님 <span style="color:var(--sub)">(진단은 계속 무료)</span><br>· 성과 보장이 아닌 <b>가시성·통제·우선순위화</b><br>· <b>회사명·상담 요청 사항을 채워서 보내주세요</b></div></div>
+          <div style="flex:1;min-width:200px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px"><div style="font-size:10.5px;font-weight:800;color:var(--mint-700);margin-bottom:6px">신청 전 안내</div><div style="font-size:11.5px;line-height:1.7;color:var(--ink)">· 신청=결제 아님 <span style="color:var(--sub)">(진단은 계속 무료)</span><br>· ⚠️ 유상 단계는 <b>아직 운영 실적이 없습니다</b> <span style="color:var(--sub)">(파일럿 0건 — 위는 설계이며 첫 파일럿에서 검증합니다)</span><br>· 성과 보장이 아닌 <b>가시성·통제·우선순위화</b><br>· <b>회사명·상담 요청 사항을 채워서 보내주세요</b></div></div>
         </div></details>
         </div>
       <details style="margin-top:8px"><summary class="foldchip" style="cursor:pointer;display:inline-block;border:1px solid var(--line);background:#f8fafc;border-radius:16px;padding:4px 12px;font-weight:700;font-size:10.5px;list-style:none;color:var(--sub)">다른 상담(케어플랜·확장·본업 연결)도 이 창구 하나로</summary>
@@ -698,7 +719,7 @@
       본 리포트는 <b>AI-Scan 약 1분 자가진단</b> 결과입니다(자기응답 기반·실측 아님·연락처 비수집·📐 표기는 가설). <b>다음 단계</b>: ①심층 분석 상담 — <b>자사 문의 채널</b> ②이 PDF를 담당자에게 전달. 재진단·업종 인사이트: <b>ai-scan-402.pages.dev/ai_roi_diagnosis_kr?src=pdf</b> · 자사 한국법인(자사 한국법인 공개 채널)
     </div>
 
-    <div class="sec-band" style="margin-top:20px"><span class="sb-n">더 자세히</span>레이더·추가 문항·시장 비교·체험 키트 <span class="sb-s">— 원하는 항목만 펼쳐보세요</span></div>
+    <div class="sec-band" style="margin-top:20px"><span class="sb-n">더 자세히</span>레이더·추가 문항·시장 비교 <span class="sb-s">— 원하는 항목만 펼쳐보세요</span></div>
     <details class="dogfold" style="margin-top:14px">
       <summary class="foldchip" style="cursor:pointer;font-weight:700">② 8원칙 레이더 — 상세 데이터(8개 항목) <span style="font-weight:400">(🟢 강 4-5 · 🟠 중 3 · 🔴 약 0-2 — <b style="color:#e11d48">빨간 축</b>부터 개선)</span></summary>
       <div class="radar-wrap" style="margin:10px 14px 12px">
@@ -796,7 +817,7 @@ const AXES = [
    leak:"투자 대비 효과를 설명 못 함", imp:"비용은 「시도 횟수×사용량(토큰)×단가」로, 가치는 「성공 건수×건당 가치」로 세기"},
   {k:"C", name:"집중점", d:"효과가 큰 업무부터 쓰고 있나요?", q:"AI 비용이 가장 많이 드는 업무를 아나요?",
    o:[["모름",0],["대충 감",2],["Top 몇 개 인지",3.5],["비용 상위 업무를 숫자로 추적",5]],
-   leak:"엉뚱한 곳부터 손대 노력 낭비", imp:"돈이 가장 많이 드는 업무부터 재고 개선"},
+   leak:"엉뚱한 곳부터 손대 노력 낭비", imp:"돈이 가장 많이 드는 업무부터 재고 개선 — 증액·감액 판단은 업무 가치와 성과를 별도로 확인"},
   {k:"D", name:"벤치", d:"모델의 품질·가격을 비교해보고 고르나요?", q:"더 저렴한 모델과 품질·비용을 비교해보나요?",
    o:[["안 함",0],["가끔 감으로",2],["일부만 비교",3.5],["정답지를 만들어 점수로 비교",5]],
    leak:"비싼 모델 남용 → 과지출", imp:"정답지(골든셋)로 모델별 품질·총비용 비교 — 단가가 아니라 총비용으로"},
@@ -918,7 +939,7 @@ function renderRoute(){
   const v=sqlVerdict(), el=document.getElementById('routeBadge');
   if(v.tier==='SQL'){ el.className='route sql'; el.innerHTML='🟢 <b>상담 연결 적합</b> — <b>AWS 도입 상황</b>(도입 완료·반년 내)으로 볼 때 전문팀 상담이 유익한 단계입니다. 상담은 아래 <b>「심층 분석 신청」</b> 창구에서. <span style="font-weight:400">(자기응답 기반 자동 판정·데모·연락처 비수집)</span>'; }
   else if(v.tier==='MQL'){ el.className='route mql'; el.innerHTML='🟡 <b>정보 제공 단계(MQL)</b> — 지금은 영업 연결 없이, 약점 개선 정보를 먼저 받아보시는 게 적합합니다(무차별 영업 연결 차단).'; }
-  else { el.className='route none'; el.innerHTML='⚪ 기업 정보 미입력 — 위 항목(규모·업종·AWS 도입상황)을 입력하시면 상담 적합 여부를 자동 안내합니다.'; }
+  else { el.className='route none'; el.innerHTML='⚪ 기업 정보 미입력 — 위 항목(규모·업종·AWS 이용·도입 상황)을 입력하시면 상담 적합 여부를 자동 안내합니다.'; }
 }
 
 // 데이터 엔진 적재(익명·band only·PII 0). GAS_URL 비면 네트워크 0(로컬만) — 데모 무비용 유지.
@@ -1246,6 +1267,8 @@ function drawRadar(scores){
 
 function diagnose(){
   if(answers.includes(null)){ alert('8문항을 모두 선택해주세요.'); return; }
+  // 조기 종료(일일 상한)에서도 직전 결과의 조건부 블록이 잔상으로 남지 않게 먼저 초기화한다.
+  ['underHook','bottleHook','yAnswer'].forEach(id=>{ const el=document.getElementById(id); if(el){ el.style.display='none'; if(id!=='yAnswer') el.innerHTML=''; } });
   // 원칙 G(캐시) + 원칙 H(일일 캡): 무료 입구가 스스로 비용 누수를 차단
   const key = answers.join(',') + '|' + [ctx().ind,ctx().size,ctx().aws].join(',');
   const wasCached = (key === lastKey);
@@ -1273,19 +1296,64 @@ function diagnose(){
   const gradeEl=document.getElementById('grade');
   gradeEl.textContent = grade + ' / 100점 만점 ' + pct + ' (데모 샘플)';
   gradeEl.className = 'grade lv' + lv;
-  document.getElementById('heroDesc').textContent = desc + ' ※본 점수는 데모 샘플 로직(자기보고 입력 기반)·실측 아님. 실 진단은 8원칙 축별 AI 에이전트로 심층 분석(설계·순차 제공).';
+  document.getElementById('heroDesc').textContent = desc + ' 이 화면은 AI 진단의 초안입니다. 금액·우선순위는 엔지니어가 실제 현장 업무를 1회 무료로 적합성 점검한 뒤, 셀프 개선 또는 효과검증 맞춤 상담으로 이어집니다.';
 
   drawRadar(answers);
-  // 벤치마킹 2026-07-28: 강점/과제 즉시 요약 — 접이식 레이더를 열지 않아도 상위/하위 축이 바로 보이게(기존 answers 파생·판정 로직 불변)
+
+  // 병목 → 다음 경로 안내(2026-07-29 신설): 8문항이 「어디서 새는가」라면 추가 2문항은 「무엇이 막고 있는가」.
+  // 비채점·비적재 — 점수에 영향 없음. 경로 안내는 설계이며 실행 파트너 계약은 미체결(라벨 유지).
   (function(){
-    const el=document.getElementById('swSum'); if(!el) return;
-    const idx=AXES.map((a,i)=>({a,v:answers[i],i}));
-    const hi=[...idx].sort((x,y)=>y.v-x.v).slice(0,2).filter(x=>x.v>=4); // 레이더 🟢강(4-5) 기준과 동일 — 중(3~3.5)을 강점으로 올리지 않는다
-    const lo=[...idx].sort((x,y)=>x.v-y.v).slice(0,2).filter(x=>x.v<=2);
-    if(!hi.length&&!lo.length){el.style.display='none';return;}
-    el.innerHTML=(hi.length?'<div class="sw sw-s"><b>💪 지금 서 있는 축</b>'+hi.map(x=>x.a.k+' '+x.a.name).join(' · ')+'</div>':'')
-      +(lo.length?'<div class="sw sw-w"><b>🔧 먼저 손댈 축</b>'+lo.map(x=>x.a.k+' '+x.a.name).join(' · ')+' — 아래 처방·실행 트랙이 이 축부터 다룹니다</div>':'');
-    el.style.display='flex';
+    const bh=document.getElementById('bottleHook'); if(!bh) return;
+    const bs=document.getElementById('b_bottle'), cs=document.getElementById('b_cloudenv');
+    const b=bs?bs.value:'', ce=cs?cs.value:'';
+    const M={
+      data:['데이터가 흩어져 있다','흩어진 데이터를 먼저 모으는 정비 작업이 선행 후보입니다 — 실행이 필요하면 <b>협업 파트너 연계안</b>을 검토합니다'],
+      people:['사내에 만들 사람이 없다','외부 구축 지원이 경로 후보입니다 — <b>협업 파트너 연계안</b>과 이후 인프라·운영 이관은 아직 검증 전입니다'],
+      what:['무엇부터 할지 모르겠다','우선순위부터 세우는 단계입니다 — 아래 <b>경로 A(무료 셀프 개선)</b>로 시작하고, 막히면 상담으로 넘어가세요'],
+      sec:['보안·규정 검토가 안 끝났다','보안 축을 먼저 정리해야 하는 상태입니다 — 결과 하단의 <b>보안 트랙</b>을 함께 보세요'],
+      cost:['비용이 불투명하다','바로 이 진단(8원칙)이 본류입니다 — 위 처방 Top 3부터 손대면 됩니다'],
+      none:['특별히 없다','지금은 개선 정보만 가져가셔도 충분합니다 — 재진단으로 변화만 확인하세요']
+    };
+    if(!b && !ce){ bh.style.display='none'; return; }
+    let h='';
+    if(ce==='onprem') h+='🖥 <b>온프레미스 중심</b> — 이 진단의 금액 추정은 클라우드·API 지출을 전제로 합니다. 자체 서버 비중이 크면 <b>추정 범위가 실제와 더 벌어질 수 있습니다</b>.<br>';
+    else if(ce==='na') h+='🖥 <b>실행 위치가 파악되지 않음</b> — 어디서 돌아가는지부터가 지출 분해(원칙 A)의 시작점입니다.<br>';
+    if(b && M[b]) h+='🔌 <b>선택하신 병목: '+M[b][0]+'</b> — '+M[b][1]+'.';
+    if(!h){ bh.style.display='none'; return; }
+    bh.innerHTML=h+'<div style="font-size:10px;color:var(--sub);margin-top:6px">※ 경로 안내는 <b>설계</b>이며, 실행 파트너와의 계약은 미체결입니다(방향 합의 단계).</div>';
+    bh.style.display='block';
+  })();
+
+  // 응답 일람(2026-07-29 신설·사내 조언 반영): 점수의 근거를 눈에 보이게.
+  // 새 수집·새 가정 0 — 화면의 선택 상태와 AXES에서만 렌더(자기응답 기반이라는 라벨을 구조로 증명).
+  (function(){
+    const box=document.getElementById('yAnswer'), body=document.getElementById('yAnswerBody');
+    if(!box||!body) return;
+    const opts=document.querySelectorAll('.opts');
+    let rows='';
+    AXES.forEach(function(a,i){
+      const g=opts[i];
+      const j=g?[...g.children].findIndex(c=>c.classList.contains('sel')):-1;
+      const label=(j>=0&&a.o[j])?a.o[j][0]:'—';
+      const v=answers[i];
+      rows+='<tr><td class="ya-k">'+a.k+'. '+(LENS_PLAIN[a.k]||a.name)+'</td><td>'+a.q+'</td><td>'+label+'</td>'
+          +'<td class="ya-v'+(v<=2?' lo':'')+'">'+v+'/5</td></tr>';
+    });
+    body.innerHTML='<div class="ya-wrap"><table class="ya-tb"><tr><th>8원칙 축</th><th>질문</th><th>내가 고른 답</th><th>점수</th></tr>'+rows+'</table></div>'
+      +'<div class="ya-note">※ <b>점수와 처방은 위 표의 답에서만</b> 계산됩니다. 금액 범위는 여기에 <b>기업 컨텍스트의 월 지출 밴드</b>를 더해 산출합니다(외부 데이터·실측은 사용하지 않습니다). 답을 바꾸면 결과도 바뀝니다.</div>';
+    box.style.display='block';
+  })();
+
+  // 투자 배분 관점(2026-07-29 REFUTE 정정): 축 C는 비용 우선순위의 가시성만 보며 증액·감액은 판정하지 않는다.
+
+  (function(){
+    const uh=document.getElementById('underHook'); if(!uh) return;
+    const cIdx=AXES.findIndex(a=>a.k==='C'); if(cIdx<0) return;
+    const c=answers[cIdx];
+    uh.innerHTML = (c<=2)
+      ? '🌱 <b>이 점수만으로 과투자·과소투자를 판정할 수 없습니다</b> — 축 C가 보여주는 것은 업무별 비용 우선순위가 아직 숫자로 보이지 않는다는 점뿐입니다. 증액·감액은 비용 대장에 <b>업무 가치·성과·전략 우선순위</b>를 함께 대조한 뒤 결정해야 합니다.'
+      : '🌱 <b>비용 우선순위가 보여도 증액·감액은 별도 판단입니다</b> — 축 C는 비용 상위 업무를 알고 있다는 응답만 반영합니다. 어떤 업무를 줄이거나 더 지원할지는 <b>업무 가치·성과·전략 우선순위</b>를 실제 데이터와 함께 확인해야 합니다.';
+    uh.style.display='block';
   })();
 
   // D4: 재배치는 로드 시 완료됨 — 여기서는 결과 하단 배너만 노출(보안 문항을 아직 안 열었을 때)
@@ -1347,25 +1415,20 @@ function diagnose(){
   }
 
   // 누수 금액 환산 훅(📐·자기응답·표시 전용 — 결과 코드에 미포함·단정 금지)
-  const lh=document.getElementById('leakHook');
   const spendSel=document.getElementById('b_spend')?document.getElementById('b_spend').value:'';
   const SPEND_MID={s1:25,s2:125,s3:600,s4:1500}; // 만원/월(밴드 중앙값·s4=보수적 가정)
   const fmt=v=>v>=10000?(Math.round(v/1000)/10)+'억':v.toLocaleString('ko-KR')+'만';
   let leakLine=''; // 📌 한눈 요약(F2)용 1줄
   if(spendSel==='na'){
-    lh.className='leak-hook'; lh.style.display='block';
-    lh.innerHTML='💸 <b>AI 지출이 아직 파악되지 않고 있습니다</b> — 「어디에 얼마 쓰는지」의 가시화가 첫 개선입니다(지출 분해). 지출이 보이면 누수 추정도 가능해집니다.';
-    leakLine='지출 자체가 미파악 — 금액 추정 이전에 <b>지출 가시화</b>부터';
+    leakLine='지출 자체가 미파악 — 금액 추정 이전에 <b>지출 가시화</b>부터(원칙 A)';
   } else if(SPEND_MID[spendSel]){
     const rr = pct>=85?[3,8] : pct>=70?[5,12] : pct>=40?[10,20] : [15,30]; // 📐 가설 범위(점수 밴드별)
     const yr=SPEND_MID[spendSel]*12;
     const lo=fmt(Math.round(yr*rr[0]/100)), hi=fmt(Math.round(yr*rr[1]/100));
-    lh.className='leak-hook'; lh.style.display='block';
-    lh.innerHTML='💸 연간 누수 여지 추정(📐가설): <span class="est-badge">추정값 · 실측 아님</span><span class="lh-num">약 '+lo+'~'+hi+'원</span> — 입력하신 월 지출 밴드 중앙값×현재 점수대의 가설 누수율('+rr[0]+'~'+rr[1]+'%)로 계산한 <b>참고 범위</b>입니다(자기응답 기반·실측 아님). 8원칙 보완으로 줄일 여지가 있는 금액대입니다. <b>실제 청구서·사용 로그 기준 확정은 실측 진단에서.</b>';
-    leakLine='연간 약 '+lo+'~'+hi+'원 범위(📐 가설·자기응답 기반·실측 아님)';
+    leakLine='<b>연간 약 '+lo+'~'+hi+'원</b> 범위 <span style="font-size:10.5px;color:var(--sub)">(📐 가설·자기응답 기반·실측 아님)</span>'
+      +'<div style="font-size:10.5px;color:var(--sub);margin-top:3px;line-height:1.5">산식: <b>월 지출 밴드 중앙값 × 12개월 × 누수율 '+rr[0]+'~'+rr[1]+'%</b>(현재 점수대의 가설값). 실제 청구서·사용 로그 기준 확정은 실측 진단에서.</div>';
   } else {
-    lh.className='leak-hook muted'; lh.style.display='block';
-    lh.innerHTML='※ 위 기업 컨텍스트에서 <b>월 AI 지출 규모</b>를 선택하면, 연간 누수 여지의 추정 범위(📐)를 함께 보여드립니다.';
+    leakLine='<span style="color:var(--sub)">기업 컨텍스트에서 <b>월 AI 지출 규모</b>를 선택하면 추정 범위(📐)를 표시합니다</span>';
   }
 
   // 고객 니즈 언어 번역: 거버넌스·보안(H·F) / 코스트(A·E·G) / 활용·성과(C·B·D)
@@ -1378,8 +1441,7 @@ function diagnose(){
     const s=n.ax.reduce((t,i)=>t+answers[i],0)/n.ax.length;
     const w=n.ax.reduce((m,i)=>answers[i]<answers[m]?i:m,n.ax[0]);
     const band=s>=4?['','잘 갖춰져 있습니다']:s>=3?['','기본은 있으나 개선 여지가 있습니다']:s>=2?['low','개선이 필요합니다']:['low','취약합니다 — 우선 착수 지점'];
-    const act=s>=4?'현 수준 유지 — 신모델·조직 변화 때 재점검':'지금 할 일: '+AXES[w].imp;
-    return `<div class="need-card"><div class="nc-h">${n.icon} ${n.name}</div><div class="nc-d">${n.desc}</div><div class="nc-score ${band[0]}">${Math.round(s*10)/10}<span>/5</span></div><div class="nc-verdict">${band[1]}</div><div class="nc-act">${act}</div></div>`;
+    return `<div class="need-card"><div class="nc-h">${n.icon} ${n.name}</div><div class="nc-d">${n.desc}</div><div class="nc-score ${band[0]}">${Math.round(s*10)/10}<span>/5</span></div><div class="nc-verdict">${band[1]}</div></div>`;
   }).join('');
 
   // 지금 할 일 Top 3 — 약한 축을 쉬운 말(행동+이유)로 번역 (5벽·누수·우선순위 3블록 통합·2026-07-09)
@@ -1414,6 +1476,7 @@ function diagnose(){
   const km=document.getElementById('keyMsg');
   if(km){
     const w0=weakest[0];
+    const strong=sortedAx.filter(x=>x.s>=4).slice(-2).reverse();
     km.style.display='block';
     const tdL='style="border:1px solid #e6ddc2;padding:6px 9px;background:#faf6ea;font-weight:700;width:38%"';
     const tdR='style="border:1px solid #e6ddc2;padding:6px 9px"';
@@ -1421,7 +1484,8 @@ function diagnose(){
       +'<table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:8px">'
       +'<tr><td '+tdL+'>8원칙 종합</td><td '+tdR+'><b>'+grade+'</b> · '+pct+'점/100 <span style="color:var(--sub);font-size:11px">('+desc+')</span></td></tr>'
       +'<tr><td '+tdL+'>최약축 · 첫 착수</td><td '+tdR+'><b>'+(LENS_PLAIN[w0.a.k]||w0.a.name)+'</b> '+w0.s+'/5 — '+PLAIN[w0.a.k].act+'</td></tr>'
-      +(leakLine?'<tr><td '+tdL+'>연간 누수 여지</td><td '+tdR+'>'+leakLine+'</td></tr>':'')
+      +(strong.length?'<tr><td '+tdL+'>현재 강점(4점 이상)</td><td '+tdR+'>'+strong.map(x=>'<b>'+(LENS_PLAIN[x.a.k]||x.a.name)+'</b> '+x.s+'/5').join(' · ')+'</td></tr>':'')
+      +(leakLine?'<tr><td '+tdL+'>연간 누수 여지 추정</td><td '+tdR+'>'+leakLine+'</td></tr>':'')
       +'</table>'
       +'<div style="font-size:11px;color:var(--sub)">② 8원칙 레이더 · ③ 시장 비교 · ④ 지금 할 일 Top3 — 아래 리포트에서 ↓</div>';
   }
@@ -1661,10 +1725,6 @@ const BF_MAP = {
 })();
 // D4(외부 FB①-2·본판 이식): 로드 시점에 보안 3문항을 진단 흐름에서 분리 — 진단 전에는 보이지 않아야 한다
 relocateSecBlock();
-  // 체험 키트 예고(진단 전) — 완주 동기를 사전에 제시(오너 FB: 순서 변경)
-  (function(){
-    // 공개판 상시 적용(2026-07-24 오너 지시)
-  })();
 // ── 심층 옵트인(§11 실험 4안 가동·2026-07-21·마케팅 FB 신뢰성 대응) ──
 // 점수·적재·결과코드 불변(채점/recordDiagnosis 무접촉·C3 계약 무영향)·응답은 전송 0(페이지 안에서만)·선택률=로컬 로그(deep_optin)
 const DEEP_QS=[
@@ -1694,7 +1754,6 @@ const DEEP_QS=[
    res.innerHTML='<div class="drh">🔬 확장 진단 — 축별 세부 처방 <span style="font-weight:400;color:var(--sub);font-size:10px">(✅ 양호 · 📌 다음 단계 · ⚠️ 우선 개선)</span></div>'
     +ans.map((a,i)=>`<div class="dri"><span class="ax-badge b${a}">${DEEP_QS[i].k}</span><span>${ICO[a]} ${DEEP_QS[i].t[a]}</span></div>`).join('')
     +'<div class="dnote">※ 기본 8축 점수는 변하지 않습니다 · 이 응답은 이 페이지 안에서만 사용되며 어디에도 전송되지 않습니다</div>';
-   const tl=document.getElementById('trustLine'); if(tl) tl.innerHTML='🔍 <b>이 결과의 신뢰 수준</b>: 자기응답 기반 <b>확장 스크리닝(13문항)</b> — 방향+세부 확인까지 완료. 다음 단계는 청구서·로그 기반 <b>실측 진단(아래 경로 B)</b>입니다.';
    try{const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]');L.push({type:'deep_optin',ts:Date.now()});localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200)));}catch(e){}
   });
  });

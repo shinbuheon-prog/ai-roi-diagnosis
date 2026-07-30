@@ -461,6 +461,20 @@
       "result_path": "_results/codex_pr205_v4_results.md",
       "owner_decision": "accepted(PASS: PR#205 v4 cost-label sweep, evidence alignment, JP copy, architecture, and artifact regression gates verified)",
       "closed_at": "2026-07-29"
+    },
+    {
+      "id": "2026-07-29_underinvest",
+      "trigger_reason": "결과화면 표시블록 신설(#underHook·축C 처방 문구)+응모서 효과서술 근거절 변경",
+      "task_path": "codex_tasks/2026-07-29_과소투자관점_감축단정철회_REFUTE.md",
+      "risk_class": "submission_argument",
+      "high": true,
+      "status": "closed",
+      "created_at": "2026-07-29",
+      "due_at": "2026-07-31",
+      "result_path": "_results/codex_underinvest_results.md",
+      "note": "PASS after REFUTE fixes: axis-C inference bounded, unsupported staffing anecdote removed, early-return state reset, AWS enum semantics restored, optional bottleneck limits disclosed, edge claims downgraded, and summary strengths preserved.",
+      "owner_decision": "accepted(PASS: underinvestment boundary, citation gate, stale-state reset, C1/C2/C3, optional-question honesty, edge and BM framing verified)",
+      "closed_at": "2026-07-29"
     }
   ]
 }
