@@ -475,6 +475,17 @@
       "note": "PASS after REFUTE fixes: axis-C inference bounded, unsupported staffing anecdote removed, early-return state reset, AWS enum semantics restored, optional bottleneck limits disclosed, edge claims downgraded, and summary strengths preserved.",
       "owner_decision": "accepted(PASS: underinvestment boundary, citation gate, stale-state reset, C1/C2/C3, optional-question honesty, edge and BM framing verified)",
       "closed_at": "2026-07-29"
+    },
+    {
+      "id": "2026-07-30_kpi4",
+      "trigger_reason": "효과검증 KPI 4축 신설(응모서 3파일·질문대장 Q5)+트리거 스캐너 quotepath 버그 수정",
+      "task_path": "codex_tasks/2026-07-30_KPI4축_효과검증지표_REFUTE.md",
+      "risk_class": "submission_argument",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-07-30",
+      "due_at": "2026-08-01",
+      "result_path": "_results/codex_kpi4_results.md"
     }
   ]
 }

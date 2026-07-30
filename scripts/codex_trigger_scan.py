@@ -59,8 +59,11 @@ def risk_class(path, added, removed):
 
 
 def git(*args):
-    r = subprocess.run(['git', *args], capture_output=True, text=True,
-                       encoding='utf-8', errors='replace')
+    # core.quotepath=false: 한글·일본어 파일명을 \354\235... 8진 이스케이프로 내보내지 않게 한다.
+    # 이게 없으면 위험 경로 정규식(cac2/…·응모서…)이 한글 경로를 매칭하지 못해 트리거가 조용히 빠진다
+    # (2026-07-30 발견 — confidential_sweep.py의 같은 버그와 동일 원인).
+    r = subprocess.run(['git', '-c', 'core.quotepath=false', *args],
+                       capture_output=True, text=True, encoding='utf-8', errors='replace')
     return r.stdout or ''
 
 
