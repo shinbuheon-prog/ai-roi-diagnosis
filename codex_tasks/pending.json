@@ -496,10 +496,13 @@
       "task_path": "codex_tasks/2026-07-30_KPI4축_효과검증지표_REFUTE.md",
       "risk_class": "submission_argument",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-07-30",
       "due_at": "2026-08-01",
-      "result_path": "_results/codex_kpi4_results.md"
+      "result_path": "_results/codex_kpi4_results.md",
+      "note": "REFUTED→최소 정정 후 PASS. 외부 협의 초안의 KPI/계약 관행을 응모서 3파일에서 제거하고, Q5는 직접 금액 L3로 재정의·운영 4축은 선택적 보조지표로 격하. quotepath 사고 소급 재생에서 완전 누락 17·부분 누락 9를 ROUTINE에 기록.",
+      "owner_decision": "corrections_required→accepted(제출물 외부 초안 제거·Q5 금액/운영효과 분리·게이트 사고 범위 정정)",
+      "closed_at": "2026-07-31"
     }
   ]
 }
