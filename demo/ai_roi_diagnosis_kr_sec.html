@@ -52,8 +52,8 @@
   .cmp .dn{color:var(--warn);font-weight:700}
   .print-only{display:none}
   @media print{
-    /* P0(2026-07-15): 진입 마케팅 히어로(header.top)·누수 중복 박스(#leakHook) 인쇄 숨김 */
-    #survey,.dogfold,.no-print,.nurture,#deepCta,.bar,.cmp,header.top,#leakHook,.need-more{display:none!important}
+    /* P0(2026-07-15): 진입 마케팅 히어로(header.top) 인쇄 숨김. ※ 2026-07-31: 누수 라인은 #keyMsg 한눈 요약에 통합됐으므로 구 #leakHook 셀렉터 제거(죽은 셀렉터) */
+    #survey,.dogfold,.no-print,.nurture,#deepCta,.bar,.cmp,header.top,.need-more{display:none!important}
     body{background:#fff;padding:10px}
     .score-hero,.mbench,.walls,.leak,.improve,.need-card,.roi-note{box-shadow:none!important}
     .ankete-cta,.need-card,.print-only{page-break-inside:avoid}
