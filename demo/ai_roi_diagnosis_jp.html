@@ -1032,7 +1032,7 @@ function diagnose(){
       sec:['社内規程・ガイド文書を<b>AIで要約・チェックリスト化</b>する',
             '承認権限 · <b>例外の判断</b>は人が',
             'セキュリティ軸の点検 — 結果下部の<b>セキュリティトラック</b>'],
-      cost:['請求書・利用ログを<b>AIに渡して項目別に分解</b>したたたき台を受け取る(原則A)',
+      cost:['承認済みの社内環境で機微情報を除いたうえで、請求項目の<b>分類様式のたたき台</b>だけをAIで作る(原則A)',
             '何を削るか · <b>サービス水準とのトレードオフ</b>',
             'まさに本診断(8原則)が本流 — <b>経路①</b>から'],
       none:['再診断で<b>変化だけ</b>を確認する','いま判断が必要な項目はない','必要になったら相談']
@@ -1048,7 +1048,7 @@ function diagnose(){
         +'<div style="font-size:10px;color:var(--sub);margin-top:5px;line-height:1.55">この分担は<b>8原則F(例外ルーティング)</b>を顧客の言葉に置き換えたものです — 判断・承認は人に残します。構築後のインフラ・運用はクラウド基盤へ続きうるものの、<b>診断を経由した実績は0</b>です(📐)。</div>';
     }
     if(!h){ bh.style.display='none'; return; }
-    bh.innerHTML=h+'<div style="font-size:10px;color:var(--sub);margin-top:6px">※ 経路のご案内は<b>設計</b>であり、実行パートナーとの契約は未締結です(方向性の合意段階)。</div>';
+    bh.innerHTML=h+'<div style="font-size:10px;color:var(--sub);margin-top:6px">※ 経路のご案内は<b>設計</b>です。<b>集中ケアPoCは自社の有償検証商品仮説</b>で、その後の構築は別のパートナー・リファラル候補です。パートナー契約は未締結です。</div>';
     bh.style.display='block';
   })();
 
@@ -1447,18 +1447,18 @@ const DEEP_QS=[
    const AXI={}; AXES.forEach(function(a,i){ AXI[a.k]=i; });
    const lowAx=function(k){ return AXI[k]!==undefined && answers[AXI[k]]<=2; };
    const S=[];
-   if(ans[0]===2 && ans[1]===2) S.push(['支出の実体を誰も見ていません','A','今月の請求書を1枚開き、<b>サブスク / 従量の2行</b>に分けて書き出してください']);
-   if(ans[3]===2 && ans[1]===2) S.push(['担当も分解もありません — ルール(H)と可視化(A)が同時に空いています','H','<b>月1回15分</b>の点検をカレンダーに入れ、担当を名前で決めてください']);
+   if(ans[0]===2 && ans[1]===2) S.push(['支出を確認する経路が空いている可能性が高いです(自己回答基準)','A','請求書で<b>サブスク / 従量を区別できるか</b>だけ確認してください']);
+   if(ans[3]===2 && ans[1]===2) S.push(['担当・分解の経路がともに空いている可能性が高いです(自己回答基準)','H','担当者と点検周期が<b>決まっているか</b>だけ確認してください']);
    else if(ans[3]===2 && ans[0]===0) S.push(['特定の個人が抱え込んでいる可能性があります(属人化)','H','いま見ている方を<b>担当として明記</b>し、点検の周期を文書に残してください']);
-   if(ans[1]<=1 && ans[4]===2) S.push(['分かっていて変えない状態 — 判断はできているのに実行がありません','G','<b>乗り換えの基準</b>を一行で決めてください(例: 同じ作業の単価がN%以上違えば交換)']);
-   if(ans[2]===2) S.push(['成功1件あたりの費用を出せません','B','失敗の多い業務を<b>1つだけ</b>選び、2週間だけ再試行の回数を数えてください']);
+   if(ans[1]<=1 && ans[4]===2) S.push(['切替判断の基準が実行につながっていない可能性があります','G','<b>切替基準が文書化されているか</b>だけ確認してください']);
+   if(ans[2]===2) S.push(['成功1件あたりの費用計算に必要な記録が不足している可能性があります','B','再試行回数を<b>現在記録しているか</b>だけ確認してください']);
    const MM=[];
    if(ans[1]<=1 && lowAx('A')) MM.push(['A','サブスク/従量の比率は<b>分かる</b>とお答えですが、<b>A軸(コストの可視化)</b>のスコアが低いです — 分かっている人と記録が切り離されている可能性があります']);
    if(ans[3]===0 && lowAx('H')) MM.push(['H','担当が<b>いる</b>とお答えですが、<b>H軸(会社のルール)</b>のスコアが低いです — 権限・予算のルールが実際には回っていない可能性があります']);
    if(ans[4]===0 && lowAx('G')) MM.push(['G','最近<b>変更した</b>とお答えですが、<b>G軸(モデルの入れ替え)</b>のスコアが低いです — 一度きりだった可能性があります']);
    if(ans[2]<=1 && lowAx('B')) MM.push(['B','再試行率を<b>分かる</b>とお答えですが、<b>B軸(1件あたりの費用)</b>のスコアが低いです — 把握している値が計算に使われていない可能性があります']);
    const mmAx=MM.map(function(m){return m[0];});
-   const OKk=[]; ans.forEach(function(a,i){ if(a===0 && mmAx.indexOf(DEEP_QS[i].k)<0) OKk.push(DEEP_QS[i].k); });
+   const OKk=[]; ans.forEach(function(a,i){ const k=DEEP_QS[i].k; if(a===0 && mmAx.indexOf(k)<0 && OKk.indexOf(k)<0) OKk.push(k); });
    const head = S.length===0 ? (MM.length ? '回答だけを見ると整っていますが、<b>スコアとずれている箇所が'+MM.length+'つ</b>あります — 認識と実態のどちらかを合わせる必要があります' : '基本の規律は立っています — 残るのは<b>定期化</b>です')
               : S.length===1 ? '一箇所が切れています — <b>'+S[0][0]+'</b>'
               : '支出の流れで<b>'+S.length+'箇所</b>が切れています';
@@ -1467,14 +1467,17 @@ const DEEP_QS=[
      +'<div style="font-size:12px;font-weight:800;color:var(--mint);margin:2px 0 6px">'+head+'</div>';
    S.slice(0,2).forEach(function(s){
      dh+='<div style="'+CARD+';background:#fffdf5;border:1px solid #eadfae">⚠️ <b>'+s[0]+'</b> <span style="font-size:10px;color:var(--sub)">['+s[1]+'軸]</span>'
-        +'<div style="margin-top:4px">→ <b>今週やること</b>: '+s[2]+'</div></div>';
+        +'<div style="margin-top:4px">→ <b>無料で確認すること</b>: '+s[2]+'</div></div>';
    });
    MM.forEach(function(m){
-     dh+='<div style="'+CARD+';background:#f4f8ff;border:1px solid #c9d9f2">🔁 <b>回答とスコアがずれています</b> <span style="font-size:10px;color:var(--sub)">['+m[0]+'軸]</span><div style="margin-top:4px">'+m[1]+'</div></div>';
+     dh+='<div style="'+CARD+';background:#f4f8ff;border:1px solid #c9d9f2">🔁 <b>二つの信号の階層が異なります</b> <span style="font-size:10px;color:var(--sub)">['+m[0]+'軸]</span><div style="margin-top:4px">'+m[1]+'</div></div>';
    });
    if(OKk.length) dh+='<div style="'+CARD+';background:#f0faf8;border:1px solid var(--mint-b)">✅ <b>すでにできていること</b> — '+OKk.join('·')+'軸。これらは今のやり方を続けてください。</div>';
-   if(!S.length && !MM.length) dh+='<div style="'+CARD+';background:#f0faf8;border:1px solid var(--mint-b)">いまの段階で新たに手を入れる箇所は見当たりません — <b>四半期に1回の再診断</b>で変化だけ確認してください。</div>';
-   dh+='<div style="font-size:10px;color:var(--sub);margin-top:6px;line-height:1.55">※ 「切れている」「ずれている」の判定基準(組み合わせのルール・低い軸のしきい値)は<b>暫定の初期値</b>であり、実測の標本で検証・調整する予定です(<b>現在、検証標本は0件</b>)。</div>';
+   const partial=ans.some(function(a){return a===1;});
+   if(!S.length && !MM.length && partial) dh+='<div style="'+CARD+';background:#fffdf5;border:1px solid #eadfae">明確な断絶は検出されませんでしたが、<b>一部確認の状態</b>が残っています — 完了とは判定せず、実データでの確認候補とします。</div>';
+   if(!S.length && !MM.length && !partial) dh+='<div style="'+CARD+';background:#f0faf8;border:1px solid var(--mint-b)">現在の自己回答では新たな警告はありません — <b>四半期に1回の再診断</b>で変化を確認してください。</div>';
+   dh+='<div style="'+CARD+';background:#f7f8fa;border:1px solid #d9dee7"><b>無料結果の範囲</b> — ここでは確認項目を絞るだけです。実際の請求書・ログで基準値を確定し、改善実行と前後効果を検証する作業は<a href="#deepCta"><b>有償の集中ケアPoC</b></a>の範囲です。パートナー構築・リファラルとは別です。</div>';
+   dh+='<div style="font-size:10px;color:var(--sub);margin-top:6px;line-height:1.55">※ 8軸は組織運用全般、追加5問は直近の確認行動を尋ねます。両者の差はスコアの誤りではなく、<b>実データで再確認する候補</b>です。「切れている」「ずれている」の判定基準(組み合わせのルール・低い軸のしきい値)は<b>暫定の初期値</b>であり、実測の標本で検証・調整する予定です(<b>現在、検証標本は0件</b>)。</div>';
    res.innerHTML = dh + DNOTE;
    // 추가 5문항 적재(2026-08-01) — 익명·enum/정수만·PII 0. 진단 레코드와 diag_id로 조인.
    try{

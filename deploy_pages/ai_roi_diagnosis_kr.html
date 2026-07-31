@@ -1338,7 +1338,7 @@ function diagnose(){
       sec:['사내 규정·가이드 문서를 <b>AI로 요약·체크리스트화</b>한다',
             '승인 권한 · <b>예외 판단</b>은 사람이',
             '보안 축 점검 — 결과 하단 <b>보안 트랙</b>'],
-      cost:['청구서·사용 로그를 <b>AI에 넣어 항목별 분해</b> 초안을 받는다(원칙 A)',
+      cost:['승인된 사내 환경에서 민감정보를 가린 뒤, 청구 항목 <b>분류 형식의 초안</b>만 AI로 만든다(원칙 A)',
             '무엇을 줄일지 · <b>서비스 수준 트레이드오프</b>',
             '바로 이 진단(8원칙)이 본류 — <b>경로 ①</b>부터'],
       none:['재진단으로 <b>변화만</b> 확인한다','지금은 판단이 필요한 항목이 없다','필요해지면 상담']
@@ -1354,7 +1354,7 @@ function diagnose(){
         +'<div style="font-size:10px;color:var(--sub);margin-top:5px;line-height:1.55">이 분담은 <b>8원칙 F(예외 라우팅)</b>를 고객 언어로 옮긴 것입니다 — 판단·승인은 사람에게 남깁니다. 구축 이후의 인프라·운영은 클라우드 기반으로 이어질 수 있으나 <b>진단 경유 실적 0</b>입니다(📐).</div>';
     }
     if(!h){ bh.style.display='none'; return; }
-    bh.innerHTML=h+'<div style="font-size:10px;color:var(--sub);margin-top:6px">※ 경로 안내는 <b>설계</b>이며, 실행 파트너와의 계약은 미체결입니다(방향 합의 단계).</div>';
+    bh.innerHTML=h+'<div style="font-size:10px;color:var(--sub);margin-top:6px">※ 경로 안내는 <b>설계</b>입니다. <b>집중케어 PoC는 자사 유료 검증 상품 가설</b>이고, 이후 구축은 별도 파트너 리퍼럴 후보입니다. 파트너 계약은 미체결입니다.</div>';
     bh.style.display='block';
   })();
 
@@ -1768,19 +1768,19 @@ const DEEP_QS=[
    //    8문항만으로는 나오지 않고 D5문항이 있어야 나오는 것 = 「자기 인식과 점수의 어긋남」이 핵심 가치.
    const AXI={}; AXES.forEach(function(a,i){ AXI[a.k]=i; });
    const lowAx=function(k){ return AXI[k]!==undefined && answers[AXI[k]]<=2; };
-   const S=[];   // [제목, 축, 이번 주에 할 일]
-   if(ans[0]===2 && ans[1]===2) S.push(['지출 실체를 아무도 보고 있지 않습니다','A','이번 달 청구서 1장을 열어 <b>구독 / 종량 두 줄</b>로 나눠 적어보세요']);
-   if(ans[3]===2 && ans[1]===2) S.push(['담당도 분해도 없습니다 — 규칙(H)과 가시화(A)가 동시에 비어 있습니다','H','<b>월 1회 15분</b> 점검을 캘린더에 넣고 담당을 이름으로 정하세요']);
+   const S=[];   // [제목, 축, 무료로 확인할 항목]
+   if(ans[0]===2 && ans[1]===2) S.push(['지출 확인 경로가 비어 있을 가능성이 큽니다(자기응답 기준)','A','청구서에서 <b>구독 / 종량을 구분할 수 있는지</b>만 확인하세요']);
+   if(ans[3]===2 && ans[1]===2) S.push(['담당·분해 경로가 모두 비어 있을 가능성이 큽니다(자기응답 기준)','H','담당자와 점검 주기가 <b>정해져 있는지</b>만 확인하세요']);
    else if(ans[3]===2 && ans[0]===0) S.push(['특정 개인이 떠맡고 있을 수 있습니다(속인화)','H','지금 보고 계신 분을 <b>담당으로 명시</b>하고 점검 주기를 문서에 남기세요']);
-   if(ans[1]<=1 && ans[4]===2) S.push(['알면서 바꾸지 않는 상태 — 판단은 되는데 실행이 없습니다','G','<b>갈아탈 기준</b>을 한 줄로 정하세요(예: 같은 작업 단가가 N% 이상 차이나면 교체)']);
-   if(ans[2]===2) S.push(['성공 1건당 비용을 낼 수 없습니다','B','실패가 잦은 업무 <b>1개만</b> 골라 2주간 재시도 횟수를 세어보세요']);
+   if(ans[1]<=1 && ans[4]===2) S.push(['교체 판단 기준이 실행으로 이어지지 않을 가능성이 있습니다','G','<b>교체 기준이 문서로 있는지</b>만 확인하세요']);
+   if(ans[2]===2) S.push(['성공 1건당 비용 계산에 필요한 기록이 부족할 수 있습니다','B','재시도 횟수를 <b>현재 기록하는지</b>만 확인하세요']);
    const MM=[];  // 자기응답 ↔ 8축 점수 어긋남
    if(ans[1]<=1 && lowAx('A')) MM.push(['A','구독/종량 비중은 <b>안다</b>고 답하셨는데 <b>A축(비용 가시화)</b> 점수가 낮습니다 — 아는 사람과 기록이 분리돼 있을 수 있습니다']);
    if(ans[3]===0 && lowAx('H')) MM.push(['H','담당이 <b>있다</b>고 답하셨는데 <b>H축(회사 규칙)</b> 점수가 낮습니다 — 권한·예산 규칙이 실제로는 돌지 않을 수 있습니다']);
    if(ans[4]===0 && lowAx('G')) MM.push(['G','최근 <b>교체했다</b>고 답하셨는데 <b>G축(모델 교체)</b> 점수가 낮습니다 — 1회성이었을 수 있습니다']);
    if(ans[2]<=1 && lowAx('B')) MM.push(['B','재시도율을 <b>안다</b>고 답하셨는데 <b>B축(건당 비용)</b> 점수가 낮습니다 — 알고 있는 값이 계산에 쓰이지 않을 수 있습니다']);
    const mmAx=MM.map(function(m){return m[0];});
-   const OKk=[]; ans.forEach(function(a,i){ if(a===0 && mmAx.indexOf(DEEP_QS[i].k)<0) OKk.push(DEEP_QS[i].k); });
+   const OKk=[]; ans.forEach(function(a,i){ const k=DEEP_QS[i].k; if(a===0 && mmAx.indexOf(k)<0 && OKk.indexOf(k)<0) OKk.push(k); });
    const head = S.length===0 ? (MM.length ? '답변만 보면 갖춰져 있는데, <b>점수와 어긋나는 곳이 '+MM.length+'군데</b> 있습니다 — 인식과 실태 중 하나를 맞춰야 합니다' : '기본 규율은 서 있습니다 — 남은 것은 <b>정기화</b>입니다')
               : S.length===1 ? '한 곳이 끊겨 있습니다 — <b>'+S[0][0]+'</b>'
               : '지출 흐름에서 <b>'+S.length+'곳</b>이 끊겨 있습니다';
@@ -1789,14 +1789,17 @@ const DEEP_QS=[
      +'<div style="font-size:12px;font-weight:800;color:var(--mint);margin:2px 0 6px">'+head+'</div>';
    S.slice(0,2).forEach(function(s){
      dh+='<div style="'+CARD+';background:#fffdf5;border:1px solid #eadfae">⚠️ <b>'+s[0]+'</b> <span style="font-size:10px;color:var(--sub)">['+s[1]+'축]</span>'
-        +'<div style="margin-top:4px">→ <b>이번 주에</b>: '+s[2]+'</div></div>';
+        +'<div style="margin-top:4px">→ <b>무료로 확인할 것</b>: '+s[2]+'</div></div>';
    });
    MM.forEach(function(m){
-     dh+='<div style="'+CARD+';background:#f4f8ff;border:1px solid #c9d9f2">🔁 <b>답과 점수가 어긋납니다</b> <span style="font-size:10px;color:var(--sub)">['+m[0]+'축]</span><div style="margin-top:4px">'+m[1]+'</div></div>';
+     dh+='<div style="'+CARD+';background:#f4f8ff;border:1px solid #c9d9f2">🔁 <b>두 신호의 층위가 다릅니다</b> <span style="font-size:10px;color:var(--sub)">['+m[0]+'축]</span><div style="margin-top:4px">'+m[1]+'</div></div>';
    });
    if(OKk.length) dh+='<div style="'+CARD+';background:#f0faf8;border:1px solid var(--mint-b)">✅ <b>이미 되고 있는 것</b> — '+OKk.join('·')+'축. 이 축들은 지금 방식을 유지하시면 됩니다.</div>';
-   if(!S.length && !MM.length) dh+='<div style="'+CARD+';background:#f0faf8;border:1px solid var(--mint-b)">지금 단계에서 새로 손댈 곳은 보이지 않습니다 — <b>분기 1회 재진단</b>으로 변화만 확인하세요.</div>';
-   dh+='<div style="font-size:10px;color:var(--sub);margin-top:6px;line-height:1.55">※ 「끊김」·「어긋남」의 판정 기준(조합 규칙·낮은 축 임계)은 <b>초기 설정값</b>이며 실측 표본으로 검증·조정할 예정입니다(<b>현재 검증 표본 0건</b>).</div>';
+   const partial=ans.some(function(a){return a===1;});
+   if(!S.length && !MM.length && partial) dh+='<div style="'+CARD+';background:#fffdf5;border:1px solid #eadfae">뚜렷한 끊김은 잡히지 않았지만 <b>부분 확인 상태</b>가 남아 있습니다 — 완료로 판정하지 않고 실데이터 확인 후보로 둡니다.</div>';
+   if(!S.length && !MM.length && !partial) dh+='<div style="'+CARD+';background:#f0faf8;border:1px solid var(--mint-b)">현재 자기응답에서는 새 경고가 없습니다 — <b>분기 1회 재진단</b>으로 변화만 확인하세요.</div>';
+   dh+='<div style="'+CARD+';background:#f7f8fa;border:1px solid #d9dee7"><b>무료 결과의 경계</b> — 여기서는 확인할 항목만 좁힙니다. 실제 청구서·로그로 기준선을 확정하고, 개선 실행과 전후 효과를 검증하는 것은 <a href="#deepCta"><b>유료 집중케어 PoC</b></a> 범위입니다. 파트너 구축·리퍼럴과는 별도입니다.</div>';
+   dh+='<div style="font-size:10px;color:var(--sub);margin-top:6px;line-height:1.55">※ 8축은 조직 운영 전반, 추가 5문항은 최근 확인 행동을 묻습니다. 둘의 차이는 점수 오류가 아니라 <b>실데이터로 재확인할 후보</b>입니다. 「끊김」·「어긋남」의 판정 기준(조합 규칙·낮은 축 임계)은 <b>초기 설정값</b>이며 실측 표본으로 검증·조정할 예정입니다(<b>현재 검증 표본 0건</b>).</div>';
    res.innerHTML = dh + DNOTE;
    // 추가 5문항 적재(2026-08-01) — 익명·enum/정수만·PII 0. 진단 레코드와 diag_id로 조인.
    try{
