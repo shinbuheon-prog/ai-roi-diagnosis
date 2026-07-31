@@ -1764,9 +1764,40 @@ const DEEP_QS=[
    if(ans.includes(null)){ alert('5문항 모두 선택해주세요.'); return; }
    const ICO=['✅','📌','⚠️'];
    const res=document.getElementById('deepRes'); res.style.display='block';
-   res.innerHTML='<div class="drh">🔬 확장 진단 — 축별 세부 처방 <span style="font-weight:400;color:var(--sub);font-size:10px">(✅ 양호 · 📌 다음 단계 · ⚠️ 우선 개선)</span></div>'
-    +ans.map((a,i)=>`<div class="dri"><span class="ax-badge b${a}">${DEEP_QS[i].k}</span><span>${ICO[a]} ${DEEP_QS[i].t[a]}</span></div>`).join('')
-    +'<div class="dnote">※ 기본 8축 점수는 변하지 않습니다 · 이 응답은 <b>연락처·기업명 없이 분석용 레코드로 적재</b>되며, 무작위 진단 ID로 기본 진단의 컨텍스트와 연결됩니다(직접식별자 0 · N&lt;5 비공개)</div>';
+   const DNOTE = '<div class="dnote">※ 기본 8축 점수는 변하지 않습니다 · 이 응답은 <b>연락처·기업명 없이 분석용 레코드로 적재</b>되며, 무작위 진단 ID로 기본 진단의 컨텍스트와 연결됩니다(직접식별자 0 · N&lt;5 비공개)</div>';
+   // ── 재설계(2026-08-01): 문항별 칭찬 나열을 버리고 ①조합 신호 ②8축 대조 ③다음 행동으로 재구성.
+   //    8문항만으로는 나오지 않고 D5문항이 있어야 나오는 것 = 「자기 인식과 점수의 어긋남」이 핵심 가치.
+   const AXI={}; AXES.forEach(function(a,i){ AXI[a.k]=i; });
+   const lowAx=function(k){ return AXI[k]!==undefined && answers[AXI[k]]<=2; };
+   const S=[];   // [제목, 축, 이번 주에 할 일]
+   if(ans[0]===2 && ans[1]===2) S.push(['지출 실체를 아무도 보고 있지 않습니다','A','이번 달 청구서 1장을 열어 <b>구독 / 종량 두 줄</b>로 나눠 적어보세요']);
+   if(ans[3]===2 && ans[1]===2) S.push(['담당도 분해도 없습니다 — 규칙(H)과 가시화(A)가 동시에 비어 있습니다','H','<b>월 1회 15분</b> 점검을 캘린더에 넣고 담당을 이름으로 정하세요']);
+   else if(ans[3]===2 && ans[0]===0) S.push(['특정 개인이 떠맡고 있을 수 있습니다(속인화)','H','지금 보고 계신 분을 <b>담당으로 명시</b>하고 점검 주기를 문서에 남기세요']);
+   if(ans[1]<=1 && ans[4]===2) S.push(['알면서 바꾸지 않는 상태 — 판단은 되는데 실행이 없습니다','G','<b>갈아탈 기준</b>을 한 줄로 정하세요(예: 같은 작업 단가가 N% 이상 차이나면 교체)']);
+   if(ans[2]===2) S.push(['성공 1건당 비용을 낼 수 없습니다','B','실패가 잦은 업무 <b>1개만</b> 골라 2주간 재시도 횟수를 세어보세요']);
+   const MM=[];  // 자기응답 ↔ 8축 점수 어긋남
+   if(ans[1]<=1 && lowAx('A')) MM.push(['A','구독/종량 비중은 <b>안다</b>고 답하셨는데 <b>A축(비용 가시화)</b> 점수가 낮습니다 — 아는 사람과 기록이 분리돼 있을 수 있습니다']);
+   if(ans[3]===0 && lowAx('H')) MM.push(['H','담당이 <b>있다</b>고 답하셨는데 <b>H축(회사 규칙)</b> 점수가 낮습니다 — 권한·예산 규칙이 실제로는 돌지 않을 수 있습니다']);
+   if(ans[4]===0 && lowAx('G')) MM.push(['G','최근 <b>교체했다</b>고 답하셨는데 <b>G축(모델 교체)</b> 점수가 낮습니다 — 1회성이었을 수 있습니다']);
+   if(ans[2]<=1 && lowAx('B')) MM.push(['B','재시도율을 <b>안다</b>고 답하셨는데 <b>B축(건당 비용)</b> 점수가 낮습니다 — 알고 있는 값이 계산에 쓰이지 않을 수 있습니다']);
+   const mmAx=MM.map(function(m){return m[0];});
+   const OKk=[]; ans.forEach(function(a,i){ if(a===0 && mmAx.indexOf(DEEP_QS[i].k)<0) OKk.push(DEEP_QS[i].k); });
+   const head = S.length===0 ? (MM.length ? '답변만 보면 갖춰져 있는데, <b>점수와 어긋나는 곳이 '+MM.length+'군데</b> 있습니다 — 인식과 실태 중 하나를 맞춰야 합니다' : '기본 규율은 서 있습니다 — 남은 것은 <b>정기화</b>입니다')
+              : S.length===1 ? '한 곳이 끊겨 있습니다 — <b>'+S[0][0]+'</b>'
+              : '지출 흐름에서 <b>'+S.length+'곳</b>이 끊겨 있습니다';
+   const CARD='padding:8px 10px;border-radius:8px;margin-top:5px;font-size:11px;line-height:1.65';
+   let dh='<div class="drh">🔬 확장 진단 — 5문항으로 좁힌 것</div>'
+     +'<div style="font-size:12px;font-weight:800;color:var(--mint);margin:2px 0 6px">'+head+'</div>';
+   S.slice(0,2).forEach(function(s){
+     dh+='<div style="'+CARD+';background:#fffdf5;border:1px solid #eadfae">⚠️ <b>'+s[0]+'</b> <span style="font-size:10px;color:var(--sub)">['+s[1]+'축]</span>'
+        +'<div style="margin-top:4px">→ <b>이번 주에</b>: '+s[2]+'</div></div>';
+   });
+   MM.forEach(function(m){
+     dh+='<div style="'+CARD+';background:#f4f8ff;border:1px solid #c9d9f2">🔁 <b>답과 점수가 어긋납니다</b> <span style="font-size:10px;color:var(--sub)">['+m[0]+'축]</span><div style="margin-top:4px">'+m[1]+'</div></div>';
+   });
+   if(OKk.length) dh+='<div style="'+CARD+';background:#f0faf8;border:1px solid var(--mint-b)">✅ <b>이미 되고 있는 것</b> — '+OKk.join('·')+'축. 이 축들은 지금 방식을 유지하시면 됩니다.</div>';
+   if(!S.length && !MM.length) dh+='<div style="'+CARD+';background:#f0faf8;border:1px solid var(--mint-b)">지금 단계에서 새로 손댈 곳은 보이지 않습니다 — <b>분기 1회 재진단</b>으로 변화만 확인하세요.</div>';
+   res.innerHTML = dh + DNOTE;
    // 추가 5문항 적재(2026-08-01) — 익명·enum/정수만·PII 0. 진단 레코드와 diag_id로 조인.
    try{
      const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]');

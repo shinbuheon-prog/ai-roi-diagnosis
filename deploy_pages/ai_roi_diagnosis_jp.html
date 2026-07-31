@@ -1441,9 +1441,40 @@ const DEEP_QS=[
    if(ans.includes(null)){ alert('5問すべて選択してください。'); return; }
    const ICO=['✅','📌','⚠️'];
    const res=document.getElementById('deepRes'); res.style.display='block';
-   res.innerHTML='<div class="drh">🔬 拡張診断 — 軸別の詳細処方 <span style="font-weight:400;color:var(--sub);font-size:10px">(✅ 良好 · 📌 次のステップ · ⚠️ 優先改善)</span></div>'
-    +ans.map((a,i)=>`<div class="dri"><span class="ax-badge b${a}">${DEEP_QS[i].k}</span><span>${ICO[a]} ${DEEP_QS[i].t[a]}</span></div>`).join('')
-    +'<div class="dnote">※ 基本8軸のスコアは変わりません · この回答は<b>連絡先・企業名なしの分析用レコードとして蓄積</b>され、ランダムな診断IDで基本診断のコンテキストと結び付けられます(直接識別子0 · N&lt;5は非公開)</div>';
+   const DNOTE = '<div class="dnote">※ 基本8軸のスコアは変わりません · この回答は<b>連絡先・企業名なしの分析用レコードとして蓄積</b>され、ランダムな診断IDで基本診断のコンテキストと結び付けられます(直接識別子0 · N&lt;5は非公開)</div>';
+   // ── 再設計(2026-08-01): 設問ごとの称賛の羅列をやめ、①組み合わせの兆候 ②8軸との突き合わせ ③次の一手 に組み替える。
+   //    8問だけでは出てこず、追加5問があってはじめて出るもの =「自己認識とスコアのズレ」が核心の価値。
+   const AXI={}; AXES.forEach(function(a,i){ AXI[a.k]=i; });
+   const lowAx=function(k){ return AXI[k]!==undefined && answers[AXI[k]]<=2; };
+   const S=[];
+   if(ans[0]===2 && ans[1]===2) S.push(['支出の実体を誰も見ていません','A','今月の請求書を1枚開き、<b>サブスク / 従量の2行</b>に分けて書き出してください']);
+   if(ans[3]===2 && ans[1]===2) S.push(['担当も分解もありません — ルール(H)と可視化(A)が同時に空いています','H','<b>月1回15分</b>の点検をカレンダーに入れ、担当を名前で決めてください']);
+   else if(ans[3]===2 && ans[0]===0) S.push(['特定の個人が抱え込んでいる可能性があります(属人化)','H','いま見ている方を<b>担当として明記</b>し、点検の周期を文書に残してください']);
+   if(ans[1]<=1 && ans[4]===2) S.push(['分かっていて変えない状態 — 判断はできているのに実行がありません','G','<b>乗り換えの基準</b>を一行で決めてください(例: 同じ作業の単価がN%以上違えば交換)']);
+   if(ans[2]===2) S.push(['成功1件あたりの費用を出せません','B','失敗の多い業務を<b>1つだけ</b>選び、2週間だけ再試行の回数を数えてください']);
+   const MM=[];
+   if(ans[1]<=1 && lowAx('A')) MM.push(['A','サブスク/従量の比率は<b>分かる</b>とお答えですが、<b>A軸(コストの可視化)</b>のスコアが低いです — 分かっている人と記録が切り離されている可能性があります']);
+   if(ans[3]===0 && lowAx('H')) MM.push(['H','担当が<b>いる</b>とお答えですが、<b>H軸(会社のルール)</b>のスコアが低いです — 権限・予算のルールが実際には回っていない可能性があります']);
+   if(ans[4]===0 && lowAx('G')) MM.push(['G','最近<b>変更した</b>とお答えですが、<b>G軸(モデルの入れ替え)</b>のスコアが低いです — 一度きりだった可能性があります']);
+   if(ans[2]<=1 && lowAx('B')) MM.push(['B','再試行率を<b>分かる</b>とお答えですが、<b>B軸(1件あたりの費用)</b>のスコアが低いです — 把握している値が計算に使われていない可能性があります']);
+   const mmAx=MM.map(function(m){return m[0];});
+   const OKk=[]; ans.forEach(function(a,i){ if(a===0 && mmAx.indexOf(DEEP_QS[i].k)<0) OKk.push(DEEP_QS[i].k); });
+   const head = S.length===0 ? (MM.length ? '回答だけを見ると整っていますが、<b>スコアとずれている箇所が'+MM.length+'つ</b>あります — 認識と実態のどちらかを合わせる必要があります' : '基本の規律は立っています — 残るのは<b>定期化</b>です')
+              : S.length===1 ? '一箇所が切れています — <b>'+S[0][0]+'</b>'
+              : '支出の流れで<b>'+S.length+'箇所</b>が切れています';
+   const CARD='padding:8px 10px;border-radius:8px;margin-top:5px;font-size:11px;line-height:1.65';
+   let dh='<div class="drh">🔬 拡張診断 — 5問で絞り込んだこと</div>'
+     +'<div style="font-size:12px;font-weight:800;color:var(--mint);margin:2px 0 6px">'+head+'</div>';
+   S.slice(0,2).forEach(function(s){
+     dh+='<div style="'+CARD+';background:#fffdf5;border:1px solid #eadfae">⚠️ <b>'+s[0]+'</b> <span style="font-size:10px;color:var(--sub)">['+s[1]+'軸]</span>'
+        +'<div style="margin-top:4px">→ <b>今週やること</b>: '+s[2]+'</div></div>';
+   });
+   MM.forEach(function(m){
+     dh+='<div style="'+CARD+';background:#f4f8ff;border:1px solid #c9d9f2">🔁 <b>回答とスコアがずれています</b> <span style="font-size:10px;color:var(--sub)">['+m[0]+'軸]</span><div style="margin-top:4px">'+m[1]+'</div></div>';
+   });
+   if(OKk.length) dh+='<div style="'+CARD+';background:#f0faf8;border:1px solid var(--mint-b)">✅ <b>すでにできていること</b> — '+OKk.join('·')+'軸。これらは今のやり方を続けてください。</div>';
+   if(!S.length && !MM.length) dh+='<div style="'+CARD+';background:#f0faf8;border:1px solid var(--mint-b)">いまの段階で新たに手を入れる箇所は見当たりません — <b>四半期に1回の再診断</b>で変化だけ確認してください。</div>';
+   res.innerHTML = dh + DNOTE;
    // 추가 5문항 적재(2026-08-01) — 익명·enum/정수만·PII 0. 진단 레코드와 diag_id로 조인.
    try{
      const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]');
