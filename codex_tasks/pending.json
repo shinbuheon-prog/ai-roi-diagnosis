@@ -477,15 +477,32 @@
       "closed_at": "2026-07-29"
     },
     {
+      "id": "2026-07-29_step1_cta",
+      "trigger_reason": "STEP1 3블록 삭제(JS 핸들러·계산로직 제거) + AI 자동 색 축소·본업/리퍼럴 nextlane 신설",
+      "task_path": "codex_tasks/2026-07-29_STEP1_CTA3블록_삭제_REFUTE.md",
+      "risk_class": "demo_logic",
+      "high": true,
+      "status": "closed",
+      "created_at": "2026-07-29",
+      "due_at": "2026-07-31",
+      "result_path": "_results/codex_step1_cta_results.md",
+      "note": "REFUTED→최소 정정 후 PASS. 공용 bf-ghost 스타일·명시 CTA 복구, 사람 확정/상품/파트너 문구를 설계·가설·동의/미확정으로 하향. 업종 전용 공유 기능 복원 여부는 사용 데이터 0으로 오너 제품 판단(CONFLICT), 레거시 수신은 유지.",
+      "owner_decision": "corrections_required→accepted(③④⑦⑧⑨⑩ 정정 및 375px 브라우저·미러 검증 완료; ① 제품 가치 판단 별도)",
+      "closed_at": "2026-07-31"
+    },
+    {
       "id": "2026-07-30_kpi4",
       "trigger_reason": "효과검증 KPI 4축 신설(응모서 3파일·질문대장 Q5)+트리거 스캐너 quotepath 버그 수정",
       "task_path": "codex_tasks/2026-07-30_KPI4축_효과검증지표_REFUTE.md",
       "risk_class": "submission_argument",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-07-30",
       "due_at": "2026-08-01",
-      "result_path": "_results/codex_kpi4_results.md"
+      "result_path": "_results/codex_kpi4_results.md",
+      "note": "REFUTED→최소 정정 후 PASS. 외부 협의 초안의 KPI/계약 관행을 응모서 3파일에서 제거하고, Q5는 직접 금액 L3로 재정의·운영 4축은 선택적 보조지표로 격하. quotepath 사고 소급 재생에서 완전 누락 17·부분 누락 9를 ROUTINE에 기록.",
+      "owner_decision": "corrections_required→accepted(제출물 외부 초안 제거·Q5 금액/운영효과 분리·게이트 사고 범위 정정)",
+      "closed_at": "2026-07-31"
     }
   ]
 }

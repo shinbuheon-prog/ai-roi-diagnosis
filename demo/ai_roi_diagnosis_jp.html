@@ -117,6 +117,20 @@
   .ya-tb td.ya-v{white-space:nowrap;font-weight:800}
   .ya-tb td.ya-v.lo{color:var(--warn)}
   .ya-note{font-size:10px;color:var(--sub);padding:8px 12px;border-top:1px solid var(--line);line-height:1.55}
+  .nextlane{margin-top:14px;border:1.5px solid var(--mint-300);background:#fff;border-radius:12px;padding:13px 15px;page-break-inside:avoid}
+  .nextlane-h{font-size:13px;font-weight:800;color:var(--mint-700);margin-bottom:3px}
+  .nextlane-s{font-size:10.5px;color:var(--sub);margin-bottom:9px;line-height:1.55}
+  .nl-rows{display:flex;flex-direction:column;gap:7px}
+  .nl-row{display:flex;gap:9px;align-items:flex-start;background:#fafcfc;border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+  .nl-n{flex:none;width:19px;height:19px;border-radius:50%;background:var(--mint-600);color:#fff;font-size:10.5px;font-weight:800;text-align:center;line-height:19px;margin-top:1px}
+  .nl-row.own .nl-n{background:#b88d00}
+  .nl-b{font-size:12px;line-height:1.55;color:var(--ink)}
+  .nl-b b{color:var(--mint-700)}
+  .nl-row.own .nl-b b{color:#8a6d0e}
+  .nl-t{display:inline-block;font-size:9.5px;font-weight:700;border-radius:5px;padding:1px 6px;margin-left:5px;vertical-align:1px}
+  .nl-t.ok{background:var(--mint-50);color:var(--mint-700);border:1px solid var(--mint-300)}
+  .nl-t.no{background:#fff8f0;color:#8a6d0e;border:1px solid #eadfae}
+  .nextlane-n{font-size:10px;color:var(--sub);margin-top:8px;line-height:1.55}
   .under-hook{background:var(--mint-50);border:1.5px solid var(--mint-300);border-radius:12px;padding:11px 15px;margin-top:9px;font-size:12.5px;line-height:1.6;color:var(--ink)}
   .under-hook b{color:var(--mint-700)}
   .need-h{font-size:14px;font-weight:700;margin-top:14px}
@@ -221,17 +235,6 @@
   .stat-cards.s4 .lbl b{display:block;margin-bottom:2px}
   .go-strip{background:var(--goldL);border:1.5px solid var(--gold);border-radius:10px;padding:9px 13px;font-size:13px;margin-bottom:14px;text-align:center}
   /* 金額ブリッジ — 「自社の支出と結びつかない」FB対応(Room821代表・2026-07-24) */
-  .mbridge{margin-top:10px;background:var(--goldL);border:1.5px solid var(--gold);border-radius:10px;padding:10px 12px}
-  .mbridge .mb-h{font-size:12px;font-weight:800;color:#8a6d0e;margin-bottom:7px}
-  .mbridge .mb-opts{display:flex;gap:6px;flex-wrap:wrap}
-  .mbridge .mb-opts button{border:1px solid #e0c86a;background:#fff;border-radius:16px;padding:5px 12px;font-size:11.5px;cursor:pointer;color:var(--ink);transition:.12s}
-  .mbridge .mb-opts button:hover{background:#fffdf5}
-  .mbridge .mb-opts button.on{background:#8a6d0e;color:#fff;border-color:#8a6d0e;font-weight:700}
-  .mbridge .mb-out{display:none;margin-top:9px;background:#fff;border:1px solid #eadfae;border-radius:9px;padding:10px 12px}
-  .mbridge .mb-out.on{display:block}
-  .mbridge .mb-big{font-size:19px;font-weight:800;color:#b91c1c;line-height:1.25}
-  .mbridge .mb-sub{font-size:11.5px;color:var(--ink);margin-top:4px;line-height:1.55}
-  .mbridge .mb-note{font-size:10px;color:var(--sub);margin-top:6px;line-height:1.5}
   .mkt-fold{margin-bottom:12px;border:1px solid var(--line);border-radius:9px;background:#fbfcfd}
   .mkt-fold>summary{cursor:pointer;padding:8px 12px;font-size:11.5px;font-weight:700;color:var(--sub);list-style:none}
   .mkt-fold>summary::-webkit-details-marker{display:none}
@@ -337,7 +340,6 @@
   .bf-samp{font-size:11px;color:var(--sub);background:#f4f6f6;border-radius:7px;padding:7px 9px;margin-bottom:10px;line-height:1.5}
   .bf-cta{display:inline-block;background:var(--mint-600);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:9px;cursor:pointer;border:none}
   .bf-cta:hover{background:var(--mint-700)}
-  .bf-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   .bf-ghost{display:inline-block;background:#fff;color:var(--mint-700);font-size:12px;font-weight:700;padding:8px 13px;border-radius:9px;cursor:pointer;border:1.5px solid var(--mint-300)}
   .bf-ghost:hover{background:var(--mint-50)}
   .bf-taste{margin-top:10px;background:#fff;border:1.5px solid var(--gold);border-radius:10px;padding:11px 13px}
@@ -348,8 +350,6 @@
   .bf-taste .tfb{margin-top:9px;font-size:12.5px;line-height:1.6;background:var(--goldL);border-radius:8px;padding:9px 11px}
   .tk-copy{font-size:11px;padding:3px 10px;border-radius:8px;border:1px solid var(--mint-300);background:#fff;color:var(--mint-700);cursor:pointer}
   .tk-copy:hover{background:var(--mint-50)}
-  .bf-more{font-size:11.5px;color:var(--sub);margin-top:10px}
-  .bf-more a{color:var(--mint-700);font-weight:600}
   /* 回答 2×2 グリッド (余白圧縮・インパクト) */
   .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .opt{align-items:center}
@@ -458,7 +458,7 @@
   <p class="note-mini" style="margin-top:5px">💠 <b>配分と基準</b> — モデル選択は好みではなく<b>資本配分</b>です(どこにどれだけ知能を使うか — 原則E・Fが支える決定)。そして<b>品質基準なしにコストの数字だけでモデルは替えられません</b> — 原則D(モデル比較)がコスト軸と一体である理由です。</p>
   <p class="p8-legend">📐 <b>8原則 ↔ 画面のやさしい言葉</b>: A 支出分解=<b>コスト見える化</b> · B 作業単位=<b>1件あたりコスト</b> · C 集中点=<b>優先順位</b> · D ベンチ=<b>モデル比較</b> · E デフォルト=<b>軽量が基本</b> · F 例外ルーティング=<b>リスク分離</b> · G 再価格化=<b>モデル乗り換え</b> · H 中央ゲート=<b>全社ルール</b></p>
   </details>
-    <p class="note-mini">※ デモ=<b>サンプル診断ロジック</b>(自己回答の構造化・社内用・noindex)。精密診断=<b>複数AIエージェントの多角クロス検証</b>設計(Phase)。</p>
+    <p class="note-mini">※ デモ=<b>サンプル診断ロジック</b>(自己回答の構造化・社内用・noindex)。精密診断は、<b>エンジニアが請求書・利用ログを確認したうえで確定する流れ</b>と軸ごとの並列チェックを設計した段階で、<b>パイロット実績は0件</b>です。</p>
       </details>
       <div class="bfirst">
         <div class="bf-h">🔍 まず、御社の業種はどのあたり?</div>
@@ -476,22 +476,6 @@
           <div class="bf-check" id="bf_check"></div>
           <div class="bf-you">💡 <b>御社は違うかもしれません</b> — 上記は業種の一般的な傾向にすぎず、8原則どの軸も開かれています。<b>実際どこが引っかかるかは約1分診断で</b>ご確認ください。</div>
           <div class="bf-samp">📐 上記は<b>公開リサーチ・業界観察ベースの一般傾向</b>です(当社実測・固定の正解ではありません)。診断データが貯まるほど、<b>実際の企業の匿名比較ベンチへ発展</b>します。</div>
-          <div class="mbridge">
-            <div class="mb-h">💸 では自社ではいくらか — 月のAI支出をお選びください</div>
-            <div class="mb-opts">
-              <button type="button" data-s="5">月5万円未満</button>
-              <button type="button" data-s="12">月5〜20万円</button>
-              <button type="button" data-s="60">月20〜100万円</button>
-              <button type="button" data-s="150">月100万円以上</button>
-            </div>
-            <div class="mb-out" id="mbOut"></div>
-          </div>
-          <div class="bf-actions">
-            <button type="button" class="bf-cta" id="bf_cta">御社は実際どう? 約1分診断 ↓</button>
-            <button type="button" class="bf-ghost" id="bf_taste_btn">🤏 まず1問だけ (3秒)</button>
-            <button type="button" class="bf-ghost" id="bf_share">🔗 この業種ベンチマークを共有</button>
-          </div>
-          <div class="bf-more">🎓 さらに深く: <a href="#" target="_blank" rel="noopener">自社 セミナー</a> · <a href="#" target="_blank" rel="noopener">DevelopersIO</a> — 連絡先が必要なご案内はこちらのチャネルでのみ行われます。</div>
         </div>
         <div class="bf-taste" id="bf_taste" style="display:none"></div>
       </div>
@@ -522,6 +506,7 @@
         <div class="rp-note">※ 上は例示値です — 実際の結果はご回答から計算されます(約1分・連絡先ゼロ)。</div>
       </div>
       <div class="intro-cta">下の8問から始めてください — <b>正解はなく、現在の状態だけ</b>伺います(約1分・<b>職種を問いません</b>: 経営・営業・企画・エンジニアのどなたでも)。終わると<b>スコア · 漏れている箇所 · 今やることTop3</b>がすぐ表示されます — 連絡先の入力なしでそのままお持ち帰りください。</div>
+      <div style="text-align:center;margin-top:10px"><button type="button" class="bf-cta" id="bf_go">約1分診断を始める ↓</button></div>
     </section>
 
     <div id="introFold"><span>📖 説明・業界データは折りたたみました — 下の8問にご回答ください(約1分)</span><button type="button" id="introFoldBtn">説明をもう一度見る</button></div>
@@ -612,6 +597,17 @@
     </details>
 
 
+    <div class="nextlane">
+      <div class="nextlane-h">🧭 この診断の次に来るもの — 三つの道</div>
+      <div class="nextlane-s">診断は<b>無料の入口</b>です。Phase 1で検証する有償商品案は<b>② 集中ケアPoCの一つだけ</b>で、<b>③ 本業の導入はPoCのあとに可能性を確かめる後続の経路</b>です。<b>AI-Scanを経由した成約の実績は0件</b>です。</div>
+      <div class="nl-rows">
+        <div class="nl-row"><span class="nl-n">1</span><div class="nl-b"><b>自分たちで改善する</b><span class="nl-t ok">無料・販売なし</span><br>上の処方Top 3と8原則をもとに、組織が自らデフォルト・振り分け・社内ルールを整えます。ここで終えても構いません。</div></div>
+        <div class="nl-row"><span class="nl-n">2</span><div class="nl-b"><b>集中ケアPoC — Phase 1で唯一の有償商品案</b><span class="nl-t no">契約前・検証前</span><br>外部での実行が必要な場合に限り、お客様の同意を得たうえで<b>専門パートナーとの連携案を検討</b>します。提供主体・範囲・価格は未確定で、<b>有償の実績は0件</b>です。</div></div>
+        <div class="nl-row own"><span class="nl-n">3</span><div class="nl-b"><b>基盤・運用の段階 — AWSクラウド・Claude Enterprise の導入</b><span class="nl-t no">後続の経路 · AI-Scan経由0件</span><br>改善が定着すると、データとワークロードをどこに載せ、どう運用するかが残ります。この区間は<b>当社が別の事業として行っている領域</b>(クラウドのリセール・構築・運用・生成AI導入支援)であり、<b>この診断を経てつながった事例はまだありません</b>。</div></div>
+      </div>
+      <div class="nextlane-n">⚠️ ②は<b>未契約・価格も未確定</b>で、③の別事業としての実績は<b>AI-Scanの実績ではありません</b> — 二つを混ぜて読まないでください(📐 上の経路は設計であり実績ではない)。この画面で連絡先は取得せず、ご相談は下の窓口でのみ受け付けます。</div>
+    </div>
+
     <div class="journey" id="journeyBlock" style="display:none;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px rgba(20,70,64,.05);page-break-inside:avoid"></div>
     <div class="route none" id="routeBadge"></div>
     <details class="edge">
@@ -674,7 +670,7 @@
       <div class="mb-note">※ 市場の記述は<b>公開リサーチの解釈</b>(参考: 日本企業の生成AI活用 49.7% [総務省 R7白書]・組織のAI導入 88% [Stanford AI Index 2026])・当社の実測ではありません。個人スコアは約1分セルフ診断の参考値です。</div>
     </details>
     <details class="arch">
-      <summary>🔬 この診断の裏側の設計 — 8チームAIエージェント・アーキテクチャ</summary>
+      <summary>🔬 診断の品質をどう保つか — 軸ごとの並列チェック + クロスベンダー検証</summary>
       <div class="arch-body">
         <div class="arch-warn">⚠️ <b>現・無料デモ = Tier-0 軽量ルール(自己回答ベース)</b>です。以下は<b>実診断(Tier-1)の8チーム・アーキテクチャ設計</b> — ゲート通過後に順次提供され、<b>このデモで8チームが実行されるわけではありません</b>(誇張防止)。</div>
         <div class="arch-flow">
@@ -991,7 +987,7 @@ function diagnose(){
   const gradeEl=document.getElementById('grade');
   gradeEl.textContent = grade + ' / 100点満点 ' + pct + ' (デモサンプル)';
   gradeEl.className = 'grade lv' + lv;
-  document.getElementById('heroDesc').textContent = desc + ' この画面はAI診断の下書きです。金額や優先順位は、エンジニアが実際の現場業務を1回無料で適合性チェックしたうえで、セルフ改善または効果検証の個別相談へと進みます。';
+  document.getElementById('heroDesc').textContent = desc + ' この画面は自己点検結果の下書きです。有償段階では、エンジニアが実際の請求書・利用ログと現場業務を確認したうえで金額や優先順位を確定する設計で、パイロット実績は0件です。';
   drawRadar(answers);
 
   // 詰まり → 次の経路のご案内(2026-07-29 新設): 8問が「どこから漏れているか」なら、追加2問は「何が詰まっているか」。
@@ -1341,34 +1337,13 @@ const BF_MAP = {
   const setStep=on=>document.body.classList.toggle('stepmode',on);
   document.getElementById('introFoldBtn').addEventListener('click',()=>{setStep(false);const s=document.querySelector('section.intro');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});});
   document.querySelector('.btn-go').addEventListener('click',()=>setStep(true));
-  // 💸 金額ブリッジ(Room821代表FB・2026-07-24): 「統計が自社の支出と結びつかない」→ 支出バンドを押すと漏れの目安を金額で
-  // アンカー=公開統計(Flexera 2026 クラウド無駄29%)・当社実測ではない(📐)。診断前のフック専用・適載0。
-  (function(){
-    const box=document.querySelector('.mbridge'); if(!box) return;
-    box.querySelectorAll('.mb-opts button').forEach(b=>b.addEventListener('click',()=>{
-      box.querySelectorAll('.mb-opts button').forEach(x=>x.classList.remove('on'));
-      b.classList.add('on');
-      const m=+b.dataset.s, lo=Math.round(m*0.20), hi=Math.round(m*0.29);
-      const out=document.getElementById('mbOut');
-      out.className='mb-out on';
-      out.innerHTML='<div class="mb-big">月およそ '+lo.toLocaleString()+'万〜'+hi.toLocaleString()+'万円</div>'
-        +'<div class="mb-sub">公開統計で見ると<b>これだけ漏れている可能性があります</b> — 年間<b>およそ '+(lo*12).toLocaleString()+'万〜'+(hi*12).toLocaleString()+'万円</b>。<br>'
-        +'問題は<b>「自社はどこで漏れているか」</b>です — それは下の8問でご確認ください。</div>'
-        +'<div class="mb-note">※ クラウド・AI支出の無駄の比率20〜29%(公開統計アンカー・Flexera 2026など) × お選びのバンド中央値で計算した<b>参考推定</b>です(📐 AI-Scanの実測ではありません・連絡先非収集)。</div>';
-    }));
-  })();
-  document.getElementById('bf_cta').addEventListener('click',()=>{
+  // 設問へ移動(2026-07-29: STEP1のCTA3ボタン削除後、お試し導線が使っていたスクロール動作のみ関数として残す)
+  function goSurvey(){
     setStep(true);
     const q=document.querySelector('#survey h2')||document.getElementById('questions');
     if(q) q.scrollIntoView({behavior:'smooth',block:'start'});
-  });
-  // 共有ディープリンク: ネットワーキングで「御社の業種リンク」をそのまま渡せる拡散ループ
-  document.getElementById('bf_share').addEventListener('click',function(){
-    const v=new URLSearchParams(location.search).get('v');
-    const url=location.origin+location.pathname+'?ind='+sel.value+'&src=share'+(v?'&v='+encodeURIComponent(v):'');
-    const b=this;
-    (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='コピーしました ✓';setTimeout(()=>b.textContent='🔗 この業種ベンチマークを共有',1600);}).catch(()=>{prompt('このURLをコピーしてください',url);});
-  });
+  }
+  document.getElementById('bf_go').addEventListener('click',goSurvey);
   // 1問だけ味見: 心理的ハードルを約1分→3秒に(フット・イン・ザ・ドア)・回答はQ1へ引き継ぎ
   const TASTE_FB=[
     '市場の多くの企業と同じ状態です — どこで漏れているか誰も分からない段階。残り7問で全体像が見えます。',
@@ -1385,12 +1360,11 @@ const BF_MAP = {
       document.getElementById('tgo').addEventListener('click',()=>{
         const opt=document.querySelector('.opts[data-qi="0"]');
         if(opt&&opt.children[j]) pick(0,j,s,opt.children[j]);
-        document.getElementById('bf_cta').click();
+        goSurvey();
       });
     }));
     t.scrollIntoView({behavior:'smooth',block:'nearest'});
   };
-  document.getElementById('bf_taste_btn').addEventListener('click',showTaste);
   document.getElementById('bf_taste_btn2').addEventListener('click',showTaste);
   // クイック選択チップ: 最初の行動を「選ぶ」→「押す」に(コールド流入の摩擦最小化)
   document.querySelectorAll('.bf-quick [data-i]').forEach(b=>b.addEventListener('click',()=>{

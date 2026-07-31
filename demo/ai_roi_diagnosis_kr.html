@@ -119,6 +119,20 @@
   .ya-tb td.ya-v{white-space:nowrap;font-weight:800}
   .ya-tb td.ya-v.lo{color:var(--warn)}
   .ya-note{font-size:10px;color:var(--sub);padding:8px 12px;border-top:1px solid var(--line);line-height:1.55}
+  .nextlane{margin-top:14px;border:1.5px solid var(--mint-300);background:#fff;border-radius:12px;padding:13px 15px;page-break-inside:avoid}
+  .nextlane-h{font-size:13px;font-weight:800;color:var(--mint-700);margin-bottom:3px}
+  .nextlane-s{font-size:10.5px;color:var(--sub);margin-bottom:9px;line-height:1.55}
+  .nl-rows{display:flex;flex-direction:column;gap:7px}
+  .nl-row{display:flex;gap:9px;align-items:flex-start;background:#fafcfc;border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+  .nl-n{flex:none;width:19px;height:19px;border-radius:50%;background:var(--mint-600);color:#fff;font-size:10.5px;font-weight:800;text-align:center;line-height:19px;margin-top:1px}
+  .nl-row.own .nl-n{background:#b88d00}
+  .nl-b{font-size:12px;line-height:1.55;color:var(--ink)}
+  .nl-b b{color:var(--mint-700)}
+  .nl-row.own .nl-b b{color:#8a6d0e}
+  .nl-t{display:inline-block;font-size:9.5px;font-weight:700;border-radius:5px;padding:1px 6px;margin-left:5px;vertical-align:1px}
+  .nl-t.ok{background:var(--mint-50);color:var(--mint-700);border:1px solid var(--mint-300)}
+  .nl-t.no{background:#fff8f0;color:#8a6d0e;border:1px solid #eadfae}
+  .nextlane-n{font-size:10px;color:var(--sub);margin-top:8px;line-height:1.55}
   .under-hook{background:var(--mint-50);border:1.5px solid var(--mint-300);border-radius:12px;padding:11px 15px;margin-top:9px;font-size:12.5px;line-height:1.6;color:var(--ink)}
   .under-hook b{color:var(--mint-700)}
   .need-h{font-size:14px;font-weight:700;margin-top:14px}
@@ -229,17 +243,6 @@
   .stat-cards.s4 .lbl b{display:block;margin-bottom:2px}
   .go-strip{background:var(--goldL);border:1.5px solid var(--gold);border-radius:10px;padding:9px 13px;font-size:13px;margin-bottom:14px;text-align:center}
   /* 금액 브릿지 — 「내 지출과 연결」(Room821 대표 FB·2026-07-24) */
-  .mbridge{margin-top:10px;background:var(--goldL);border:1.5px solid var(--gold);border-radius:10px;padding:10px 12px}
-  .mbridge .mb-h{font-size:12px;font-weight:800;color:#8a6d0e;margin-bottom:7px}
-  .mbridge .mb-opts{display:flex;gap:6px;flex-wrap:wrap}
-  .mbridge .mb-opts button{border:1px solid #e0c86a;background:#fff;border-radius:16px;padding:5px 12px;font-size:11.5px;cursor:pointer;color:var(--ink);transition:.12s}
-  .mbridge .mb-opts button:hover{background:#fffdf5}
-  .mbridge .mb-opts button.on{background:#8a6d0e;color:#fff;border-color:#8a6d0e;font-weight:700}
-  .mbridge .mb-out{display:none;margin-top:9px;background:#fff;border:1px solid #eadfae;border-radius:9px;padding:10px 12px}
-  .mbridge .mb-out.on{display:block}
-  .mbridge .mb-big{font-size:19px;font-weight:800;color:#b91c1c;line-height:1.25}
-  .mbridge .mb-sub{font-size:11.5px;color:var(--ink);margin-top:4px;line-height:1.55}
-  .mbridge .mb-note{font-size:10px;color:var(--sub);margin-top:6px;line-height:1.5}
   /* 시장 통계 접기 — 텍스트 압박 해소 */
   .mkt-fold{margin-bottom:12px;border:1px solid var(--line);border-radius:9px;background:#fbfcfd}
   .mkt-fold>summary{cursor:pointer;padding:8px 12px;font-size:11.5px;font-weight:700;color:var(--sub);list-style:none}
@@ -363,7 +366,6 @@
   .bf-detail[open] summary{margin-bottom:8px}
   .bf-cta{display:inline-block;background:var(--mint-600);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:9px;cursor:pointer;border:none}
   .bf-cta:hover{background:var(--mint-700)}
-  .bf-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   .bf-ghost{display:inline-block;background:#fff;color:var(--mint-700);font-size:12px;font-weight:700;padding:8px 13px;border-radius:9px;cursor:pointer;border:1.5px solid var(--mint-300)}
   .bf-ghost:hover{background:var(--mint-50)}
   .bf-taste{margin-top:10px;background:#fff;border:1.5px solid var(--gold);border-radius:10px;padding:11px 13px}
@@ -374,8 +376,6 @@
   .bf-taste .tfb{margin-top:9px;font-size:12.5px;line-height:1.6;background:var(--goldL);border-radius:8px;padding:9px 11px}
   .tk-copy{font-size:11px;padding:3px 10px;border-radius:8px;border:1px solid var(--mint-300);background:#fff;color:var(--mint-700);cursor:pointer}
   .tk-copy:hover{background:var(--mint-50)}
-  .bf-more{font-size:11.5px;color:var(--sub);margin-top:10px}
-  .bf-more a{color:var(--mint-700);font-weight:600}
   /* 답변 2×2 그리드 (여백 축소·임팩트) */
   .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .opt{align-items:center}
@@ -484,7 +484,7 @@
   <p class="note-mini" style="margin-top:5px">💠 <b>배분과 기준</b> — 모델 선택은 취향이 아니라 <b>자본 배분</b>입니다(어디에 얼마나 지능을 쓸지 — 원칙 E·F가 돕는 결정). 그리고 <b>품질 기준 없이 비용 숫자만으로는 모델을 바꿀 수 없습니다</b> — 원칙 D(모델 비교)가 비용 축과 한 몸인 이유입니다.</p>
   <p class="p8-legend">📐 <b>8원칙 ↔ 화면의 쉬운 말</b>: A 지출분해=<b>비용 가시화</b> · B 작업단위=<b>건당 비용</b> · C 집중점=<b>우선순위</b> · D 벤치=<b>모델 비교</b> · E 기본값=<b>경량 기본</b> · F 예외라우팅=<b>위험 분리</b> · G 재가격화=<b>모델 교체</b> · H 중앙게이트=<b>회사 규칙</b></p>
   </details>
-    <p class="note-mini">※ 데모=<b>샘플 진단 로직</b>(자기응답 구조화·내부용·noindex). 정밀 진단=<b>여러 AI 에이전트의 다관점 교차검증</b> 설계(Phase).</p>
+    <p class="note-mini">※ 데모=<b>샘플 진단 로직</b>(자기응답 구조화·내부용·noindex). 정밀 진단은 <b>엔지니어가 청구서·로그를 확인한 뒤 확정하는 흐름</b>과 축별 병렬 점검을 설계한 단계이며, <b>파일럿 실적은 0건</b>입니다.</p>
       </details>
       <div class="bfirst">
         <div class="bf-h">🔍 먼저, 우리 업종은 어디쯤?</div>
@@ -506,22 +506,6 @@
           </details>
           <div class="bf-you">💡 <b>당신 회사는 다를 수 있습니다</b> — 위는 업종의 일반 경향일 뿐, 8원칙 어느 축이든 열려 있습니다. <b>실제로 어디가 걸리는지는 약 1분 진단으로</b> 확인하세요.</div>
           <div class="bf-samp">📐 위 내용은 <b>공개 리서치·업계 관찰 기반의 일반 경향</b>입니다(우리 실측·고정 정답 아님). 진단 데이터가 쌓일수록 <b>실제 기업들의 익명 비교 벤치로 발전</b>합니다.</div>
-          <div class="mbridge">
-            <div class="mb-h">💸 그래서 우리 돈으로 얼마인가 — 월 AI 지출을 골라보세요</div>
-            <div class="mb-opts">
-              <button type="button" data-s="50">월 50만원 미만</button>
-              <button type="button" data-s="125">월 50~200만원</button>
-              <button type="button" data-s="600">월 200~1,000만원</button>
-              <button type="button" data-s="1500">월 1,000만원 이상</button>
-            </div>
-            <div class="mb-out" id="mbOut"></div>
-          </div>
-          <div class="bf-actions">
-            <button type="button" class="bf-cta" id="bf_cta">우리 회사는 실제로? 약 1분 진단 ↓</button>
-            <button type="button" class="bf-ghost" id="bf_taste_btn">🤏 일단 1문항만 (3초)</button>
-            <button type="button" class="bf-ghost" id="bf_share">🔗 이 업종 벤치마크 공유</button>
-          </div>
-          <div class="bf-more">🎓 더 깊게 보려면: <a href="#" target="_blank" rel="noopener">자사 세미나(일본어)</a> · <a href="#" target="_blank" rel="noopener">DevIO 기술블로그(일본어)</a> — 연락처가 필요한 안내는 이쪽 채널에서만 이뤄집니다.</div>
         </div>
         <div class="bf-taste" id="bf_taste" style="display:none"></div>
       </div>
@@ -552,6 +536,7 @@
         <div class="rp-note">※ 위는 예시 값 — 실제 결과는 당신의 응답으로 계산됩니다(약 1분·연락처 수집 X).</div>
       </div>
       <div class="intro-cta">아래 8문항으로 시작하세요 — <b>정답은 없고, 현재 상태만</b> 물어봅니다(약 1분·<b>직군 무관</b>: 경영·영업·기획·엔지니어 누구나). 끝나면 <b>점수 · 새는 곳 · 지금 할 일 Top3</b>가 바로 나옵니다 — 연락처 입력 없이 그대로 가져가시면 됩니다.</div>
+      <div style="text-align:center;margin-top:10px"><button type="button" class="bf-cta" id="bf_go">약 1분 진단 시작 ↓</button></div>
     </section>
 
     <div id="introFold"><span>📖 설명·업계 데이터는 접어두었습니다 — 아래 8문항에 응답해 주세요(약 1분)</span><button type="button" id="introFoldBtn">설명 다시 보기</button></div>
@@ -669,6 +654,17 @@
     </details>
 
 
+    <div class="nextlane">
+      <div class="nextlane-h">🧭 이 진단 다음에 오는 것 — 세 갈래</div>
+      <div class="nextlane-s">진단은 <b>무료 입구</b>입니다. Phase 1에서 검증할 유료 상품 가설은 <b>② 집중케어 PoC 하나</b>이며, <b>③ 본업 도입은 PoC 이후 가능성을 확인할 후속 경로</b>입니다. <b>AI-Scan 경유 성사 실적은 0건</b>입니다.</div>
+      <div class="nl-rows">
+        <div class="nl-row"><span class="nl-n">1</span><div class="nl-b"><b>스스로 개선</b><span class="nl-t ok">무료·판매 없음</span><br>위 처방 Top 3와 8원칙 기준으로 조직이 직접 기본값·라우팅·회사 규칙을 손봅니다. 여기서 끝내도 됩니다.</div></div>
+        <div class="nl-row"><span class="nl-n">2</span><div class="nl-b"><b>집중케어 PoC — Phase 1의 유일한 유료 상품 가설</b><span class="nl-t no">계약 전·검증 전</span><br>외부 실행이 필요한 경우에만, 고객 동의 후 <b>전문 파트너 연계안을 검토</b>합니다. 제공 주체·범위·가격은 미확정이며 <b>유료 실적은 0건</b>입니다.</div></div>
+        <div class="nl-row own"><span class="nl-n">3</span><div class="nl-b"><b>인프라·운영 단계 — AWS 클라우드 · Claude Enterprise 도입</b><span class="nl-t no">후속 경로 · AI-Scan 경유 0건</span><br>개선이 자리 잡으면 데이터·워크로드를 어디에 올리고 어떻게 운영할지가 남습니다. 이 구간은 <b>자사가 별도 사업으로 수행하는 영역</b>(클라우드 리셀·구축·운영·생성AI 도입 지원)이며, <b>이 진단을 거쳐 연결된 사례는 아직 없습니다</b>.</div></div>
+      </div>
+      <div class="nextlane-n">⚠️ ②는 <b>미계약·가격 미확정</b>이고, ③의 별도 사업 실적은 <b>AI-Scan의 실적이 아닙니다</b> — 둘을 섞어 읽지 마세요(📐 위 경로는 설계이며 실적이 아님). 이 화면에서 연락처를 받지 않으며, 상담은 아래 창구에서만 접수합니다.</div>
+    </div>
+
     <div class="journey" id="journeyBlock" style="display:none;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px rgba(20,70,64,.05);page-break-inside:avoid"></div>
     <div class="route none" id="routeBadge"></div>
     <details class="edge">
@@ -742,7 +738,7 @@
       <div class="mb-note">※ 시장 서술은 <b>공개 리서치 해석</b>(참고: 일본 기업 생성AI 활용 49.7% [총무성 R7 백서]·조직 AI 도입 88% [Stanford AI Index 2026])·우리 실측 아님. 개인 점수는 약 1분 자가진단 참고값입니다.</div>
     </details>
     <details class="arch">
-      <summary>🔬 이 진단 뒤의 설계 — 8팀 AI 에이전트 아키텍처</summary>
+      <summary>🔬 진단 품질을 어떻게 지키는가 — 축별 병렬 점검 + 교차벤더 검증</summary>
       <div class="arch-body">
         <div class="arch-warn">⚠️ <b>현 무료 데모 = Tier-0 경량 룰(자기응답 기반)</b>입니다. 아래는 <b>실 진단(Tier-1)의 8팀 아키텍처 설계</b> — 게이트 통과 후 순차 제공되며, <b>이 데모에서 8팀이 실행되지는 않습니다</b>(과장 방지).</div>
         <div class="arch-flow">
@@ -1296,7 +1292,7 @@ function diagnose(){
   const gradeEl=document.getElementById('grade');
   gradeEl.textContent = grade + ' / 100점 만점 ' + pct + ' (데모 샘플)';
   gradeEl.className = 'grade lv' + lv;
-  document.getElementById('heroDesc').textContent = desc + ' 이 화면은 AI 진단의 초안입니다. 금액·우선순위는 엔지니어가 실제 현장 업무를 1회 무료로 적합성 점검한 뒤, 셀프 개선 또는 효과검증 맞춤 상담으로 이어집니다.';
+  document.getElementById('heroDesc').textContent = desc + ' 이 화면은 자기점검 결과의 초안입니다. 유상 단계에서는 엔지니어가 실제 청구서·로그와 현장 업무를 확인한 뒤 금액·우선순위를 확정하도록 설계했으며, 파일럿 실적은 0건입니다.';
 
   drawRadar(answers);
 
@@ -1664,34 +1660,13 @@ const BF_MAP = {
   const setStep=on=>document.body.classList.toggle('stepmode',on);
   document.getElementById('introFoldBtn').addEventListener('click',()=>{setStep(false);const s=document.querySelector('section.intro');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});});
   document.querySelector('.btn-go').addEventListener('click',()=>setStep(true));
-  // 💸 금액 브릿지(Room821 대표 FB·2026-07-24): 「통계가 내 지출과 연결 안 된다」 → 지출 밴드 클릭 시 낭비 추정을 금액으로
-  // 앵커=공개 통계(Flexera 2026 클라우드 낭비 29%)·우리 실측 아님(📐). 진단 전 후킹 전용·적재 0.
-  (function(){
-    const box=document.querySelector('.mbridge'); if(!box) return;
-    box.querySelectorAll('.mb-opts button').forEach(b=>b.addEventListener('click',()=>{
-      box.querySelectorAll('.mb-opts button').forEach(x=>x.classList.remove('on'));
-      b.classList.add('on');
-      const m=+b.dataset.s, lo=Math.round(m*0.20), hi=Math.round(m*0.29);
-      const out=document.getElementById('mbOut');
-      out.className='mb-out on';
-      out.innerHTML='<div class="mb-big">월 약 '+lo.toLocaleString()+'만~'+hi.toLocaleString()+'만원</div>'
-        +'<div class="mb-sub">공개 통계 기준으로 보면 <b>이만큼이 새고 있을 수 있습니다</b> — 연간 <b>약 '+(lo*12).toLocaleString()+'만~'+(hi*12).toLocaleString()+'만원</b>.<br>'
-        +'문제는 <b>「우리는 어디서 새는가」</b>입니다 — 그건 아래 8문항으로 확인하세요.</div>'
-        +'<div class="mb-note">※ 클라우드·AI 지출의 낭비 비율 20~29%(공개 통계 앵커·Flexera 2026 등) × 선택하신 밴드 중앙값으로 계산한 <b>참고 추정</b>입니다(📐 AI-Scan 실측 아님·연락처 미수집).</div>';
-    }));
-  })();
-  document.getElementById('bf_cta').addEventListener('click',()=>{
+  // 설문으로 이동(2026-07-29: STEP1 CTA 3버튼 삭제 후 맛보기 흐름이 쓰던 스크롤 동작만 함수로 보존)
+  function goSurvey(){
     setStep(true);
     const q=document.querySelector('#survey h2')||document.getElementById('questions');
     if(q) q.scrollIntoView({behavior:'smooth',block:'start'});
-  });
-  // 공유 딥링크: 네트워킹 쿠션에서 「당신 업종 링크」를 바로 건네는 확산 고리
-  document.getElementById('bf_share').addEventListener('click',function(){
-    const v=new URLSearchParams(location.search).get('v');
-    const url=location.origin+location.pathname+'?ind='+sel.value+'&src=share'+(v?'&v='+encodeURIComponent(v):'');
-    const b=this;
-    (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='🔗 이 업종 벤치마크 공유',1600);}).catch(()=>{prompt('아래 URL을 복사하세요',url);});
-  });
+  }
+  document.getElementById('bf_go').addEventListener('click',goSurvey);
   // 1문항 맛보기: 심리 장벽 약 1분→3초(문간에 발 들이기)·답은 Q1에 이월
   const TASTE_FB=[
     '시장의 많은 기업과 같은 상태입니다 — 어디서 새는지 아무도 모르는 단계. 나머지 7문항이면 전체 그림이 보입니다.',
@@ -1708,12 +1683,11 @@ const BF_MAP = {
       document.getElementById('tgo').addEventListener('click',()=>{
         const opt=document.querySelector('.opts[data-qi="0"]');
         if(opt&&opt.children[j]) pick(0,j,s,opt.children[j]);
-        document.getElementById('bf_cta').click();
+        goSurvey();
       });
     }));
     t.scrollIntoView({behavior:'smooth',block:'nearest'});
   };
-  document.getElementById('bf_taste_btn').addEventListener('click',showTaste);
   document.getElementById('bf_taste_btn2').addEventListener('click',showTaste);
   // 빠른 선택 칩: 첫 행동을 「고르기」→「누르기」로(콜드 유입 마찰 최소화)
   document.querySelectorAll('.bf-quick [data-i]').forEach(b=>b.addEventListener('click',()=>{
