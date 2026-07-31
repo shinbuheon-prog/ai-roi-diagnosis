@@ -510,10 +510,13 @@
       "task_path": "codex_tasks/2026-07-31_QBR프레임차용_BM튜닝_REFUTE.md",
       "risk_class": "submission_argument",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-07-31",
       "due_at": "2026-08-02",
-      "result_path": "_results/codex_qbr_tuning_results.md"
+      "result_path": "_results/codex_qbr_tuning_results.md",
+      "note": "REFUTED→최소 정정 후 PASS. N=0 효과 단정을 진단 경유/비경유 비교가설로 하향하고, 이번 달 약속·램프 인과를 시점 미확정 검증순서로 교정. 수집기는 제출 조건이 아닌 자동계측 운영 조건으로 분리하고 누락된 JP B-4를 대칭 반영.",
+      "owner_decision": "corrections_required→accepted(효과/일정 수위 하향·수집기 단계 구분·KR/JP 대칭 정정; 보고회 원문 부재 한계 기록)",
+      "closed_at": "2026-07-31"
     }
   ]
 }
