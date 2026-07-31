@@ -50,8 +50,8 @@
   .cmp .dn{color:var(--warn);font-weight:700}
   .print-only{display:none}
   @media print{
-    /* P0(2026-07-15): 進入マーケティングヒーロー(header.top)・漏れ重複ボックス(#leakHook)を印刷非表示 */
-    #survey,.dogfold,.no-print,.nurture,#deepCta,.bar,.cmp,header.top,#leakHook,.need-more{display:none!important}
+    /* P0(2026-07-15): 진입 마케팅 히어로(header.top) 인쇄 숨김. ※ 2026-07-31: 누수 라인은 #keyMsg 한눈 요약에 통합됐으므로 구 #leakHook 셀렉터 제거(죽은 셀렉터) */
+    #survey,.dogfold,.no-print,.nurture,#deepCta,.bar,.cmp,header.top,.need-more{display:none!important}
     body{background:#fff;padding:10px}
     .score-hero,.mbench,.walls,.leak,.improve,.need-card,.roi-note{box-shadow:none!important}
     .ankete-cta,.need-card,.print-only{page-break-inside:avoid}
@@ -620,6 +620,13 @@
       </div>
       <div class="edge-note">📐 異常検知などは FinOps·LLM可観測と重なります — 差別化効果·moatはまだ無く、顧客·契約実績0·業種標本N&lt;5(運用データで検証)。</div>
     </details>
+    <div id="deepOpt" style="margin-top:8px;border:1px solid var(--mint-b);background:#f0faf8;border-radius:10px;padding:9px 12px">
+      <div style="font-size:12px;font-weight:800;color:var(--mint)">🔬 処方をより具体的に — 追加5問 (任意・約40秒)</div>
+      <div style="font-size:10.5px;color:var(--sub);margin:2px 0 6px">基本スコアは変わりません · 軸別の<b>詳細処方が具体化</b>されます(信頼水準が上がるわけではありません — 自己回答の設問が増えるだけです) · 連絡先不要</div>
+      <button type="button" class="bf-ghost" id="deepStart">5問に答えて詳細処方を受け取る ▾</button>
+      <div id="deepQs" style="display:none"></div>
+      <div id="deepRes" style="display:none"></div>
+    </div>
     <div class="ankete-cta" id="deepCta" style="display:none;border-color:var(--gold)">
       <div class="ac-h">🔬 実際の請求書ベースの深掘り分析 — 経路B(PoC → 効果検証 → 集中ケア) 入口のご相談</div>
       <div class="acx">💬 <b>「そんな業務までAIでできるんですか?」</b> — ご相談ではコスト診断にとどまらず、御社が思いつかなかった<b>AIの適用先まで逆にご提案</b>します(思いつかない業務ほど効果が大きいものです)。</div>
@@ -647,7 +654,7 @@
       本レポートは<b>AI-Scan 約1分セルフ診断</b>の結果です(自己回答ベース・実測ではありません・連絡先非収集・📐は仮説表記)。<b>次のステップ</b>: ①深掘り分析のご相談 — <b>自社問い合わせ窓口</b>(「AI-Scan希望」と記入) ②本PDFを担当者に共有。再診断・業種インサイト: <b>ai-scan-402.pages.dev/ai_roi_diagnosis_jp?src=pdf</b> · 自社(自社公開窓口)
     </div>
 
-    <div class="sec-band" style="margin-top:20px"><span class="sb-n">もっと詳しく</span>レーダー・追加設問・市場比較 <span class="sb-s">— 見たい項目だけ開いてください</span></div>
+    <div class="sec-band" style="margin-top:20px"><span class="sb-n">もっと詳しく</span>レーダー・市場比較 <span class="sb-s">— 見たい項目だけ開いてください</span></div>
     <details class="dogfold" style="margin-top:14px">
       <summary class="foldchip" style="cursor:pointer;font-weight:700">② 8原則レーダー — 詳細データ(8項目) <span style="font-weight:400">(🟢 強 4-5 · 🟠 中 3 · 🔴 弱 0-2 — <b style="color:#e11d48">赤い軸</b>から改善)</span></summary>
       <div class="radar-wrap" style="margin:10px 14px 12px">
@@ -656,13 +663,6 @@
         <div id="ptBanner"><div class="pt-h">🔁 モデル乗り換え(G)軸 — この軸の<span style="font-weight:800">実行トラック</span></div><details class="pt-fold"><summary class="foldchip" style="cursor:pointer;display:inline-block;border:1px solid var(--line);background:#f8fafc;border-radius:16px;padding:5px 13px;font-weight:700;font-size:11.5px;list-style:none;margin-bottom:6px;color:var(--warn)">なぜ乗り換えられないのか · 詳しく</summary><div class="pt-why"><div class="pw-r"><span class="pw-n">1</span><span>より安く、より高性能なモデルが出ても<b>乗り換えられていません</b>。</span></div><div class="pw-a">↓ なぜ乗り換えられないのか</div><div class="pw-r"><span class="pw-n">2</span><span>AIに社内文書を探させるために作った<b>「検索用の索引」</b>があります。モデルを変えるとこの索引を<b>一から作り直す</b>必要があり、その費用と期間が負担でそのままになります。</span></div><div class="pw-a">↓ その結果</div><div class="pw-r"><span class="pw-n">3</span><span><b>古いモデル・古い単価に縛られます。</b> これがモデル乗り換え(G)軸が低く出た理由です。</span></div></div><div class="pt-ba"><div class="ba-c ba-now"><div class="ba-l">現在</div>モデルを変えるには<b>索引を全て再構築</b><br>→ 費用・期間の負担 → 乗り換え保留</div><div class="ba-x">→</div><div class="ba-c ba-aft"><div class="ba-l">実行トラック適用後</div>索引は<b>自社が保有し続ける</b><br>→ <b>モデルだけ差し替え</b> → 最新の性能・単価へ</div></div></details><div class="pt-money">💡 <b>これがなぜコストの問題か</b> — 新しいモデルが安くなっても乗り換えられなければ、<b>その差額は毎月出続けます</b>。「一度変えられなかった」ではなく<b>毎月繰り返される損失</b>である点がこの軸の要点です。</div><div class="pt-track"><div class="pt-track-h">🤝 この軸を解く実行パートナートラック<span class="pt-badge">パートナー提供</span></div><div class="pt-cards"><div class="pc"><b>🔧 自社専用の索引構築</b>ドメイン・言語に合わせ<b>自社が保有</b></div><div class="pc"><b>🖥️ 社内索引サーバー</b>外部再構築なしで<b>モデルだけ交換</b></div><div class="pc"><b>💰 移行コスト ↓</b>毎月漏れていた<b>差額を回収</b></div></div><div class="pt-track-note">ご希望の場合のみご案内 · パートナー実名は案内段階で · 現在はコスト診断のみ(連絡先非収集)</div></div><div class="pt-prep"><div class="pt-prep-h">📋 実行に進む際、お手元にあると話が早いもの <span class="pt-prep-s">— この診断をやり直していただく必要はありません</span></div><div class="pt-prep-g"><span class="pp">① 同じような問い合わせが <b>1日に何件</b> 来ているか</span><span class="pp">② その対応に <b>1日どのくらいの時間</b> がかかっているか</span><span class="pp">③ 対応している方が <b>何名</b> か(専任か、他の業務と兼ねているか)</span><span class="pp">④ 答えのもとになる資料が <b>どこに・どんな形で</b> あるか</span><span class="pp">⑤ 問い合わせが入ってくる <b>窓口はいくつ</b> あるか</span></div><div class="pt-prep-n">この診断でお聞きしたのは<b>コスト・運用ガバナンスの8原則</b>についてです。上の項目は、実際に着手する段になって現場で確認するものなので、<b>同じことを二度お聞きすることにはなりません</b>。先に分かっていれば、最初のご相談から具体的な検討に入れます(着手時に現場でもう少し伺う項目が出てくることはあります)。⚠️ 実行の効果は、人を減らすという形ではなく、<b>空いた時間を他の業務に振り向ける</b>ものとして設計します。</div></div><div class="pt-warm">🔗 ご相談をお申し込みになると<b>診断サマリー(業種・規模・弱点軸・参照コード)が申込メールに一緒に記載されます</b> — 一から説明し直す必要なく、<b>スコープが定まった状態で開始</b>します(パートナーへは相談段階でご案内・連絡先はご本人が入力・この診断では収集しません)。</div><div class="pt-c"><button type="button" class="pt-btn" id="ptCta">関心があります(相談時に案内)</button><span class="pt-note">※ 連絡先の収集なし · この選択はこのページ内にのみ記録されます</span></div></div>
       </div>
     </details>
-    <div id="deepOpt" style="margin-top:8px;border:1px solid var(--mint-b);background:#f0faf8;border-radius:10px;padding:9px 12px">
-      <div style="font-size:12px;font-weight:800;color:var(--mint)">🔬 より精密に見たい方へ — 追加5問 (任意・約40秒)</div>
-      <div style="font-size:10.5px;color:var(--sub);margin:2px 0 6px">基本スコアは変わりません · 軸別の<b>詳細処方</b>が追加され、信頼水準が「拡張スクリーニング」に上がります · 連絡先不要</div>
-      <button type="button" class="bf-ghost" id="deepStart">追加5問を始める ▾</button>
-      <div id="deepQs" style="display:none"></div>
-      <div id="deepRes" style="display:none"></div>
-    </div>
     <details class="mbench">
       <summary class="foldchip" style="font-size:14px;font-weight:800;cursor:pointer">③ 市場と比べると — 公開リサーチの背景(出典明記)</summary>
       <div class="mb-lens" id="mbLens" style="margin-top:10px"></div>
@@ -799,6 +799,13 @@ function renderRoute(){
 
 // データエンジン蓄積(匿名・band only・PII 0)。GAS_URL が空ならネットワーク0(ローカルのみ) — デモ無コスト維持。
 const GAS_URL = "";
+// 付録Fの自己汚染対策に向けた先行フィールド — envを判定・送信する。集計フィルター実装前は防御ではない。
+// 判定のみ行い送信は妨げない(集計側で env='prod' のみベンチに反映)。
+const ENV_FLAG=(function(){try{
+  var q=new URLSearchParams(location.search); if(q.get('env')==='test'||q.get('demo')==='1') return 'test';
+  var h=location.hostname; if(location.protocol==='file:'||!h||h==='localhost'||h==='127.0.0.1'||/\.local$/.test(h)) return 'local';
+  return 'prod';
+}catch(e){return 'unknown';}})();
 // 有料深掘り診断の事前申込Form URL。空ならCTA非表示(デッドリンク0) — オーナーがForm作成・承認後に注入。
 // L2 入口窓口(2026-07-09 オーナー確定): JP=本社お問い合わせフォーム。結果コードの記入を案内。
 const DEEP_URL = "https://自社問い合わせ窓口/";
@@ -847,7 +854,8 @@ function recordDiagnosis(pct, code){
   const q=new URLSearchParams(location.search);
   const lp=q.get('v')||''; const pilot=hashPilot((q.get('pilot')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,16)); // sanitize→해시(영문 기업명도 불투명화·PII 차단)
   const d=prevDelta();
-  const p={schema_version:2, id:(code||uid()), src:SRC, industry:c.ind||'', size_band:c.size, seg_key:segKey(c.ind, c.size), aws_status:c.aws||'', spend_band:c.spend||'', icp_fit:'n/a', // icp_fit: KR 전용 기능(ICP 정밀 매칭 미구현)이므로 결측이 아닌 '미해당'으로 명시
+  const p={schema_version:2, env:ENV_FLAG, id:(code||uid()), src:SRC,
+    cloud_env:(document.getElementById('b_cloudenv')||{}).value||'', bottleneck:(document.getElementById('b_bottle')||{}).value||'', industry:c.ind||'', size_band:c.size, seg_key:segKey(c.ind, c.size), aws_status:c.aws||'', spend_band:c.spend||'', icp_fit:'n/a', // icp_fit: KR 전용 기능(ICP 정밀 매칭 미구현)이므로 결측이 아닌 '미해당'으로 명시
     prev_total_pct:d.prev_total_pct, days_since_prev:d.days_since_prev,
     axis_A:answers[0],axis_B:answers[1],axis_C:answers[2],axis_D:answers[3],axis_E:answers[4],axis_F:answers[5],axis_G:answers[6],axis_H:answers[7],
     total_pct:pct, sql_flag:v.tier, lp_variant:lp, pilot_id:pilot};
@@ -865,7 +873,7 @@ function recordCta(kind){
     const last = L.length ? L[L.length - 1] : null;
     if(!last) return;                      // 진단 전 클릭은 계측 대상 아님(축 프로파일이 없음)
     const e = {
-      schema_version: 2, type: 'cta_click', cta: kind,
+      schema_version: 2, env: ENV_FLAG, type: 'cta_click', cta: kind,
       diag_id: last.id, seg_key: last.seg_key || '', industry: last.industry || '',
       size_band: last.size_band, spend_band: last.spend_band || '', total_pct: last.total_pct,
       axis_A: last.axis_A, axis_B: last.axis_B, axis_C: last.axis_C, axis_D: last.axis_D,
@@ -1009,6 +1017,36 @@ function diagnose(){
     if(ce==='onprem') h+='🖥 <b>オンプレミス中心</b> — この診断の金額の見積もりは、クラウド・APIの支出を前提にしています。自社サーバーの比重が大きいと、<b>推定のレンジは実際からより離れる可能性があります</b>。<br>';
     else if(ce==='na') h+='🖥 <b>稼働場所が把握できていない</b> — どこで動いているかを掴むことが、支出の分解(原則A)の出発点です。<br>';
     if(b && M[b]) h+='🔌 <b>選ばれた詰まり: '+M[b][0]+'</b> — '+M[b][1]+'。';
+    // 役割分担(2026-08-01 新設) — 「現場の悩み」をAI・現場・パートナーの三つに分ける。
+    // 8原則F(例外ルーティング: 高リスクは人が確認)を顧客の言葉に置き換えたものであり、新しい軸ではない。
+    const ROLE={
+      data:['散らばったファイル・シートの<b>一覧と重複をAIに整理させ</b>、たたき台を受け取る',
+            'どれが<b>正本</b>か · 保存期間 · アクセス権限',
+            'データ整備・連携の<b>構築</b> — 経路②(集中ケアPoC)の<b>連携案</b>'],
+      people:['要件を文章に書き起こし、<b>AIに試作のたたき台</b>を作らせる',
+            'その結果を<b>業務に入れるか</b> · 責任の所在',
+            '構築・運用の<b>実行</b> — 経路②(集中ケアPoC)の<b>連携案</b>'],
+      what:['本診断の<b>弱い軸トップ3をAIに渡し</b>、実行順序のたたき台を受け取る',
+            '自社の事業文脈で<b>その順序が妥当か</b>',
+            'まずは<b>経路①(無料セルフ改善)</b>から — 行き詰まったら相談'],
+      sec:['社内規程・ガイド文書を<b>AIで要約・チェックリスト化</b>する',
+            '承認権限 · <b>例外の判断</b>は人が',
+            'セキュリティ軸の点検 — 結果下部の<b>セキュリティトラック</b>'],
+      cost:['請求書・利用ログを<b>AIに渡して項目別に分解</b>したたたき台を受け取る(原則A)',
+            '何を削るか · <b>サービス水準とのトレードオフ</b>',
+            'まさに本診断(8原則)が本流 — <b>経路①</b>から'],
+      none:['再診断で<b>変化だけ</b>を確認する','いま判断が必要な項目はない','必要になったら相談']
+    };
+    if(b && ROLE[b]){
+      const R=ROLE[b], C='padding:7px 9px;border-radius:8px;border:1px solid var(--mint-b);background:#fff;font-size:10.5px;line-height:1.6';
+      h+='<div style="margin-top:9px;font-size:11px;font-weight:800;color:var(--mint)">🧩 この悩みを三つに分けると</div>'
+        +'<div style="display:grid;gap:5px;margin-top:5px">'
+        +'<div style="'+C+'">🤖 <b>AIがいまできること</b>(社内・無料)<br>'+R[0]+'</div>'
+        +'<div style="'+C+'">👤 <b>人が判断すること</b>(渡さない部分)<br>'+R[1]+'</div>'
+        +'<div style="'+C+'">🤝 <b>実行が必要なら</b><br>'+R[2]+'</div>'
+        +'</div>'
+        +'<div style="font-size:10px;color:var(--sub);margin-top:5px;line-height:1.55">この分担は<b>8原則F(例外ルーティング)</b>を顧客の言葉に置き換えたものです — 判断・承認は人に残します。構築後のインフラ・運用はクラウド基盤へ続きうるものの、<b>診断を経由した実績は0</b>です(📐)。</div>';
+    }
     if(!h){ bh.style.display='none'; return; }
     bh.innerHTML=h+'<div style="font-size:10px;color:var(--sub);margin-top:6px">※ 経路のご案内は<b>設計</b>であり、実行パートナーとの契約は未締結です(方向性の合意段階)。</div>';
     bh.style.display='block';
@@ -1107,7 +1145,7 @@ function diagnose(){
     const yr=SPEND_MID[spendSel]*12;
     const lo=fmt(Math.round(yr*rr[0]/100*10)/10), hi=fmt(Math.round(yr*rr[1]/100*10)/10);
     leakLine='<b>年間 約 '+lo+'~'+hi+'円</b>のレンジ <span style="font-size:10.5px;color:var(--sub)">(📐仮説・自己回答ベース・実測ではありません)</span>'
-      +'<div style="font-size:10.5px;color:var(--sub);margin-top:3px;line-height:1.5">計算式: <b>月の支出バンド中央値 × 12ヶ月 × 漏れ率 '+rr[0]+'~'+rr[1]+'%</b>(現在のスコア帯の仮説値)。実際の請求書・利用ログ基準の確定は実測診断で。</div>';
+      +'<div style="font-size:10.5px;color:var(--sub);margin-top:3px;line-height:1.5">計算式: <b>月の支出バンド中央値 × 12ヶ月 × 漏れ率 '+rr[0]+'~'+rr[1]+'%</b> — この漏れ率は<b>スコア帯ごとに暫定で置いた初期値</b>であり、実測の標本で検証・置き換える予定です(現在、検証標本は0件)。実際の請求書・利用ログ基準の確定は実測診断で。</div>';
   } else {
     leakLine='<span style="color:var(--sub)">企業コンテキストで<b>月のAI支出規模</b>を選ぶと推定レンジ(📐)を表示します</span>';
   }
@@ -1403,10 +1441,52 @@ const DEEP_QS=[
    if(ans.includes(null)){ alert('5問すべて選択してください。'); return; }
    const ICO=['✅','📌','⚠️'];
    const res=document.getElementById('deepRes'); res.style.display='block';
-   res.innerHTML='<div class="drh">🔬 拡張診断 — 軸別の詳細処方 <span style="font-weight:400;color:var(--sub);font-size:10px">(✅ 良好 · 📌 次のステップ · ⚠️ 優先改善)</span></div>'
-    +ans.map((a,i)=>`<div class="dri"><span class="ax-badge b${a}">${DEEP_QS[i].k}</span><span>${ICO[a]} ${DEEP_QS[i].t[a]}</span></div>`).join('')
-    +'<div class="dnote">※ 基本8軸のスコアは変わりません · この回答はこのページ内でのみ使用され、どこにも送信されません</div>';
-   try{const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]');L.push({type:'deep_optin',ts:Date.now()});localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200)));}catch(e){}
+   const DNOTE = '<div class="dnote">※ 基本8軸のスコアは変わりません · この回答は<b>連絡先・企業名なしの分析用レコードとして蓄積</b>され、ランダムな診断IDで基本診断のコンテキストと結び付けられます(直接識別子0 · N&lt;5は非公開)</div>';
+   // ── 再設計(2026-08-01): 設問ごとの称賛の羅列をやめ、①組み合わせの兆候 ②8軸との突き合わせ ③次の一手 に組み替える。
+   //    8問だけでは出てこず、追加5問があってはじめて出るもの =「自己認識とスコアのズレ」が核心の価値。
+   const AXI={}; AXES.forEach(function(a,i){ AXI[a.k]=i; });
+   const lowAx=function(k){ return AXI[k]!==undefined && answers[AXI[k]]<=2; };
+   const S=[];
+   if(ans[0]===2 && ans[1]===2) S.push(['支出の実体を誰も見ていません','A','今月の請求書を1枚開き、<b>サブスク / 従量の2行</b>に分けて書き出してください']);
+   if(ans[3]===2 && ans[1]===2) S.push(['担当も分解もありません — ルール(H)と可視化(A)が同時に空いています','H','<b>月1回15分</b>の点検をカレンダーに入れ、担当を名前で決めてください']);
+   else if(ans[3]===2 && ans[0]===0) S.push(['特定の個人が抱え込んでいる可能性があります(属人化)','H','いま見ている方を<b>担当として明記</b>し、点検の周期を文書に残してください']);
+   if(ans[1]<=1 && ans[4]===2) S.push(['分かっていて変えない状態 — 判断はできているのに実行がありません','G','<b>乗り換えの基準</b>を一行で決めてください(例: 同じ作業の単価がN%以上違えば交換)']);
+   if(ans[2]===2) S.push(['成功1件あたりの費用を出せません','B','失敗の多い業務を<b>1つだけ</b>選び、2週間だけ再試行の回数を数えてください']);
+   const MM=[];
+   if(ans[1]<=1 && lowAx('A')) MM.push(['A','サブスク/従量の比率は<b>分かる</b>とお答えですが、<b>A軸(コストの可視化)</b>のスコアが低いです — 分かっている人と記録が切り離されている可能性があります']);
+   if(ans[3]===0 && lowAx('H')) MM.push(['H','担当が<b>いる</b>とお答えですが、<b>H軸(会社のルール)</b>のスコアが低いです — 権限・予算のルールが実際には回っていない可能性があります']);
+   if(ans[4]===0 && lowAx('G')) MM.push(['G','最近<b>変更した</b>とお答えですが、<b>G軸(モデルの入れ替え)</b>のスコアが低いです — 一度きりだった可能性があります']);
+   if(ans[2]<=1 && lowAx('B')) MM.push(['B','再試行率を<b>分かる</b>とお答えですが、<b>B軸(1件あたりの費用)</b>のスコアが低いです — 把握している値が計算に使われていない可能性があります']);
+   const mmAx=MM.map(function(m){return m[0];});
+   const OKk=[]; ans.forEach(function(a,i){ if(a===0 && mmAx.indexOf(DEEP_QS[i].k)<0) OKk.push(DEEP_QS[i].k); });
+   const head = S.length===0 ? (MM.length ? '回答だけを見ると整っていますが、<b>スコアとずれている箇所が'+MM.length+'つ</b>あります — 認識と実態のどちらかを合わせる必要があります' : '基本の規律は立っています — 残るのは<b>定期化</b>です')
+              : S.length===1 ? '一箇所が切れています — <b>'+S[0][0]+'</b>'
+              : '支出の流れで<b>'+S.length+'箇所</b>が切れています';
+   const CARD='padding:8px 10px;border-radius:8px;margin-top:5px;font-size:11px;line-height:1.65';
+   let dh='<div class="drh">🔬 拡張診断 — 5問で絞り込んだこと</div>'
+     +'<div style="font-size:12px;font-weight:800;color:var(--mint);margin:2px 0 6px">'+head+'</div>';
+   S.slice(0,2).forEach(function(s){
+     dh+='<div style="'+CARD+';background:#fffdf5;border:1px solid #eadfae">⚠️ <b>'+s[0]+'</b> <span style="font-size:10px;color:var(--sub)">['+s[1]+'軸]</span>'
+        +'<div style="margin-top:4px">→ <b>今週やること</b>: '+s[2]+'</div></div>';
+   });
+   MM.forEach(function(m){
+     dh+='<div style="'+CARD+';background:#f4f8ff;border:1px solid #c9d9f2">🔁 <b>回答とスコアがずれています</b> <span style="font-size:10px;color:var(--sub)">['+m[0]+'軸]</span><div style="margin-top:4px">'+m[1]+'</div></div>';
+   });
+   if(OKk.length) dh+='<div style="'+CARD+';background:#f0faf8;border:1px solid var(--mint-b)">✅ <b>すでにできていること</b> — '+OKk.join('·')+'軸。これらは今のやり方を続けてください。</div>';
+   if(!S.length && !MM.length) dh+='<div style="'+CARD+';background:#f0faf8;border:1px solid var(--mint-b)">いまの段階で新たに手を入れる箇所は見当たりません — <b>四半期に1回の再診断</b>で変化だけ確認してください。</div>';
+   res.innerHTML = dh + DNOTE;
+   // 추가 5문항 적재(2026-08-01) — 익명·enum/정수만·PII 0. 진단 레코드와 diag_id로 조인.
+   try{
+     const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]');
+     const last=L.filter(x=>x&&x.axis_A!==undefined).pop()||{};
+     const dp={schema_version:2, env:ENV_FLAG, type:'deep_5q', diag_id:last.id||'',
+       seg_key:last.seg_key||'', size_band:(last.size_band===undefined?'':last.size_band),
+       spend_band:last.spend_band||'', total_pct:(last.total_pct===undefined?null:last.total_pct),
+       src:last.src||'', d1:ans[0], d2:ans[1], d3:ans[2], d4:ans[3], d5:ans[4]};
+     L.push(Object.assign({},dp,{ts_local:Date.now()}));
+     localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200)));
+     if(GAS_URL){ try{ fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'roi_deep',payload:dp})}); }catch(e){} }
+   }catch(e){}
   });
  });
 })();

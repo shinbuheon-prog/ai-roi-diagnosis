@@ -52,8 +52,8 @@
   .cmp .dn{color:var(--warn);font-weight:700}
   .print-only{display:none}
   @media print{
-    /* P0(2026-07-15): 진입 마케팅 히어로(header.top)·누수 중복 박스(#leakHook) 인쇄 숨김 */
-    #survey,.dogfold,.no-print,.nurture,#deepCta,.bar,.cmp,header.top,#leakHook,.need-more{display:none!important}
+    /* P0(2026-07-15): 진입 마케팅 히어로(header.top) 인쇄 숨김. ※ 2026-07-31: 누수 라인은 #keyMsg 한눈 요약에 통합됐으므로 구 #leakHook 셀렉터 제거(죽은 셀렉터) */
+    #survey,.dogfold,.no-print,.nurture,#deepCta,.bar,.cmp,header.top,.need-more{display:none!important}
     body{background:#fff;padding:10px}
     .score-hero,.mbench,.walls,.leak,.improve,.need-card,.roi-note{box-shadow:none!important}
     .ankete-cta,.need-card,.print-only{page-break-inside:avoid}
@@ -677,6 +677,13 @@
       </div>
       <div class="edge-note">📐 이상 탐지 등은 FinOps·LLM 관측과 겹칩니다 — 차별 효과·moat는 아직 없고 고객·계약 실적 0·업종 표본 N&lt;5(운영 데이터로 검증).</div>
     </details>
+    <div id="deepOpt" style="margin-top:8px;border:1px solid var(--mint-b);background:#f0faf8;border-radius:10px;padding:9px 12px">
+      <div style="font-size:12px;font-weight:800;color:var(--mint)">🔬 처방을 더 구체적으로 — 추가 5문항 (선택·약 40초)</div>
+      <div style="font-size:10.5px;color:var(--sub);margin:2px 0 6px">기본 점수와 신뢰 수준은 바뀌지 않습니다 · 추가 응답은 연락처·기업명 없이 저장되며, 무작위 진단 ID로 기본 진단의 업종·규모·지출대·총점·유입원과 연결됩니다 · N&lt;5 집계는 공개하지 않습니다</div>
+      <button type="button" class="bf-ghost" id="deepStart">5문항 답하고 세부 처방 받기 ▾</button>
+      <div id="deepQs" style="display:none"></div>
+      <div id="deepRes" style="display:none"></div>
+    </div>
     <div class="ankete-cta" id="deepCta" style="display:none;border-color:var(--gold)">
       <div class="ac-h">🔬 실제 청구서 기준 심층 분석 — 경로 B(PoC → 효과검증 → 집중케어) 진입 상담</div>
       <div class="acx">💬 <b>「그런 것도 AI로 된다고요?」</b> — 상담에서는 비용 진단에 그치지 않고, 귀사가 생각하지 못했던 <b>AI 적용처까지 역으로 제안</b>합니다(생각 못 한 업무일수록 효과가 큽니다).</div>
@@ -715,7 +722,7 @@
       본 리포트는 <b>AI-Scan 약 1분 자가진단</b> 결과입니다(자기응답 기반·실측 아님·연락처 비수집·📐 표기는 가설). <b>다음 단계</b>: ①심층 분석 상담 — <b>자사 문의 채널</b> ②이 PDF를 담당자에게 전달. 재진단·업종 인사이트: <b>ai-scan-402.pages.dev/ai_roi_diagnosis_kr?src=pdf</b> · 자사 한국법인(자사 한국법인 공개 채널)
     </div>
 
-    <div class="sec-band" style="margin-top:20px"><span class="sb-n">더 자세히</span>레이더·추가 문항·시장 비교 <span class="sb-s">— 원하는 항목만 펼쳐보세요</span></div>
+    <div class="sec-band" style="margin-top:20px"><span class="sb-n">더 자세히</span>레이더·시장 비교 <span class="sb-s">— 원하는 항목만 펼쳐보세요</span></div>
     <details class="dogfold" style="margin-top:14px">
       <summary class="foldchip" style="cursor:pointer;font-weight:700">② 8원칙 레이더 — 상세 데이터(8개 항목) <span style="font-weight:400">(🟢 강 4-5 · 🟠 중 3 · 🔴 약 0-2 — <b style="color:#e11d48">빨간 축</b>부터 개선)</span></summary>
       <div class="radar-wrap" style="margin:10px 14px 12px">
@@ -724,13 +731,6 @@
         <div id="ptBanner"><div class="pt-h">🔁 모델 교체(G) 축 — 이 축의 <span style="font-weight:800">실행 트랙</span></div><details class="pt-fold"><summary class="foldchip" style="cursor:pointer;display:inline-block;border:1px solid var(--line);background:#f8fafc;border-radius:16px;padding:5px 13px;font-weight:700;font-size:11.5px;list-style:none;margin-bottom:6px;color:var(--warn)">왜 못 갈아타는지 · 자세히</summary><div class="pt-why"><div class="pw-r"><span class="pw-n">1</span><span>더 싸거나 더 좋은 모델이 나와도 <b>갈아타지 못하고 있습니다</b>.</span></div><div class="pw-a">↓ 왜 못 갈아탈까요?</div><div class="pw-r"><span class="pw-n">2</span><span>AI가 사내 문서를 찾아보게 하려고 만든 <b>「검색용 색인」</b>이 있습니다. 모델을 바꾸면 이 색인을 <b>처음부터 다시 만들어야</b> 합니다 — 그 비용과 기간이 부담이라 그대로 두게 됩니다.</span></div><div class="pw-a">↓ 그래서 생기는 일</div><div class="pw-r"><span class="pw-n">3</span><span><b>옛 모델·옛 단가에 묶입니다.</b> 이것이 모델 교체(G) 축이 낮게 나온 이유입니다.</span></div></div><div class="pt-ba"><div class="ba-c ba-now"><div class="ba-l">지금</div>모델을 바꾸려면 <b>색인 전체를 다시 구축</b><br>→ 비용·기간 부담 → 교체 보류</div><div class="ba-x">→</div><div class="ba-c ba-aft"><div class="ba-l">실행 트랙 적용 후</div>색인을 <b>자사가 계속 보유</b><br>→ <b>모델만 갈아끼우면 됨</b> → 최신 성능·최신 단가로 이동</div></div></details><div class="pt-money">💡 <b>이게 왜 돈 문제인가</b> — 새 모델이 더 싸져도 갈아타지 못하면, <b>그 차액은 매달 계속 나갑니다</b>. 「한 번 못 바꾼 것」이 아니라 <b>매달 반복되는 손실</b>이라는 점이 이 축의 핵심입니다.</div><div class="pt-track"><div class="pt-track-h">🤝 이 축을 푸는 실행 파트너 트랙<span class="pt-badge">파트너 제공</span></div><div class="pt-cards"><div class="pc"><b>🔧 자사 전용 색인 구축</b>도메인·언어에 맞춘 색인을 <b>자사가 보유</b></div><div class="pc"><b>🖥️ 내부 색인 서버</b>외부 재구축 없이 <b>모델만 교체</b></div><div class="pc"><b>💰 전환 비용 ↓</b>매달 새던 <b>차액을 회수</b></div></div><div class="pt-track-note">희망하실 때만 상담 시 안내 · 파트너 실명은 안내 단계에서 · 지금은 비용 진단만(연락처 미수집)</div></div><div class="pt-prep"><div class="pt-prep-h">📋 실행으로 넘어갈 때 준비하면 좋은 것 <span class="pt-prep-s">— 이 진단을 다시 받으실 필요는 없습니다</span></div><div class="pt-prep-g"><span class="pp">① 반복 문의 <b>하루 몇 건</b></span><span class="pp">② 응대에 <b>하루 몇 시간</b></span><span class="pp">③ 응대 담당 <b>몇 명</b>(전담/겸업)</span><span class="pp">④ 답의 근거 자료 <b>어디에·어떤 형태</b></span><span class="pp">⑤ 문의가 들어오는 <b>지점 수</b></span></div><div class="pt-prep-n">이 진단은 <b>비용·운영 거버넌스 8원칙</b>을 봅니다. 위 항목은 실행에 착수하는 시점에 현장에서 확인하는 것들이라 <b>층이 다릅니다</b> — 미리 알고 계시면 상담 첫 회부터 구체적인 이야기로 들어갈 수 있습니다(착수 시점에 현장에서 추가로 확인하는 항목이 나올 수는 있습니다). ⚠️ 실행 효과는 인원을 줄이는 방식이 아니라 <b>확보된 시간을 다른 업무로 돌리는 것</b>으로 설계합니다.</div></div><div class="pt-warm">🔗 상담을 신청하시면 <b>진단 요약(업종·규모·약점 축·참조코드)이 신청 메일에 함께 담깁니다</b> — 처음부터 다시 설명하실 필요 없이 <b>스코프가 잡힌 상태로 시작</b>합니다(파트너에게는 상담 단계에서 안내·연락처는 본인이 직접 입력·이 진단에서는 미수집).</div><div id="ptWhy"></div><div class="pt-c"><button type="button" class="pt-btn" id="ptCta">관심 있습니다 (상담 시 안내)</button><span class="pt-note">※ 연락처 수집 없음 · 이 선택은 이 페이지 안에서만 기록됩니다</span></div></div>
       </div>
     </details>
-    <div id="deepOpt" style="margin-top:8px;border:1px solid var(--mint-b);background:#f0faf8;border-radius:10px;padding:9px 12px">
-      <div style="font-size:12px;font-weight:800;color:var(--mint)">🔬 더 정밀하게 보고 싶다면 — 추가 5문항 (선택·약 40초)</div>
-      <div style="font-size:10.5px;color:var(--sub);margin:2px 0 6px">기본 점수는 바뀌지 않습니다 · 축별 <b>세부 처방</b>이 더해지고 신뢰 수준이 「확장 스크리닝」으로 올라갑니다 · 연락처 불요</div>
-      <button type="button" class="bf-ghost" id="deepStart">추가 5문항 시작 ▾</button>
-      <div id="deepQs" style="display:none"></div>
-      <div id="deepRes" style="display:none"></div>
-    </div>
     <details class="mbench">
       <summary class="foldchip" style="font-size:14px;font-weight:800;cursor:pointer">③ 시장과 비교하면 — 공개 리서치 배경(출처 명기)</summary>
       <div class="mb-lens" id="mbLens" style="margin-top:10px"></div>
@@ -940,6 +940,13 @@ function renderRoute(){
 
 // 데이터 엔진 적재(익명·band only·PII 0). GAS_URL 비면 네트워크 0(로컬만) — 데모 무비용 유지.
 const GAS_URL = "";
+// 부록 F 자기 오염 대응의 선행 필드 — env를 판정·전송한다. 집계 필터 구현 전에는 방어가 아니다.
+// 판정만 하고 전송을 막지는 않는다(집계 측에서 env='prod'만 벤치에 반영).
+const ENV_FLAG=(function(){try{
+  var q=new URLSearchParams(location.search); if(q.get('env')==='test'||q.get('demo')==='1') return 'test';
+  var h=location.hostname; if(location.protocol==='file:'||!h||h==='localhost'||h==='127.0.0.1'||/\.local$/.test(h)) return 'local';
+  return 'prod';
+}catch(e){return 'unknown';}})();
 // 유료 심층진단 사전신청 Form URL. 빈 값이면 CTA 비표시(데드링크 0) — 오너가 Form 생성·승인 후 주입.
 // L2 진입 창구(2026-07-09 오너 확정): KR=이메일. 결과 코드 동봉을 본문 템플릿으로 유도.
 const DEEP_URL = "mailto:info@classmethod.kr?subject="+encodeURIComponent("[AI-Scan] 심층 분석 상담 신청")+"&body="+encodeURIComponent("결과 코드: (결과 화면의 AIS2|… 코드를 붙여넣어 주세요)\n회사명/업종: \n상담 희망 내용: ");
@@ -980,7 +987,8 @@ function recordDiagnosis(pct, code){
   const q=new URLSearchParams(location.search);
   const lp=q.get('v')||''; const pilot=hashPilot((q.get('pilot')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,16)); // sanitize→해시(영문 기업명도 불투명화·PII 차단)
   const d=prevDelta();
-  const p={schema_version:2, id:(code||uid()), src:SRC, industry:c.ind||'', size_band:c.size, seg_key:segKey(c.ind, c.size), aws_status:c.aws||'', spend_band:c.spend||'', icp_fit:icpFit().fit,
+  const p={schema_version:2, env:ENV_FLAG, id:(code||uid()), src:SRC,
+    cloud_env:(document.getElementById('b_cloudenv')||{}).value||'', bottleneck:(document.getElementById('b_bottle')||{}).value||'', industry:c.ind||'', size_band:c.size, seg_key:segKey(c.ind, c.size), aws_status:c.aws||'', spend_band:c.spend||'', icp_fit:icpFit().fit,
     prev_total_pct:d.prev_total_pct, days_since_prev:d.days_since_prev,
     axis_A:answers[0],axis_B:answers[1],axis_C:answers[2],axis_D:answers[3],axis_E:answers[4],axis_F:answers[5],axis_G:answers[6],axis_H:answers[7],
     total_pct:pct, sql_flag:v.tier, lp_variant:lp, pilot_id:pilot};
@@ -998,7 +1006,7 @@ function recordCta(kind){
     const last = L.length ? L[L.length - 1] : null;
     if(!last) return;                      // 진단 전 클릭은 계측 대상 아님(축 프로파일이 없음)
     const e = {
-      schema_version: 2, type: 'cta_click', cta: kind,
+      schema_version: 2, env: ENV_FLAG, type: 'cta_click', cta: kind,
       diag_id: last.id, seg_key: last.seg_key || '', industry: last.industry || '',
       size_band: last.size_band, spend_band: last.spend_band || '', total_pct: last.total_pct,
       axis_A: last.axis_A, axis_B: last.axis_B, axis_C: last.axis_C, axis_D: last.axis_D,
@@ -1315,6 +1323,36 @@ function diagnose(){
     if(ce==='onprem') h+='🖥 <b>온프레미스 중심</b> — 이 진단의 금액 추정은 클라우드·API 지출을 전제로 합니다. 자체 서버 비중이 크면 <b>추정 범위가 실제와 더 벌어질 수 있습니다</b>.<br>';
     else if(ce==='na') h+='🖥 <b>실행 위치가 파악되지 않음</b> — 어디서 돌아가는지부터가 지출 분해(원칙 A)의 시작점입니다.<br>';
     if(b && M[b]) h+='🔌 <b>선택하신 병목: '+M[b][0]+'</b> — '+M[b][1]+'.';
+    // 역할 분담(2026-08-01 신설) — 「현장의 고민」을 AI·현업·파트너 셋으로 나눈다.
+    // 8원칙 F(예외 라우팅: 고위험은 사람 확인)의 고객 언어 버전이며 새 축이 아니다.
+    const ROLE={
+      data:['흩어진 파일·시트의 <b>목록과 중복을 AI에 정리시켜</b> 초안을 받는다',
+            '어느 것이 <b>정본</b>인가 · 보존 기간 · 접근 권한',
+            '데이터 정비·연동 <b>구축</b> — 경로 ②(집중케어 PoC) <b>연계안</b>'],
+      people:['요구사항을 문장으로 적어 <b>AI에 시제품 초안</b>을 만들게 한다',
+            '그 결과를 <b>업무에 넣을지</b> · 책임 소재',
+            '구축·운영 <b>실행</b> — 경로 ②(집중케어 PoC) <b>연계안</b>'],
+      what:['이 진단의 <b>약한 축 Top 3를 AI에 넣어</b> 실행 순서 초안을 받는다',
+            '우리 사업 맥락에서 <b>그 순서가 맞는가</b>',
+            '우선 <b>경로 ①(무료 셀프 개선)</b>부터 — 막히면 상담'],
+      sec:['사내 규정·가이드 문서를 <b>AI로 요약·체크리스트화</b>한다',
+            '승인 권한 · <b>예외 판단</b>은 사람이',
+            '보안 축 점검 — 결과 하단 <b>보안 트랙</b>'],
+      cost:['청구서·사용 로그를 <b>AI에 넣어 항목별 분해</b> 초안을 받는다(원칙 A)',
+            '무엇을 줄일지 · <b>서비스 수준 트레이드오프</b>',
+            '바로 이 진단(8원칙)이 본류 — <b>경로 ①</b>부터'],
+      none:['재진단으로 <b>변화만</b> 확인한다','지금은 판단이 필요한 항목이 없다','필요해지면 상담']
+    };
+    if(b && ROLE[b]){
+      const R=ROLE[b], C='padding:7px 9px;border-radius:8px;border:1px solid var(--mint-b);background:#fff;font-size:10.5px;line-height:1.6';
+      h+='<div style="margin-top:9px;font-size:11px;font-weight:800;color:var(--mint)">🧩 이 고민을 셋으로 나누면</div>'
+        +'<div style="display:grid;gap:5px;margin-top:5px">'
+        +'<div style="'+C+'">🤖 <b>AI가 지금 할 수 있는 것</b>(사내·무료)<br>'+R[0]+'</div>'
+        +'<div style="'+C+'">👤 <b>사람이 판단할 것</b>(넘기지 않는 부분)<br>'+R[1]+'</div>'
+        +'<div style="'+C+'">🤝 <b>실행이 필요하면</b><br>'+R[2]+'</div>'
+        +'</div>'
+        +'<div style="font-size:10px;color:var(--sub);margin-top:5px;line-height:1.55">이 분담은 <b>8원칙 F(예외 라우팅)</b>를 고객 언어로 옮긴 것입니다 — 판단·승인은 사람에게 남깁니다. 구축 이후의 인프라·운영은 클라우드 기반으로 이어질 수 있으나 <b>진단 경유 실적 0</b>입니다(📐).</div>';
+    }
     if(!h){ bh.style.display='none'; return; }
     bh.innerHTML=h+'<div style="font-size:10px;color:var(--sub);margin-top:6px">※ 경로 안내는 <b>설계</b>이며, 실행 파트너와의 계약은 미체결입니다(방향 합의 단계).</div>';
     bh.style.display='block';
@@ -1422,7 +1460,7 @@ function diagnose(){
     const yr=SPEND_MID[spendSel]*12;
     const lo=fmt(Math.round(yr*rr[0]/100)), hi=fmt(Math.round(yr*rr[1]/100));
     leakLine='<b>연간 약 '+lo+'~'+hi+'원</b> 범위 <span style="font-size:10.5px;color:var(--sub)">(📐 가설·자기응답 기반·실측 아님)</span>'
-      +'<div style="font-size:10.5px;color:var(--sub);margin-top:3px;line-height:1.5">산식: <b>월 지출 밴드 중앙값 × 12개월 × 누수율 '+rr[0]+'~'+rr[1]+'%</b>(현재 점수대의 가설값). 실제 청구서·사용 로그 기준 확정은 실측 진단에서.</div>';
+      +'<div style="font-size:10.5px;color:var(--sub);margin-top:3px;line-height:1.5">산식: <b>월 지출 밴드 중앙값 × 12개월 × 누수율 '+rr[0]+'~'+rr[1]+'%</b> — 이 누수율은 <b>점수대별로 임의 설정한 초기값</b>이며, 실측 표본으로 검증·대체할 예정입니다(현재 검증 표본 0건). 실제 청구서·사용 로그 기준 확정은 실측 진단에서.</div>';
   } else {
     leakLine='<span style="color:var(--sub)">기업 컨텍스트에서 <b>월 AI 지출 규모</b>를 선택하면 추정 범위(📐)를 표시합니다</span>';
   }
@@ -1725,10 +1763,52 @@ const DEEP_QS=[
    if(ans.includes(null)){ alert('5문항 모두 선택해주세요.'); return; }
    const ICO=['✅','📌','⚠️'];
    const res=document.getElementById('deepRes'); res.style.display='block';
-   res.innerHTML='<div class="drh">🔬 확장 진단 — 축별 세부 처방 <span style="font-weight:400;color:var(--sub);font-size:10px">(✅ 양호 · 📌 다음 단계 · ⚠️ 우선 개선)</span></div>'
-    +ans.map((a,i)=>`<div class="dri"><span class="ax-badge b${a}">${DEEP_QS[i].k}</span><span>${ICO[a]} ${DEEP_QS[i].t[a]}</span></div>`).join('')
-    +'<div class="dnote">※ 기본 8축 점수는 변하지 않습니다 · 이 응답은 이 페이지 안에서만 사용되며 어디에도 전송되지 않습니다</div>';
-   try{const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]');L.push({type:'deep_optin',ts:Date.now()});localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200)));}catch(e){}
+   const DNOTE = '<div class="dnote">※ 기본 8축 점수는 변하지 않습니다 · 이 응답은 <b>연락처·기업명 없이 분석용 레코드로 적재</b>되며, 무작위 진단 ID로 기본 진단의 컨텍스트와 연결됩니다(직접식별자 0 · N&lt;5 비공개)</div>';
+   // ── 재설계(2026-08-01): 문항별 칭찬 나열을 버리고 ①조합 신호 ②8축 대조 ③다음 행동으로 재구성.
+   //    8문항만으로는 나오지 않고 D5문항이 있어야 나오는 것 = 「자기 인식과 점수의 어긋남」이 핵심 가치.
+   const AXI={}; AXES.forEach(function(a,i){ AXI[a.k]=i; });
+   const lowAx=function(k){ return AXI[k]!==undefined && answers[AXI[k]]<=2; };
+   const S=[];   // [제목, 축, 이번 주에 할 일]
+   if(ans[0]===2 && ans[1]===2) S.push(['지출 실체를 아무도 보고 있지 않습니다','A','이번 달 청구서 1장을 열어 <b>구독 / 종량 두 줄</b>로 나눠 적어보세요']);
+   if(ans[3]===2 && ans[1]===2) S.push(['담당도 분해도 없습니다 — 규칙(H)과 가시화(A)가 동시에 비어 있습니다','H','<b>월 1회 15분</b> 점검을 캘린더에 넣고 담당을 이름으로 정하세요']);
+   else if(ans[3]===2 && ans[0]===0) S.push(['특정 개인이 떠맡고 있을 수 있습니다(속인화)','H','지금 보고 계신 분을 <b>담당으로 명시</b>하고 점검 주기를 문서에 남기세요']);
+   if(ans[1]<=1 && ans[4]===2) S.push(['알면서 바꾸지 않는 상태 — 판단은 되는데 실행이 없습니다','G','<b>갈아탈 기준</b>을 한 줄로 정하세요(예: 같은 작업 단가가 N% 이상 차이나면 교체)']);
+   if(ans[2]===2) S.push(['성공 1건당 비용을 낼 수 없습니다','B','실패가 잦은 업무 <b>1개만</b> 골라 2주간 재시도 횟수를 세어보세요']);
+   const MM=[];  // 자기응답 ↔ 8축 점수 어긋남
+   if(ans[1]<=1 && lowAx('A')) MM.push(['A','구독/종량 비중은 <b>안다</b>고 답하셨는데 <b>A축(비용 가시화)</b> 점수가 낮습니다 — 아는 사람과 기록이 분리돼 있을 수 있습니다']);
+   if(ans[3]===0 && lowAx('H')) MM.push(['H','담당이 <b>있다</b>고 답하셨는데 <b>H축(회사 규칙)</b> 점수가 낮습니다 — 권한·예산 규칙이 실제로는 돌지 않을 수 있습니다']);
+   if(ans[4]===0 && lowAx('G')) MM.push(['G','최근 <b>교체했다</b>고 답하셨는데 <b>G축(모델 교체)</b> 점수가 낮습니다 — 1회성이었을 수 있습니다']);
+   if(ans[2]<=1 && lowAx('B')) MM.push(['B','재시도율을 <b>안다</b>고 답하셨는데 <b>B축(건당 비용)</b> 점수가 낮습니다 — 알고 있는 값이 계산에 쓰이지 않을 수 있습니다']);
+   const mmAx=MM.map(function(m){return m[0];});
+   const OKk=[]; ans.forEach(function(a,i){ if(a===0 && mmAx.indexOf(DEEP_QS[i].k)<0) OKk.push(DEEP_QS[i].k); });
+   const head = S.length===0 ? (MM.length ? '답변만 보면 갖춰져 있는데, <b>점수와 어긋나는 곳이 '+MM.length+'군데</b> 있습니다 — 인식과 실태 중 하나를 맞춰야 합니다' : '기본 규율은 서 있습니다 — 남은 것은 <b>정기화</b>입니다')
+              : S.length===1 ? '한 곳이 끊겨 있습니다 — <b>'+S[0][0]+'</b>'
+              : '지출 흐름에서 <b>'+S.length+'곳</b>이 끊겨 있습니다';
+   const CARD='padding:8px 10px;border-radius:8px;margin-top:5px;font-size:11px;line-height:1.65';
+   let dh='<div class="drh">🔬 확장 진단 — 5문항으로 좁힌 것</div>'
+     +'<div style="font-size:12px;font-weight:800;color:var(--mint);margin:2px 0 6px">'+head+'</div>';
+   S.slice(0,2).forEach(function(s){
+     dh+='<div style="'+CARD+';background:#fffdf5;border:1px solid #eadfae">⚠️ <b>'+s[0]+'</b> <span style="font-size:10px;color:var(--sub)">['+s[1]+'축]</span>'
+        +'<div style="margin-top:4px">→ <b>이번 주에</b>: '+s[2]+'</div></div>';
+   });
+   MM.forEach(function(m){
+     dh+='<div style="'+CARD+';background:#f4f8ff;border:1px solid #c9d9f2">🔁 <b>답과 점수가 어긋납니다</b> <span style="font-size:10px;color:var(--sub)">['+m[0]+'축]</span><div style="margin-top:4px">'+m[1]+'</div></div>';
+   });
+   if(OKk.length) dh+='<div style="'+CARD+';background:#f0faf8;border:1px solid var(--mint-b)">✅ <b>이미 되고 있는 것</b> — '+OKk.join('·')+'축. 이 축들은 지금 방식을 유지하시면 됩니다.</div>';
+   if(!S.length && !MM.length) dh+='<div style="'+CARD+';background:#f0faf8;border:1px solid var(--mint-b)">지금 단계에서 새로 손댈 곳은 보이지 않습니다 — <b>분기 1회 재진단</b>으로 변화만 확인하세요.</div>';
+   res.innerHTML = dh + DNOTE;
+   // 추가 5문항 적재(2026-08-01) — 익명·enum/정수만·PII 0. 진단 레코드와 diag_id로 조인.
+   try{
+     const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]');
+     const last=L.filter(x=>x&&x.axis_A!==undefined).pop()||{};
+     const dp={schema_version:2, env:ENV_FLAG, type:'deep_5q', diag_id:last.id||'',
+       seg_key:last.seg_key||'', size_band:(last.size_band===undefined?'':last.size_band),
+       spend_band:last.spend_band||'', total_pct:(last.total_pct===undefined?null:last.total_pct),
+       src:last.src||'', d1:ans[0], d2:ans[1], d3:ans[2], d4:ans[3], d5:ans[4]};
+     L.push(Object.assign({},dp,{ts_local:Date.now()}));
+     localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200)));
+     if(GAS_URL){ try{ fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'roi_deep',payload:dp})}); }catch(e){} }
+   }catch(e){}
   });
  });
 })();
