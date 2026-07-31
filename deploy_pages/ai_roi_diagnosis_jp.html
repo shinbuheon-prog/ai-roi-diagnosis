@@ -799,7 +799,7 @@ function renderRoute(){
 
 // データエンジン蓄積(匿名・band only・PII 0)。GAS_URL が空ならネットワーク0(ローカルのみ) — デモ無コスト維持。
 const GAS_URL = "";
-// 付録F「即時可能(0円)」の防御 — テスト・デモの回答を実データと分離して蓄積する(自己汚染の遮断)。
+// 付録Fの自己汚染対策に向けた先行フィールド — envを判定・送信する。集計フィルター実装前は防御ではない。
 // 判定のみ行い送信は妨げない(集計側で env='prod' のみベンチに反映)。
 const ENV_FLAG=(function(){try{
   var q=new URLSearchParams(location.search); if(q.get('env')==='test'||q.get('demo')==='1') return 'test';
@@ -1443,7 +1443,7 @@ const DEEP_QS=[
    const res=document.getElementById('deepRes'); res.style.display='block';
    res.innerHTML='<div class="drh">🔬 拡張診断 — 軸別の詳細処方 <span style="font-weight:400;color:var(--sub);font-size:10px">(✅ 良好 · 📌 次のステップ · ⚠️ 優先改善)</span></div>'
     +ans.map((a,i)=>`<div class="dri"><span class="ax-badge b${a}">${DEEP_QS[i].k}</span><span>${ICO[a]} ${DEEP_QS[i].t[a]}</span></div>`).join('')
-    +'<div class="dnote">※ 基本8軸のスコアは変わりません · この回答は<b>連絡先・企業名なしの匿名統計としてのみ蓄積</b>されます(PII 0 · 業種×規模の集計にのみ使用)</div>';
+    +'<div class="dnote">※ 基本8軸のスコアは変わりません · この回答は<b>連絡先・企業名なしの分析用レコードとして蓄積</b>され、ランダムな診断IDで基本診断のコンテキストと結び付けられます(直接識別子0 · N&lt;5は非公開)</div>';
    // 추가 5문항 적재(2026-08-01) — 익명·enum/정수만·PII 0. 진단 레코드와 diag_id로 조인.
    try{
      const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]');

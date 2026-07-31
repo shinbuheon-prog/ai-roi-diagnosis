@@ -86,7 +86,7 @@ Resources:
           SEGV = {"TECH","CONSUMER","INDUSTRY","REGULATED","PUBLIC_EDU"}
           CTAV = {"deepBtn","secCta","ptCta","deepAlt",""}
           # 부록F: 수집 무결성 — 테스트·시연 응답을 실데이터와 분리(집계 시 env=="prod"만 벤치 반영)
-          ENVV = {"prod","test","local","unknown",""}
+          ENVV = {"prod","test","local","unknown"}
           # 実行環境・ボトルネック(Q9/Q10) — 画面の enum と 1:1。金額推定の前提検証・経路案内に使う
           CLOUDV = {"cloud","onprem","hybrid","na",""}
           BOTTLEV = {"data","people","what","sec","cost","none",""}
@@ -168,7 +168,7 @@ Resources:
                       "lp_variant": lp if lp in LPV else "",
                       "src": sr if sr in SRCV else "",
                       "pilot_id": txt(p.get("pilot_id"))}
-              ev = txt(p.get("env"), 8); item["env"] = ev if ev in ENVV else ""
+              ev = txt(p.get("env"), 8); item["env"] = ev if ev in ENVV else "unknown"
               ce = txt(p.get("cloud_env"), 8); item["cloud_env"] = ce if ce in CLOUDV else ""
               bn = txt(p.get("bottleneck"), 8); item["bottleneck"] = bn if bn in BOTTLEV else ""
               b = band(p.get("size_band")); item["size_band"] = b if b is not None else ""
