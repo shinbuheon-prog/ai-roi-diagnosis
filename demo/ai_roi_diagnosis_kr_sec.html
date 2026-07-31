@@ -981,6 +981,21 @@ function prevDelta(){
 function uid(){ return 'rd-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); }
 // pilot_id 비가역 불투명화(PII 차단·djb2). 오너는 동일 알고로 코호트 코드 해시해 매핑.
 function hashPilot(s){ if(!s) return ''; let h=5381; for(let i=0;i<s.length;i++){ h=((h<<5)+h+s.charCodeAt(i))>>>0; } return 'h'+h.toString(36); }
+// 퍼널 단계 계측(2026-08-01) — 문항을 8→15개로 늘렸는데 이탈 지점을 몰랐다.
+// 응모서 §11이 「완주율」을 A/B 지표로 약속했으므로 그 측정 수단을 먼저 만든다.
+// PII 0·enum/밴드만·단계당 1회. GAS_URL 비면 로컬 기록만(무비용 원칙 유지).
+const FUNNEL_DONE={};
+function recordStep(step){
+  if(FUNNEL_DONE[step]) return; FUNNEL_DONE[step]=1;
+  try{
+    const c=(typeof ctx==='function')?ctx():{};
+    const p={schema_version:2, env:ENV_FLAG, type:'funnel_step', step:step, src:SRC,
+      industry:c.ind||'', size_band:(c.size===undefined||c.size===null?'':c.size), spend_band:c.spend||''};
+    try{ const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]');
+      L.push(Object.assign({},p,{ts_local:Date.now()})); localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200))); }catch(e){}
+    if(GAS_URL){ try{ fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'roi_funnel',payload:p})}); }catch(e){} }
+  }catch(e){}
+}
 function recordDiagnosis(pct, code){
   const c=ctx();
   const v=sqlVerdict();
@@ -1204,6 +1219,7 @@ function renderQ(){
 }
 function pick(qi,oj,score,el){
   answers[qi]=score;
+  if(answers.filter(function(x){return x!==null&&x!==undefined;}).length===AXES.length) recordStep('q8_done');
   [...el.parentNode.children].forEach(c=>c.classList.remove('sel'));
   el.classList.add('sel');
   el.querySelector('input').checked=true;
@@ -1541,6 +1557,7 @@ function diagnose(){
   // (v7) ROI 개선 잠재 박스 삭제 — 진단 요약·누수 추정과 내용 중복(오너 지시 2026-07-16)
   const refCode=uid();
   if(!wasCached) recordDiagnosis(pct, refCode);
+  recordStep('result');
   // ⑤결과 코드(서버리스 축적): 설문·상담 회신에 붙여넣으면 익명 연계(PII 0·복호=scripts/roi_result_code.py)
   const IDX={0:'0',2:'1',3.5:'2',5:'3'};
   const AWSC={direct:'D',agent:'A',m3:'3',m6:'6',y1:'Y',y1p:'P',review:'R',none_plan:'N',other:'O'};
@@ -1702,6 +1719,7 @@ const BF_MAP = {
   // 설문으로 이동(2026-07-29: STEP1 CTA 3버튼 삭제 후 맛보기 흐름이 쓰던 스크롤 동작만 함수로 보존)
   function goSurvey(){
     setStep(true);
+    recordStep('start');
     const q=document.querySelector('#survey h2')||document.getElementById('questions');
     if(q) q.scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -1755,12 +1773,14 @@ const DEEP_QS=[
 (function(){
  const st=document.getElementById('deepStart'); if(!st) return;
  st.addEventListener('click',()=>{
+  recordStep('deep_open');
   st.style.display='none';
   const box=document.getElementById('deepQs'); box.style.display='block';
   box.innerHTML=DEEP_QS.map((d,i)=>`<div class="dq"><div class="dqt">D${i+1}. ${d.q}</div><div class="dqo">${d.o.map((o,j)=>`<label><input type="radio" name="dq${i}" value="${j}">${o}</label>`).join('')}</div></div>`).join('')
    +'<button type="button" class="bf-cta" id="deepDone" style="margin-top:6px">확장 결과 보기</button>';
   document.getElementById('deepDone').addEventListener('click',()=>{
    const ans=DEEP_QS.map((_,i)=>{const el=document.querySelector('input[name="dq'+i+'"]:checked');return el?+el.value:null;});
+   recordStep('deep_done');
    if(ans.includes(null)){ alert('5문항 모두 선택해주세요.'); return; }
    const ICO=['✅','📌','⚠️'];
    const res=document.getElementById('deepRes'); res.style.display='block';

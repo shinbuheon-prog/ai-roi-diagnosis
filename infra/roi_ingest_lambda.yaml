@@ -90,7 +90,9 @@ Resources:
           # 実行環境・ボトルネック(Q9/Q10) — 画面の enum と 1:1。金額推定の前提検証・経路案内に使う
           CLOUDV = {"cloud","onprem","hybrid","na",""}
           BOTTLEV = {"data","people","what","sec","cost","none",""}
-          TYPES = {"roi_diagnosis","roi_cta","roi_deep"}
+          # ファネル各段(離脱地点の特定) — 完走率をA/B指標に使うための最小の計測
+          STEPV = {"start","q8_done","result","deep_open","deep_done"}
+          TYPES = {"roi_diagnosis","roi_cta","roi_deep","roi_funnel"}
           def seg(v):
               t = txt(v, 24)
               if "|" not in t: return ""
@@ -181,6 +183,13 @@ Resources:
                   # 클라이언트가 payload 내부에도 type을 담는다(type:'cta_click') — 저장 계약에 포함
                   it = txt(p.get("type"), 16)
                   item["event_type"] = it if it == "cta_click" else ""
+              elif rec_type == "roi_funnel":
+                  sp2 = txt(p.get("step"), 12)
+                  if sp2 not in STEPV:
+                      return resp(400, {"error": "bad step"})
+                  item["id"] = base_id + "#step:" + sp2
+                  item["step"] = sp2
+                  st2 = txt(p.get("type"), 16); item["event_type"] = st2 if st2 == "funnel_step" else ""
               elif rec_type == "roi_deep":
                   # 追加5問(D1~D5) — 各0/1/2の自己回答。基本スコアには影響しない補助データ。
                   item["id"] = base_id + "#deep"
