@@ -1474,6 +1474,7 @@ const DEEP_QS=[
    });
    if(OKk.length) dh+='<div style="'+CARD+';background:#f0faf8;border:1px solid var(--mint-b)">✅ <b>すでにできていること</b> — '+OKk.join('·')+'軸。これらは今のやり方を続けてください。</div>';
    if(!S.length && !MM.length) dh+='<div style="'+CARD+';background:#f0faf8;border:1px solid var(--mint-b)">いまの段階で新たに手を入れる箇所は見当たりません — <b>四半期に1回の再診断</b>で変化だけ確認してください。</div>';
+   dh+='<div style="font-size:10px;color:var(--sub);margin-top:6px;line-height:1.55">※ 「切れている」「ずれている」の判定基準(組み合わせのルール・低い軸のしきい値)は<b>暫定の初期値</b>であり、実測の標本で検証・調整する予定です(<b>現在、検証標本は0件</b>)。</div>';
    res.innerHTML = dh + DNOTE;
    // 추가 5문항 적재(2026-08-01) — 익명·enum/정수만·PII 0. 진단 레코드와 diag_id로 조인.
    try{
