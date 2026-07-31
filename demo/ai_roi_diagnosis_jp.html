@@ -799,6 +799,13 @@ function renderRoute(){
 
 // データエンジン蓄積(匿名・band only・PII 0)。GAS_URL が空ならネットワーク0(ローカルのみ) — デモ無コスト維持。
 const GAS_URL = "";
+// 付録F「即時可能(0円)」の防御 — テスト・デモの回答を実データと分離して蓄積する(自己汚染の遮断)。
+// 判定のみ行い送信は妨げない(集計側で env='prod' のみベンチに反映)。
+const ENV_FLAG=(function(){try{
+  var q=new URLSearchParams(location.search); if(q.get('env')==='test'||q.get('demo')==='1') return 'test';
+  var h=location.hostname; if(location.protocol==='file:'||!h||h==='localhost'||h==='127.0.0.1'||/\.local$/.test(h)) return 'local';
+  return 'prod';
+}catch(e){return 'unknown';}})();
 // 有料深掘り診断の事前申込Form URL。空ならCTA非表示(デッドリンク0) — オーナーがForm作成・承認後に注入。
 // L2 入口窓口(2026-07-09 オーナー確定): JP=本社お問い合わせフォーム。結果コードの記入を案内。
 const DEEP_URL = "https://自社問い合わせ窓口/";
@@ -847,7 +854,7 @@ function recordDiagnosis(pct, code){
   const q=new URLSearchParams(location.search);
   const lp=q.get('v')||''; const pilot=hashPilot((q.get('pilot')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,16)); // sanitize→해시(영문 기업명도 불투명화·PII 차단)
   const d=prevDelta();
-  const p={schema_version:2, id:(code||uid()), src:SRC, industry:c.ind||'', size_band:c.size, seg_key:segKey(c.ind, c.size), aws_status:c.aws||'', spend_band:c.spend||'', icp_fit:'n/a', // icp_fit: KR 전용 기능(ICP 정밀 매칭 미구현)이므로 결측이 아닌 '미해당'으로 명시
+  const p={schema_version:2, env:ENV_FLAG, id:(code||uid()), src:SRC, industry:c.ind||'', size_band:c.size, seg_key:segKey(c.ind, c.size), aws_status:c.aws||'', spend_band:c.spend||'', icp_fit:'n/a', // icp_fit: KR 전용 기능(ICP 정밀 매칭 미구현)이므로 결측이 아닌 '미해당'으로 명시
     prev_total_pct:d.prev_total_pct, days_since_prev:d.days_since_prev,
     axis_A:answers[0],axis_B:answers[1],axis_C:answers[2],axis_D:answers[3],axis_E:answers[4],axis_F:answers[5],axis_G:answers[6],axis_H:answers[7],
     total_pct:pct, sql_flag:v.tier, lp_variant:lp, pilot_id:pilot};
@@ -865,7 +872,7 @@ function recordCta(kind){
     const last = L.length ? L[L.length - 1] : null;
     if(!last) return;                      // 진단 전 클릭은 계측 대상 아님(축 프로파일이 없음)
     const e = {
-      schema_version: 2, type: 'cta_click', cta: kind,
+      schema_version: 2, env: ENV_FLAG, type: 'cta_click', cta: kind,
       diag_id: last.id, seg_key: last.seg_key || '', industry: last.industry || '',
       size_band: last.size_band, spend_band: last.spend_band || '', total_pct: last.total_pct,
       axis_A: last.axis_A, axis_B: last.axis_B, axis_C: last.axis_C, axis_D: last.axis_D,
