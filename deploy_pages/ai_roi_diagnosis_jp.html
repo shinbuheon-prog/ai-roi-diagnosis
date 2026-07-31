@@ -1107,7 +1107,7 @@ function diagnose(){
     const yr=SPEND_MID[spendSel]*12;
     const lo=fmt(Math.round(yr*rr[0]/100*10)/10), hi=fmt(Math.round(yr*rr[1]/100*10)/10);
     leakLine='<b>年間 約 '+lo+'~'+hi+'円</b>のレンジ <span style="font-size:10.5px;color:var(--sub)">(📐仮説・自己回答ベース・実測ではありません)</span>'
-      +'<div style="font-size:10.5px;color:var(--sub);margin-top:3px;line-height:1.5">計算式: <b>月の支出バンド中央値 × 12ヶ月 × 漏れ率 '+rr[0]+'~'+rr[1]+'%</b>(現在のスコア帯の仮説値)。実際の請求書・利用ログ基準の確定は実測診断で。</div>';
+      +'<div style="font-size:10.5px;color:var(--sub);margin-top:3px;line-height:1.5">計算式: <b>月の支出バンド中央値 × 12ヶ月 × 漏れ率 '+rr[0]+'~'+rr[1]+'%</b> — この漏れ率は<b>スコア帯ごとに暫定で置いた初期値</b>であり、実測の標本で検証・置き換える予定です(現在、検証標本は0件)。実際の請求書・利用ログ基準の確定は実測診断で。</div>';
   } else {
     leakLine='<span style="color:var(--sub)">企業コンテキストで<b>月のAI支出規模</b>を選ぶと推定レンジ(📐)を表示します</span>';
   }

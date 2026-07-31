@@ -1422,7 +1422,7 @@ function diagnose(){
     const yr=SPEND_MID[spendSel]*12;
     const lo=fmt(Math.round(yr*rr[0]/100)), hi=fmt(Math.round(yr*rr[1]/100));
     leakLine='<b>연간 약 '+lo+'~'+hi+'원</b> 범위 <span style="font-size:10.5px;color:var(--sub)">(📐 가설·자기응답 기반·실측 아님)</span>'
-      +'<div style="font-size:10.5px;color:var(--sub);margin-top:3px;line-height:1.5">산식: <b>월 지출 밴드 중앙값 × 12개월 × 누수율 '+rr[0]+'~'+rr[1]+'%</b>(현재 점수대의 가설값). 실제 청구서·사용 로그 기준 확정은 실측 진단에서.</div>';
+      +'<div style="font-size:10.5px;color:var(--sub);margin-top:3px;line-height:1.5">산식: <b>월 지출 밴드 중앙값 × 12개월 × 누수율 '+rr[0]+'~'+rr[1]+'%</b> — 이 누수율은 <b>점수대별로 임의 설정한 초기값</b>이며, 실측 표본으로 검증·대체할 예정입니다(현재 검증 표본 0건). 실제 청구서·사용 로그 기준 확정은 실측 진단에서.</div>';
   } else {
     leakLine='<span style="color:var(--sub)">기업 컨텍스트에서 <b>월 AI 지출 규모</b>를 선택하면 추정 범위(📐)를 표시합니다</span>';
   }
