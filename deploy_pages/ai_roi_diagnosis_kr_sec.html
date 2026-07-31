@@ -366,6 +366,8 @@
   .bf-detail[open] summary{margin-bottom:8px}
   .bf-cta{display:inline-block;background:var(--mint-600);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:9px;cursor:pointer;border:none}
   .bf-cta:hover{background:var(--mint-700)}
+  .bf-ghost{display:inline-block;background:#fff;color:var(--mint-700);font-size:12px;font-weight:700;padding:8px 13px;border-radius:9px;cursor:pointer;border:1.5px solid var(--mint-300)}
+  .bf-ghost:hover{background:var(--mint-50)}
   .bf-taste{margin-top:10px;background:#fff;border:1.5px solid var(--gold);border-radius:10px;padding:11px 13px}
   .bf-taste .tq{font-size:13px;font-weight:700;margin-bottom:8px}
   .bf-taste .topts{display:flex;flex-direction:column;gap:6px}
@@ -482,7 +484,7 @@
   <p class="note-mini" style="margin-top:5px">💠 <b>배분과 기준</b> — 모델 선택은 취향이 아니라 <b>자본 배분</b>입니다(어디에 얼마나 지능을 쓸지 — 원칙 E·F가 돕는 결정). 그리고 <b>품질 기준 없이 비용 숫자만으로는 모델을 바꿀 수 없습니다</b> — 원칙 D(모델 비교)가 비용 축과 한 몸인 이유입니다.</p>
   <p class="p8-legend">📐 <b>8원칙 ↔ 화면의 쉬운 말</b>: A 지출분해=<b>비용 가시화</b> · B 작업단위=<b>건당 비용</b> · C 집중점=<b>우선순위</b> · D 벤치=<b>모델 비교</b> · E 기본값=<b>경량 기본</b> · F 예외라우팅=<b>위험 분리</b> · G 재가격화=<b>모델 교체</b> · H 중앙게이트=<b>회사 규칙</b></p>
   </details>
-    <p class="note-mini">※ 데모=<b>샘플 진단 로직</b>(자기응답 구조화·내부용·noindex). 정밀 진단=<b>엔지니어가 청구서·로그로 확정</b>하고, 축별 점검을 병렬로 돌려 교차검증하는 설계(Phase).</p>
+    <p class="note-mini">※ 데모=<b>샘플 진단 로직</b>(자기응답 구조화·내부용·noindex). 정밀 진단은 <b>엔지니어가 청구서·로그를 확인한 뒤 확정하는 흐름</b>과 축별 병렬 점검을 설계한 단계이며, <b>파일럿 실적은 0건</b>입니다.</p>
       </details>
       <div class="bfirst">
         <div class="bf-h">🔍 먼저, 우리 업종은 어디쯤?</div>
@@ -534,6 +536,7 @@
         <div class="rp-note">※ 위는 예시 값 — 실제 결과는 당신의 응답으로 계산됩니다(약 1분·연락처 수집 X).</div>
       </div>
       <div class="intro-cta">아래 8문항으로 시작하세요 — <b>정답은 없고, 현재 상태만</b> 물어봅니다(약 1분·<b>직군 무관</b>: 경영·영업·기획·엔지니어 누구나). 끝나면 <b>점수 · 새는 곳 · 지금 할 일 Top3</b>가 바로 나옵니다 — 연락처 입력 없이 그대로 가져가시면 됩니다.</div>
+      <div style="text-align:center;margin-top:10px"><button type="button" class="bf-cta" id="bf_go">약 1분 진단 시작 ↓</button></div>
     </section>
 
     <div id="introFold"><span>📖 설명·업계 데이터는 접어두었습니다 — 아래 문항에 응답해 주세요(약 1분)</span><button type="button" id="introFoldBtn">설명 다시 보기</button></div>
@@ -653,10 +656,10 @@
 
     <div class="nextlane">
       <div class="nextlane-h">🧭 이 진단 다음에 오는 것 — 세 갈래</div>
-      <div class="nextlane-s">진단은 <b>무료 입구</b>입니다. Phase 1에서 검증할 유료 상품은 <b>② 집중케어 PoC 하나</b>이며, <b>③ 본업 도입은 PoC 이후 가능성을 확인할 후속 경로</b>입니다. <b>AI-Scan 경유 성사 실적은 0건</b>입니다.</div>
+      <div class="nextlane-s">진단은 <b>무료 입구</b>입니다. Phase 1에서 검증할 유료 상품 가설은 <b>② 집중케어 PoC 하나</b>이며, <b>③ 본업 도입은 PoC 이후 가능성을 확인할 후속 경로</b>입니다. <b>AI-Scan 경유 성사 실적은 0건</b>입니다.</div>
       <div class="nl-rows">
         <div class="nl-row"><span class="nl-n">1</span><div class="nl-b"><b>스스로 개선</b><span class="nl-t ok">무료·판매 없음</span><br>위 처방 Top 3와 8원칙 기준으로 조직이 직접 기본값·라우팅·회사 규칙을 손봅니다. 여기서 끝내도 됩니다.</div></div>
-        <div class="nl-row"><span class="nl-n">2</span><div class="nl-b"><b>집중케어 PoC — Phase 1의 유일한 유료 상품</b><span class="nl-t no">계약 전·검증 전</span><br>사내에 만들 사람이 없거나 데이터 정비가 앞서야 하는 구간은 <b>실행을 전문 파트너가 맡는</b> 경로를 검토합니다. 가격·수수료 구조는 협의 중이며 <b>유료 실적은 0건</b>입니다.</div></div>
+        <div class="nl-row"><span class="nl-n">2</span><div class="nl-b"><b>집중케어 PoC — Phase 1의 유일한 유료 상품 가설</b><span class="nl-t no">계약 전·검증 전</span><br>외부 실행이 필요한 경우에만, 고객 동의 후 <b>전문 파트너 연계안을 검토</b>합니다. 제공 주체·범위·가격은 미확정이며 <b>유료 실적은 0건</b>입니다.</div></div>
         <div class="nl-row own"><span class="nl-n">3</span><div class="nl-b"><b>인프라·운영 단계 — AWS 클라우드 · Claude Enterprise 도입</b><span class="nl-t no">후속 경로 · AI-Scan 경유 0건</span><br>개선이 자리 잡으면 데이터·워크로드를 어디에 올리고 어떻게 운영할지가 남습니다. 이 구간은 <b>자사가 별도 사업으로 수행하는 영역</b>(클라우드 리셀·구축·운영·생성AI 도입 지원)이며, <b>이 진단을 거쳐 연결된 사례는 아직 없습니다</b>.</div></div>
       </div>
       <div class="nextlane-n">⚠️ ②는 <b>미계약·가격 미확정</b>이고, ③의 별도 사업 실적은 <b>AI-Scan의 실적이 아닙니다</b> — 둘을 섞어 읽지 마세요(📐 위 경로는 설계이며 실적이 아님). 이 화면에서 연락처를 받지 않으며, 상담은 아래 창구에서만 접수합니다.</div>
@@ -1290,7 +1293,7 @@ function diagnose(){
   const gradeEl=document.getElementById('grade');
   gradeEl.textContent = grade + ' / 100점 만점 ' + pct + ' (데모 샘플)';
   gradeEl.className = 'grade lv' + lv;
-  document.getElementById('heroDesc').textContent = desc + ' 이 화면은 자기점검 결과의 초안입니다. 금액·우선순위는 엔지니어가 실제 현장 업무를 1회 무료로 적합성 점검한 뒤 확정하며, 셀프 개선 또는 효과검증 맞춤 상담으로 이어집니다.';
+  document.getElementById('heroDesc').textContent = desc + ' 이 화면은 자기점검 결과의 초안입니다. 유상 단계에서는 엔지니어가 실제 청구서·로그와 현장 업무를 확인한 뒤 금액·우선순위를 확정하도록 설계했으며, 파일럿 실적은 0건입니다.';
 
   drawRadar(answers);
 
@@ -1664,6 +1667,7 @@ const BF_MAP = {
     const q=document.querySelector('#survey h2')||document.getElementById('questions');
     if(q) q.scrollIntoView({behavior:'smooth',block:'start'});
   }
+  document.getElementById('bf_go').addEventListener('click',goSurvey);
   // 1문항 맛보기: 심리 장벽 약 1분→3초(문간에 발 들이기)·답은 Q1에 이월
   const TASTE_FB=[
     '시장의 많은 기업과 같은 상태입니다 — 어디서 새는지 아무도 모르는 단계. 나머지 7문항이면 전체 그림이 보입니다.',

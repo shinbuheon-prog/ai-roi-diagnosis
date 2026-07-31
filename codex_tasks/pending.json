@@ -482,10 +482,13 @@
       "task_path": "codex_tasks/2026-07-29_STEP1_CTA3블록_삭제_REFUTE.md",
       "risk_class": "demo_logic",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-07-29",
       "due_at": "2026-07-31",
-      "result_path": "_results/codex_step1_cta_results.md"
+      "result_path": "_results/codex_step1_cta_results.md",
+      "note": "REFUTED→최소 정정 후 PASS. 공용 bf-ghost 스타일·명시 CTA 복구, 사람 확정/상품/파트너 문구를 설계·가설·동의/미확정으로 하향. 업종 전용 공유 기능 복원 여부는 사용 데이터 0으로 오너 제품 판단(CONFLICT), 레거시 수신은 유지.",
+      "owner_decision": "corrections_required→accepted(③④⑦⑧⑨⑩ 정정 및 375px 브라우저·미러 검증 완료; ① 제품 가치 판단 별도)",
+      "closed_at": "2026-07-31"
     },
     {
       "id": "2026-07-30_kpi4",
