@@ -91,7 +91,7 @@ Resources:
           CLOUDV = {"cloud","onprem","hybrid","na",""}
           BOTTLEV = {"data","people","what","sec","cost","none",""}
           # ファネル各段(離脱地点の特定) — 完走率をA/B指標に使うための最小の計測
-          STEPV = {"start","q8_done","result","deep_open","deep_done"}
+          STEPV = {"start","context_done","q8_done","result","deep_open","deep_done"}
           TYPES = {"roi_diagnosis","roi_cta","roi_deep","roi_funnel"}
           def seg(v):
               t = txt(v, 24)
