@@ -1324,6 +1324,36 @@ function diagnose(){
     if(ce==='onprem') h+='🖥 <b>온프레미스 중심</b> — 이 진단의 금액 추정은 클라우드·API 지출을 전제로 합니다. 자체 서버 비중이 크면 <b>추정 범위가 실제와 더 벌어질 수 있습니다</b>.<br>';
     else if(ce==='na') h+='🖥 <b>실행 위치가 파악되지 않음</b> — 어디서 돌아가는지부터가 지출 분해(원칙 A)의 시작점입니다.<br>';
     if(b && M[b]) h+='🔌 <b>선택하신 병목: '+M[b][0]+'</b> — '+M[b][1]+'.';
+    // 역할 분담(2026-08-01 신설) — 「현장의 고민」을 AI·현업·파트너 셋으로 나눈다.
+    // 8원칙 F(예외 라우팅: 고위험은 사람 확인)의 고객 언어 버전이며 새 축이 아니다.
+    const ROLE={
+      data:['흩어진 파일·시트의 <b>목록과 중복을 AI에 정리시켜</b> 초안을 받는다',
+            '어느 것이 <b>정본</b>인가 · 보존 기간 · 접근 권한',
+            '데이터 정비·연동 <b>구축</b> — 경로 ②(집중케어 PoC) <b>연계안</b>'],
+      people:['요구사항을 문장으로 적어 <b>AI에 시제품 초안</b>을 만들게 한다',
+            '그 결과를 <b>업무에 넣을지</b> · 책임 소재',
+            '구축·운영 <b>실행</b> — 경로 ②(집중케어 PoC) <b>연계안</b>'],
+      what:['이 진단의 <b>약한 축 Top 3를 AI에 넣어</b> 실행 순서 초안을 받는다',
+            '우리 사업 맥락에서 <b>그 순서가 맞는가</b>',
+            '우선 <b>경로 ①(무료 셀프 개선)</b>부터 — 막히면 상담'],
+      sec:['사내 규정·가이드 문서를 <b>AI로 요약·체크리스트화</b>한다',
+            '승인 권한 · <b>예외 판단</b>은 사람이',
+            '보안 축 점검 — 결과 하단 <b>보안 트랙</b>'],
+      cost:['청구서·사용 로그를 <b>AI에 넣어 항목별 분해</b> 초안을 받는다(원칙 A)',
+            '무엇을 줄일지 · <b>서비스 수준 트레이드오프</b>',
+            '바로 이 진단(8원칙)이 본류 — <b>경로 ①</b>부터'],
+      none:['재진단으로 <b>변화만</b> 확인한다','지금은 판단이 필요한 항목이 없다','필요해지면 상담']
+    };
+    if(b && ROLE[b]){
+      const R=ROLE[b], C='padding:7px 9px;border-radius:8px;border:1px solid var(--mint-b);background:#fff;font-size:10.5px;line-height:1.6';
+      h+='<div style="margin-top:9px;font-size:11px;font-weight:800;color:var(--mint)">🧩 이 고민을 셋으로 나누면</div>'
+        +'<div style="display:grid;gap:5px;margin-top:5px">'
+        +'<div style="'+C+'">🤖 <b>AI가 지금 할 수 있는 것</b>(사내·무료)<br>'+R[0]+'</div>'
+        +'<div style="'+C+'">👤 <b>사람이 판단할 것</b>(넘기지 않는 부분)<br>'+R[1]+'</div>'
+        +'<div style="'+C+'">🤝 <b>실행이 필요하면</b><br>'+R[2]+'</div>'
+        +'</div>'
+        +'<div style="font-size:10px;color:var(--sub);margin-top:5px;line-height:1.55">이 분담은 <b>8원칙 F(예외 라우팅)</b>를 고객 언어로 옮긴 것입니다 — 판단·승인은 사람에게 남깁니다. 구축 이후의 인프라·운영은 클라우드 기반으로 이어질 수 있으나 <b>진단 경유 실적 0</b>입니다(📐).</div>';
+    }
     if(!h){ bh.style.display='none'; return; }
     bh.innerHTML=h+'<div style="font-size:10px;color:var(--sub);margin-top:6px">※ 경로 안내는 <b>설계</b>이며, 실행 파트너와의 계약은 미체결입니다(방향 합의 단계).</div>';
     bh.style.display='block';
