@@ -36,6 +36,7 @@ STEPS = [
     ("데이터 가치사슬(구매자)", ["roi_benchmark_moat.py", "--buyers"], None),
     ("교육 모듈 체이닝(dry)", ["roi_education_generator.py", "--sample", "mid-maturity", "--weak-axes", "E", "--dry-run"], None),
     ("A/B 표본·검정력", ["roi_ab_power.py"], "close"),
+    ("집계 필터·퍼널 산식(합성)", ["roi_funnel_aggregate.py", "--selftest"], "PASS"),
     ("프로젝트 P&L(대표 스탯·크레딧)", ["roi_project_pnl.py"], "이익률"),
     ("CAC/LTV·무료 BEP(획득 경제)", ["roi_cac_ltv.py"], "LTV"),
     ("영업 창구 기대매출(인입·법인)", ["roi_gateway_value.py"], "창출"),
