@@ -84,7 +84,7 @@ Resources:
           SRCV = {"slide","share","pdf","result","checklist","mail","webinar",
                   "community","signature","monitor","direct",""}
           SEGV = {"TECH","CONSUMER","INDUSTRY","REGULATED","PUBLIC_EDU"}
-          CTAV = {"deepBtn","secCta","ptCta","bnCta","deepAlt",""}
+          CTAV = {"deepBtn","secCta","ptCta","deepAlt",""}
           TYPES = {"roi_diagnosis","roi_cta"}
           def seg(v):
               t = txt(v, 24)
