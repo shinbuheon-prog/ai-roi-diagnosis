@@ -584,6 +584,17 @@
       "created_at": "2026-08-01",
       "due_at": "2026-08-03",
       "result_path": "_results/codex_gate_filter_results.md"
+    },
+    {
+      "id": "2026-08-01_billing_owner",
+      "trigger_reason": "파트너 서면 회신 반영 — 청구 주체·수익 구조 미확정 명시 + 「리셀링」 표현 정정 + Q5 범위변경 규칙",
+      "task_path": "codex_tasks/2026-08-01_청구주체_파트너회신반영_REFUTE.md",
+      "risk_class": "bm_spec",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-08-01",
+      "due_at": "2026-08-03",
+      "result_path": "_results/codex_billing_owner_results.md"
     }
   ]
 }
