@@ -9,11 +9,11 @@
 이 스크립트가 하는 일 — 배포 **전에** 확정해 두어야 하는 것:
   1) 오염 필터 2종
      · env != 'prod'      → 시연·테스트·로컬 응답을 벤치에서 제외(부록F 시나리오3)
-     · cloud_env == 'onprem' → **금액 분석에서만** 제외. 클라우드·API 지출을 전제로 한
-       누수 추정이 성립하지 않는 표본이며, 퍼널·8축 집계에서는 유효 표본으로 남긴다.
+     · cloud_env != 'cloud' → **금액 분석에서만** 제외. onprem·hybrid·na·미전송은
+       클라우드 지출액이 분리되지 않아 누수 추정 전제가 성립하지 않는다. 퍼널·8축에는 남긴다.
   2) 퍼널 전이율 — 세션 id 기준으로 단계 도달을 세고 인접 단계 비율을 낸다.
      variant(v)별로 갈라 A/B 비교가 가능하도록 한다.
-  3) k-익명성 — 셀(업종×규모 등) N<5 는 마스킹하여 출력하지 않는다.
+  3) k-익명성 — 셀(업종×규모 등) N<5 는 셀 키·평균·정확한 N을 출력하지 않는다.
 
 ⚠️ 정직: **현재 실데이터 0건**(수집기 미배포). 아래는 산식과 필터의 정의이며,
    여기서 나오는 수치는 --selftest 의 합성 표본에 대한 것이다. 고객 수요 검증이 아니다.
@@ -26,6 +26,7 @@ import json
 import sys
 
 K_ANON = 5  # 집계 셀 최소 표본 (CANONICAL: N<5 마스킹)
+AMOUNT_CLOUD_ENVS = {"cloud"}  # hybrid/na/blank는 클라우드 지출액 분리 전 제외
 STEPS = ["start", "context_done", "q8_done", "result", "deep_open", "deep_done"]
 
 
@@ -36,29 +37,44 @@ def is_bench_valid(rec):
 
 def is_amount_valid(rec):
     """금액 분석(누수 추정·절감액)에 넣을 수 있는가 — env + 실행환경 전제."""
-    return is_bench_valid(rec) and rec.get("cloud_env") != "onprem"
+    return is_bench_valid(rec) and rec.get("cloud_env") in AMOUNT_CLOUD_ENVS
 
 
 def funnel(records, variant=None):
-    """세션 id 기준 단계 도달 수 + 인접 전이율.
+    """유효 start 세션 기준 단계 도달 수 + 인접 전이율.
 
-    같은 세션이 같은 단계를 여러 번 보내도 1회로 센다(클라이언트 dedupe의 이중 방어).
+    start에 기록된 variant를 세션의 정본으로 삼고, 선행 단계 없는 고아·역순 이벤트와
+    동일 세션의 variant 충돌은 집계하지 않는다. 같은 단계 중복도 1회로 센다.
     """
-    seen = {s: set() for s in STEPS}
+    starts = {}
+    for r in records:
+        if (r.get("rec_type") == "roi_funnel" and is_bench_valid(r)
+                and r.get("step") == "start" and r.get("session_id")):
+            sid, rv = r["session_id"], r.get("lp_variant")
+            if sid not in starts:
+                starts[sid] = rv
+            elif starts[sid] != rv:
+                starts[sid] = None
+
+    eligible = {sid for sid, rv in starts.items()
+                if rv is not None and (variant is None or rv == variant)}
+    raw = {s: set() for s in STEPS}
+    raw["start"] = set(eligible)
     for r in records:
         if r.get("rec_type") != "roi_funnel" or not is_bench_valid(r):
             continue
-        if variant is not None and r.get("lp_variant") != variant:
-            continue
         st, sid = r.get("step"), r.get("session_id")
-        if st in seen and sid:
-            seen[st].add(sid)
-    counts = {s: len(seen[s]) for s in STEPS}
+        if st in raw and st != "start" and sid in eligible and r.get("lp_variant") == starts[sid]:
+            raw[st].add(sid)
+
+    seen = {"start": raw["start"]}
+    for prev, st in zip(STEPS, STEPS[1:]):
+        seen[st] = raw[st] & seen[prev]
+    counts = {st: len(seen[st]) for st in STEPS}
     rates = {}
     for a, b in zip(STEPS, STEPS[1:]):
         rates[f"{b}/{a}"] = round(counts[b] / counts[a], 4) if counts[a] else None
-    # 완주율 = 마지막 필수 단계(result) / 최초 진입(start). deep_* 는 선택 단계.
-    rates["completion(result/start)"] = (
+    rates["started_completion(result/start)"] = (
         round(counts["result"] / counts["start"], 4) if counts["start"] else None
     )
     return counts, rates
@@ -76,8 +92,8 @@ def cell_summary(records, key_fn, value_fn):
         cells.setdefault(key_fn(r), []).append(v)
     out = {}
     for k, vs in cells.items():
-        out[k] = {"n": len(vs), "avg": round(sum(vs) / len(vs), 2)} if len(vs) >= K_ANON \
-                 else {"n": len(vs), "avg": None, "masked": True}
+        if len(vs) >= K_ANON:
+            out[k] = {"n": len(vs), "avg": round(sum(vs) / len(vs), 2)}
     return out
 
 
@@ -137,8 +153,8 @@ def selftest():
         counts["start"] == 10, f"start={counts['start']} (기대 10, 미필터 시 15)")
     chk("같은 세션·같은 단계 중복은 1회로 센다",
         counts["start"] == 10, "s0 의 start 2회 전송")
-    chk("완주율(result/start) = 6/10",
-        rates["completion(result/start)"] == 0.6, str(rates["completion(result/start)"]))
+    chk("진단 시작 후 결과 도달률(result/start) = 6/10",
+        rates["started_completion(result/start)"] == 0.6, str(rates["started_completion(result/start)"]))
     chk("q8_done/context_done = 8/10", rates["q8_done/context_done"] == 0.8)
     chk("deep_done/deep_open = 3/3", rates["deep_done/deep_open"] == 1.0)
 
@@ -151,12 +167,29 @@ def selftest():
     bench = [r for r in recs if r.get("rec_type") == "roi_diagnosis" and is_bench_valid(r)]
     chk("onprem은 금액 분석에서만 제외(벤치에는 남는다)",
         len(amt) == 4 and len(bench) == 6, f"금액={len(amt)} 벤치={len(bench)}")
+    for ce in ("hybrid", "na", "", None):
+        chk(f"금액 분석 제외 — cloud_env={ce!r}",
+            not is_amount_valid({"env": "prod", "cloud_env": ce}))
+
+    dirty = recs + [
+        {"rec_type": "roi_funnel", "env": "prod", "session_id": "orphan", "step": "result", "lp_variant": "A"},
+        {"rec_type": "roi_funnel", "env": "prod", "session_id": "mixed", "step": "start", "lp_variant": "A"},
+        {"rec_type": "roi_funnel", "env": "prod", "session_id": "mixed", "step": "start", "lp_variant": "B"},
+        {"rec_type": "roi_funnel", "env": "prod", "session_id": "missing-prev", "step": "start", "lp_variant": "A"},
+        {"rec_type": "roi_funnel", "env": "prod", "session_id": "missing-prev", "step": "result", "lp_variant": "A"},
+    ]
+    dirty_counts, dirty_rates = funnel(dirty)
+    chk("고아·역순·variant 충돌 이벤트는 전이 분자에서 제외",
+        dirty_counts["start"] == 11 and dirty_counts["result"] == 6, f"counts={dirty_counts}")
+    chk("오염 입력에서도 모든 정의된 전이율은 1 이하",
+        all(v is None or v <= 1 for v in dirty_rates.values()), str(dirty_rates))
 
     cells = cell_summary(bench, lambda r: r.get("seg_key"), lambda r: r.get("total_pct"))
     chk("k-익명성 — N>=5 셀만 평균 공개",
         cells["TECH|S"]["n"] == 6 and cells["TECH|S"]["avg"] is not None, str(cells))
     small = cell_summary(bench[:3], lambda r: r.get("seg_key"), lambda r: r.get("total_pct"))
-    chk("N<5 셀은 마스킹", small["TECH|S"].get("masked") is True, str(small))
+    chk("N<5 셀은 키·평균·정확한 N 모두 비공개",
+        "TECH|S" not in small, str(small))
 
     print("\n⚠️ 위 수치는 **합성 표본**에 대한 것이다. 실데이터는 0건(수집기 미배포).")
     print("=== selftest " + ("PASS" if ok else "FAIL") + " ===")
