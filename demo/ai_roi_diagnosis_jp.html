@@ -56,7 +56,8 @@
     .score-hero,.mbench,.walls,.leak,.improve,.need-card,.roi-note{box-shadow:none!important}
     .ankete-cta,.need-card,.print-only{page-break-inside:avoid}
     .print-only{display:block!important}
-    .yanswer>div{display:block!important}  /* 인쇄 시 응답 일람 펼침 */
+    .yanswer>div{display:block!important}
+    .limits>div{display:block!important}  /* 인쇄 시 응답 일람 펼침 */
   }
   .diff-badges{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
   .diff-badges span{font-size:11.5px;font-weight:700;color:var(--mint-700);background:var(--mint-50);border:1px solid var(--mint-300);border-radius:20px;padding:3px 10px}
@@ -668,6 +669,16 @@
       <div class="mb-lens" id="mbLens" style="margin-top:10px"></div>
       <div class="mb-part" style="background:#f4f6f6;border-color:var(--line)">📚 <b>公開リサーチ出典</b> — 総務省 令和7年版 情報通信白書(企業の生成AI活用 49.7%) · Stanford AI Index 2026(組織のAI導入 88%・1機能以上利用 70%・開発生産性 +26%) · FinOps Foundation(クラウドコスト可視性=最優先課題) · Flexera State of the Cloud(クラウド支出の無駄 ~29%)。<span style="opacity:.8">いずれも公開値を原文確認のうえ引用 — AI-Scanの実測ではありません。</span></div>
       <div class="mb-note">※ 市場の記述は<b>公開リサーチの解釈</b>(参考: 日本企業の生成AI活用 49.7% [総務省 R7白書]・組織のAI導入 88% [Stanford AI Index 2026])・当社の実測ではありません。個人スコアは約1分セルフ診断の参考値です。</div>
+    </details>
+    <details class="limits" style="margin-top:14px;background:#fbfbfc;border:1px solid #dfe3ea;border-radius:12px;padding:12px 15px;page-break-inside:avoid">
+      <summary style="cursor:pointer;list-style:none;font-size:14px;font-weight:800;color:#5a6b69">⚖️ この診断が<b>語れないこと</b> — 5つ <span style="font-size:10.5px;font-weight:600">(開く · 社内共有の前にご確認ください)</span></summary>
+      <div style="margin-top:9px;font-size:11.5px;line-height:1.72;color:#3d4d4b">
+        <div style="padding:5px 0;border-bottom:1px dashed #e3e7ee"><b>1. 回答であって支出そのものではありません。</b> ここで見たのは<b>選ばれた回答</b>であり、実際の請求書・利用ログではありません — 実物を開けば結果は変わりえますし、<b>その確認が有償の集中ケアPoCの最初の作業</b>です。</div>
+        <div style="padding:5px 0;border-bottom:1px dashed #e3e7ee"><b>2. 金額レンジの漏れ率は暫定で置いた初期値</b>です(検証標本0件)。<b>桁の感覚</b>としてのみご覧いただき、予算の根拠には使わないでください。</div>
+        <div style="padding:5px 0;border-bottom:1px dashed #e3e7ee"><b>3. スコアは状態のラベルであって絶対評価ではありません。</b> 業種・規模・事業段階によって<b>適正な水準は異なります</b> — 低ければ必ず問題、高ければ安心、というものではありません。</div>
+        <div style="padding:5px 0;border-bottom:1px dashed #e3e7ee"><b>4. 業種比較はまだ標本が少ないです</b>(現在N=3)。セルあたり5件未満は<b>公開しません</b>(k匿名) — 「業種内での位置」は集計が貯まってからの提供です。</div>
+        <div style="padding:5px 0"><b>5. ここに出た経路・連携は設計であって実績ではありません。</b> 本診断を経由して成約した事例は<b>0件</b>、実行パートナーは<b>協議中・未契約</b>です。</div>
+      </div>
     </details>
     <details class="arch">
       <summary>🔬 診断の品質をどう保つか — 軸ごとの並列チェック + クロスベンダー検証</summary>
