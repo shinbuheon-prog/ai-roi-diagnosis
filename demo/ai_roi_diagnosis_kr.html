@@ -535,7 +535,7 @@
         </div>
         <div class="rp-note">※ 위는 예시 값 — 실제 결과는 당신의 응답으로 계산됩니다(약 1분·연락처 수집 X).</div>
       </div>
-      <div class="intro-cta">아래 8문항으로 시작하세요 — <b>정답은 없고, 현재 상태만</b> 물어봅니다(약 1분·<b>직군 무관</b>: 경영·영업·기획·엔지니어 누구나). 끝나면 <b>점수 · 새는 곳 · 지금 할 일 Top3</b>가 바로 나옵니다 — 연락처 입력 없이 그대로 가져가시면 됩니다.</div>
+      <div class="intro-cta">아래 8문항으로 시작하세요 — <b>정답은 없고, 현재 상태만</b> 물어봅니다(약 1분·<b>직군 무관</b>: 경영·영업·기획·엔지니어 누구나). 끝나면 <b>점수 · 새는 곳 · 지금 할 일 Top3</b>가 바로 나옵니다 — 연락처 입력 없이 그대로 가져가시면 됩니다.<div style="margin-top:6px;font-size:11.5px;color:var(--sub);line-height:1.6">📍 <b>전체 흐름</b>: <b>8문항</b>(약 1분) → <b>회사 정보 몇 가지</b>(업종·규모·클라우드 등, 선택 포함) → <b>결과</b> → 원하시면 <b>추가 5문항</b>(선택·약 40초). <b>연락처는 어느 단계에서도 받지 않습니다.</b></div></div>
       <div style="text-align:center;margin-top:10px"><button type="button" class="bf-cta" id="bf_go">약 1분 진단 시작 ↓</button></div>
     </section>
 
@@ -1401,7 +1401,7 @@ function diagnose(){
           +'<td class="ya-v'+(v<=2?' lo':'')+'">'+v+'/5</td></tr>';
     });
     body.innerHTML='<div class="ya-wrap"><table class="ya-tb"><tr><th>8원칙 축</th><th>질문</th><th>내가 고른 답</th><th>점수</th></tr>'+rows+'</table></div>'
-      +'<div class="ya-note">※ <b>점수와 처방은 위 표의 답에서만</b> 계산됩니다. 금액 범위는 여기에 <b>기업 컨텍스트의 월 지출 밴드</b>를 더해 산출합니다(외부 데이터·실측은 사용하지 않습니다). 답을 바꾸면 결과도 바뀝니다.</div>';
+      +'<div class="ya-note">※ <b>점수와 처방은 위 표의 답에서만</b> 계산됩니다. <b>AI가 해석한 것이 아니라 고정된 규칙</b>으로 계산하므로, 같은 답이면 <b>언제나 같은 점수</b>가 나옵니다(해석 오차 없음 · 재진단 시 <b>변화만</b> 비교할 수 있는 이유). 금액 범위는 여기에 <b>기업 컨텍스트의 월 지출 밴드</b>를 더해 산출합니다(외부 데이터·실측은 사용하지 않습니다). 답을 바꾸면 결과도 바뀝니다.</div>';
     box.style.display='block';
   })();
 
