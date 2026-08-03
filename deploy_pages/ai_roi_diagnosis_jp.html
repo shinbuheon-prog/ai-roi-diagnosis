@@ -873,7 +873,7 @@ function recordStep(step){
   try{
     const q=new URLSearchParams(location.search);
     // 퍼널 비율에 필요한 최소 필드만 전송: 세션·단계·variant·유입원. 컨텍스트는 반복 전송하지 않는다.
-    const p={schema_version:2, env:ENV_FLAG, id:FUNNEL_STATE.id, type:'funnel_step', step:step,
+    const p={schema_version:2, env:ENV_FLAG, session_id:FUNNEL_STATE.id, type:'funnel_step', step:step,
       src:SRC, lp_variant:q.get('v')||''};
     try{ const L=JSON.parse(localStorage.getItem('roi_diag_log')||'[]');
       L.push(Object.assign({},p,{ts_local:Date.now()})); localStorage.setItem('roi_diag_log',JSON.stringify(L.slice(-200))); }catch(e){}

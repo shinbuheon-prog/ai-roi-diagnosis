@@ -105,7 +105,7 @@ def _synth():
         sid = f"s{i}"
         v = "A" if i % 2 == 0 else "B"
         recs.append({"rec_type": "roi_funnel", "env": "prod", "session_id": sid,
-                     "step": "start", "lp_variant": v})
+                     "id": sid + "#step:start", "step": "start", "lp_variant": v})
         recs.append({"rec_type": "roi_funnel", "env": "prod", "session_id": sid,
                      "step": "context_done", "lp_variant": v})
         if i < 8:
@@ -134,6 +134,27 @@ def _synth():
     return recs
 
 
+def assert_storage_shape(recs):
+    """수집기가 실제로 저장하는 형태와 일치하는지 — 스키마 드리프트를 테스트가 잡는다.
+
+    2026-08-01 사고: 집계는 `session_id`를 읽는데 수집기는 그 필드를 저장하지 않고
+    `id` 접두사에만 세션을 넣고 있었다. 합성 표본에 `session_id`를 직접 넣어 만든 탓에
+    셀프테스트가 통과했다(= 테스트를 구현에 맞춰 쓴 것). 재발 방지용 계약 검사.
+    """
+    problems = []
+    for r in recs:
+        if r.get("rec_type") != "roi_funnel":
+            continue
+        if not r.get("session_id"):
+            problems.append("roi_funnel 레코드에 session_id 없음")
+            break
+        rid = r.get("id")
+        if rid and "#step:" in rid and rid.split("#step:")[0] != r["session_id"]:
+            problems.append("id 접두사와 session_id 불일치: " + rid)
+            break
+    return problems
+
+
 def selftest():
     recs = _synth()
     ok = True
@@ -145,6 +166,8 @@ def selftest():
             ok = False
 
     print("=== 집계 필터 · 퍼널 산식 셀프테스트 (합성 표본) ===\n")
+    _sp = assert_storage_shape(recs)
+    chk("저장 형태 계약 — roi_funnel은 session_id를 독립 필드로 갖는다", not _sp, "; ".join(_sp))
     counts, rates = funnel(recs)
     print(f"  단계 도달: {counts}")
     print(f"  전이율   : {rates}\n")

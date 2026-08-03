@@ -21,6 +21,11 @@ Resources:
       KeySchema:
         - AttributeName: id
           KeyType: HASH
+      # 保存期間 24ヶ月(2026-08-01 追加)。無期限保存を避ける。
+      # ベンチは古くなるほど価値が落ちる(モデル・単価が変わる)ため、期限を設計に組み込む。
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
 
   FnRole:
     Type: AWS::IAM::Role
@@ -169,7 +174,8 @@ Resources:
                       "sql_flag": sq if sq in SQLF else "",
                       "lp_variant": lp if lp in LPV else "",
                       "src": sr if sr in SRCV else "",
-                      "pilot_id": txt(p.get("pilot_id"))}
+                      "pilot_id": txt(p.get("pilot_id")),
+                      "ttl": int(time.time()) + 60 * 60 * 24 * 730}  # 24ヶ月
               ev = txt(p.get("env"), 8); item["env"] = ev if ev in ENVV else "unknown"
               ce = txt(p.get("cloud_env"), 8); item["cloud_env"] = ce if ce in CLOUDV else ""
               bn = txt(p.get("bottleneck"), 8); item["bottleneck"] = bn if bn in BOTTLEV else ""
@@ -187,7 +193,13 @@ Resources:
                   sp2 = txt(p.get("step"), 12)
                   if sp2 not in STEPV:
                       return resp(400, {"error": "bad step"})
-                  item["id"] = base_id + "#step:" + sp2
+                  # セッションIDは独立フィールドとして保存する。
+                  # idの接頭辞にしか無いと集計側がセッションを復元できない(2026-08-01 修正)。
+                  sid2 = txt(p.get("session_id"), 40)
+                  if not sid2:
+                      return resp(400, {"error": "missing session_id"})
+                  item["session_id"] = sid2
+                  item["id"] = sid2 + "#step:" + sp2
                   item["step"] = sp2
                   st2 = txt(p.get("type"), 16); item["event_type"] = st2 if st2 == "funnel_step" else ""
               elif rec_type == "roi_deep":
