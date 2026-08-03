@@ -1243,6 +1243,23 @@ function diagnose(){
       +'<tr><td '+tdL+'>8原則 総合</td><td '+tdR+'><b>'+grade+'</b> · '+pct+'点/100 <span style="color:var(--sub);font-size:11px">('+desc+')</span></td></tr>'
       +'<tr><td '+tdL+'>最弱軸 · 最初の着手</td><td '+tdR+'><b>'+(LENS_PLAIN[w0.a.k]||w0.a.name)+'</b> '+w0.s+'/5 — '+PLAIN[w0.a.k].act+'</td></tr>'
       +(strong.length?'<tr><td '+tdL+'>現在の強み(4点以上)</td><td '+tdR+'>'+strong.map(x=>'<b>'+(LENS_PLAIN[x.a.k]||x.a.name)+'</b> '+x.s+'/5').join(' · ')+'</td></tr>':'')
+      +(function(){
+        // 入力されたボトルネック(Q10)を結果サマリーで呼び戻す(2026-08-01) — 新規収集0・既存入力の再利用。
+        // 8原則と直接対応するものだけ軸を当て、それ以外は「診断の外にある実行領域」と正直に述べる。
+        const bs2=document.getElementById('b_bottle'); const bv=bs2?bs2.value:'';
+        if(!bv||bv==='none') return '';
+        const BN={data:'データが散らばっている',people:'社内に作れる人がいない',what:'何から手をつければよいか分からない',sec:'セキュリティ・規程の検討が終わっていない',cost:'コストが不透明だ'};
+        const BAX={cost:'A',what:'C',sec:'F'};
+        const ax=BAX[bv]; let msg;
+        if(!ax){
+          msg='<b>'+BN[bv]+'</b> — このボトルネックは<b>8原則(コスト・運用)の外にある実行領域</b>です。本診断はその<b>手前</b>を見ています。';
+        } else if(ax===w0.a.k){
+          msg='<b>'+BN[bv]+'</b> — 最も弱い軸(<b>'+(LENS_PLAIN[ax]||ax)+'</b>)と<b>同じ方向</b>です。体感とスコアが一致しています。';
+        } else {
+          msg='<b>'+BN[bv]+'</b>(<b>'+(LENS_PLAIN[ax]||ax)+'</b>軸) — ただしスコアが最も低いのは<b>'+(LENS_PLAIN[w0.a.k]||w0.a.name)+'</b>です。<b>先に見るべき場所が違う可能性があります</b>。';
+        }
+        return '<tr><td '+tdL+'>感じているボトルネック</td><td '+tdR+'>'+msg+'</td></tr>';
+      })()
       +(leakLine?'<tr><td '+tdL+'>年間 漏れ余地の推定</td><td '+tdR+'>'+leakLine+'</td></tr>':'')
       +'</table>'
       +'<div style="font-size:11px;color:var(--sub)">② 8原則レーダー · ③ 市場比較 · ④ 今やること Top3 — 下のレポートで ↓</div>';

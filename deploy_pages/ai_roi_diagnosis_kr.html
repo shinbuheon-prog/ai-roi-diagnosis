@@ -1546,6 +1546,23 @@ function diagnose(){
       +'<tr><td '+tdL+'>8원칙 종합</td><td '+tdR+'><b>'+grade+'</b> · '+pct+'점/100 <span style="color:var(--sub);font-size:11px">('+desc+')</span></td></tr>'
       +'<tr><td '+tdL+'>최약축 · 첫 착수</td><td '+tdR+'><b>'+(LENS_PLAIN[w0.a.k]||w0.a.name)+'</b> '+w0.s+'/5 — '+PLAIN[w0.a.k].act+'</td></tr>'
       +(strong.length?'<tr><td '+tdL+'>현재 강점(4점 이상)</td><td '+tdR+'>'+strong.map(x=>'<b>'+(LENS_PLAIN[x.a.k]||x.a.name)+'</b> '+x.s+'/5').join(' · ')+'</td></tr>':'')
+      +(function(){
+        // 입력한 병목(Q10)을 결과 요약에서 되불러준다(2026-08-01) — 새 수집 0·이미 받은 입력의 재사용.
+        // 8원칙과 직접 대응하는 병목만 축을 대고, 나머지는 「진단 밖 실행 영역」이라고 정직하게 말한다.
+        const bs2=document.getElementById('b_bottle'); const bv=bs2?bs2.value:'';
+        if(!bv||bv==='none') return '';
+        const BN={data:'데이터가 흩어져 있다',people:'사내에 만들 사람이 없다',what:'무엇부터 할지 모르겠다',sec:'보안·규정 검토가 안 끝났다',cost:'비용이 불투명하다'};
+        const BAX={cost:'A',what:'C',sec:'F'};   // 8원칙 축과 직접 대응하는 것만
+        const ax=BAX[bv]; let msg;
+        if(!ax){
+          msg='<b>'+BN[bv]+'</b> — 이 병목은 <b>8원칙(비용·운영) 밖의 실행 영역</b>입니다. 이 진단은 그 <b>앞단</b>을 봅니다.';
+        } else if(ax===w0.a.k){
+          msg='<b>'+BN[bv]+'</b> — 가장 약한 축(<b>'+(LENS_PLAIN[ax]||ax)+'</b>)과 <b>같은 방향</b>입니다. 체감과 점수가 일치합니다.';
+        } else {
+          msg='<b>'+BN[bv]+'</b>(<b>'+(LENS_PLAIN[ax]||ax)+'</b> 축) — 그런데 점수가 가장 낮은 곳은 <b>'+(LENS_PLAIN[w0.a.k]||w0.a.name)+'</b>입니다. <b>먼저 볼 곳이 다를 수 있습니다</b>.';
+        }
+        return '<tr><td '+tdL+'>느끼시는 병목</td><td '+tdR+'>'+msg+'</td></tr>';
+      })()
       +(leakLine?'<tr><td '+tdL+'>연간 누수 여지 추정</td><td '+tdR+'>'+leakLine+'</td></tr>':'')
       +'</table>'
       +'<div style="font-size:11px;color:var(--sub)">② 8원칙 레이더 · ③ 시장 비교 · ④ 지금 할 일 Top3 — 아래 리포트에서 ↓</div>';
