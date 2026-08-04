@@ -615,6 +615,16 @@
       "owner_decision": "corrections_required",
       "note": "REFUTED: 88 result files, 46 item verdicts, and 44 ledger tasks were mixed; counterfactual lower-bound, no-implementation-delegation, and training-data-overlap claims were unsupported. Fixed KR/JP scope, 23-check terminology, and N=0 boundary.",
       "closed_at": "2026-08-04"
+    },
+    {
+      "id": "2026-08-04_report_playbook",
+      "trigger_reason": "個社別 리포트 역할분담 이식 + OFFERING 조건부 매핑표 + 합성 샘플 기입례 신설",
+      "task_path": "codex_tasks/2026-08-04_리포트플레이북_처방매핑_REFUTE.md",
+      "risk_class": "submission_argument",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-08-04",
+      "due_at": "2026-08-06"
     }
   ]
 }
