@@ -617,6 +617,7 @@
     </div>
 
     <div id="keyMsg" style="display:none;margin-top:10px;border:2px solid var(--gold);background:#fffdf5;border-radius:12px;padding:12px 14px"></div>
+    <div id="noSellBox" style="display:none;margin-top:10px;border:2px solid #b45309;background:#fffbeb;border-radius:12px;padding:12px 14px;page-break-inside:avoid"></div>
     <!-- 외부 FB②(신뢰성) 반영·2026-07-21: 결과의 신뢰 수준을 정직하게 명시 — 사다리(자기응답→실측)의 현 위치 -->
     <!-- 심층 옵트인(§11 실험 4안 가동·2026-07-21): 점수·적재 불변·페이지 안에서만·선택률은 로컬 로그 계측 -->
 
@@ -867,6 +868,37 @@ function copyMail(b){
 // 🗺 여정 렌더 v7 — 셀프 무료 경로+PoC 티어 미니 카드(📐·PoC 종료 가능·케어=희망 시 추가). 판정=실동작 / 상품·가격=설계 가설(2026-07-16)
 function renderJourney(answers){
   const el=document.getElementById('journeyBlock'); if(!el) return;
+  // 🛑 「지금은 사지 마세요」 판정(2026-08-10 신설) — 도입 前(starter)이면 유료 여정을 아예 보여주지 않는다.
+  // 근거: 도입 前이라 판정해 놓고 케어·도입 경로를 계속 노출하면 판정과 화면이 모순된다.
+  // 팔 것이 없을 때 팔지 않는 것도 자기잠식 방어와 같은 규율이다. 새 수집 0(기존 icpFit 재사용).
+  const ns=document.getElementById('noSellBox');
+  const nl=document.querySelector('.nextlane');
+  if(icpFit().fit==='starter'){
+    el.style.display='none';
+    // 「세 갈래」에는 ②집중케어 PoC·③AWS 도입이 있어, 「사지 마세요」 아래 남으면 판정과 모순.
+    // 인쇄 CSS도 .nextlane을 숨기지 않으므로 종이에서도 같은 모순이 난다 → 함께 숨긴다.
+    if(nl) nl.style.display='none';
+    if(ns){
+      ns.style.display='block';
+      ns.innerHTML='<div style="font-size:12.5px;font-weight:800;color:#b45309;margin-bottom:7px">🛑 이 진단의 결론 — 지금은 AI에 돈을 <u>더</u> 쓰실 때가 아닙니다</div>'
+        +'<div style="font-size:11.5px;line-height:1.65;margin-bottom:8px">지출이 크지 않고 도입 예정도 없는 구간입니다. 이 상태에서 유료 도입을 권하면 <b>효과보다 비용이 앞섭니다</b>.</div>'
+        +'<ul style="margin:0 0 9px 17px;padding:0;font-size:11.5px;line-height:1.75">'
+        +'<li><b>지금은 유료 도입을 권하지 않습니다</b> — 이것이 이 진단의 결론입니다.</li>'
+        +'<li>무료 도구로 충분한 구간이므로 <b>결제부터 늘리지 마세요</b>.</li>'
+        +'<li>위 <b>「지금 할 일」</b> 중 <b>사내에서 무료로 할 수 있는 것</b>만 먼저 하세요.</li>'
+        +'</ul>'
+        +'<div style="font-size:11.5px;font-weight:700;margin-bottom:4px">다시 진단할 시점 — 이 중 하나라도 해당되면</div>'
+        +'<ul style="margin:0 0 8px 17px;padding:0;font-size:11.5px;line-height:1.75">'
+        +'<li>같은 <b>반복 업무가 주 5회</b>를 넘어갈 때</li>'
+        +'<li>같은 일을 <b>두 사람 이상</b>이 하게 될 때</li>'
+        +'<li>월 AI 지출이 <b>50만원</b>을 넘어갈 때</li>'
+        +'</ul>'
+        +'<div style="font-size:10px;color:var(--sub);line-height:1.55">※ 자기응답 기반 <b>휴리스틱 추정</b>(📐)이며 「AI 미도입」 단정이 아닙니다. 판정 근거는 위 <b>「이 안내가 표시된 이유」</b>에 있습니다. 이 화면에서는 <b>연락처를 받지 않습니다</b>.</div>';
+    }
+    return;
+  }
+  if(ns) ns.style.display='none';
+  if(nl) nl.style.display='';
   const reds=[]; AXES.forEach(function(a,i){ if(answers[i]<=2) reds.push(LENS_PLAIN[a.k]||a.name); });
   const care=reds.length>=2;
   function step(no,t,sub,state){

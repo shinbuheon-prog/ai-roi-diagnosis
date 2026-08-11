@@ -560,6 +560,7 @@
     </div>
 
     <div id="keyMsg" style="display:none;margin-top:10px;border:2px solid var(--gold);background:#fffdf5;border-radius:12px;padding:12px 14px"></div>
+    <div id="noSellBox" style="display:none;margin-top:10px;border:2px solid #b45309;background:#fffbeb;border-radius:12px;padding:12px 14px;page-break-inside:avoid"></div>
     <!-- 外部FB②(信頼性)反映・2026-07-21: 結果の信頼水準を正直に明示 — はしご(自己回答→実測)の現在地 -->
     <!-- 深掘りオプトイン(§11実験第4案の稼働・2026-07-21): スコア・蓄積は不変・このページ内のみ・選択率はローカルログで計測 -->
 
@@ -762,6 +763,37 @@ function shareResult(b){const url=location.origin+location.pathname+'?src=result
 // 🗺 旅程レンダー v7 — セルフ無料経路+PoCティア・ミニカード(📐・PoCのみで終了可・ケア=ご希望時に追加)。判定=実動作 / 商品・価格=設計仮説(2026-07-16)
 function renderJourney(answers){
   const el=document.getElementById('journeyBlock'); if(!el) return;
+  // 🛑 「今は買わないでください」判定(2026-08-10 新設) — 導入前(starter)なら有料の道筋を一切出さない。
+  // 根拠: 導入前と判定しておきながらケア・導入の経路を出し続けると、判定と画面が矛盾する。
+  // 売るものがない時に売らないことも、自己侵食を防ぐのと同じ規律。新規収集 0(既存 icpFit の再利用)。
+  const ns=document.getElementById('noSellBox');
+  const nl=document.querySelector('.nextlane');
+  if(icpFit().fit==='starter'){
+    el.style.display='none';
+    // 「세 갈래」에는 ②집중케어 PoC·③AWS 도입이 있어, 「사지 마세요」 아래 남으면 판정과 모순.
+    // 인쇄 CSS도 .nextlane을 숨기지 않으므로 종이에서도 같은 모순이 난다 → 함께 숨긴다.
+    if(nl) nl.style.display='none';
+    if(ns){
+      ns.style.display='block';
+      ns.innerHTML='<div style="font-size:12.5px;font-weight:800;color:#b45309;margin-bottom:7px">🛑 この診断の結論 — 今はAIに<u>これ以上</u>費用をかける段階ではありません</div>'
+        +'<div style="font-size:11.5px;line-height:1.65;margin-bottom:8px">支出が小さく、導入予定もない区間です。この状態で有料導入をお勧めすると、<b>効果より費用が先に立ちます</b>。</div>'
+        +'<ul style="margin:0 0 9px 17px;padding:0;font-size:11.5px;line-height:1.75">'
+        +'<li><b>今は有料導入をお勧めしません</b> — これがこの診断の結論です。</li>'
+        +'<li>無料ツールで足りる区間です。<b>まず支払いを増やさないでください</b>。</li>'
+        +'<li>上の<b>「今やること」</b>のうち、<b>社内で無料でできるもの</b>だけ先に進めてください。</li>'
+        +'</ul>'
+        +'<div style="font-size:11.5px;font-weight:700;margin-bottom:4px">再診断の目安 — 一つでも当てはまったら</div>'
+        +'<ul style="margin:0 0 8px 17px;padding:0;font-size:11.5px;line-height:1.75">'
+        +'<li>同じ<b>繰り返し業務が週5回</b>を超えたとき</li>'
+        +'<li>同じ作業を<b>2人以上</b>で行うようになったとき</li>'
+        +'<li>月のAI支出が<b>5万円</b>を超えたとき</li>'
+        +'</ul>'
+        +'<div style="font-size:10px;color:var(--sub);line-height:1.55">※ 自己回答にもとづく<b>ヒューリスティック推定</b>(📐)であり「AI未導入」と断定するものではありません。判定の根拠は上の<b>「この案内が表示された理由」</b>にあります。この画面では<b>連絡先をお預かりしません</b>。</div>';
+    }
+    return;
+  }
+  if(ns) ns.style.display='none';
+  if(nl) nl.style.display='';
   const reds=[]; AXES.forEach(function(a,i){ if(answers[i]<=2) reds.push(LENS_PLAIN[a.k]||a.name); });
   const care=reds.length>=2;
   function step(no,t,sub,state){

@@ -625,6 +625,16 @@
       "status": "pending",
       "created_at": "2026-08-04",
       "due_at": "2026-08-06"
+    },
+    {
+      "id": "2026-08-10_no_sell",
+      "trigger_reason": "외부 스캔 소스 차용 P1 — 도입 前 판정 시 유료 여정·세 갈래 제거 + 「사지 마세요」 결론 표시 + 응모서 논거화",
+      "task_path": "codex_tasks/2026-08-10_팔지않는판정_노셀분기_REFUTE.md",
+      "risk_class": "demo_logic",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-08-10",
+      "due_at": "2026-08-12"
     }
   ]
 }
