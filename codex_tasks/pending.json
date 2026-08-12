@@ -622,9 +622,13 @@
       "task_path": "codex_tasks/2026-08-04_리포트플레이북_처방매핑_REFUTE.md",
       "risk_class": "submission_argument",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-08-04",
-      "due_at": "2026-08-06"
+      "due_at": "2026-08-06",
+      "result_path": "_results/codex_report_playbook_results.md",
+      "owner_decision": "corrections_required",
+      "note": "REFUTED: report-only D/E-F/H and sample E/G/H prescriptions created a third decision layer; aligned section 07 to demo Top3/Q9/Q10/AWS rules and narrowed free guidance to hypothesis/check items.",
+      "closed_at": "2026-08-12"
     },
     {
       "id": "2026-08-10_no_sell",
