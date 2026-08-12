@@ -551,7 +551,7 @@
   </section>
 
   <section id="report">
-    <div class="print-only" style="font-size:11px;color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px">AI-Scan · AI運用ROI診断(8原則) · 自社 · ai-scan-402.pages.dev</div>
+    <div class="print-only" style="font-size:11px;color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px">AI-Scan · AI運用ROI診断(8原則) · 自社 · ai-scan-402.pages.dev<span id="printStamp" style="float:right"></span></div>
     <div class="sec-band"><span class="sb-n">STEP 3</span>結果レポート <span class="sb-s">— スコア・漏れ箇所・今やることTop3</span></div>
     <h2><span class="n">★</span> 診断レポート</h2>
     <div class="score-hero">
@@ -1270,9 +1270,28 @@ function diagnose(){
       +'<div class="todo-why">なぜ: コスト統制ができた組織の次のボトルネックは、多くの場合<b>コストの外</b>にあります</div></div></div>';
   } else {
   document.getElementById('todoList').innerHTML = weakest.map((x,i)=>
-    `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${LENS_PLAIN[x.a.k]||x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">なぜ: ${PLAIN[x.a.k].why}</div></div></div>`).join('');
+    `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${LENS_PLAIN[x.a.k]||x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">なぜ: ${PLAIN[x.a.k].why}</div></div></div>`).join('')
+    + (function(){
+        // ⚖ 同点の告知(2026-08-12) — Top 3 は「表示件数」であって「弱い軸のすべて」ではない。
+        // ロジック(sortedAx.slice(0,3))はそのままに、切れている事実だけを示す。新しい判定層ではない。
+        const cut=weakest.length?weakest[weakest.length-1].s:null;
+        if(cut===null) return '';
+        const also=sortedAx.slice(weakest.length).filter(function(x){return x.s===cut;});
+        if(!also.length) return '';
+        return '<div style="margin-top:9px;padding:8px 10px;border:1px dashed #c9b57a;border-radius:8px;background:#fffdf5;font-size:11px;line-height:1.6">'
+          +'⚖ <b>同じ点数の軸が他にもあります</b> — '
+          +also.map(function(x){return '<b>'+(LENS_PLAIN[x.a.k]||x.a.name)+'</b> '+x.s+'/5';}).join(' · ')
+          +'。上の一覧は<b>表示件数の制限</b>で切れたものであり、<b>重要度順ではありません</b> — 同点の場合は原則A〜Hの元の順序に従います。</div>';
+      })();
   }
 
+
+  // 🗓 診断日時(2026-08-12) — 社内共有PDFに、いつ取ったものかが無かった。
+  // 「再診断で変化だけ比べる」が成り立つには基準日が要る。PIIではなく、点数への影響も0。
+  (function(){ const st=document.getElementById('printStamp'); if(!st) return;
+    const d=new Date(), p=n=>String(n).padStart(2,'0');
+    st.textContent='診断日時 '+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+  })();
   // 📌 ひと目要約(外部FB F2反映 2026-07-13): 結論・最初の行動・漏れレンジを結果最上段の1ブロックに
   const km=document.getElementById('keyMsg');
   if(km){

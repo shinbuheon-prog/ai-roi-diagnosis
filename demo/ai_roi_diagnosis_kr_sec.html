@@ -608,7 +608,7 @@
   </section>
 
   <section id="report">
-    <div class="print-only" style="font-size:11px;color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px">AI-Scan · AI 운영 ROI 진단(8원칙) · 자사 한국법인 · ai-scan-402.pages.dev</div>
+    <div class="print-only" style="font-size:11px;color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px">AI-Scan · AI 운영 ROI 진단(8원칙) · 자사 한국법인 · ai-scan-402.pages.dev<span id="printStamp" style="float:right"></span></div>
     <div class="sec-band"><span class="sb-n">STEP 3</span>결과 리포트 <span class="sb-s">— 점수·새는 곳·지금 할 일 Top3</span></div>
     <h2><span class="n">★</span> 진단 리포트</h2>
     <div class="score-hero">
@@ -1574,9 +1574,28 @@ function diagnose(){
       +'<div class="todo-why">왜: 비용 통제가 된 조직의 다음 병목은 대개 <b>비용 밖</b>에 있습니다</div></div></div>';
   } else {
   document.getElementById('todoList').innerHTML = weakest.map((x,i)=>
-    `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${LENS_PLAIN[x.a.k]||x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">왜: ${PLAIN[x.a.k].why}</div></div></div>`).join('');
+    `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${LENS_PLAIN[x.a.k]||x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">왜: ${PLAIN[x.a.k].why}</div></div></div>`).join('')
+    + (function(){
+        // ⚖ 동점 고지(2026-08-12) — Top 3는 「표시 개수」이지 「약한 축의 전부」가 아니다.
+        // 로직(sortedAx.slice(0,3))은 그대로 두고 잘렸다는 사실만 밝힌다. 새 판정 층 아님.
+        const cut=weakest.length?weakest[weakest.length-1].s:null;
+        if(cut===null) return '';
+        const also=sortedAx.slice(weakest.length).filter(function(x){return x.s===cut;});
+        if(!also.length) return '';
+        return '<div style="margin-top:9px;padding:8px 10px;border:1px dashed #c9b57a;border-radius:8px;background:#fffdf5;font-size:11px;line-height:1.6">'
+          +'⚖ <b>같은 점수인 축이 더 있습니다</b> — '
+          +also.map(function(x){return '<b>'+(LENS_PLAIN[x.a.k]||x.a.name)+'</b> '+x.s+'/5';}).join(' · ')
+          +'. 위 목록은 <b>표시 개수 제한</b>으로 잘린 것이며 <b>중요도 순이 아닙니다</b> — 동점일 때는 원칙 A~H의 원래 순서를 따릅니다.</div>';
+      })();
   }
 
+
+  // 🗓 진단 일시(2026-08-12) — 사내 공유 PDF에 언제 찍은 것인지가 없었다.
+  // 「재진단으로 변화만 비교」가 성립하려면 기준일이 있어야 한다. PII 아님·점수에 영향 0.
+  (function(){ const st=document.getElementById('printStamp'); if(!st) return;
+    const d=new Date(), p=n=>String(n).padStart(2,'0');
+    st.textContent='진단 일시 '+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+  })();
   // 📌 한눈 요약(외부 FB F2 반영 2026-07-13): 결론·첫 행동·누수 범위를 결과 최상단 1블록으로
   const km=document.getElementById('keyMsg');
   if(km){
