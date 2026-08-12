@@ -25,7 +25,7 @@
 
 ## 3. 워크플로
 - **github-over-notion**: commit→push 우선, Notion 자동저장 생략(명시 요청 시 즉시).
-- **완료 보고 전 push 확인(2026-08-12 신설·3회 반복 규칙)**: 커밋만 하고 「반영했다」고 말하지 않는다. `deploy_pages/` 변경은 **push해야 배포**된다(`gh run list`로 성공 확인). 근거: 2026-08-03~08-12 **라이브 9일 정지**(8커밋이 로컬에만 있었음) — 「같은 지적 4회 반복(라이브 미반영)」의 재발.
+- **완료 보고 전 push 확인(2026-08-12 신설·3회 반복 규칙)**: 커밋만 하고 「반영했다」고 말하지 않는다. `deploy_pages/` 변경은 **push해야 배포**된다(`gh run list`로 성공 확인). 근거: 2026-08-03~08-12 **라이브 9일 정지**(8커밋이 로컬에만 있었음) — 「같은 지적 4회 반복(라이브 미반영)」의 재발. **게이트=`python scripts/roi_deploy_lag.py --strict`**(exit 1) · 결함 이력=[`DEFECT_CLASSES.md`](DEFECT_CLASSES.md).
 - **데모 수정 후**: 오버플로 0·콘솔 0 검증(preview_eval DOM 측정 / 스크린샷 타임아웃 시 eval). KR 통화 ¥ 잔재 0·noindex 점검.
 - **원페이저·브리핑 수정 후(HTML=마스터)**: `cac2/appendix_onepager_*.html`(1페이지) · `cac2/bm_brief_2p_{kr,jp}.html`(2페이지·zoom KR .79/JP .76 — 파트너 BM Codex REFUTE 정직 라벨 증설 후 재측정 2026-07-24〔구 .82/.78〕) 변경 시 **PDF 재생성·동시 커밋 필수**(Chrome headless `--print-background`). **1페이지 유지 확인**(zoom 계수 KR .88/JP .92 — 2026-07-24 재측정〔벤치-first·금액 추정 스텝 증설 반영〕·본문 증설 시 재측정). 근거: 2026-07-20 사고 — PDF가 gitignore 밖이라 5일간 stale(「30초」·구 BM 잔존)이 아무 게이트에도 안 걸림. 예외 규칙으로 추적 전환됨.
 - **문서 수정 후(커밋 전 게이트)**: `python scripts/roi_honesty_guard.py` 통과(exit 0). 실측 상태변화 시 stale·과장·통화 드리프트 자동 검출(자가 정직성 레이어 도그푸딩·수동 grep이 3번 놓친 층). CANONICAL FACTS 갱신 시 가드 패턴도 함께 갱신.
