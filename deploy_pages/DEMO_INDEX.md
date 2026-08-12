@@ -1,4 +1,4 @@
-# 데모 산출물 관리 대장 (2026-07-05 작성·2026-07-11 2에디션 갱신)
+# 데모 산출물 관리 대장 (2026-07-05 작성·2026-07-11 2에디션 갱신·2026-08-12 버전 갱신)
 
 > 목적: 데모 HTML 산출물의 **제목·링크·버전·상태**를 한 곳에서 기록 관리. 수정 시 이 표를 갱신.
 > 규칙: 전 파일 noindex(검색 비노출)·데모 무비용(정적·외부 API 0)·통화(KR=원화+「N만엔」·JP=¥/円)·계약 C1~C5 준수.
@@ -11,8 +11,9 @@
 
 | # | 산출물 | 파일 | 공개 링크 | 버전 | 상태 |
 |---|--------|------|----------|:----:|------|
-| 1 | **AI 운영 ROI 진단 (KR)** | `ai_roi_diagnosis_kr.html` | [/ai_roi_diagnosis_kr](https://ai-scan-402.pages.dev/ai_roi_diagnosis_kr) | v5+시각정제+온보딩인트로 | ✅공개·가동 |
-| 2 | **AI 운영 ROI 진단 (JP)** | `ai_roi_diagnosis_jp.html` | [/ai_roi_diagnosis_jp](https://ai-scan-402.pages.dev/ai_roi_diagnosis_jp) | v5+시각정제+온보딩인트로 | ✅공개·가동 |
+| 1 | **AI 운영 ROI 진단 (KR)** | `ai_roi_diagnosis_kr.html` | [/ai_roi_diagnosis_kr](https://ai-scan-402.pages.dev/ai_roi_diagnosis_kr) | v6 (2026-08-12) | ✅공개·가동 |
+| 2 | **AI 운영 ROI 진단 (JP)** | `ai_roi_diagnosis_jp.html` | [/ai_roi_diagnosis_jp](https://ai-scan-402.pages.dev/ai_roi_diagnosis_jp) | v6 (2026-08-12) | ✅공개·가동 |
+| 2-1 | **AI 운영 ROI 진단 (KR·보안 확장판)** | `ai_roi_diagnosis_kr_sec.html` | [/ai_roi_diagnosis_kr_sec](https://ai-scan-402.pages.dev/ai_roi_diagnosis_kr_sec) | v6 (2026-08-12) | ⚠️**공개 URL·콜라보 데모(샘플)** |
 | 3 | **업종별 벤치 리포트 (JP)** | `bench_report_IT_jp.html` | [/bench_report_IT_jp](https://ai-scan-402.pages.dev/bench_report_IT_jp) | v0+Conf배지+시각정제 | ✅공개·발행물 |
 | 4 | **비즈니스 퍼널 (KR)** | `business_funnel_kr.html` | 내부(미배포) | 5세그먼트+시각정제 | 🔒내부·noindex |
 | 5 | **비즈니스 퍼널 (JP)** | `business_funnel_jp.html` | 내부(미배포) | 5세그먼트+시각정제 | 🔒내부·noindex |
@@ -25,6 +26,20 @@
 | — | 비기능 리디자인 시안 3종 | `_archive_redesign/` | — | 시안 | ⛔제출 제외 |
 
 > ※ **LP = Landing Page(랜딩 페이지)**. 여기서는 수요를 선검증하는 **Fake-door LP**(관심·클릭으로 수요 신호 측정).
+
+### v6 변경 요약 (2026-08-03 → 2026-08-12 · 라이브 9일 정지 후 일괄 반영)
+
+| 항목 | 내용 |
+|---|---|
+| **유료 제안 보류 판정** | `starter`(AWS 도입 예정 없음 + 지출 미기재/`s1`)면 **유료 여정·세 갈래를 함께 숨기고** 「지금은 유료 도입을 권하지 않습니다」를 결론으로 표시 + 재진단 조건 3개(⚠️미검증 초기 휴리스틱·분기 노출 0건) |
+| **진단 일시** | 인쇄(PDF) 헤더에 `진단 일시 YYYY-MM-DD HH:MM` — 없으면 「재진단으로 변화 비교」가 성립하지 않음 |
+| **동점 축 고지** | 「지금 할 일」이 Top 3에서 잘릴 때 **같은 점수의 나머지 축을 명시**하고 「중요도 순이 아님」을 표시(정렬 로직 불변) |
+| 역할 분담 | 병목별 🤖 무료 확인 초안 / 👤 사람이 판단 / 🤝 실행 연계 |
+| 한계 고지 | 「이 진단이 말할 수 없는 것 — 5가지」 접이식(인쇄 시 펼침) |
+| 퍼널 계측 | 6단(`start`→`context_done`→`q8_done`→`result`→`deep_open`→`deep_done`)·`env` 플래그·PII 0 유지 |
+
+> ⚠️ **2-1(보안 확장판)은 공개 URL로 배포돼 있으나 이 대장에 누락돼 있었다**(2026-08-12 추가).
+> 파트너·협업처 실명은 화면·대장 모두 미기재(익명 게이트 유지).
 
 ## 1-1. 앙케이트 · 취합 흐름 (진단 → 설문 → 응답 취합)
 > 진단 데모에서 이동하는 설문(Google Forms)과 응답이 모이는 시트. 결과 코드로 진단↔설문을 익명 연계(PII 0).
