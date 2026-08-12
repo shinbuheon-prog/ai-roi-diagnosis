@@ -632,9 +632,13 @@
       "task_path": "codex_tasks/2026-08-10_팔지않는판정_노셀분기_REFUTE.md",
       "risk_class": "demo_logic",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-08-10",
-      "due_at": "2026-08-12"
+      "due_at": "2026-08-12",
+      "result_path": "_results/codex_no_sell_results.md",
+      "owner_decision": "corrections_required",
+      "note": "REFUTED: no empty-context misfire; nextlane and print paths are complete. Corrected unsupported external thresholds, unearned lead-sacrifice/H analogy, and JP phrasing; PII 0 preserved.",
+      "closed_at": "2026-08-12"
     }
   ]
 }

@@ -891,9 +891,9 @@ function renderJourney(answers){
         +'<ul style="margin:0 0 8px 17px;padding:0;font-size:11.5px;line-height:1.75">'
         +'<li>같은 <b>반복 업무가 주 5회</b>를 넘어갈 때</li>'
         +'<li>같은 일을 <b>두 사람 이상</b>이 하게 될 때</li>'
-        +'<li>월 AI 지출이 <b>50만원</b>을 넘어갈 때</li>'
+        +'<li>월 AI 지출이 <b>50만원 이상</b>이 될 때</li>'
         +'</ul>'
-        +'<div style="font-size:10px;color:var(--sub);line-height:1.55">※ 자기응답 기반 <b>휴리스틱 추정</b>(📐)이며 「AI 미도입」 단정이 아닙니다. 판정 근거는 위 <b>「이 안내가 표시된 이유」</b>에 있습니다. 이 화면에서는 <b>연락처를 받지 않습니다</b>.</div>';
+        +'<div style="font-size:10px;color:var(--sub);line-height:1.55">※ 재진단 조건은 <b>외부 구현에서 가져온 미검증 초기 휴리스틱</b>(📐)입니다. 50만원은 이 진단의 지출 구간 경계와 맞췄지만, 세 기준 모두 우리 사용자 데이터로 검증되지 않았습니다. 「AI 미도입」 단정이 아니며, 이 화면에서는 <b>연락처를 받지 않습니다</b>.</div>';
     }
     return;
   }

@@ -763,7 +763,7 @@ function shareResult(b){const url=location.origin+location.pathname+'?src=result
 // 🗺 旅程レンダー v7 — セルフ無料経路+PoCティア・ミニカード(📐・PoCのみで終了可・ケア=ご希望時に追加)。判定=実動作 / 商品・価格=設計仮説(2026-07-16)
 function renderJourney(answers){
   const el=document.getElementById('journeyBlock'); if(!el) return;
-  // 🛑 「今は買わないでください」判定(2026-08-10 新設) — 導入前(starter)なら有料の道筋を一切出さない。
+  // 🛑 有料提案を見送る判定(2026-08-10 新設) — 導入前(starter)なら有料の道筋を一切出さない。
   // 根拠: 導入前と判定しておきながらケア・導入の経路を出し続けると、判定と画面が矛盾する。
   // 売るものがない時に売らないことも、自己侵食を防ぐのと同じ規律。新規収集 0(既存 icpFit の再利用)。
   const ns=document.getElementById('noSellBox');
@@ -786,9 +786,9 @@ function renderJourney(answers){
         +'<ul style="margin:0 0 8px 17px;padding:0;font-size:11.5px;line-height:1.75">'
         +'<li>同じ<b>繰り返し業務が週5回</b>を超えたとき</li>'
         +'<li>同じ作業を<b>2人以上</b>で行うようになったとき</li>'
-        +'<li>月のAI支出が<b>5万円</b>を超えたとき</li>'
+        +'<li>月のAI支出が<b>5万円以上</b>になったとき</li>'
         +'</ul>'
-        +'<div style="font-size:10px;color:var(--sub);line-height:1.55">※ 自己回答にもとづく<b>ヒューリスティック推定</b>(📐)であり「AI未導入」と断定するものではありません。判定の根拠は上の<b>「この案内が表示された理由」</b>にあります。この画面では<b>連絡先をお預かりしません</b>。</div>';
+        +'<div style="font-size:10px;color:var(--sub);line-height:1.55">※ 再診断の条件は、<b>外部実装を参考にした未検証の初期仮説</b>(📐)です。5万円はこの診断の支出区分の境界に合わせていますが、三つの条件はいずれも当社の利用データでは未検証です。「AI未導入」と断定するものではなく、この画面では<b>連絡先をお預かりしません</b>。</div>';
     }
     return;
   }
