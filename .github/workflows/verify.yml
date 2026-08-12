@@ -35,6 +35,9 @@ jobs:
       - name: 구조 계약 체크 (C1~C5)
         run: python scripts/roi_contract_check.py
 
+      - name: C7 문단 대칭 (KR/JP 응모서 문단 누락)
+        run: python scripts/roi_para_parity.py
+
       - name: Codex 상태-결과 정합 (executed=result_path+고정4종)
         run: python scripts/codex_ledger.py validate
 

@@ -25,12 +25,14 @@
 
 ## 3. 워크플로
 - **github-over-notion**: commit→push 우선, Notion 자동저장 생략(명시 요청 시 즉시).
-- **완료 보고 전 push 확인(2026-08-12 신설·3회 반복 규칙)**: 커밋만 하고 「반영했다」고 말하지 않는다. `deploy_pages/` 변경은 **push해야 배포**된다(`gh run list`로 성공 확인). 근거: 2026-08-03~08-12 **라이브 9일 정지**(8커밋이 로컬에만 있었음) — 「같은 지적 4회 반복(라이브 미반영)」의 재발. **게이트=`python scripts/roi_deploy_lag.py --strict`**(exit 1) · 결함 이력=[`DEFECT_CLASSES.md`](DEFECT_CLASSES.md).
+- **완료 보고 전 push 확인(2026-08-12 신설·3회 반복 규칙)**: 커밋만 하고 「반영했다」고 말하지 않는다. `deploy_pages/` 변경은 **push해야 배포**된다(`gh run list`로 성공 확인). 근거: 2026-08-03~08-12 **라이브 9일 정지**(8커밋이 로컬에만 있었음) — 「같은 지적」의 5회째(횟수 근거는 [`DEFECT_CLASSES.md`](DEFECT_CLASSES.md) 주1 — 앵커 미부착). **게이트=`python scripts/roi_deploy_lag.py --strict`**(exit 1) · 결함 이력=[`DEFECT_CLASSES.md`](DEFECT_CLASSES.md).
 - **데모 수정 후**: 오버플로 0·콘솔 0 검증(preview_eval DOM 측정 / 스크린샷 타임아웃 시 eval). KR 통화 ¥ 잔재 0·noindex 점검.
 - **원페이저·브리핑 수정 후(HTML=마스터)**: `cac2/appendix_onepager_*.html`(1페이지) · `cac2/bm_brief_2p_{kr,jp}.html`(2페이지·zoom KR .79/JP .76 — 파트너 BM Codex REFUTE 정직 라벨 증설 후 재측정 2026-07-24〔구 .82/.78〕) 변경 시 **PDF 재생성·동시 커밋 필수**(Chrome headless `--print-background`). **1페이지 유지 확인**(zoom 계수 KR .88/JP .92 — 2026-07-24 재측정〔벤치-first·금액 추정 스텝 증설 반영〕·본문 증설 시 재측정). 근거: 2026-07-20 사고 — PDF가 gitignore 밖이라 5일간 stale(「30초」·구 BM 잔존)이 아무 게이트에도 안 걸림. 예외 규칙으로 추적 전환됨.
 - **문서 수정 후(커밋 전 게이트)**: `python scripts/roi_honesty_guard.py` 통과(exit 0). 실측 상태변화 시 stale·과장·통화 드리프트 자동 검출(자가 정직성 레이어 도그푸딩·수동 grep이 3번 놓친 층). CANONICAL FACTS 갱신 시 가드 패턴도 함께 갱신.
 - **교차벤더 검증(v2 결정론 게이트·2026-07-24 재설계)**: 수치·데모 로직·BM 스펙·응모서 논거 변경 시 **결정론 3종**으로 점검 — ①`scripts/codex_trigger_scan.py`(git diff 고정규칙 후보 탐지·Claude 판정 배제·표시층도 의미토큰이면 트리거) ②`codex_tasks/pending.json`+`scripts/codex_ledger.py`(상태머신·기한) ③`codex_ledger.py --gate`(고위험 미해결 시 제출 exit 1 차단·CI `.github/workflows/verify.yml`가 PR마다 실행). 오너가 OpenAI CLI 실행→결과 `_results/`+`status:closed`. 정본=[`codex_tasks/ROUTINE.md`](codex_tasks/ROUTINE.md). 제출 차단은 `build_submission.py` 내장 게이트가 실작동(고위험 미해결 시 제출본 생성 exit 1). ⚠️ 효과 미측정·패턴 same-model 잔존·**branch protection은 private+무료 플랜 잠금(2026-07-24 확인)이라 서버측 머지 차단 불가** → 실질 강제=로컬(제출게이트+pre-commit 훅)·CI는 시각 신호. 「검증 강화」 표현 금지, 「규율+게이트」로만. 근거=v1 자기REFUTE(`_results/codex_routine_v1_results.md`).
 - **정직성 3계층**: 자가(톤)→Codex(사실값)→오너(도메인). 보존경계(샘플 라벨·heritage 이력) 무지성 치환 금지.
+- **저맥락 지시는 착수 전에 좁힌다(2026-08-12 신설)**: 「이어서 진행」·「모두 개선」·URL 단독 같은 번들 위임을 받으면 **먼저 ①대상 파일 ②성공 기준(exit 코드·실측 수치) ③금지 사항을 한 줄로 선언하고** 착수한다. 근거: 저맥락 구간에서 범위를 내가 정하면 「더 많이·더 정교하게」로 기울어 미검증 주장이 생겼다(2026-08-12 REFUTE 3건이 전부 그 구간).
+- **방향 결정 요청엔 대안 2안 + 각 kill 조건(2026-08-12 신설)**: 「어느 쪽이 낫나」류에는 단일 추천만 내지 말고 **2안과 각각을 접을 조건**을 함께 낸다. 채택 후에도 kill 조건이 남아야 되돌릴 수 있다.
 - **트립와이어(위임 가시화)**: 「모두 진행」류 일괄 위임을 받으면 완료 보고 끝에 **반드시** ①전제가 깨진/오인된 항목 ②조용히 우회·수정한 것 ③새로 발견한 리스크를 별도로 회수해 오너에게 보고. (근거: VERIFY/FAIL 코칭 — 오너를 실행 피드백 루프 안에 두기. 자기검증 SPOF 방지.)
 
 ## 4. 포인터
