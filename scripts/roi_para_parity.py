@@ -34,11 +34,16 @@ JP = ROOT / "cac2/submission/2026-06-30_응모서초안_AI운영ROI진단_B부�
 
 MARK = "- **★"
 
-# 알려진 의도적 병합: {섹션번호: JP가 KR보다 적어도 되는 문단 수}
-# 추가할 때는 반드시 근거(어느 KR 문단들이 어느 JP 문단으로 합쳐졌는지)를 주석에 남긴다.
-ALLOWED_MERGE = {
-    # §2-8: KR「GTM 모션의 제3자 관찰」+「구조 레벨 관찰」 → JP「外部観察(当方のトラクションではない)」 1건
-    "2-8": 1,
+MASTER = ROOT / "cac2/2026-06-30_응모서초안_AI운영ROI진단_B부문.md"
+
+# 알려진 의도적 병합. {섹션: (허용 수, KR 원문 앵커, JP 병합처 앵커)}
+#
+# ⚠️ T3(2026-08-12): 종전에는 숫자만 있었고 「주석을 남긴다」는 권고뿐이었다 —
+# 빨간불을 끄는 가장 싼 방법이 **숫자 1 증가**였다(critic 지적 15: 무력화 문).
+# 이제 앵커 2개를 **코드가 검사**한다. 실제 문서에서 찾을 수 없는 앵커를 등록하면
+# 그 자체로 exit 1 이다. 즉 등록에 「실물을 확인했다」는 비용이 든다.
+ALLOWED_MERGE: dict[str, tuple[int, str, str]] = {
+    "2-8": (1, "구조 레벨 관찰", "外部観察"),
 }
 
 
@@ -72,9 +77,31 @@ def check(quiet: bool = False) -> int:
     k, j = section_counts(KR), section_counts(jp_path)
     fails, ok, notes = [], [], []
 
+    # ── T3: ALLOWED_MERGE 등록 앵커 실재 검사 (무력화 문 차단) ──
+    kr_txt = KR.read_text(encoding="utf-8")
+    jp_txt = jp_path.read_text(encoding="utf-8")
+    for sec, (_n, kr_anchor, jp_anchor) in ALLOWED_MERGE.items():
+        if kr_anchor not in kr_txt:
+            fails.append(f"ALLOWED_MERGE §{sec}: KR 앵커 「{kr_anchor}」를 KR 문서에서 찾을 수 없음 "
+                         "→ 근거 없는 등록(또는 원문이 바뀜)")
+        if jp_anchor not in jp_txt:
+            fails.append(f"ALLOWED_MERGE §{sec}: JP 병합처 앵커 「{jp_anchor}」를 JP 문서에서 찾을 수 없음 "
+                         "→ 병합이 사라졌거나 근거 없는 등록")
+
+    # ── T2: 마스터 ↔ KR 제출본 신선도 (생성물만 보면 무성 회귀) ──
+    # KR 제출본은 build_submission.py 생성물이다. 마스터만 고치고 재빌드를 안 하면
+    # 이 게이트는 낡은 제출본을 검사하고 ✅를 낸다(critic 지적 5).
+    if MASTER.exists():
+        m = section_counts(MASTER)
+        for sec in sorted(set(m) | set(k)):
+            a_m, a_k = m.get(sec, 0), k.get(sec, 0)
+            if a_m != a_k:
+                fails.append(f"§{sec}: 마스터 {a_m} / KR 제출본 {a_k} — "
+                             "제출본이 마스터와 다르다 → `python scripts/build_submission.py` 재실행 필요")
+
     for sec in sorted(set(k) | set(j)):
         a, b = k.get(sec, 0), j.get(sec, 0)
-        allowed = ALLOWED_MERGE.get(sec, 0)
+        allowed = ALLOWED_MERGE.get(sec, (0, "", ""))[0]
         # ⚠️ 상한 비교(2026-08-12 critic 정정): 종전 `== allowed` 는 정확 일치라,
         # 등록 섹션에서 KR 문단이 하나 줄어 대칭이 되면 「JP가 많음」이라는 **틀린 진단**을 냈다.
         # 오탐이 나면 사람이 등록부를 만지게 되고, 그 손이 곧 무력화 경로다.
