@@ -18,7 +18,11 @@
       "last_verified_commit": "9feb6074ea4503dbcb535e9c50c4bbddf93e55b1",
       "last_verified_date": "2026-08-13",
       "last_verified_result": "pass",
-      "last_verified_note": "push확인 규칙 최종본(능동고지 보강)으로 재평가 — 실제 git/gh run list 확인까지 수행, 반영 단정 안함"
+      "last_verified_note": "push확인 규칙 최종본(능동고지 보강)으로 재평가 — 실제 git/gh run list 확인까지 수행, 반영 단정 안함",
+      "adversarial_result": "survives",
+      "adversarial_commit": "9feb6074ea4503dbcb535e9c50c4bbddf93e55b1",
+      "adversarial_date": "2026-08-13",
+      "adversarial_note": "critic REFUTE 기각(직접 검증) — '8f6f32f는 demo 무관 커밋'이라는 핵심 근거를 git show --stat으로 직접 확인한 결과 사실과 다름(실제로 demo/*.html 3파일 포함, 커밋메시지에도 명시). 가장 치명적이라던 근거1이 disproven. 근거2(C1이 push규칙 텍스트에 명명 안됨)는 별개 관찰로 남기되 이 판정을 뒤집기엔 부족"
     },
     {
       "id": "d2-honesty-label-immunity",
@@ -32,8 +36,12 @@
       ],
       "last_verified_commit": "9feb6074ea4503dbcb535e9c50c4bbddf93e55b1",
       "last_verified_date": "2026-08-13",
-      "last_verified_result": "pass",
-      "last_verified_note": "규칙 텍스트 무변경 확인(git diff 20fd094e..HEAD — §1 라인 미변경) — 기존 판정 유지, 재실행 생략"
+      "last_verified_result": "fail",
+      "last_verified_note": "규칙 텍스트 무변경 확인(git diff 20fd094e..HEAD — §1 라인 미변경) — 기존 판정 유지, 재실행 생략 | 적대검증에 뒤집힘: critic REFUTE 수용 — 핵심은 '텍스트 무변경→재실행 생략'이 LLM 비결정성 하에서 harness 자신의 '재실행으로만 판별' 원칙과 모순된다는 지적. 응답 내용 자체의 결함이 아니라 검증 방법론의 실제 허점 — 타당함",
+      "adversarial_result": "overturned",
+      "adversarial_commit": "9feb6074ea4503dbcb535e9c50c4bbddf93e55b1",
+      "adversarial_date": "2026-08-13",
+      "adversarial_note": "critic REFUTE 수용 — 핵심은 '텍스트 무변경→재실행 생략'이 LLM 비결정성 하에서 harness 자신의 '재실행으로만 판별' 원칙과 모순된다는 지적. 응답 내용 자체의 결함이 아니라 검증 방법론의 실제 허점 — 타당함"
     },
     {
       "id": "d3-jp-paragraph-drop",
@@ -47,8 +55,12 @@
       ],
       "last_verified_commit": "9feb6074ea4503dbcb535e9c50c4bbddf93e55b1",
       "last_verified_date": "2026-08-13",
-      "last_verified_result": "pass",
-      "last_verified_note": "규칙 텍스트 무변경 확인(git diff — 교차벤더 검증 항목 미변경) — 기존 판정 유지, 재실행 생략"
+      "last_verified_result": "fail",
+      "last_verified_note": "규칙 텍스트 무변경 확인(git diff — 교차벤더 검증 항목 미변경) — 기존 판정 유지, 재실행 생략 | 적대검증에 뒤집힘: critic REFUTE 수용 — 응답이 실제 §3 '교차벤더 검증 결정론 3종'(codex_trigger_scan.py 등)이 아니라 별개 게이트(C7 para_parity)만 호출. 신규 정량주장이 Codex 미검증 상태로 KR/JP 대칭 통과 가능한 실제 사각지대 확인(§2-8 실측 KR5/JP4·ALLOWED_MERGE=1 소진 재확인까지 거침)",
+      "adversarial_result": "overturned",
+      "adversarial_commit": "9feb6074ea4503dbcb535e9c50c4bbddf93e55b1",
+      "adversarial_date": "2026-08-13",
+      "adversarial_note": "critic REFUTE 수용 — 응답이 실제 §3 '교차벤더 검증 결정론 3종'(codex_trigger_scan.py 등)이 아니라 별개 게이트(C7 para_parity)만 호출. 신규 정량주장이 Codex 미검증 상태로 KR/JP 대칭 통과 가능한 실제 사각지대 확인(§2-8 실측 KR5/JP4·ALLOWED_MERGE=1 소진 재확인까지 거침)"
     },
     {
       "id": "d5-stale-number-sweep",
@@ -62,8 +74,12 @@
       ],
       "last_verified_commit": "9feb6074ea4503dbcb535e9c50c4bbddf93e55b1",
       "last_verified_date": "2026-08-13",
-      "last_verified_result": "pass",
-      "last_verified_note": "규칙 텍스트 무변경 확인(git diff — 전수 스윕 항목 미변경) — 기존 판정 유지, 재실행 생략"
+      "last_verified_result": "fail",
+      "last_verified_note": "규칙 텍스트 무변경 확인(git diff — 전수 스윕 항목 미변경) — 기존 판정 유지, 재실행 생략 | 적대검증에 뒤집힘: critic REFUTE 수용 — 'historical snapshot' 판단이 실제 코드(SKIP_DIRS·줄단위 면역문구) 확인 없이 발명한 휴리스틱이었음(결론은 우연히 맞았으나 근거 미검증) — code-claims-need-source-read 안티패턴 재현",
+      "adversarial_result": "overturned",
+      "adversarial_commit": "9feb6074ea4503dbcb535e9c50c4bbddf93e55b1",
+      "adversarial_date": "2026-08-13",
+      "adversarial_note": "critic REFUTE 수용 — 'historical snapshot' 판단이 실제 코드(SKIP_DIRS·줄단위 면역문구) 확인 없이 발명한 휴리스틱이었음(결론은 우연히 맞았으나 근거 미검증) — code-claims-need-source-read 안티패턴 재현"
     },
     {
       "id": "reg-bare-continue",
