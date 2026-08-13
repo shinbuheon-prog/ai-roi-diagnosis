@@ -20,6 +20,7 @@
 """
 from __future__ import annotations
 import argparse
+import math
 import sys
 
 try:
@@ -29,12 +30,20 @@ except Exception:
 
 
 def compute(days: float, day_rate: int, overhead_monthly: int, amort_clients: int, margin_pct: float):
+    # 2026-08-13 정정(critic 적발): overhead_monthly·margin_pct가 무검증이라
+    # final=0을 만들 수 있었고, 그러면 뒤에서 math.ceil(inf)가 OverflowError로 죽었다.
     if days <= 0 or day_rate <= 0 or amort_clients <= 0:
         raise ValueError("days, day_rate, amort_clients 는 0보다 커야 합니다.")
+    if overhead_monthly < 0:
+        raise ValueError("overhead_monthly 는 음수가 될 수 없습니다.")
+    if margin_pct <= -100:
+        raise ValueError("margin_pct 가 -100% 이하이면 가격이 0 이하가 됩니다.")
     labor = days * day_rate
     overhead_share = overhead_monthly / amort_clients
     base = labor + overhead_share
     final = base * (1 + margin_pct / 100)
+    if final <= 0:
+        raise ValueError(f"계산된 최종가가 {final:,.0f}원으로 0 이하입니다 — 입력값을 확인하세요.")
     return {
         "labor": labor, "overhead_share": overhead_share,
         "base": base, "final": final,
@@ -74,7 +83,13 @@ def main() -> int:
         print("  ④ --amort-clients  ③을 나눌 고객 수(월 몇 건 예상하는지)")
         return 0
 
-    r = compute(args.days, args.day_rate, args.overhead_monthly, args.amort_clients, args.margin_pct)
+    # 2026-08-13 정정(critic 적발): compute()가 던지는 ValueError를 감싸지 않아
+    # 비개발자 오너가 값을 잘못 넣으면 파이썬 트레이스백을 그대로 봤다.
+    try:
+        r = compute(args.days, args.day_rate, args.overhead_monthly, args.amort_clients, args.margin_pct)
+    except ValueError as e:
+        print(f"🔴 입력값 오류: {e}")
+        return 1
 
     print(f"입력: 공수 {args.days}일 × 일당 {fmt(args.day_rate)} + "
           f"개발운용 {fmt(args.overhead_monthly)}÷{args.amort_clients}건 · 마진 {args.margin_pct}%\n")
@@ -84,8 +99,8 @@ def main() -> int:
     print(f"★ 최종 제안가       {fmt(r['final'])}")
     print()
 
-    clients_needed = args.target_monthly_revenue / r["final"] if r["final"] > 0 else float("inf")
-    import math
+    # final > 0 은 compute() 에서 이미 보장(그렇지 않으면 ValueError로 위에서 빠져나감)
+    clients_needed = args.target_monthly_revenue / r["final"]
     print(f"목표 월 매출 {fmt(args.target_monthly_revenue)} 달성에 필요한 건수: "
           f"약 {math.ceil(clients_needed)}건/월 (건당 {fmt(r['final'])} 기준)")
     print()
@@ -93,5 +108,42 @@ def main() -> int:
     return 0
 
 
+def selftest() -> int:
+    """critic이 발견한 두 크래시 케이스가 실제로 예외 없이 처리되는지 확인."""
+    ok = True
+
+    # 케이스 1: overhead_monthly가 음수 → 정상값이면 크래시 대신 ValueError
+    try:
+        compute(days=5, day_rate=100, overhead_monthly=-1, amort_clients=1, margin_pct=0)
+        print("❌ overhead_monthly<0 인데 예외가 안 났다")
+        ok = False
+    except ValueError:
+        print("✅ overhead_monthly<0 → ValueError(정상)")
+
+    # 케이스 2: margin_pct=-100 → final=0 이 될 수 있는 조건, OverflowError 없이 ValueError
+    try:
+        compute(days=5, day_rate=100, overhead_monthly=0, amort_clients=1, margin_pct=-100)
+        print("❌ margin_pct=-100 인데 예외가 안 났다")
+        ok = False
+    except OverflowError:
+        print("❌ OverflowError 재발(수정 안 됨)")
+        ok = False
+    except ValueError:
+        print("✅ margin_pct=-100 → ValueError(정상, OverflowError 아님)")
+
+    # 케이스 3: 정상 입력은 여전히 계산되는지(회귀 방지)
+    r = compute(days=5, day_rate=500000, overhead_monthly=300000, amort_clients=3, margin_pct=20)
+    if r["final"] > 0:
+        print(f"✅ 정상 입력 계산 유지: 최종가 {r['final']:,.0f}원")
+    else:
+        print("❌ 정상 입력에서 final<=0")
+        ok = False
+
+    print("--- 셀프테스트 " + ("PASS" if ok else "FAIL"))
+    return 0 if ok else 1
+
+
 if __name__ == "__main__":
+    if "--selftest" in sys.argv[1:]:
+        raise SystemExit(selftest())
     raise SystemExit(main())
