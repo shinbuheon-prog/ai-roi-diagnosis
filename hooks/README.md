@@ -23,7 +23,8 @@ cp hooks/pre-commit .git/hooks/pre-commit
 | 3 | `confidential_sweep.py` | ✅ exit 1 |
 | 4 | `roi_para_parity.py` (C7) | ✅ exit 1 |
 | 5 | `roi_deploy_lag.py` | ⚠️ **경고만**(`\|\| true`) — 차단하지 않는다 |
-| 6 | `codex_ledger.py validate` | ✅ exit 1 |
+| 6 | `codex_trigger_scan.py` | ⚠️ **경고만**(`\|\| true`, 스크립트 자체가 항상 exit 0=advisory 설계) — 신규 정량주장 후보를 표준출력에 낼 뿐, 등록·제출차단은 여전히 `codex_ledger.py --gate` 몫(2026-08-14 추가 — harness `reg-nondemo-doc-followup`/d3 critic REFUTE가 "C7은 문단 개수만 보고 신규 논거 내용은 안 봐서 이 스캔을 챗 응답이 안 돌리면 사각지대"를 지적, 인프라로 해소) |
+| 7 | `codex_ledger.py validate` | ✅ exit 1 |
 
 ## 한계 (정직)
 

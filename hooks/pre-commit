@@ -17,5 +17,11 @@ python scripts/roi_para_parity.py || { printf '%s para_parity
 # D1 배포 지연(라이브 미반영) — 경고만. 차단은 roi_deploy_lag.py --strict 로 수동 확인.
 python scripts/roi_deploy_lag.py || true
 
+# 교차검증 후보 스캔 — 경고만(항상 exit 0·advisory). 차단은 codex_ledger.py --gate 담당.
+# (2026-08-14 추가 근거: harness d3 critic REFUTE — C7 문단대칭은 문단 "개수"만 보고 신규
+#  정량주장 "내용"은 안 봐서, 챗 응답이 이 스캔을 언급 안 하면 Codex 미검증인 채 통과할 수
+#  있었다. 자동 호출로 "규칙 실행"의 사각지대를 텍스트가 아니라 인프라로 닫음.)
+python scripts/codex_trigger_scan.py || true
+
 python scripts/codex_ledger.py validate || { printf '%s ledger_validate
 ' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$LOG"; echo ""; echo "🔴 커밋 차단: Codex 상태-결과 정합 위반(고정4종 미충족). (.metrics/gate_blocks.log 기록)"; exit 1; }
