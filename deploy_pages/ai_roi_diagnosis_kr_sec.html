@@ -1365,7 +1365,10 @@ function diagnose(){
   const pct = Math.round(total/40*100);
   document.getElementById('totalScore').textContent = pct;
   let grade, desc, lv;
-  if(pct>=80){lv=4; grade='ROI 우수 (Lv.4-5)'; desc='AI를 단위경제로 통제 중. 미세 누수만 점검하면 됩니다.';}
+  // 골든셋 REFUTE(2026-08-13·scripts/roi_golden.py): 평균만 보면 축 하나가 0이어도 나머지가
+  // 만점이면 "우수"가 나온다 — 8축 전부 만점일 때만 "우수", 아니면 "양호"로 낮춘다.
+  const allAxisMax = answers.every(function(a){ return a===5; });
+  if(pct>=80 && allAxisMax){lv=4; grade='ROI 우수 (Lv.4-5)'; desc='AI를 단위경제로 통제 중. 미세 누수만 점검하면 됩니다.';}
   else if(pct>=55){lv=3; grade='ROI 양호 (Lv.3)'; desc='기초는 갖췄으나 비용·품질 게이트에 개선 여지가 있습니다.';}
   else if(pct>=30){lv=2; grade='ROI 주의 (Lv.2)'; desc='AI를 쓰지만 ROI가 새고 있을 가능성이 큽니다. 우선 측정부터.';}
   else {lv=1; grade='ROI 위험 (Lv.1)'; desc='AI 지출이 통제 밖일 수 있습니다. 8원칙 기초 도입이 시급합니다.';}

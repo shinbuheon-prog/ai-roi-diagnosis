@@ -1059,7 +1059,10 @@ function diagnose(){
   const pct = Math.round(total/40*100);
   document.getElementById('totalScore').textContent = pct;
   let grade, desc, lv;
-  if(pct>=80){lv=4; grade='ROI優秀 (Lv.4-5)'; desc='AIをユニットエコノミクスで統制中。微細な漏れのみ点検を。';}
+  // ゴールデンセットREFUTE(2026-08-13・scripts/roi_golden.py): 平均だけ見ると1軸が0点でも
+  // 残りが満点なら「優秀」になる — 8軸全部満点の時だけ「優秀」、それ以外は「良好」に下げる。
+  const allAxisMax = answers.every(function(a){ return a===5; });
+  if(pct>=80 && allAxisMax){lv=4; grade='ROI優秀 (Lv.4-5)'; desc='AIをユニットエコノミクスで統制中。微細な漏れのみ点検を。';}
   else if(pct>=55){lv=3; grade='ROI良好 (Lv.3)'; desc='基礎は整っているが、コスト・品質ゲートに改善余地があります。';}
   else if(pct>=30){lv=2; grade='ROI注意 (Lv.2)'; desc='AIを使っているがROIが漏れている可能性大。まず測定から。';}
   else {lv=1; grade='ROI危険 (Lv.1)'; desc='AI支出が統制外の可能性。8原則の基礎導入が急務です。';}

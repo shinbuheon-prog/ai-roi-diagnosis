@@ -133,9 +133,12 @@ AXIS_NAME = {c: n for c, n, _q in AXES}
 def sdr_qualify(total_pct: int, leaks: list) -> dict:
     """AI-SDR 0차 자격화(휴리스틱·📐·미검증). 낮은 점수=높은 누수=높은 need=hot lead.
     BANT(예산·시기)가 있으면 정밀화 — 룰 샘플엔 없어 need(점수) 기반 근사."""
+    # 골든셋 g04 REFUTE(2026-08-13): 총점이 높아도 최약축이 0점(완전 부재)이면 그 축은
+    # 구체적 영업 갈고리(hook)가 있는 채용 신호 — "관망"이 아니라 "너처링" 대상.
+    zero_axis = bool(leaks) and leaks[0].get("score") == 0
     if total_pct < 40:
         verdict, prio, action = "SQL후보", "high", "즉시 인사이드세일즈 핸드오프"
-    elif total_pct < 60:
+    elif total_pct < 60 or zero_axis:
         verdict, prio, action = "MQL", "mid", "너처링(상시 거버넌스 구독 제안)"
     else:
         verdict, prio, action = "저우선", "low", "관망·데이터 적재(상위 성숙)"
@@ -151,7 +154,10 @@ def rule_diagnose(sample: dict) -> dict:
         v = sample.get(field, "")
         scores[axis] = SCORE_SCALE[opts.index(v)] if v in opts else 0
     total = round(sum(scores.values()) / (len(scores) * 5) * 100)
-    grade = ("우수" if total >= 80 else "양호" if total >= 60
+    # 골든셋 g04·g09 REFUTE(2026-08-13): 평균만 보면 축 하나가 0이어도 나머지가 만점이면 "우수"가
+    # 나온다(예: H=0·나머지 5 → 88%). 도메인 라벨은 "양호"를 기대 — 8축 전부 만점일 때만 "우수".
+    all_axes_max = all(s == max(SCORE_SCALE) for s in scores.values())
+    grade = ("우수" if (total >= 80 and all_axes_max) else "양호" if total >= 60
              else "주의" if total >= 40 else "ROI 위험")
     weak = sorted(scores.items(), key=lambda kv: kv[1])[:2]
     leaks = [{"axis": a, "score": s} for a, s in weak]
