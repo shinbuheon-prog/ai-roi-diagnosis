@@ -42,9 +42,14 @@ CLAUDE_MD = ROOT / "CLAUDE.md"
 
 
 def _git(args: list[str]) -> str:
-    return subprocess.run(
-        ["git", *args], cwd=ROOT, capture_output=True, text=True, check=True
-    ).stdout.strip()
+    # Windows에서 subprocess text=True는 시스템 코드페이지(cp949)를 쓴다 — CLAUDE.md
+    # diff에 한글/일본어가 섞이면 UnicodeDecodeError로 stdout이 None이 된다(2026-08-13
+    # 첫 실행에서 실제로 재현됨 — 이 스크립트 자체가 이 결함의 첫 재현 사례).
+    result = subprocess.run(
+        ["git", *args], cwd=ROOT, capture_output=True,
+        encoding="utf-8", errors="replace", check=True,
+    )
+    return (result.stdout or "").strip()
 
 
 def _current_head() -> str:
