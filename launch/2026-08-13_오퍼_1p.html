@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 운영비용 진단 스프린트 — 오퍼 1p (초안·미발송)</title>
+<!-- 시각 자료. cac2/appendix_onepager_kr.html 브랜드 톤 재사용(mint/gold). 개인정보 0·가격 미확정.
+     ⚠️ 8/28(CAC2 응모 마감) 이전 발송 금지 — launch/README.md 게이트. -->
+<style>
+  :root{--mint:#0c7b6e;--mint-l:#e6f4f2;--mint-b:#b6e0d9;--gold:#b88d00;--gold-l:#fef9e6;--gold-b:#eadfae;--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--blue:#1d4e89;--blue-l:#eef4fb;--red:#b3261e;--red-l:#fdecea}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Segoe UI","Noto Sans KR",sans-serif;color:var(--ink);background:#f8fafc;line-height:1.55;padding:18px;font-size:12.5px}
+  .sheet{max-width:900px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 28px}
+  .draft{background:var(--red-l);border:2px solid var(--red);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:12px;font-weight:700;color:var(--red)}
+  h1{font-size:19px;margin-bottom:2px}
+  h1 .em{color:var(--mint)}
+  .tag-ed{font-size:10px;font-weight:800;color:var(--mint);background:var(--mint-l);border:1px solid var(--mint-b);border-radius:20px;padding:2px 10px;vertical-align:3px;margin-left:6px}
+  .sub{font-size:11.5px;color:var(--sub);margin:4px 0 12px;border-bottom:3px solid var(--mint);padding-bottom:10px}
+  .key{background:linear-gradient(180deg,#fffdf5,#fef9e6);border:1.5px solid var(--gold-b);border-radius:11px;padding:13px 16px;margin:0 0 15px}
+  .key .kt{font-size:12px;font-weight:800;color:#8a6d0e;margin-bottom:4px}
+  .key p{font-size:12px;line-height:1.6}
+  .key b{color:var(--ink)}
+  h2{font-size:13.5px;font-weight:800;margin:16px 0 8px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  h2::before{content:"";width:4px;height:14px;background:var(--mint);border-radius:2px}
+  .cards{display:flex;gap:9px;flex-wrap:wrap}
+  .card{flex:1 1 175px;background:var(--blue-l);border:1px solid #dbe7f5;border-radius:10px;padding:10px 12px}
+  .card .big{font-size:20px;font-weight:800;color:var(--blue)}
+  .card .cl{font-size:10.5px;color:var(--ink);line-height:1.45;margin-top:2px}
+  .card .src{font-size:9.5px;color:var(--sub);margin-top:4px}
+  .flow{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;margin:4px 0}
+  .nd{background:var(--mint-l);border:1px solid var(--mint-b);border-radius:9px;padding:8px 11px;font-size:11.5px;min-width:120px;flex:1}
+  .nd b{display:block;font-size:12px;color:var(--mint);margin-bottom:1px}
+  .arw{align-self:center;color:var(--sub);font-weight:800}
+  .two{display:flex;gap:10px;flex-wrap:wrap}
+  .col{flex:1 1 260px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .col.abs{background:#fbfbfc} .col.pay{background:var(--gold-l);border-color:var(--gold-b)}
+  .col .ct{font-size:11px;font-weight:800;letter-spacing:.03em;margin-bottom:5px}
+  .col.abs .ct{color:var(--sub)} .col.pay .ct{color:#8a6d0e}
+  .col ul{list-style:none;font-size:11px} .col li{padding:2px 0 2px 13px;position:relative}
+  .col li::before{content:"·";position:absolute;left:2px;color:var(--sub)}
+  .price{background:#fff;border:2px dashed var(--gold);border-radius:11px;padding:14px 16px;margin:10px 0;text-align:center}
+  .price .ph{font-size:22px;font-weight:800;color:#8a6d0e}
+  .price .pn{font-size:11px;color:var(--sub);margin-top:4px}
+  .honest{background:#f1f5f9;border-left:3px solid var(--sub);border-radius:6px;padding:9px 12px;font-size:11px;color:var(--ink);margin-top:6px}
+  .cta{margin-top:15px;background:var(--mint);color:#fff;border-radius:11px;padding:14px 18px}
+  .cta .ch{font-size:13px;font-weight:800;margin-bottom:7px}
+  .cta a{color:#fff;font-weight:700;text-decoration:underline;word-break:break-all}
+  .foot{margin-top:12px;border-top:1px solid var(--line);padding-top:8px;font-size:10px;color:var(--sub)}
+  @page{size:A4;margin:10mm}
+  @media print{body{background:#fff;padding:0}.sheet{border:none;padding:8mm 7mm;max-width:none}.cards,.flow,.two,.price,.cta,.key,.draft{page-break-inside:avoid}.cta{background:#0c7b6e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="draft">🔴 초안 · 미발송 — 가격 미확정 · CMKR 내부 확인(서명권한·인보이스 재사용) 전 · 8/28(CAC2 응모 마감) 이전 발송 금지</div>
+
+  <h1><span class="em">AI 운영비용 진단 스프린트</span><span class="tag-ed">CMKR · 클래스메소드코리아</span></h1>
+  <div class="sub">청구서·사용 로그로 실측하는 1주 진단 — 8원칙(A~H) 기준 · 판매 주체 CMKR · 제공 오너 단독</div>
+
+  <div class="key">
+    <div class="kt">💡 무엇을 파는가</div>
+    <p>기존 설계된 <b>집중케어 PoC(90일)</b>에서 <b>「진단+처방」만 떼어낸 1주 스프린트</b>입니다.
+    청구서·사용 로그를 직접 열람해 8원칙 기준으로 실측하고, <b>처방 리포트 + 우선순위 3가지</b>를 전달합니다.
+    실행(구축·운영)은 <b>범위 밖</b>이며 결과를 보고 별도 논의합니다.</p>
+  </div>
+
+  <h2>왜 지금 — 문제(공개 출처)</h2>
+  <div class="cards">
+    <div class="card"><div class="big">98%</div><div class="cl"><b>응답자의</b> 98%가 AI 지출을 관리한다고 답변(2년 전 31%) = 담론→예산 항목</div><div class="src">FinOps Foundation 2026 · 표본 N=693 · 응답자 비율이며 전체 기업 비율 아님</div></div>
+    <div class="card"><div class="big">29%</div><div class="cl">낭비로 <b>추정</b>되는 클라우드 지출 — 5년 만 첫 증가·AI 작업에서 발생</div><div class="src">Flexera 2026 State of the Cloud(응답 기반 추정)</div></div>
+    <div class="card"><div class="big">0.39</div><div class="cl">자기보고 비용 vs 실비용 상관 최대 0.39(약함) → 자기보고 아닌 <b>측정</b> 필요</div><div class="src">arXiv 2026(조건 한정 결과·일반화 불가)</div></div>
+  </div>
+
+  <h2>1주 흐름</h2>
+  <div class="flow">
+    <div class="nd"><b>Day 0</b>계약 서명·기준선 동결(범위 정의서 1장)</div><span class="arw">→</span>
+    <div class="nd"><b>Day 1~2</b>청구서·로그 열람 → 8축 실측</div><span class="arw">→</span>
+    <div class="nd"><b>Day 3~4</b>채점(결정론 산식)+전문가 검토</div><span class="arw">→</span>
+    <div class="nd"><b>Day 5</b>리포트 전달·처방 Top3</div>
+  </div>
+
+  <h2>범위</h2>
+  <div class="two">
+    <div class="col pay"><div class="ct">✅ 포함</div><ul>
+      <li>청구서·사용 로그 실측 검토</li>
+      <li>8원칙(A~H) 기준 진단</li>
+      <li>처방 리포트 + 우선순위 3가지</li>
+    </ul></div>
+    <div class="col abs"><div class="ct">⛔ 범위 밖</div><ul>
+      <li>실행(구축·운영 대행)</li>
+      <li>절감 효과의 보증</li>
+      <li>제3자 시스템 접근·수정</li>
+    </ul></div>
+  </div>
+
+  <div class="price">
+    <div class="ph">가격 미확정</div>
+    <div class="pn">공수×인건비 단가 기준 원가 산정 예정 — 발송 전 확정(`scripts/roi_poc_pricing.py`)</div>
+  </div>
+
+  <div class="honest">⚠️ 절감액·ROI 숫자는 <b>제시하지 않습니다</b> — 실제 청구서를 봐야 나옵니다. 이 진단은
+  「무엇이 안 보이는지」를 보여드리는 것부터 시작합니다. 유료 실적 <b>0건</b>(첫 파일럿 전).</div>
+
+  <div class="cta">
+    <div class="ch">🔴 이 CTA는 초안입니다 — 8/28 이후 실제 연락처·예약 링크로 교체합니다</div>
+    <div style="font-size:11px">참고: 무료 셀프 진단은 이미 공개돼 있습니다 →
+      <a href="https://ai-scan-402.pages.dev/ai_roi_diagnosis_kr">ai-scan-402.pages.dev/ai_roi_diagnosis_kr</a></div>
+  </div>
+
+  <div class="foot">
+    ⚠️ 정직 라벨: 유료 실적 0건 · WTP 미검증 · 가격은 원가 기준선(시장 수용 여부 미확인) · 판매 주체는 CMKR(개인 프리랜서 아님).
+    이 문서는 <a href="2026-08-13_상품화_8원칙진단스프린트_오퍼.md">상품 오퍼 원본(md)</a>의 시각화판이며, 내용 변경은 md에서 먼저.
+  </div>
+</div>
+</body>
+</html>
