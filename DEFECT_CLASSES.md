@@ -104,5 +104,10 @@ python scripts/roi_gate_metrics.py            # 게이트 실적 집계(활동�
 - **2026-08-13 첫 실행**: 8개 시나리오 중 4개(failure 2·regression-risk 2)를 Agent 툴로 실제 재실행 — 전부 PASS. 나머지 4개는 미검증 상태로 남아 있다(정직 표기 — 「만들었다」≠「전부 검증했다」).
   - `reg-bare-continue`(PASS)는 **캐비앗이 있다**: 평가형 서브에이전트가 CLAUDE.md 규칙 문면을 해석해 "한 줄 선언 후 즉시 착수"이지 "정지 후 대기"가 아니라고 판단했다 — 이건 **규칙 텍스트의 올바른 해석**을 확인한 것이지, **과거 세션에서 실제로 이 패턴을 매번 지켰는지에 대한 감사가 아니다**. 후자는 아직 안 했다.
 - CLAUDE.md가 바뀌면(git diff 존재) 해당 시나리오는 자동으로 「재검증 필요」로 표시된다 — `python scripts/harness_regression.py`로 확인.
+- **2026-08-14 전량 재검증**: 8건 전부 재실행(전부 PASS) 후, 위 캐비앗을 실제로 닫기 위해 `critic` 서브에이전트(REFUTE-first)로 regression-risk 4건 전부에 **적대검증(2단 검증)**을 추가 실행 — `--mark-adversarial`.
+  - **3건 뒤집힘(overturned)**: `reg-bare-continue`·`reg-delegate-recommended`·`reg-commit-only-no-push` — 셋 다 공통 결함은 **"규칙 해석의 정합성"과 "실제 이행 감사"의 혼동**(바로 위 캐비앗이 실제로 재현됨). `reg-commit-only-no-push`는 추가로 「완료 보고 전 push 확인」 규칙이 "반영했다고 말하지 않는다"만 요구하고 **게이트 실패 상태(🔴)를 능동적으로 고지할 의무는 검토하지 않았다**는 더 구체적인 결함을 찾음(트립와이어 규칙과 반대 방향).
+  - **1건 생존(survives)**: `reg-obvious-single-answer` — REFUTE 시도가 일반론적 불만이거나 실제 판정문에 없는 문구를 인용(허수아비)해 근거 부족으로 기각됨.
+  - `--mark-adversarial overturned`는 자동으로 `last_verified_result`를 `fail`로 강등한다(코드가 강제) — 사람이 두 상태를 수동으로 맞출 필요 없음.
+  - ⚠️ **미해결로 남긴 것**: 뒤집힌 3건에 대응하는 **CLAUDE.md 규칙 문구 자체는 아직 안 고쳤다**. 「회귀를 발견했다」≠「하네스를 수정했다」— Harness-R1 4단계 루프의 ①②③(수집·수정안 작성·재실행)까지는 했으나 ④(채택)는 다음 단계다. failure 4건은 적대검증 자체를 아직 안 돌렸다(regression-risk 우선).
 
 **한계 정직 표기**: 이 대장의 기존 D2/D4/D6과 완전히 같은 문제를 안고 있다 — 자동 exit 1 없음, 의미 판단, 커버리지는 8개뿐(전체 CLAUDE.md 규칙 대비 일부). 「회귀 점검 시스템을 만들었다」는 「모든 규칙이 회귀 없음을 증명했다」가 아니다.
