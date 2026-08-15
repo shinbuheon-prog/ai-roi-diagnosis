@@ -650,13 +650,13 @@
       "task_path": "codex_tasks/2026-08-16_시너지플라이휠다이어그램_REFUTE.md",
       "risk_class": "bm_spec",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-08-16",
       "due_at": "2026-08-18",
-      "result_path": null,
-      "owner_decision": null,
-      "note": null,
-      "closed_at": null
+      "result_path": "_results/codex_synergy_flywheel_diagram_results.md",
+      "owner_decision": "corrections_required",
+      "note": "REFUTED: 무료/유상 레인이 구독 무료 특전 경계를 왜곡하고, 벤치 정확도 데이터 허브와 진단 환류를 SVG 본체·desc에서 누락함.",
+      "closed_at": "2026-08-16"
     },
     {
       "id": "2026-08-16_care90d_gantt",
@@ -664,13 +664,13 @@
       "task_path": "codex_tasks/2026-08-16_집중케어90일간트_REFUTE.md",
       "risk_class": "bm_spec",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-08-16",
       "due_at": "2026-08-18",
-      "result_path": null,
-      "owner_decision": null,
-      "note": null,
-      "closed_at": null
+      "result_path": "_results/codex_care90d_gantt_results.md",
+      "owner_decision": "corrections_required",
+      "note": "REFUTED: 일정·마일스톤은 일치하나 Phase 3을 focal·핵심으로 표시해 원문에 없는 중요도 판단을 추가함.",
+      "closed_at": "2026-08-16"
     }
   ]
 }
