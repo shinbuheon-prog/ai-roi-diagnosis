@@ -34,6 +34,10 @@
     font-family:'Geist Mono','Noto Sans KR',monospace; font-size:9.5px; color:var(--muted); line-height:1.6;
   }
   .footnote b{color:var(--ink)}
+  .codex{
+    margin-top:10px; padding:8px 10px; background:#fff7ed; border:1px solid #fed7aa; border-radius:6px;
+    font-family:'Geist Mono','Noto Sans KR',monospace; font-size:9px; color:#9a6b2f; line-height:1.6;
+  }
 </style>
 </head>
 <body>
@@ -94,11 +98,12 @@
   <rect x="520" y="160" width="192" height="24" rx="4" fill="rgba(100,116,139,0.15)" stroke="#64748b" stroke-width="1"/>
   <text x="616" y="176" text-anchor="middle" fill="#1e293b" font-size="9" font-weight="600" font-family="Geist,'Noto Sans KR',sans-serif">5~8주</text>
 
-  <!-- row 3 (y=192): Phase 3 (focal — 중앙 게이트) -->
-  <text x="20" y="216" fill="#0c7b6e" font-size="11" font-weight="600" font-family="Geist,'Noto Sans KR',sans-serif">Phase 3</text>
-  <text x="20" y="228" fill="#0c7b6e" font-size="7" font-family="'Geist Mono','Noto Sans KR',monospace">중앙 게이트 설치 (H·A)</text>
-  <rect x="776" y="200" width="192" height="24" rx="4" fill="#e6f4f2" stroke="#0c7b6e" stroke-width="1.2"/>
-  <text x="872" y="216" text-anchor="middle" fill="#0c7b6e" font-size="9" font-weight="700" font-family="Geist,'Noto Sans KR',sans-serif">9~12주</text>
+  <!-- row 3 (y=192): Phase 3 — Codex REFUTE 정정: focal(강조색)이 원문에 없는 "핵심" 중요도 주장이었음.
+       세 Phase 동등 스타일로 변경(Codex 1차 권고안 채택). -->
+  <text x="20" y="216" fill="#1e293b" font-size="11" font-weight="600" font-family="Geist,'Noto Sans KR',sans-serif">Phase 3</text>
+  <text x="20" y="228" fill="#94a3b8" font-size="7" font-family="'Geist Mono','Noto Sans KR',monospace">중앙 게이트 설치 (H·A)</text>
+  <rect x="776" y="200" width="192" height="24" rx="4" fill="rgba(100,116,139,0.15)" stroke="#64748b" stroke-width="1"/>
+  <text x="872" y="216" text-anchor="middle" fill="#1e293b" font-size="9" font-weight="600" font-family="Geist,'Noto Sans KR',sans-serif">9~12주</text>
 
   <!-- row 4 (y=232): 주간 진행 리포트 (매주, full span thin bar) -->
   <text x="20" y="256" fill="#1e293b" font-size="11" font-weight="600" font-family="Geist,'Noto Sans KR',sans-serif">주간 리포트</text>
@@ -118,19 +123,21 @@
 
   <line x1="20" y1="352" x2="968" y2="352" stroke="rgba(30,41,59,0.12)" stroke-width="0.8"/>
 
-  <!-- legend -->
+  <!-- legend (Phase 강조 항목 제거 — 3단계 전부 "단계(4주)" 한 범례로 통합) -->
   <text x="20" y="374" fill="#64748b" font-size="7" letter-spacing="0.12em" font-family="'Geist Mono','Noto Sans KR',monospace">LEGEND</text>
   <rect x="20" y="382" width="16" height="10" rx="3" fill="rgba(100,116,139,0.15)" stroke="#64748b" stroke-width="1"/>
-  <text x="42" y="391" fill="#64748b" font-size="7.5" font-family="Geist,'Noto Sans KR',sans-serif">단계(4주)</text>
-  <rect x="130" y="382" width="16" height="10" rx="3" fill="#e6f4f2" stroke="#0c7b6e" stroke-width="1.2"/>
-  <text x="152" y="391" fill="#0c7b6e" font-size="7.5" font-family="Geist,'Noto Sans KR',sans-serif">Phase 3(중앙게이트·핵심)</text>
-  <rect x="320" y="384" width="16" height="6" rx="3" fill="rgba(100,116,139,0.10)" stroke="#94a3b8" stroke-width="0.8"/>
-  <text x="342" y="391" fill="#64748b" font-size="7.5" font-family="Geist,'Noto Sans KR',sans-serif">매주 리포트(상시)</text>
-  <path d="M450,382 L458,388 L450,394 L442,388 Z" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
-  <text x="464" y="391" fill="#64748b" font-size="7.5" font-family="Geist,'Noto Sans KR',sans-serif">체크인/마일스톤</text>
+  <text x="42" y="391" fill="#64748b" font-size="7.5" font-family="Geist,'Noto Sans KR',sans-serif">단계(4주·3개 동등)</text>
+  <rect x="180" y="384" width="16" height="6" rx="3" fill="rgba(100,116,139,0.10)" stroke="#94a3b8" stroke-width="0.8"/>
+  <text x="202" y="391" fill="#64748b" font-size="7.5" font-family="Geist,'Noto Sans KR',sans-serif">매주 리포트(상시)</text>
+  <path d="M310,382 L318,388 L310,394 L302,388 Z" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+  <text x="324" y="391" fill="#64748b" font-size="7.5" font-family="Geist,'Noto Sans KR',sans-serif">체크인/마일스톤</text>
 </svg>
   </div>
 
+  <p class="codex">
+    ⚠️ Codex REFUTE 정정판(2026-08-16): 초판은 Phase 3에 강조색+「핵심」 레이블을 부여했으나, 원문은 「어려운 것」이라고만
+    할 뿐 중요도 판단은 없었음 — REFUTE 수용해 3단계 동등 스타일로 변경. 원 결과: <code>_results/codex_care90d_gantt_results.md</code>.
+  </p>
   <p class="footnote">
     <b>진입 조건</b>: 스프린트(PoC 효과검증) 완료 후 빨간 축(≤2점) 2개 이상 — 스프린트 §07-2 처방 카드가 이미 판정, 새 로직 없음.<br>
     <b>순서 근거</b>: "쉬운 것(E·F)부터 어려운 것(H)으로"는 원문에 명시 근거 없는 📐 해석(빠른 승리로 90일 유지 신뢰 확보 의도).<br>
