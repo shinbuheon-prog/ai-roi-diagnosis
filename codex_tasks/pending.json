@@ -643,6 +643,34 @@
       "owner_decision": "corrections_required",
       "note": "REFUTED: no empty-context misfire; nextlane and print paths are complete. Corrected unsupported external thresholds, unearned lead-sacrifice/H analogy, and JP phrasing; PII 0 preserved.",
       "closed_at": "2026-08-12"
+    },
+    {
+      "id": "2026-08-16_synergy_flywheel_diagram",
+      "trigger_reason": "codex_trigger_scan.py 자동 탐지(commit f6f1cb8) — strategy/assets/2026-08-16_시너지플라이휠_다이어그램.html [bm_spec]",
+      "task_path": "codex_tasks/2026-08-16_시너지플라이휠다이어그램_REFUTE.md",
+      "risk_class": "bm_spec",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-08-16",
+      "due_at": "2026-08-18",
+      "result_path": null,
+      "owner_decision": null,
+      "note": null,
+      "closed_at": null
+    },
+    {
+      "id": "2026-08-16_care90d_gantt",
+      "trigger_reason": "codex_trigger_scan.py 자동 탐지(commit f6f1cb8) — strategy/assets/2026-08-16_집중케어90일_간트.html [bm_spec]",
+      "task_path": "codex_tasks/2026-08-16_집중케어90일간트_REFUTE.md",
+      "risk_class": "bm_spec",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-08-16",
+      "due_at": "2026-08-18",
+      "result_path": null,
+      "owner_decision": null,
+      "note": null,
+      "closed_at": null
     }
   ]
 }
