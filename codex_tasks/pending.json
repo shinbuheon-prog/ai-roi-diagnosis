@@ -678,13 +678,13 @@
       "task_path": "codex_tasks/2026-08-16_시너지플라이휠정정확인_REFUTE.md",
       "risk_class": "bm_spec",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-08-16",
       "due_at": "2026-08-18",
-      "result_path": null,
-      "owner_decision": null,
-      "note": null,
-      "closed_at": null
+      "result_path": "_results/codex_synergy_flywheel_diagram_v2_results.md",
+      "owner_decision": "accepted(PASS: 레인/PAY 제거, 허브·4스포크·진단 환류 복원, desc 데이터 복리 보강 확인)",
+      "note": "PASS: 직전 REFUTE 변경표 6항이 커밋 9fb9982의 HTML에 모두 반영됨.",
+      "closed_at": "2026-08-16"
     }
   ]
 }
