@@ -1266,10 +1266,18 @@ function renderQ(){
     <div class="q">
       <div class="axis">${a.k}. ${LENS_PLAIN[a.k]||a.name}</div>
       <div class="qt">${a.q}</div>
+      ${i===2?'<div class="axhint" id="axhint2" style="display:none;font-size:11px;color:var(--sub);margin:-4px 0 9px;padding:6px 9px;background:var(--goldL);border:1px dashed var(--gold);border-radius:6px">💡 A축에서 아직 파악 전이라고 답하셨네요 — 정확한 숫자가 아니어도 됩니다. "어느 팀·서비스가 AI를 제일 많이 쓰는 것 같다"는 감이라도 있으면 그걸로 답해주세요.</div>':''}
       <div class="opts" data-qi="${i}">
         ${a.o.map((o,j)=>`<label class="opt" onclick="pick(${i},${j},${o[1]},this)"><input type="radio" name="q${i}">${o[0]}</label>`).join('')}
       </div>
     </div>`).join('');
+}
+// 적응형 힌트(2026-08-16, 축 건너뛰기 아님·문구 보조만): A=0(전혀 측정 안 함)이면 C 질문이
+// 논리적으로 답하기 어려워지므로("분해 안 했는데 상위 업무를 어떻게 아나") 힌트만 노출.
+// 완전성(8축 전부 채점)·결정론(같은 입력=같은 채점) 불변 — UI 안내 문구만 조건부.
+function updateAdaptiveHints(){
+  const h=document.getElementById('axhint2'); if(!h) return;
+  h.style.display = (answers[0]===0) ? 'block' : 'none';
 }
 function pick(qi,oj,score,el){
   answers[qi]=score;
@@ -1277,6 +1285,7 @@ function pick(qi,oj,score,el){
   [...el.parentNode.children].forEach(c=>c.classList.remove('sel'));
   el.classList.add('sel');
   el.querySelector('input').checked=true;
+  updateAdaptiveHints();
   saveDraft();
 }
 // 입력값 유지(이탈 복귀 시 복원 — 테스터 피드백 2026-07-03): 초안 자동 저장·로드 시 복원
