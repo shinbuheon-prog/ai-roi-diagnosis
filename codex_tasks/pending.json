@@ -706,13 +706,13 @@
       "task_path": "codex_tasks/2026-08-16_AI마진압박tailwind정정확인_REFUTE.md",
       "risk_class": "submission_argument",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-08-16",
       "due_at": "2026-08-18",
-      "result_path": null,
-      "owner_decision": null,
-      "note": null,
-      "closed_at": null
+      "result_path": "_results/codex_ai_margin_tailwind_v2_results.md",
+      "owner_decision": "accepted(PASS: 원가 귀속 경계·비교축 분리·괴리 프레이밍 삭제·Atlassian 인과 하향·Figma 동시 요인 확인)",
+      "note": "PASS: 커밋 72b84f8이 직전 REFUTE 정정 권고를 해당 불릿에 모두 반영함.",
+      "closed_at": "2026-08-16"
     }
   ]
 }
