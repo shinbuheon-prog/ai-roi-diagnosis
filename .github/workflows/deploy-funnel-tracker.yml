@@ -1,0 +1,24 @@
+name: Deploy Funnel Tracker Worker
+
+# GAS가 조직 정책(익명 웹앱 접근 금지)에 막혀 Cloudflare Workers로 전환(2026-08-16).
+# 수동 트리거로 시작 — 배포 가능 여부(토큰 권한) 확인 후 push 트리거로 전환 예정.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy Worker (ai-scan-funnel-tracker)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: workers/funnel-tracker
+          command: deploy

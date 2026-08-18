@@ -1,0 +1,6 @@
+name = "ai-scan-funnel-tracker"
+main = "src/index.js"
+compatibility_date = "2026-08-16"
+
+# Phase 0: D1 바인딩 없이 배포 가능 여부부터 확인(probe). 성공하면 Phase 1에서
+# [[d1_databases]] 바인딩을 추가해 재배포한다(database_id는 최초 생성 후 채움).
