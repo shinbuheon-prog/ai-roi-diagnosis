@@ -727,6 +727,16 @@
       "owner_decision": "corrections_required",
       "note": "REFUTED: 관측 라벨과 제3 후보 제안의 실질 불일치, Ainnect 재사용성·미접촉 사실 미검증, Schift 정체 근거가 추정 초안에 그침.",
       "closed_at": "2026-08-20"
+    },
+    {
+      "id": "2026-08-20_ainnect_candidate_v2",
+      "trigger_reason": "codex_trigger_scan.py 재탐지(정정 커밋) — REFUTE 권고 4건 반영 여부 확인용 경량 태스크",
+      "task_path": "codex_tasks/2026-08-20_Ainnect정정확인_REFUTE.md",
+      "risk_class": "bm_spec",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-08-20",
+      "due_at": "2026-08-27"
     }
   ]
 }
