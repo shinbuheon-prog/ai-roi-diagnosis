@@ -769,6 +769,16 @@
       "owner_decision": "corrections_required",
       "note": "REFUTED: 300만원은 공개 산식·출처·마진 입력으로 재도출되지 않고, 32~40만원×5일 하한도 160만원이며, 유료 1주 스프린트가 §6 스트림 표에 없음.",
       "closed_at": "2026-08-20"
+    },
+    {
+      "id": "2026-08-20_submission_pricing_v2",
+      "trigger_reason": "codex_trigger_scan.py 재탐지(정정 커밋) — REFUTE 권고 3건(산수·근거·표행) 반영 여부 확인용 경량 태스크",
+      "task_path": "codex_tasks/2026-08-20_응모서가격정정확인_REFUTE.md",
+      "risk_class": "submission_argument",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-08-20",
+      "due_at": "2026-08-27"
     }
   ]
 }
