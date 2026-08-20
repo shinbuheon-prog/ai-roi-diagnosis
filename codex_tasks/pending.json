@@ -783,6 +783,16 @@
       "owner_decision": "corrections_required",
       "note": "REFUTED 유지: 297만원 계산·미확정 라벨·유료 스프린트 표 행은 반영됐으나 주장된 원가 범위 160~200만원의 명시 표기가 빠짐.",
       "closed_at": "2026-08-20"
+    },
+    {
+      "id": "2026-08-20_submission_pricing_v3",
+      "trigger_reason": "codex_trigger_scan.py 재탐지(정정 커밋) — 160~200만원 범위 명시 반영 확인용 경량 태스크",
+      "task_path": "codex_tasks/2026-08-20_응모서가격정정확인v3_REFUTE.md",
+      "risk_class": "submission_argument",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-08-20",
+      "due_at": "2026-08-27"
     }
   ]
 }
