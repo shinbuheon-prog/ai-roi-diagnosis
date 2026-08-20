@@ -254,6 +254,7 @@
   .todo-tag{font-size:10.5px;color:var(--sub);font-weight:600}
   .todo-act{font-size:13.5px;font-weight:700;margin-top:3px;line-height:1.5}
   .todo-why{font-size:11.5px;color:var(--sub);margin-top:2px;line-height:1.5}
+  .todo-delta{font-size:11px;color:var(--mint-700);margin-top:4px;line-height:1.5;background:var(--mint-50);border-radius:6px;padding:5px 8px}
   .stat-card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--mint-500);border-radius:12px;padding:14px;text-align:center;box-shadow:0 1px 3px rgba(20,70,64,.05);transition:box-shadow .15s,transform .15s}
   .stat-card:hover{box-shadow:0 4px 12px rgba(19,138,124,.12);transform:translateY(-1px)}
   .stat-card.hl{border-top-color:var(--gold);background:var(--goldL)}
@@ -761,6 +762,22 @@ function rateLeft(){ try{ if(new URLSearchParams(location.search).has('dev')) lo
 function refreshGov(){ const el=document.getElementById('gb_rateN'); if(el) el.textContent = rateLeft(); }
 // 結果画面の共有(自己増殖ループ・スコア非含有・流入元タグ ?src=result — 2026-07-15)
 function shareResult(b){const url=location.origin+location.pathname+'?src=result';(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='コピー済 ✓ — 同僚が開くと新しい診断で開始';setTimeout(()=>{b.textContent='🔗 同僚にこの診断を共有(リンクコピー)';},2000);}).catch(()=>{prompt('以下のURLをコピーして同僚にお渡しください',url);});}
+// icpFit(2026-08-20 移植) — KR版(demo/ai_roi_diagnosis_kr.html)に存在しJP版に欠落していた関数。
+// renderJourneyがicpFit()を呼ぶため、この関数が無いとJPユーザーは診断完了時に必ずエラーで止まっていた
+// (ReferenceError: icpFit is not defined — 本番影響あり、既存バグとして発見・移植)。ロジック・閾値はKR版と同一、
+// 文言のみ日本語化。matchWhyHtml等の付随UI(マッチング理由表示)はJPで未使用のため移植対象外。
+function icpFit(){
+  const c=ctx();
+  if(c.ind==='PUBLIC')      return {fit:'out', why:'公共部門 — 予算・入札主導のため本トラックの対象外です'};
+  if(c.size>=5)             return {fit:'out', why:'大規模組織 — 専任組織を保有している可能性が高く本トラックの対象外です'};
+  if(c.aws==='none_plan' && (c.spend===''||c.spend==='s1'))
+                            return {fit:'starter', why:'AI導入初期と推定(AWS予定なし・支出最小) — コスト最適化より「導入相談・体験」が先です(ヒューリスティック・📐)'};
+  const sizeCore  = (c.size===2||c.size===3);
+  const spendCore = (c.spend==='s2'||c.spend==='s3'||c.spend==='s4');
+  if(sizeCore && spendCore) return {fit:'core', why:'規模・AI支出区分が本トラックのコア対象と一致します'};
+  if(sizeCore || spendCore) return {fit:'near', why:'一部条件が対象区間と一致します(参考情報)'};
+  return {fit:'near', why:'参考情報です'};
+}
 // 🗺 旅程レンダー v7 — セルフ無料経路+PoCティア・ミニカード(📐・PoCのみで終了可・ケア=ご希望時に追加)。判定=実動作 / 商品・価格=設計仮説(2026-07-16)
 function renderJourney(answers){
   const el=document.getElementById('journeyBlock'); if(!el) return;
@@ -1273,8 +1290,14 @@ function diagnose(){
       +'<div class="todo-act">コスト軸が整っているなら、<b>別の軸（セキュリティ・品質）</b>へ点検範囲を広げることをお勧めします。</div>'
       +'<div class="todo-why">なぜ: コスト統制ができた組織の次のボトルネックは、多くの場合<b>コストの外</b>にあります</div></div></div>';
   } else {
-  document.getElementById('todoList').innerHTML = weakest.map((x,i)=>
-    `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${LENS_PLAIN[x.a.k]||x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">なぜ: ${PLAIN[x.a.k].why}</div></div></div>`).join('')
+  document.getElementById('todoList').innerHTML = weakest.map((x,i)=>{
+    // 実行時の予想改善幅(2026-08-20) — この軸だけ5/5まで上げた場合の総合点変化のみ計算(決定論・新主張ではない)。
+    const deltaPp = Math.round((5 - x.s) / 40 * 100);
+    const deltaHtml = deltaPp > 0
+      ? `<div class="todo-delta">📈 この軸だけ5/5にすると総合点 <b>+${deltaPp}%p</b>（現在 ${pct}% → 約 ${Math.min(100, pct + deltaPp)}%）— 他の軸は不変と仮定 · 実際の幅は残りの回答により変わります</div>`
+      : '';
+    return `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${LENS_PLAIN[x.a.k]||x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">なぜ: ${PLAIN[x.a.k].why}</div>${deltaHtml}</div></div>`;
+  }).join('')
     + (function(){
         // ⚖ 同点の告知(2026-08-12) — Top 3 は「表示件数」であって「弱い軸のすべて」ではない。
         // ロジック(sortedAx.slice(0,3))はそのままに、切れている事実だけを示す。新しい判定層ではない。

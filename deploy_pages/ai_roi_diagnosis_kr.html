@@ -263,6 +263,7 @@
   .todo-tag{font-size:10.5px;color:var(--sub);font-weight:600}
   .todo-act{font-size:13.5px;font-weight:700;margin-top:3px;line-height:1.5}
   .todo-why{font-size:11.5px;color:var(--sub);margin-top:2px;line-height:1.5}
+  .todo-delta{font-size:11px;color:var(--mint-700);margin-top:4px;line-height:1.5;background:var(--mint-50);border-radius:6px;padding:5px 8px}
   .stat-card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--mint-500);border-radius:12px;padding:14px;text-align:center;box-shadow:0 1px 3px rgba(20,70,64,.05);transition:box-shadow .15s,transform .15s}
   .stat-card:hover{box-shadow:0 4px 12px rgba(19,138,124,.12);transform:translateY(-1px)}
   .stat-card.hl{border-top-color:var(--gold);background:var(--goldL)}
@@ -1585,8 +1586,15 @@ function diagnose(){
       +'<div class="todo-act">비용 축이 갖춰졌다면 <b>다른 축(보안·품질)</b>으로 점검 범위를 넓히는 것을 권합니다.</div>'
       +'<div class="todo-why">왜: 비용 통제가 된 조직의 다음 병목은 대개 <b>비용 밖</b>에 있습니다</div></div></div>';
   } else {
-  document.getElementById('todoList').innerHTML = weakest.map((x,i)=>
-    `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${LENS_PLAIN[x.a.k]||x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">왜: ${PLAIN[x.a.k].why}</div></div></div>`).join('')
+  document.getElementById('todoList').innerHTML = weakest.map((x,i)=>{
+    // 실행 시 예상 개선폭(2026-08-20) — 이 축을 5/5까지 올렸을 때의 종합 점수 변화만 계산(결정론·새 주장 아님).
+    // 총점=8축 합/40*100이므로 delta%p=(5-현재축점수)/40*100. 다른 축·정성적 효과는 포함하지 않는다.
+    const deltaPp = Math.round((5 - x.s) / 40 * 100);
+    const deltaHtml = deltaPp > 0
+      ? `<div class="todo-delta">📈 이 축만 5/5로 올리면 종합 점수 <b>+${deltaPp}%p</b>(현재 ${pct}% → 약 ${Math.min(100, pct + deltaPp)}%) — 다른 축 불변 가정 · 나머지 답변에 따라 실제 폭은 달라집니다</div>`
+      : '';
+    return `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${LENS_PLAIN[x.a.k]||x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">왜: ${PLAIN[x.a.k].why}</div>${deltaHtml}</div></div>`;
+  }).join('')
     + (function(){
         // ⚖ 동점 고지(2026-08-12) — Top 3는 「표시 개수」이지 「약한 축의 전부」가 아니다.
         // 로직(sortedAx.slice(0,3))은 그대로 두고 잘렸다는 사실만 밝힌다. 새 판정 층 아님.
