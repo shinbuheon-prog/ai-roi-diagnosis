@@ -776,9 +776,13 @@
       "task_path": "codex_tasks/2026-08-20_응모서가격정정확인_REFUTE.md",
       "risk_class": "submission_argument",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-08-20",
-      "due_at": "2026-08-27"
+      "due_at": "2026-08-27",
+      "result_path": "_results/codex_submission_pricing_v2_results.md",
+      "owner_decision": "corrections_required",
+      "note": "REFUTED 유지: 297만원 계산·미확정 라벨·유료 스프린트 표 행은 반영됐으나 주장된 원가 범위 160~200만원의 명시 표기가 빠짐.",
+      "closed_at": "2026-08-20"
     }
   ]
 }
