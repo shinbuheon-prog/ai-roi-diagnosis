@@ -811,6 +811,16 @@
       "owner_decision": "accepted(PASS: JP icpFit KR 로직 동형·개선폭 산식·KR/JP 런타임·C1 미러 동기화 확인)",
       "note": "PASS: Chrome headless 동일 입력에서 KR/JP 모두 오류 없이 65%와 +13/+8/+8%p 렌더, 함수 구조·미러 해시·C1 일치.",
       "closed_at": "2026-08-20"
+    },
+    {
+      "id": "2026-08-20_submission_summary_section",
+      "trigger_reason": "codex_trigger_scan.py 탐지(submission_argument: 8원칙,ROI,검증,벤치,실측,전환,파트너) — §1-2 요약 섹션 신설(§4·§7 재구성)",
+      "task_path": "codex_tasks/2026-08-20_응모서요약섹션신설_REFUTE.md",
+      "risk_class": "submission_argument",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-08-20",
+      "due_at": "2026-08-27"
     }
   ]
 }
