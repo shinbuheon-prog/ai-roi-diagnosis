@@ -1589,9 +1589,14 @@ function diagnose(){
   document.getElementById('todoList').innerHTML = weakest.map((x,i)=>{
     // 실행 시 예상 개선폭(2026-08-20) — 이 축을 5/5까지 올렸을 때의 종합 점수 변화만 계산(결정론·새 주장 아님).
     // 총점=8축 합/40*100이므로 delta%p=(5-현재축점수)/40*100. 다른 축·정성적 효과는 포함하지 않는다.
-    const deltaPp = Math.round((5 - x.s) / 40 * 100);
+    // 2026-08-20 Codex REFUTE 정정: delta를 독립적으로 반올림하면 pct(이미 반올림됨)+delta가
+    // 실제 재계산한 newPct와 어긋난다(예: total=25→pct=63, 축 0→5 반영 시 실제 newPct=75인데
+    // 구 코드는 round(12.5)=13을 더해 76으로 표시). newPct를 직접 계산해 delta를 역산한다.
+    const newTotal = total - x.s + 5;
+    const newPct = Math.min(100, Math.round(newTotal / 40 * 100));
+    const deltaPp = newPct - pct;
     const deltaHtml = deltaPp > 0
-      ? `<div class="todo-delta">📈 이 축만 5/5로 올리면 종합 점수 <b>+${deltaPp}%p</b>(현재 ${pct}% → 약 ${Math.min(100, pct + deltaPp)}%) — 다른 축 불변 가정 · 나머지 답변에 따라 실제 폭은 달라집니다</div>`
+      ? `<div class="todo-delta">📈 이 축만 5/5로 올리면 종합 점수 <b>+${deltaPp}%p</b>(현재 ${pct}% → 약 ${newPct}%) — 다른 축 불변 가정 · 나머지 답변에 따라 실제 폭은 달라집니다</div>`
       : '';
     return `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${LENS_PLAIN[x.a.k]||x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">왜: ${PLAIN[x.a.k].why}</div>${deltaHtml}</div></div>`;
   }).join('')

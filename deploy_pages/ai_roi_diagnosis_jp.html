@@ -1292,9 +1292,13 @@ function diagnose(){
   } else {
   document.getElementById('todoList').innerHTML = weakest.map((x,i)=>{
     // 実行時の予想改善幅(2026-08-20) — この軸だけ5/5まで上げた場合の総合点変化のみ計算(決定論・新主張ではない)。
-    const deltaPp = Math.round((5 - x.s) / 40 * 100);
+    // 2026-08-20 Codex REFUTE 정정(KR 원본과 동일 이유): delta를 독립 반올림하면 pct+delta가
+    // 실제 재계산 newPct와 어긋난다. newPct를 직접 계산해 delta를 역산한다.
+    const newTotal = total - x.s + 5;
+    const newPct = Math.min(100, Math.round(newTotal / 40 * 100));
+    const deltaPp = newPct - pct;
     const deltaHtml = deltaPp > 0
-      ? `<div class="todo-delta">📈 この軸だけ5/5にすると総合点 <b>+${deltaPp}%p</b>（現在 ${pct}% → 約 ${Math.min(100, pct + deltaPp)}%）— 他の軸は不変と仮定 · 実際の幅は残りの回答により変わります</div>`
+      ? `<div class="todo-delta">📈 この軸だけ5/5にすると総合点 <b>+${deltaPp}%p</b>（現在 ${pct}% → 約 ${newPct}%）— 他の軸は不変と仮定 · 実際の幅は残りの回答により変わります</div>`
       : '';
     return `<div class="todo-step"><div class="todo-n">${i+1}</div><div><span class="todo-when">${whenLabel[i]}</span> <span class="todo-tag">${LENS_PLAIN[x.a.k]||x.a.name} ${x.s}/5</span><div class="todo-act">${PLAIN[x.a.k].act}</div><div class="todo-why">なぜ: ${PLAIN[x.a.k].why}</div>${deltaHtml}</div></div>`;
   }).join('')

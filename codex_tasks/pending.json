@@ -825,6 +825,16 @@
       "owner_decision": "corrections_required",
       "note": "REFUTED: §4에 없는 약 1분·결정론·개선폭을 §4 상세로 귀속했고, 자기신고형 진단을 같은 청구서 근거처럼 표현했으며, 개선폭 별도 반올림이 일부 입력에서 실제 점수 변화보다 1%p 크게 표시됨.",
       "closed_at": "2026-08-24"
+    },
+    {
+      "id": "2026-08-20_submission_summary_section_v2",
+      "trigger_reason": "codex_trigger_scan.py 재탐지(정정 커밋) — 3건 텍스트 정정 + 데모 반올림 버그 수정 반영 확인용 경량 태스크",
+      "task_path": "codex_tasks/2026-08-20_응모서요약섹션정정확인_REFUTE.md",
+      "risk_class": "submission_argument",
+      "high": true,
+      "status": "pending",
+      "created_at": "2026-08-20",
+      "due_at": "2026-08-27"
     }
   ]
 }
