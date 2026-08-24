@@ -832,9 +832,13 @@
       "task_path": "codex_tasks/2026-08-20_응모서요약섹션정정확인_REFUTE.md",
       "risk_class": "submission_argument",
       "high": true,
-      "status": "pending",
+      "status": "closed",
       "created_at": "2026-08-20",
-      "due_at": "2026-08-27"
+      "due_at": "2026-08-27",
+      "result_path": "_results/codex_submission_summary_section_v2_results.md",
+      "owner_decision": "accepted(PASS: §4 오귀속·청구서 과장·신뢰 격상 정정 및 KR/JP 개선폭 직접 재계산 확인)",
+      "note": "PASS: 이전 REFUTE 3건의 문구 정정이 §1-2에 반영됐고, KR/JP 모두 newPct를 직접 재계산해 지정 반례에서 63%→75%, +12%p를 출력함.",
+      "closed_at": "2026-08-24"
     }
   ]
 }
